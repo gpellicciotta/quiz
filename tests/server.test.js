@@ -110,8 +110,8 @@ describe('static content', () => {
             '/assets/player.js': /javascript/,
             '/assets/presenter.js': /javascript/,
             '/assets/moderator.js': /javascript/,
-            '/shared/quiz-styles.css': /^text\/css/,
-            '/shared/quiz-snow.js': /javascript/,
+            '/assets/theme.css': /^text\/css/,
+            '/assets/snow.js': /javascript/,
         };
         for (const [pathname, type] of Object.entries(assets)) {
             const response = await fetch(baseUrl + pathname);
@@ -120,8 +120,8 @@ describe('static content', () => {
         }
     });
 
-    it('serves the snow script without its pandoc script tags', async () => {
-        const script = await (await fetch(`${baseUrl}/shared/quiz-snow.js`)).text();
+    it('serves the snow script as plain JavaScript', async () => {
+        const script = await (await fetch(`${baseUrl}/assets/snow.js`)).text();
         expect(script).toContain('snow-layer');
         expect(script).not.toMatch(/<\/?script>/);
     });

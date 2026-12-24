@@ -1,3 +1,4 @@
+/* Theme shared by all screens: the question layout, the answer boxes, the night sky, and the snow. */
 .question-container {
     display: grid;
     gap: 20px;
@@ -146,28 +147,9 @@
     color: #eee;
 }
 
-/* Christmas atmosphere: night sky, warm headings and falling snow */
-.reveal-viewport {
+/* Christmas atmosphere: night sky and falling snow */
+.night-sky {
     background: radial-gradient(ellipse at 50% 115%, #1d4a3a 0%, #10283a 45%, #0a1424 100%) fixed;
-}
-
-.reveal h1,
-.reveal h2 {
-    color: #fff8e7;
-    text-shadow: 0 0 24px rgba(255, 214, 130, 0.35);
-}
-
-.reveal h1::before,
-.reveal h1::after {
-    content: "\2744\FE0E";
-    display: inline-block;
-    margin: 0 0.4em;
-    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
-    font-size: 0.6em;
-    font-weight: normal;
-    vertical-align: 0.15em;
-    color: #cfe8ff;
-    opacity: 0.85;
 }
 
 .snow-layer {

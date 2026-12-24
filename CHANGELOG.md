@@ -10,5 +10,6 @@ All notable changes to this project are documented here.
 - CLI: Added `quiz serve {{quiz}}` to pick the quiz to play, and `quiz list` to list the quizzes.
 - BackEnd: Added the live quiz server with registration by code, automatic grading, and saved games per quiz.
 - FrontEnd: Added the presenter, moderator, and player screens with a Christmas theme and falling snow.
+- Content: **[breaking]** Removed the reveal.js slide deck and its PowerShell generators.
 - DevEx: Added the bootstrap and devops scripts, the CI workflow, and the plan store.
 - Docs: Added the requirements, the devops guide, and the quiz format specification.

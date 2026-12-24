@@ -32,7 +32,6 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 - Quiz content and all text on the three screens are Dutch; code, comments, and documentation are US English.
 - The server has one runtime dependency, `qrcode-generator`; add no others without need.
 - The pages use their own stylesheet, not the support.webapp design system.
-- The reveal.js slide deck and its PowerShell generators in the repository root are legacy tooling.
 
 ## Boundaries
 - Never send a correct answer to any screen before the moderator closes the question.

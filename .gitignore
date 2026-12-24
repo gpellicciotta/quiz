@@ -30,9 +30,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Ignore logs and downloaded quiz media
+# Ignore logs
 *.log
-media/
 
 # Ignore the game state file of server versions before v0.1.0
 /quiz-state.json

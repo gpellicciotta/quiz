@@ -65,13 +65,7 @@ python scripts/devops.py serve {{quiz}}
 - The server saves each game under `work/games/`, and a restart resumes it.
 - Pass `--new-game` to start again, or use "Nieuw spel" on the moderator page.
 - Type `q` and press Enter to stop the server.
-- Run `node src/cli.js help --verbose` for all server options.
-
----
-
-## Legacy Slide Deck
-The repository root still holds a reveal.js slide deck of the Kerstquiz, for playing without phones.
-Regenerate it with [generate-quiz-slides.ps1](../generate-quiz-slides.ps1), which needs [pandoc](https://pandoc.org/) and PowerShell.
+- Run `quiz help --verbose` for all server options.
 
 ---
 

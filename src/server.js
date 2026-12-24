@@ -21,7 +21,6 @@ import {
 } from './game.js';
 
 const WEB_ROOT = fileURLToPath(new URL('./web/', import.meta.url));
-const PROJECT_ROOT = fileURLToPath(new URL('../', import.meta.url));
 
 const PAGES = {
     '/': 'player.html',
@@ -112,11 +111,6 @@ async function readJsonBody(request) {
     catch {
         throw new RequestError('invalid-request');
     }
-}
-
-// quiz-snow.js is a pandoc include file, so its code sits between <script> tags.
-function stripScriptTags(source) {
-    return source.replace(/^\s*<script>\s*/i, '').replace(/\s*<\/script>\s*$/i, '\n');
 }
 
 /**
@@ -292,12 +286,6 @@ export function createQuizServer({ quiz, statePath, moderatorPin = null, newGame
                 return sendText(response, CONTENT_TYPES[path.extname(asset[1])], content);
             }
             switch (pathname) {
-                case '/shared/quiz-styles.css':
-                    return sendText(response, CONTENT_TYPES['.css'], await readFile(path.join(PROJECT_ROOT, 'quiz-styles.css')));
-                case '/shared/quiz-snow.js': {
-                    const source = await readFile(path.join(PROJECT_ROOT, 'quiz-snow.js'), 'utf8');
-                    return sendText(response, CONTENT_TYPES['.js'], stripScriptTags(source));
-                }
                 case '/qr.svg':
                     return sendText(response, 'image/svg+xml; charset=utf-8', joinQrSvg());
                 case '/api/events':

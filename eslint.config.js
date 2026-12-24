@@ -3,8 +3,7 @@ import stylistic from '@stylistic/eslint-plugin';
 import globals from 'globals';
 
 export default [
-    // The two root scripts are pandoc include files wrapped in <script> tags, so they are not plain JavaScript.
-    { ignores: ['node_modules/**', '.venv/**', '.plan/**', 'work/**', 'dist/**', 'slides/**', 'quiz-logic.js', 'quiz-snow.js'] },
+    { ignores: ['node_modules/**', '.venv/**', '.plan/**', 'work/**', 'dist/**'] },
     js.configs.recommended,
     {
         plugins: { '@stylistic': stylistic },

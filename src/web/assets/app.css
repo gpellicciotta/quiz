@@ -1,4 +1,4 @@
-/* Styles of the quiz app; loaded after quiz-styles.css, which supplies the answer boxes and the snow. */
+/* Styles of the quiz app; loaded after theme.css, which supplies the answer boxes and the snow. */
 
 :root {
     color-scheme: dark;
@@ -294,7 +294,7 @@ body.offline .offline-banner {
     opacity: 0.6;
 }
 
-/* The player's own pick; the selector must outweigh the per-letter rules in quiz-styles.css. */
+/* The player's own pick; the selector must outweigh the per-letter rules in theme.css. */
 .answer-grid .answer-box.selected {
     border-width: 4px;
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4), 0 0 20px rgba(255, 214, 130, 0.5);
