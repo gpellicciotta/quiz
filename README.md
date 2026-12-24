@@ -1,75 +1,54 @@
-# Kerstquiz 2026 — Slides & Tools
+# Quiz
+Quiz is a live quiz server for one moderator and a few players on a home network.
 
-This repository contains the quiz slides used for the 2026 Kerstquiz.
-The tooling was taken over from the 2025 Nieuwjaarsquiz.
+---
 
-## Contents
+## Status
+The server plays any quiz from [quizzes/](quizzes/):
+- [kerstquiz-2026.md](quizzes/kerstquiz-2026.md): the 2026 Kerstquiz, with Christmas traditions and the year 2026.
 
-- [quiz-questions.md](quiz-questions.md): the full set of questions and answers
-- [quiz-slides.md](quiz-slides.md): the intermediate slide source, generated from the questions
-- [slides/quiz.html](slides/quiz.html): the full quiz slide deck, created via [generate-quiz-slides.ps1](generate-quiz-slides.ps1)
-- [src/](src/): the live quiz server, with a presenter screen, a moderator page and player pages
-- [tests/](tests/): the automated tests of the live quiz server
+---
 
-The quiz has 2 parts of 12 questions each, plus a bonus question:
-
-1. Christmas traditions in 12 different countries
-2. The year 2026, with 1 question per month
-
-## How to
-
-### How to update/change the questions
-Go to [quiz-questions.md](quiz-questions.md) and edit the questions and answers as needed. Follow the existing format:
-
-- Start each question with a heading that begins with `Vraag`.
-- List exactly 4 answers on consecutive lines, prefixed `A.` to `D.`.
-- Mark the right answer with `(Correct)` or `(Correct: {{source-url}})`.
-- Add `(Extra: {{text}})` to show extra information as a tooltip.
-
-Then run the [generate-quiz-slides.ps1](generate-quiz-slides.ps1) script to regenerate [quiz-slides.md](quiz-slides.md) and [slides/quiz.html](slides/quiz.html).
-This requires [pandoc](https://pandoc.org/).
-
-### How to play the live quiz
-One moderator and a few players play on their phones, on the same wifi network.
+## Playing
 One computer runs the server and shows the presenter screen on a big screen.
-This requires [Node.js](https://nodejs.org/) 22 or later.
+The moderator and the players use their phones on the same wifi network.
 
-1. Install the dependencies once with `npm install`.
-2. Start the server on the computer with `npm start`.
-3. Allow Node.js through the Windows firewall for private networks when Windows asks.
-4. Open the presenter screen address that the server prints, on the big screen.
-5. Open the moderator page address on a phone and enter the PIN that the server prints.
-6. Let the players scan the QR code on the big screen and enter their name.
-7. Press "Start de quiz" on the moderator page; registration closes at that moment.
-8. For each question, the moderator shows it, opens it for answers and closes it.
+```bash
+npm install
+node src/cli.js list
+node src/cli.js serve kerstquiz-2026
+```
 
-Players can change their answer until the moderator closes the question.
-A closed question shows the correct answer and updates the ranking on the big screen.
-Every correct answer scores 1 point; a question with "bonus" in its heading scores 5 points.
-The moderator page never shows a correct answer, so the moderator can play in a second browser tab.
+1. Open the presenter address that the server prints, on the big screen.
+2. Open the moderator address on a phone and enter the PIN that the server prints.
+3. Let the players scan the QR code on the big screen and enter their name.
+4. Press "Start de quiz" on the moderator page; registration closes at that moment.
+5. For each question, show it, open it for answers, and close it.
 
-The server saves the game to `quiz-state.json` after every change, so a restart continues the game.
-Start a new game with `npm start -- --new-game`, or with "Nieuw spel" on the moderator page.
-Run `node src/cli.js help --verbose` for all options, such as `--port` and `--address`.
-Stop the server by typing `q` and pressing Enter.
+- Players can change their answer until the moderator closes the question.
+- A closed question shows the correct answer and updates the ranking on the big screen.
+- The moderator page never shows a correct answer, so the moderator can play in a second browser tab.
+- Windows asks once to allow Node.js through the firewall; allow it for private networks.
 
-### How to play the quiz from the slide deck
-The slide deck works without a server and without phones.
-Open [slides/quiz.html](slides/quiz.html) in a web browser and present it to the participants.
-Use the navigation controls to move through the slides.
-Double-click a question slide to reveal the correct answer, and double-click again to hide it.
+---
 
-Snow falls behind the slides, driven by [quiz-snow.js](quiz-snow.js).
-The snow stays hidden when the operating system has animations turned off.
+## Writing a Quiz
+Add a markdown file to [quizzes/](quizzes/), following the [quiz format](docs/specs/quiz-format.md).
+Check it with `node src/cli.js list`, which reports every quiz that does not parse.
 
-### How to test the live quiz server
-- `npm test` runs the fast unit and integration tests.
-- `npm run test:slow` runs the command-line tests, which start a real server.
-- `npm run lint` checks the code style.
+---
 
-## How to keep track of points
-The live quiz keeps the score itself.
-With the slide deck, you can use https://www.pellicciotta.com/scoreboard/
+## Development
+Bootstrap the checkout, then run all checks:
 
-## How to celebrate the winner(s)
-For that, you can use https://www.pellicciotta.com/cards/celebration.html?m={{MESSAGE}}
+```bash
+python scripts/bootstrap-dev-environment.py
+python scripts/devops.py check
+```
+
+See [requirements.md](docs/requirements.md) for scope, [devops.md](docs/devops.md) for operations, and [index.md](docs/index.md) for all documentation.
+
+---
+
+## License
+Quiz is released under the [MIT License](LICENSE.md).

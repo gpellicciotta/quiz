@@ -1,0 +1,14 @@
+# Changelog
+All notable changes to this project are documented here.
+
+> Areas: `BackEnd`, `FrontEnd`, `CLI`, `Content`, `DevEx`, and `Docs`.
+
+---
+
+## v0.1.0-pre
+- Content: Added the [2026 Kerstquiz](quizzes/kerstquiz-2026.md) with 25 questions.
+- CLI: Added `quiz serve {{quiz}}` to pick the quiz to play, and `quiz list` to list the quizzes.
+- BackEnd: Added the live quiz server with registration by code, automatic grading, and saved games per quiz.
+- FrontEnd: Added the presenter, moderator, and player screens with a Christmas theme and falling snow.
+- DevEx: Added the bootstrap and devops scripts, the CI workflow, and the plan store.
+- Docs: Added the requirements, the devops guide, and the quiz format specification.

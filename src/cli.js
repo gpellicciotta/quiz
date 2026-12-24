@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Command-line entry point of the quiz server.
 
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { createLogger, LOG_LEVELS } from './logger.js';
 import { pickLanAddress } from './network.js';
-import { parseQuiz, QuizFormatError } from './questions.js';
+import { QuizFormatError } from './questions.js';
+import { listQuizzes, loadQuiz, QuizNotFoundError } from './quizzes.js';
 import { createQuizServer } from './server.js';
 
 const EXIT_OK = 0;
@@ -18,26 +19,28 @@ const EXIT_USAGE = 2;
 
 const PROJECT_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const DEFAULT_PORT = 2512;
-const DEFAULT_QUESTIONS = path.join(PROJECT_ROOT, 'quiz-questions.md');
-const DEFAULT_STATE_FILE = path.join(PROJECT_ROOT, 'quiz-state.json');
+const QUIZZES_DIRECTORY = path.join(PROJECT_ROOT, 'quizzes');
+const STATE_DIRECTORY = path.join(PROJECT_ROOT, 'work', 'games');
+const COMMANDS = ['serve', 'list', 'help', 'version'];
+const FORMATS = ['text', 'json'];
 const STOP_WORDS = ['q', 'quit', 'stop', 'exit'];
 
 const packageInfo = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-const VERSION_LINE = `${packageInfo.name} v${packageInfo.version} - Copyright (c) 2026 ${packageInfo.author}`;
+const VERSION_LINE = `${packageInfo.name} v${packageInfo.version} - Copyright (c) ${packageInfo.author}`;
 
 const OPTIONS = {
-  'port': { type: 'string' },
-  'address': { type: 'string' },
-  'questions': { type: 'string' },
-  'state-file': { type: 'string' },
-  'new-game': { type: 'boolean' },
-  'moderator-pin': { type: 'string' },
-  'log-file': { type: 'string' },
-  'log-level': { type: 'string' },
-  'verbose': { type: 'boolean', short: 'v' },
-  'debug': { type: 'boolean' },
-  'help': { type: 'boolean', short: 'h' },
-  'version': { type: 'boolean' },
+    'port': { type: 'string' },
+    'address': { type: 'string' },
+    'format': { type: 'string' },
+    'state-file': { type: 'string' },
+    'new-game': { type: 'boolean' },
+    'moderator-pin': { type: 'string' },
+    'log-file': { type: 'string' },
+    'log-level': { type: 'string' },
+    'verbose': { type: 'boolean', short: 'v' },
+    'debug': { type: 'boolean' },
+    'help': { type: 'boolean', short: 'h' },
+    'version': { type: 'boolean' },
 };
 
 const HELP = `${VERSION_LINE}
@@ -45,20 +48,22 @@ const HELP = `${VERSION_LINE}
 ${packageInfo.description}
 
 Usage:
-  kerstquiz [serve] [options]
-  kerstquiz help [--verbose]
-  kerstquiz version
+  quiz serve <quiz> [options]
+  quiz list [--format text|json]
+  quiz help [--verbose]
+  quiz version
 
 Subcommands:
-  serve      Start the quiz server (default).
-  help       Show this help; add --verbose for the full documentation.
-  version    Show the version.
+  serve <quiz>    Start the server for one quiz: a name from "quiz list", or a path to a markdown file.
+  list            List the quizzes in the quizzes directory.
+  help            Show this help; add --verbose for the full documentation.
+  version         Show the version.
 
 Options:
+  --format <format>        Output of "list": text or json. Default: text.
   --port <number>          Port to listen on; 0 picks a free port. Default: ${DEFAULT_PORT}.
   --address <address>      Address of this computer that players use. Default: detected.
-  --questions <file>       Quiz questions in markdown. Default: quiz-questions.md.
-  --state-file <file>      File the running game is saved to. Default: quiz-state.json.
+  --state-file <file>      File the running game is saved to. Default: work/games/<quiz>.json.
   --new-game               Ignore a saved game and start a new one.
   --moderator-pin <pin>    PIN for the moderator page. Default: a random 4-digit PIN.
   --log-file <file>        Also append log entries to this file.
@@ -70,21 +75,25 @@ Options:
 
 Exit codes:
   0    The command succeeded, or the server stopped normally.
-  1    A runtime error occurred, such as an invalid questions file or a port in use.
+  1    A runtime error occurred, such as an unknown or invalid quiz, or a port in use.
   2    The arguments were invalid.
 `;
 
 const VERBOSE_HELP = `
 Playing:
-  1. Run "kerstquiz serve" on the computer that is connected to the big screen.
+  1. Run "quiz serve <quiz>" on the computer that is connected to the big screen.
   2. Open the presenter screen address in a browser on that computer.
   3. Open the moderator address on a phone and enter the PIN the server printed.
   4. Players scan the QR code on the presenter screen, or type the address and the code.
   5. The moderator starts the quiz; registration closes at that moment.
   6. For every question the moderator shows it, opens it for answers and closes it.
 
+Quizzes:
+  Every markdown file in the quizzes directory is one quiz, named after its file.
+  docs/specs/quiz-format.md describes the format.
+
 Saved games:
-  The server saves the game after every change, so a restart continues where it stopped.
+  The server saves the game of each quiz after every change, so a restart continues where it stopped.
   Start with --new-game, or use "Nieuw spel" on the moderator page, to begin again.
 
 Stopping:
@@ -94,153 +103,190 @@ Stopping:
 class UsageError extends Error {}
 
 function parseCommandLine(argv) {
-  let parsed;
-  try {
-    parsed = parseArgs({ args: argv, options: OPTIONS, allowPositionals: true, strict: true });
-  }
-  catch (error) {
-    throw new UsageError(error.message);
-  }
-  const { values, positionals } = parsed;
-  if (positionals.length > 1) {
-    throw new UsageError(`Unexpected argument "${positionals[1]}".`);
-  }
-  const command = positionals[0] ?? 'serve';
-  if (!['serve', 'help', 'version'].includes(command)) {
-    throw new UsageError(`Unknown subcommand "${command}".`);
-  }
+    let parsed;
+    try {
+        parsed = parseArgs({ args: argv, options: OPTIONS, allowPositionals: true, strict: true });
+    }
+    catch (error) {
+        throw new UsageError(error.message);
+    }
+    const { values, positionals } = parsed;
+    const command = positionals[0] ?? 'help';
+    if (!COMMANDS.includes(command)) {
+        throw new UsageError(`Unknown subcommand "${command}".`);
+    }
+    const wantsHelp = Boolean(values.help || values.version) || command === 'help' || command === 'version';
+    const expectedArguments = command === 'serve' ? 1 : 0;
+    if (positionals.length - 1 > expectedArguments) {
+        throw new UsageError(`Unexpected argument "${positionals[expectedArguments + 1]}".`);
+    }
+    if (command === 'serve' && positionals.length < 2 && !wantsHelp) {
+        const names = listQuizzes(QUIZZES_DIRECTORY).map((quiz) => quiz.name);
+        throw new UsageError(`Name the quiz to play: quiz serve <quiz>.\nAvailable quizzes: ${names.join(', ') || 'none'}.`);
+    }
+    const format = values.format ?? 'text';
+    if (!FORMATS.includes(format)) {
+        throw new UsageError(`Invalid format "${format}"; expected one of ${FORMATS.join(', ')}.`);
+    }
 
-  const port = Number(values.port ?? DEFAULT_PORT);
-  if (!Number.isInteger(port) || port < 0 || port > 65535) {
-    throw new UsageError(`Invalid port "${values.port}"; expected a number from 0 to 65535.`);
-  }
-  // An explicit --log-level wins over the threshold --debug sets.
-  const logLevel = (values['log-level'] ?? (values.debug ? 'DEBUG' : 'INFO')).toUpperCase();
-  if (!LOG_LEVELS.includes(logLevel)) {
-    throw new UsageError(`Invalid log level "${values['log-level']}"; expected one of ${LOG_LEVELS.join(', ')}.`);
-  }
-  const pin = values['moderator-pin'];
-  if (pin !== undefined && !/^\d{4,8}$/.test(pin)) {
-    throw new UsageError('Invalid moderator PIN; expected 4 to 8 digits.');
-  }
+    const port = Number(values.port ?? DEFAULT_PORT);
+    if (!Number.isInteger(port) || port < 0 || port > 65535) {
+        throw new UsageError(`Invalid port "${values.port}"; expected a number from 0 to 65535.`);
+    }
+    // An explicit --log-level wins over the threshold --debug sets.
+    const logLevel = (values['log-level'] ?? (values.debug ? 'DEBUG' : 'INFO')).toUpperCase();
+    if (!LOG_LEVELS.includes(logLevel)) {
+        throw new UsageError(`Invalid log level "${values['log-level']}"; expected one of ${LOG_LEVELS.join(', ')}.`);
+    }
+    const pin = values['moderator-pin'];
+    if (pin !== undefined && !/^\d{4,8}$/.test(pin)) {
+        throw new UsageError('Invalid moderator PIN; expected 4 to 8 digits.');
+    }
 
-  return {
-    command,
-    help: Boolean(values.help),
-    version: Boolean(values.version),
-    verbose: Boolean(values.verbose || values.debug),
-    port,
-    address: values.address ?? null,
-    questionsPath: path.resolve(values.questions ?? DEFAULT_QUESTIONS),
-    statePath: path.resolve(values['state-file'] ?? DEFAULT_STATE_FILE),
-    newGame: Boolean(values['new-game']),
-    moderatorPin: pin ?? null,
-    logFile: values['log-file'] ? path.resolve(values['log-file']) : null,
-    logLevel,
-  };
+    return {
+        command,
+        help: Boolean(values.help),
+        version: Boolean(values.version),
+        verbose: Boolean(values.verbose || values.debug),
+        port,
+        address: values.address ?? null,
+        quizReference: positionals[1] ?? null,
+        format,
+        statePath: values['state-file'] ? path.resolve(values['state-file']) : null,
+        newGame: Boolean(values['new-game']),
+        moderatorPin: pin ?? null,
+        logFile: values['log-file'] ? path.resolve(values['log-file']) : null,
+        logLevel,
+    };
 }
 
 function relativeToCwd(filePath) {
-  return path.relative(process.cwd(), filePath).split(path.sep).join('/') || '.';
+    return path.relative(process.cwd(), filePath).split(path.sep).join('/') || '.';
 }
 
 async function serve(options, logger) {
-  const startedAt = Date.now();
-  const quiz = parseQuiz(readFileSync(options.questionsPath, 'utf8'));
-  const questionCount = quiz.slides.filter((slide) => slide.kind === 'question').length;
-  const quizServer = createQuizServer({
-    quiz,
-    statePath: options.statePath,
-    moderatorPin: options.moderatorPin,
-    newGame: options.newGame,
-    logger,
-  });
-
-  const lanAddress = options.address ?? pickLanAddress(networkInterfaces());
-  if (!lanAddress) {
-    logger.warn('No network address found; phones cannot join until this computer is on the wifi.', 'server');
-  }
-  const port = await quizServer.start({ port: options.port, publicHost: lanAddress ?? 'localhost' });
-
-  logger.info([
-    `Starting ${packageInfo.name} v${packageInfo.version} with configuration:`,
-    '- Command: serve',
-    `- Questions: ${relativeToCwd(options.questionsPath)} (${questionCount} questions, ${quiz.slides.length} slides)`,
-    `- State file: ${relativeToCwd(options.statePath)} (${quizServer.resumed ? 'resumed the saved game' : 'new game'})`,
-    `- Port: ${port}`,
-    `- Player address: ${quizServer.publicUrl}`,
-    `- Log level: ${options.logLevel}`,
-    `- Log file: ${options.logFile ? relativeToCwd(options.logFile) : 'none'}`,
-  ].join('\n'));
-
-  // The PIN goes to the terminal only, never to the log file.
-  process.stdout.write([
-    '',
-    `Presenter screen:  http://localhost:${port}/presenter`,
-    `Players join at:   ${quizServer.publicUrl}  (code ${quizServer.game.code})`,
-    `Moderator page:    ${quizServer.publicUrl}/moderator  (PIN ${quizServer.moderatorPin})`,
-    '',
-    'Type q and press Enter to stop.',
-    '',
-  ].join('\n'));
-
-  const terminal = createInterface({ input: process.stdin });
-  await new Promise((resolve) => {
-    terminal.on('line', (line) => {
-      if (STOP_WORDS.includes(line.trim().toLowerCase())) {
-        resolve();
-      }
+    const startedAt = Date.now();
+    const loaded = loadQuiz(QUIZZES_DIRECTORY, options.quizReference);
+    options.quizPath = loaded.path;
+    const { quiz } = loaded;
+    const statePath = options.statePath ?? path.join(STATE_DIRECTORY, `${loaded.name}.json`);
+    mkdirSync(path.dirname(statePath), { recursive: true });
+    const questionCount = quiz.slides.filter((slide) => slide.kind === 'question').length;
+    const quizServer = createQuizServer({
+        quiz,
+        statePath,
+        moderatorPin: options.moderatorPin,
+        newGame: options.newGame,
+        logger,
     });
-    process.once('SIGINT', resolve);
-    process.once('SIGTERM', resolve);
-  });
-  terminal.close();
-  process.stdin.destroy();
 
-  await quizServer.stop();
-  const seconds = ((Date.now() - startedAt) / 1000).toFixed(1);
-  logger.info(`Stopped ${packageInfo.name} after ${seconds}s with status: ok`);
+    const lanAddress = options.address ?? pickLanAddress(networkInterfaces());
+    if (!lanAddress) {
+        logger.warn('No network address found; phones cannot join until this computer is on the wifi.', 'server');
+    }
+    const port = await quizServer.start({ port: options.port, publicHost: lanAddress ?? 'localhost' });
+
+    logger.info([
+        `Starting ${packageInfo.name} v${packageInfo.version} with configuration:`,
+        '- Command: serve',
+        `- Quiz: ${quiz.title} (${relativeToCwd(loaded.path)}, ${questionCount} questions, ${quiz.slides.length} slides)`,
+        `- State file: ${relativeToCwd(statePath)} (${quizServer.resumed ? 'resumed the saved game' : 'new game'})`,
+        `- Port: ${port}`,
+        `- Player address: ${quizServer.publicUrl}`,
+        `- Log level: ${options.logLevel}`,
+        `- Log file: ${options.logFile ? relativeToCwd(options.logFile) : 'none'}`,
+    ].join('\n'));
+
+    // The PIN goes to the terminal only, never to the log file.
+    process.stdout.write([
+        '',
+        `Presenter screen:  http://localhost:${port}/presenter`,
+        `Players join at:   ${quizServer.publicUrl}  (code ${quizServer.game.code})`,
+        `Moderator page:    ${quizServer.publicUrl}/moderator  (PIN ${quizServer.moderatorPin})`,
+        '',
+        'Type q and press Enter to stop.',
+        '',
+    ].join('\n'));
+
+    const terminal = createInterface({ input: process.stdin });
+    await new Promise((resolve) => {
+        terminal.on('line', (line) => {
+            if (STOP_WORDS.includes(line.trim().toLowerCase())) {
+                resolve();
+            }
+        });
+        process.once('SIGINT', resolve);
+        process.once('SIGTERM', resolve);
+    });
+    terminal.close();
+    process.stdin.destroy();
+
+    await quizServer.stop();
+    const seconds = ((Date.now() - startedAt) / 1000).toFixed(1);
+    logger.info(`Stopped ${packageInfo.name} after ${seconds}s with status: ok`);
+}
+
+function list(options) {
+    const quizzes = listQuizzes(QUIZZES_DIRECTORY);
+    if (options.format === 'json') {
+        process.stdout.write(JSON.stringify(quizzes, null, 2) + '\n');
+        return;
+    }
+    const width = Math.max(0, ...quizzes.map((quiz) => quiz.name.length));
+    const titleWidth = Math.max(0, ...quizzes.map((quiz) => (quiz.title ?? '').length));
+    for (const quiz of quizzes) {
+        const detail = quiz.error ? `invalid: ${quiz.error}` : `${quiz.questions} questions, ${quiz.points} points`;
+        process.stdout.write(`${quiz.name.padEnd(width)}  ${(quiz.title ?? '').padEnd(titleWidth)}  ${detail}\n`);
+    }
 }
 
 async function main(argv) {
-  let options;
-  try {
-    options = parseCommandLine(argv);
-  }
-  catch (error) {
-    createLogger().error(`${error.message}\nRun "kerstquiz help" for usage.`);
-    return EXIT_USAGE;
-  }
+    let options;
+    try {
+        options = parseCommandLine(argv);
+    }
+    catch (error) {
+        createLogger().error(`${error.message}\nRun "quiz help" for usage.`);
+        return EXIT_USAGE;
+    }
 
-  if (options.version || options.command === 'version') {
-    process.stdout.write(VERSION_LINE + '\n');
-    return EXIT_OK;
-  }
-  if (options.help || options.command === 'help') {
-    process.stdout.write(HELP + (options.verbose ? VERBOSE_HELP : ''));
-    return EXIT_OK;
-  }
+    if (options.version || options.command === 'version') {
+        process.stdout.write(VERSION_LINE + '\n');
+        return EXIT_OK;
+    }
+    if (options.help || options.command === 'help') {
+        process.stdout.write(HELP + (options.verbose ? VERBOSE_HELP : ''));
+        return EXIT_OK;
+    }
 
-  const logger = createLogger({ level: options.logLevel, verbose: options.verbose, filePath: options.logFile });
-  try {
-    await serve(options, logger);
-    return EXIT_OK;
-  }
-  catch (error) {
-    if (error instanceof QuizFormatError) {
-      logger.error(`${relativeToCwd(options.questionsPath)}: ${error.message}`);
+    if (options.command === 'list') {
+        list(options);
+        return EXIT_OK;
     }
-    else if (error.code === 'ENOENT') {
-      logger.error(`File not found: ${error.path}`);
+
+    const logger = createLogger({ level: options.logLevel, verbose: options.verbose, filePath: options.logFile });
+    try {
+        await serve(options, logger);
+        return EXIT_OK;
     }
-    else if (error.code === 'EADDRINUSE') {
-      logger.error(`Port ${options.port} is already in use; stop the other program or pass --port.`);
+    catch (error) {
+        if (error instanceof QuizFormatError) {
+            logger.error(`${relativeToCwd(options.quizPath)}: ${error.message}`);
+        }
+        else if (error instanceof QuizNotFoundError) {
+            logger.error(error.message);
+        }
+        else if (error.code === 'ENOENT') {
+            logger.error(`File not found: ${error.path}`);
+        }
+        else if (error.code === 'EADDRINUSE') {
+            logger.error(`Port ${options.port} is already in use; stop the other program or pass --port.`);
+        }
+        else {
+            logger.error(error.stack ?? String(error));
+        }
+        return EXIT_FAILURE;
     }
-    else {
-      logger.error(error.stack ?? String(error));
-    }
-    return EXIT_FAILURE;
-  }
 }
 
 process.exitCode = await main(process.argv.slice(2));

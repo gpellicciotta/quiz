@@ -1,4 +1,4 @@
-# Read quiz-questions.md and write quiz-slides.md preserving structure,
+# Read a quiz from the quizzes directory and write quiz-slides.md preserving structure,
 #   but replace answer blocks with a ```{=html}``` question block
 #   that contains .question-text, optional .question-image and .answer-grid.
 
@@ -8,7 +8,7 @@ param(
     [switch]$GeneratePowerpoint # If provided, also generate a quiz powerpoint file (.pptx)
 )
 
-$inputFile = "quiz-questions.md"
+$inputFile = "quizzes/kerstquiz-2026.md"
 $outputFile = "quiz-slides.md"
 
 if (-not (Test-Path $inputFile)) {

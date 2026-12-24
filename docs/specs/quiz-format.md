@@ -1,0 +1,42 @@
+# Quiz Format
+The markdown format of a quiz file, as [questions.js](../../src/questions.js) parses it.
+
+---
+
+## Files
+- Each quiz is one markdown file in [quizzes/](../../quizzes/).
+- The file name without `.md` is the quiz name that `quiz serve` and `quiz list` use.
+- Name quiz files in lowercase kebab-case, such as `sport-2026.md`.
+
+---
+
+## Slides
+- Every heading starts a new slide, whatever its level.
+- The first heading is the title of the quiz.
+- A heading that begins with `Vraag` starts a question slide; every other heading starts an info slide.
+- An info slide shows its paragraphs and its `-` bullet lists on the presenter screen only.
+
+---
+
+## Questions
+A question slide holds the question text, an optional image, and exactly four answers:
+
+```markdown
+# Vraag 1 - Japan
+
+Which chain do people in Japan order from at Christmas? (Extra: since the seventies)
+
+![A festive bucket]({{image-url}})
+
+A. McDonald's
+B. Burger King
+C. KFC (Correct: {{source-url}}) (Extra: known as Kentucky for Christmas)
+D. Pizza Hut
+```
+
+- Answers start with `A.` to `D.`, each on its own line, in that order.
+- Exactly one answer carries `(Correct)` or `(Correct: {{source-url}})`.
+- `(Extra: {{text}})` after the question or an answer adds a note that appears once the question is closed.
+- A question scores 1 point, or 5 points when its heading contains `bonus`.
+- Markdown links in text are reduced to their link text.
+- The server refuses to start a quiz that breaks these rules and names the question at fault.

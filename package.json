@@ -1,19 +1,20 @@
 {
-  "name": "kerstquiz",
-  "version": "1.0.0",
-  "description": "Christmas quiz for one moderator and a few players on a home network.",
+  "name": "quiz",
+  "version": "0.1.0-pre",
+  "description": "Live quizzes for one moderator and a few players on a home network.",
   "private": true,
   "type": "module",
   "license": "MIT",
   "author": "Giovanni Pellicciotta",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   },
   "bin": {
-    "kerstquiz": "src/cli.js"
+    "quiz": "src/cli.js"
   },
   "scripts": {
     "start": "node src/cli.js serve",
+    "format": "eslint . --fix",
     "lint": "eslint .",
     "test": "vitest run",
     "test:slow": "vitest run --config vitest.slow.config.js"

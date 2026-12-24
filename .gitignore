@@ -1,22 +1,38 @@
-node_modules/
-.DS_Store
-Thumbs.db
-/*.log
-.env
-.vscode/
-.idea/
-/.history
-dist/
-build/
-*.pyc
-__pycache__/
+# Ignore local files
+*.local.md
+*.old
 old/
 
-# optional editor files
-*.sublime-workspace
-*.old
+# Ignore installed dependencies and build output
+node_modules/
+.venv/
+dist/
+build/
+
+# Ignore plan related files
+work/
+.plan/
+/PLAN.md
+/plan.code-workspace
+
+# Ignore env files
+**/*.env
+
+# Ignore Python caches
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# Ignore IDE and operating system files
+.vscode/
+.idea/
+.history/
+.DS_Store
+Thumbs.db
+
+# Ignore logs and downloaded quiz media
+*.log
 media/
 
-# quiz server
-quiz-state.json
-*.log
+# Ignore the game state file of server versions before v0.1.0
+/quiz-state.json

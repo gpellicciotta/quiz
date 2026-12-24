@@ -1,0 +1,33 @@
+# Requirements
+Scope and requirements of the quiz project.
+
+---
+
+## Scope
+- The project lets one moderator and a few players play a multiple-choice quiz in one home.
+- One computer runs the server and shows the presenter screen on a big screen.
+- The moderator and the players use the browser of their phone, on the same wifi network.
+- The project leaves out accounts, internet hosting, and playing across several networks.
+
+---
+
+## Functional Requirements
+- `FUN-1`: The operator names the quiz to play when starting the server.
+- `FUN-2`: The presenter screen shows a join code, a QR code, and the registered players.
+- `FUN-3`: A player registers with the join code and a name; registration closes when the quiz starts.
+- `FUN-4`: The moderator steps each question through three phases: shown, open for answers, and closed.
+- `FUN-5`: A player can change an answer until the moderator closes the question.
+- `FUN-6`: The server grades each closed question and keeps a ranking that the presenter screen always shows.
+- `FUN-7`: The presenter screen also shows the title, rules, and section slides of a quiz.
+- `FUN-8`: The moderator can play along, so the moderator page never shows a correct answer.
+- `FUN-9`: The moderator can remove a player before the start and can start a new game.
+
+---
+
+## Technical Requirements
+- `TEC-1`: The server runs on Node.js without a build step and needs no internet connection for text-only quizzes.
+- `TEC-2`: No screen receives a correct answer before the moderator closes the question.
+- `TEC-3`: The server saves the game after every change and resumes it after a restart.
+- `TEC-4`: A phone that sleeps or reloads rejoins as the same player.
+- `TEC-5`: The player and moderator pages work at widths from 360 px; the presenter screen targets 16:9 displays.
+- `TEC-6`: A quiz is one markdown file that people can edit by hand.

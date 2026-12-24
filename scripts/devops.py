@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Run the checks, the tests, the releases, and the quiz server through support-python's DevopsCli.
+
+Install the tools first with scripts/bootstrap-dev-environment.py, as docs/devops.md describes.
+
+Usage:
+  python scripts/devops.py lint | format | test [--slow] | check
+  python scripts/devops.py serve QUIZ [--port PORT] [--new-game]
+  python scripts/devops.py release [--dry-run] [--skip-checks] [--yes]
+  python scripts/devops.py help [--verbose] | version
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+VENV_DIR = REPO_ROOT / ".venv"
+VENV_PYTHON = VENV_DIR / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
+
+if __name__ == "__main__" and VENV_PYTHON.is_file() and Path(sys.prefix).resolve() != VENV_DIR.resolve():
+    sys.exit(subprocess.run([str(VENV_PYTHON), str(Path(__file__).resolve()), *sys.argv[1:]], check=False).returncode)
+
+from support_python.devops import DevopsCli, NodeProject, resolve_executable  # noqa: E402
+
+
+class QuizProject(NodeProject):
+    """Run the documentation, script, and JavaScript checks of the quiz server, which has no build step."""
+
+    def lint(self) -> bool:
+        """Check Markdown offline, the Python scripts, and the JavaScript sources."""
+        return (
+            self.markdown("check")
+            and self.run_command([sys.executable, "-m", "ruff", "check", "scripts"])
+            and self.run_command([sys.executable, "-m", "ruff", "format", "--check", "scripts"])
+            and super().lint()
+        )
+
+    def format(self) -> bool:
+        """Repair Markdown, Python, and JavaScript formatting."""
+        return (
+            self.markdown("fix")
+            and self.run_command([sys.executable, "-m", "ruff", "check", "--fix", "scripts"])
+            and self.run_command([sys.executable, "-m", "ruff", "format", "scripts"])
+            and super().format()
+        )
+
+    def markdown(self, action: str) -> bool:
+        """Run the shared Markdown tool without external link requests."""
+        return self.run_command([resolve_executable("lint-markdown") or "lint-markdown", action, "--offline"])
+
+    def build(self) -> bool:
+        """Report that the server runs from src/ as it is, with no build step."""
+        self.logger.info("No build step: the server runs from src/.")
+        return True
+
+
+def build_cli(root: Path = REPO_ROOT) -> DevopsCli:
+    """Create the shared CLI with the quiz server action."""
+    project = QuizProject(root)
+    cli = DevopsCli(project, description="Run the checks, tests, releases, and the server of the quiz project.")
+
+    def serve(args, logger) -> int:
+        """Serve one quiz until the user types q."""
+        project.logger = logger
+        options = ["--port", str(args.port)] + (["--new-game"] if args.new_game else [])
+        return 0 if project._npm("start", "--", args.quiz, *options) else 1
+
+    cli.add_action(
+        "serve",
+        "serve one quiz on the home network",
+        serve,
+        configure_parser=lambda parser: (
+            parser.add_argument("quiz", help="a quiz name from the quizzes directory, or a path to a markdown file"),
+            parser.add_argument("--port", type=int, default=2512),
+            parser.add_argument("--new-game", action="store_true"),
+        ),
+    )
+    return cli
+
+
+if __name__ == "__main__":
+    sys.exit(build_cli().run())

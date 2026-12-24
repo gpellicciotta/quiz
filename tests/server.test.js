@@ -18,288 +18,288 @@ let baseUrl;
 let streams;
 
 async function startServer(options = {}) {
-  quizServer = createQuizServer({
-    quiz,
-    statePath,
-    moderatorPin: PIN,
-    logger: createLogger({ stdout: silent, stderr: silent }),
-    ...options,
-  });
-  const port = await quizServer.start({ port: 0, host: '127.0.0.1', publicHost: '127.0.0.1' });
-  baseUrl = `http://127.0.0.1:${port}`;
+    quizServer = createQuizServer({
+        quiz,
+        statePath,
+        moderatorPin: PIN,
+        logger: createLogger({ stdout: silent, stderr: silent }),
+        ...options,
+    });
+    const port = await quizServer.start({ port: 0, host: '127.0.0.1', publicHost: '127.0.0.1' });
+    baseUrl = `http://127.0.0.1:${port}`;
 }
 
 async function post(pathname, body) {
-  const response = await fetch(baseUrl + pathname, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  return { status: response.status, body: await response.json() };
+    const response = await fetch(baseUrl + pathname, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+    });
+    return { status: response.status, body: await response.json() };
 }
 
 function moderate(action, extra = {}) {
-  return post('/api/moderator', { pin: PIN, action, ...extra });
+    return post('/api/moderator', { pin: PIN, action, ...extra });
 }
 
 async function join(name) {
-  const code = quizServer.game.code;
-  const result = await post('/api/join', { code, name });
-  expect(result.status).toBe(200);
-  return result.body;
+    const code = quizServer.game.code;
+    const result = await post('/api/join', { code, name });
+    expect(result.status).toBe(200);
+    return result.body;
 }
 
 // Opens a server-sent event stream and returns a reader for its JSON messages.
 async function openEvents(query) {
-  const controller = new AbortController();
-  const response = await fetch(`${baseUrl}/api/events?${query}`, { signal: controller.signal });
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
+    const controller = new AbortController();
+    const response = await fetch(`${baseUrl}/api/events?${query}`, { signal: controller.signal });
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
 
-  async function next() {
-    for (;;) {
-      const end = buffer.indexOf('\n\n');
-      if (end >= 0) {
-        const block = buffer.slice(0, end);
-        buffer = buffer.slice(end + 2);
-        const data = block.split('\n').filter((line) => line.startsWith('data: ')).map((line) => line.slice(6));
-        if (data.length > 0) {
-          return JSON.parse(data.join('\n'));
+    async function next() {
+        for (;;) {
+            const end = buffer.indexOf('\n\n');
+            if (end >= 0) {
+                const block = buffer.slice(0, end);
+                buffer = buffer.slice(end + 2);
+                const data = block.split('\n').filter((line) => line.startsWith('data: ')).map((line) => line.slice(6));
+                if (data.length > 0) {
+                    return JSON.parse(data.join('\n'));
+                }
+                continue;
+            }
+            const { value, done } = await reader.read();
+            if (done) {
+                throw new Error('Event stream ended');
+            }
+            buffer += decoder.decode(value, { stream: true });
         }
-        continue;
-      }
-      const { value, done } = await reader.read();
-      if (done) {
-        throw new Error('Event stream ended');
-      }
-      buffer += decoder.decode(value, { stream: true });
     }
-  }
 
-  const stream = { next, close: () => controller.abort(), contentType: response.headers.get('content-type') };
-  streams.push(stream);
-  return stream;
+    const stream = { next, close: () => controller.abort(), contentType: response.headers.get('content-type') };
+    streams.push(stream);
+    return stream;
 }
 
 beforeEach(async () => {
-  directory = await mkdtemp(path.join(tmpdir(), 'kerstquiz-test-'));
-  statePath = path.join(directory, 'state.json');
-  streams = [];
-  await startServer();
+    directory = await mkdtemp(path.join(tmpdir(), 'quiz-test-'));
+    statePath = path.join(directory, 'state.json');
+    streams = [];
+    await startServer();
 });
 
 afterEach(async () => {
-  for (const stream of streams) {
-    stream.close();
-  }
-  await quizServer.stop();
-  await rm(directory, { recursive: true, force: true });
+    for (const stream of streams) {
+        stream.close();
+    }
+    await quizServer.stop();
+    await rm(directory, { recursive: true, force: true });
 });
 
 describe('static content', () => {
-  it('serves the three pages and their assets', async () => {
-    for (const pathname of ['/', '/presenter', '/moderator']) {
-      const response = await fetch(baseUrl + pathname);
-      expect(response.status, pathname).toBe(200);
-      expect(response.headers.get('content-type'), pathname).toMatch(/^text\/html/);
-    }
-    const assets = {
-      '/assets/app.css': /^text\/css/,
-      '/assets/common.js': /javascript/,
-      '/assets/player.js': /javascript/,
-      '/assets/presenter.js': /javascript/,
-      '/assets/moderator.js': /javascript/,
-      '/shared/quiz-styles.css': /^text\/css/,
-      '/shared/quiz-snow.js': /javascript/,
-    };
-    for (const [pathname, type] of Object.entries(assets)) {
-      const response = await fetch(baseUrl + pathname);
-      expect(response.status, pathname).toBe(200);
-      expect(response.headers.get('content-type'), pathname).toMatch(type);
-    }
-  });
+    it('serves the three pages and their assets', async () => {
+        for (const pathname of ['/', '/presenter', '/moderator']) {
+            const response = await fetch(baseUrl + pathname);
+            expect(response.status, pathname).toBe(200);
+            expect(response.headers.get('content-type'), pathname).toMatch(/^text\/html/);
+        }
+        const assets = {
+            '/assets/app.css': /^text\/css/,
+            '/assets/common.js': /javascript/,
+            '/assets/player.js': /javascript/,
+            '/assets/presenter.js': /javascript/,
+            '/assets/moderator.js': /javascript/,
+            '/shared/quiz-styles.css': /^text\/css/,
+            '/shared/quiz-snow.js': /javascript/,
+        };
+        for (const [pathname, type] of Object.entries(assets)) {
+            const response = await fetch(baseUrl + pathname);
+            expect(response.status, pathname).toBe(200);
+            expect(response.headers.get('content-type'), pathname).toMatch(type);
+        }
+    });
 
-  it('serves the snow script without its pandoc script tags', async () => {
-    const script = await (await fetch(`${baseUrl}/shared/quiz-snow.js`)).text();
-    expect(script).toContain('snow-layer');
-    expect(script).not.toMatch(/<\/?script>/);
-  });
+    it('serves the snow script without its pandoc script tags', async () => {
+        const script = await (await fetch(`${baseUrl}/shared/quiz-snow.js`)).text();
+        expect(script).toContain('snow-layer');
+        expect(script).not.toMatch(/<\/?script>/);
+    });
 
-  it('serves a QR code for the join address', async () => {
-    const response = await fetch(`${baseUrl}/qr.svg`);
-    expect(response.status).toBe(200);
-    expect(response.headers.get('content-type')).toMatch(/^image\/svg\+xml/);
-    expect(await response.text()).toContain('<svg');
-  });
+    it('serves a QR code for the join address', async () => {
+        const response = await fetch(`${baseUrl}/qr.svg`);
+        expect(response.status).toBe(200);
+        expect(response.headers.get('content-type')).toMatch(/^image\/svg\+xml/);
+        expect(await response.text()).toContain('<svg');
+    });
 
-  it('answers 404 for unknown paths and for paths outside the asset directory', async () => {
-    for (const pathname of ['/nope', '/assets/missing.js', '/assets/..%2Fserver.js', '/assets/%2e%2e/cli.js']) {
-      const response = await fetch(baseUrl + pathname);
-      expect(response.status, pathname).toBe(404);
-    }
-  });
+    it('answers 404 for unknown paths and for paths outside the asset directory', async () => {
+        for (const pathname of ['/nope', '/assets/missing.js', '/assets/..%2Fserver.js', '/assets/%2e%2e/cli.js']) {
+            const response = await fetch(baseUrl + pathname);
+            expect(response.status, pathname).toBe(404);
+        }
+    });
 });
 
 describe('registration', () => {
-  it('shows the join details and the registered players on the presenter screen', async () => {
-    const presenter = await openEvents('role=presenter');
-    expect(presenter.contentType).toMatch(/^text\/event-stream/);
-    const lobby = await presenter.next();
-    expect(lobby).toMatchObject({ role: 'presenter', stage: 'lobby', quizTitle: 'Test Quiz', players: [] });
-    expect(lobby.code).toMatch(/^[A-Z]{4}$/);
-    expect(lobby.joinUrl).toBe(`${baseUrl}/?code=${lobby.code}`);
+    it('shows the join details and the registered players on the presenter screen', async () => {
+        const presenter = await openEvents('role=presenter');
+        expect(presenter.contentType).toMatch(/^text\/event-stream/);
+        const lobby = await presenter.next();
+        expect(lobby).toMatchObject({ role: 'presenter', stage: 'lobby', quizTitle: 'Test Quiz', players: [] });
+        expect(lobby.code).toMatch(/^[A-Z]{4}$/);
+        expect(lobby.joinUrl).toBe(`${baseUrl}/?code=${lobby.code}`);
 
-    await join('Ann');
-    expect((await presenter.next()).players.map((player) => player.name)).toEqual(['Ann']);
-  });
+        await join('Ann');
+        expect((await presenter.next()).players.map((player) => player.name)).toEqual(['Ann']);
+    });
 
-  it('rejects a wrong code and a duplicate name', async () => {
-    expect(await post('/api/join', { code: 'nope', name: 'Ann' })).toEqual({ status: 403, body: { error: 'wrong-code' } });
-    await join('Ann');
-    const duplicate = await post('/api/join', { code: quizServer.game.code, name: 'ANN' });
-    expect(duplicate).toEqual({ status: 409, body: { error: 'name-taken' } });
-  });
+    it('rejects a wrong code and a duplicate name', async () => {
+        expect(await post('/api/join', { code: 'nope', name: 'Ann' })).toEqual({ status: 403, body: { error: 'wrong-code' } });
+        await join('Ann');
+        const duplicate = await post('/api/join', { code: quizServer.game.code, name: 'ANN' });
+        expect(duplicate).toEqual({ status: 409, body: { error: 'name-taken' } });
+    });
 
-  it('closes when the moderator starts the quiz', async () => {
-    await join('Ann');
-    expect((await moderate('next', { expected: 'start' })).status).toBe(200);
-    const late = await post('/api/join', { code: quizServer.game.code, name: 'Bob' });
-    expect(late).toEqual({ status: 409, body: { error: 'registration-closed' } });
-  });
+    it('closes when the moderator starts the quiz', async () => {
+        await join('Ann');
+        expect((await moderate('next', { expected: 'start' })).status).toBe(200);
+        const late = await post('/api/join', { code: quizServer.game.code, name: 'Bob' });
+        expect(late).toEqual({ status: 409, body: { error: 'registration-closed' } });
+    });
 
-  it('tells a player with an unknown token to register again', async () => {
-    const player = await openEvents('role=player&token=unknown');
-    expect(await player.next()).toEqual({ role: 'player', stage: 'unknown' });
-  });
+    it('tells a player with an unknown token to register again', async () => {
+        const player = await openEvents('role=player&token=unknown');
+        expect(await player.next()).toEqual({ role: 'player', stage: 'unknown' });
+    });
 });
 
 describe('moderator', () => {
-  it('needs the PIN for every action and for the event stream', async () => {
-    await join('Ann');
-    expect(await post('/api/moderator', { pin: '0000', action: 'next' })).toEqual({ status: 403, body: { error: 'wrong-pin' } });
-    expect(quizServer.game.stage).toBe('lobby');
-    expect((await moderate('check')).status).toBe(200);
+    it('needs the PIN for every action and for the event stream', async () => {
+        await join('Ann');
+        expect(await post('/api/moderator', { pin: '0000', action: 'next' })).toEqual({ status: 403, body: { error: 'wrong-pin' } });
+        expect(quizServer.game.stage).toBe('lobby');
+        expect((await moderate('check')).status).toBe(200);
 
-    const intruder = await openEvents('role=moderator&pin=0000');
-    expect(await intruder.next()).toEqual({ role: 'moderator', stage: 'unauthorized' });
-  });
+        const intruder = await openEvents('role=moderator&pin=0000');
+        expect(await intruder.next()).toEqual({ role: 'moderator', stage: 'unauthorized' });
+    });
 
-  it('cannot start without players or skip a phase by tapping twice', async () => {
-    expect(await moderate('next')).toEqual({ status: 409, body: { error: 'no-players' } });
-    await join('Ann');
-    await moderate('next', { expected: 'start' });
-    expect(await moderate('next', { expected: 'start' })).toEqual({ status: 409, body: { error: 'out-of-sync' } });
-  });
+    it('cannot start without players or skip a phase by tapping twice', async () => {
+        expect(await moderate('next')).toEqual({ status: 409, body: { error: 'no-players' } });
+        await join('Ann');
+        await moderate('next', { expected: 'start' });
+        expect(await moderate('next', { expected: 'start' })).toEqual({ status: 409, body: { error: 'out-of-sync' } });
+    });
 
-  it('can remove a player before the start and reset the game', async () => {
-    const ann = await join('Ann');
-    await join('Bob');
-    expect((await moderate('remove', { playerId: ann.playerId })).status).toBe(200);
-    expect(quizServer.game.players.map((player) => player.name)).toEqual(['Bob']);
+    it('can remove a player before the start and reset the game', async () => {
+        const ann = await join('Ann');
+        await join('Bob');
+        expect((await moderate('remove', { playerId: ann.playerId })).status).toBe(200);
+        expect(quizServer.game.players.map((player) => player.name)).toEqual(['Bob']);
 
-    const oldCode = quizServer.game.code;
-    await moderate('next');
-    expect((await moderate('reset')).status).toBe(200);
-    expect(quizServer.game).toMatchObject({ stage: 'lobby', players: [] });
-    expect(quizServer.game.code).not.toBe(oldCode);
-  });
+        const oldCode = quizServer.game.code;
+        await moderate('next');
+        expect((await moderate('reset')).status).toBe(200);
+        expect(quizServer.game).toMatchObject({ stage: 'lobby', players: [] });
+        expect(quizServer.game.code).not.toBe(oldCode);
+    });
 
-  it('rejects unknown actions and malformed requests', async () => {
-    expect(await moderate('dance')).toEqual({ status: 400, body: { error: 'unknown-action' } });
-    const response = await fetch(`${baseUrl}/api/join`, { method: 'POST', body: '{not json' });
-    expect(response.status).toBe(400);
-  });
+    it('rejects unknown actions and malformed requests', async () => {
+        expect(await moderate('dance')).toEqual({ status: 400, body: { error: 'unknown-action' } });
+        const response = await fetch(`${baseUrl}/api/join`, { method: 'POST', body: '{not json' });
+        expect(response.status).toBe(400);
+    });
 });
 
 describe('playing a question', () => {
-  it('opens, collects answers, closes and grades without leaking the answer early', async () => {
-    const ann = await join('Ann');
-    const bob = await join('Bob');
-    const presenter = await openEvents('role=presenter');
-    const annEvents = await openEvents(`role=player&token=${ann.token}`);
-    const moderator = await openEvents(`role=moderator&pin=${PIN}`);
-    await presenter.next();
-    await annEvents.next();
-    expect(await moderator.next()).toMatchObject({ stage: 'lobby', nextAction: 'start' });
+    it('opens, collects answers, closes and grades without leaking the answer early', async () => {
+        const ann = await join('Ann');
+        const bob = await join('Bob');
+        const presenter = await openEvents('role=presenter');
+        const annEvents = await openEvents(`role=player&token=${ann.token}`);
+        const moderator = await openEvents(`role=moderator&pin=${PIN}`);
+        await presenter.next();
+        await annEvents.next();
+        expect(await moderator.next()).toMatchObject({ stage: 'lobby', nextAction: 'start' });
 
-    // Start on the title slide, move to the rules slide, then show the first question.
-    for (let i = 0; i < 2; i++) {
-      await moderate('next');
-      await presenter.next();
-      await annEvents.next();
-      await moderator.next();
-    }
-    await moderate('next');
-    expect((await presenter.next()).slide).toMatchObject({ kind: 'question', phase: 'show' });
-    expect((await annEvents.next()).slide.phase).toBe('show');
-    expect(await moderator.next()).toMatchObject({ nextAction: 'open' });
+        // Start on the title slide, move to the rules slide, then show the first question.
+        for (let i = 0; i < 2; i++) {
+            await moderate('next');
+            await presenter.next();
+            await annEvents.next();
+            await moderator.next();
+        }
+        await moderate('next');
+        expect((await presenter.next()).slide).toMatchObject({ kind: 'question', phase: 'show' });
+        expect((await annEvents.next()).slide.phase).toBe('show');
+        expect(await moderator.next()).toMatchObject({ nextAction: 'open' });
 
-    const early = await post('/api/answer', { token: ann.token, answer: 'C' });
-    expect(early).toEqual({ status: 409, body: { error: 'answers-closed' } });
+        const early = await post('/api/answer', { token: ann.token, answer: 'C' });
+        expect(early).toEqual({ status: 409, body: { error: 'answers-closed' } });
 
-    await moderate('next', { expected: 'open' });
-    expect((await presenter.next()).slide.phase).toBe('open');
-    await annEvents.next();
-    await moderator.next();
+        await moderate('next', { expected: 'open' });
+        expect((await presenter.next()).slide.phase).toBe('open');
+        await annEvents.next();
+        await moderator.next();
 
-    expect((await post('/api/answer', { token: ann.token, answer: 'C' })).status).toBe(200);
-    const open = await presenter.next();
-    expect(open.players.find((player) => player.name === 'Ann').answered).toBe(true);
-    expect(JSON.stringify(open)).not.toMatch(/correct/i);
-    const annOpen = await annEvents.next();
-    expect(annOpen.slide.myAnswer).toBe('C');
-    expect(JSON.stringify(annOpen)).not.toMatch(/correct/i);
-    expect(await moderator.next()).toMatchObject({ answeredCount: 1, nextAction: 'close' });
+        expect((await post('/api/answer', { token: ann.token, answer: 'C' })).status).toBe(200);
+        const open = await presenter.next();
+        expect(open.players.find((player) => player.name === 'Ann').answered).toBe(true);
+        expect(JSON.stringify(open)).not.toMatch(/correct/i);
+        const annOpen = await annEvents.next();
+        expect(annOpen.slide.myAnswer).toBe('C');
+        expect(JSON.stringify(annOpen)).not.toMatch(/correct/i);
+        expect(await moderator.next()).toMatchObject({ answeredCount: 1, nextAction: 'close' });
 
-    expect((await post('/api/answer', { token: bob.token, answer: 'A' })).status).toBe(200);
-    await presenter.next();
-    await moderator.next();
+        expect((await post('/api/answer', { token: bob.token, answer: 'A' })).status).toBe(200);
+        await presenter.next();
+        await moderator.next();
 
-    await moderate('next', { expected: 'close' });
-    const closed = await presenter.next();
-    expect(closed.slide).toMatchObject({ phase: 'closed', correct: 'C' });
-    expect(closed.players.map((player) => [player.name, player.score])).toEqual([['Ann', 1], ['Bob', 0]]);
-    expect(await annEvents.next()).toMatchObject({ me: { score: 1, rank: 1 }, slide: { correct: 'C', gained: 1 } });
-    expect(JSON.stringify(await moderator.next())).not.toMatch(/"correct"/);
-  });
+        await moderate('next', { expected: 'close' });
+        const closed = await presenter.next();
+        expect(closed.slide).toMatchObject({ phase: 'closed', correct: 'C' });
+        expect(closed.players.map((player) => [player.name, player.score])).toEqual([['Ann', 1], ['Bob', 0]]);
+        expect(await annEvents.next()).toMatchObject({ me: { score: 1, rank: 1 }, slide: { correct: 'C', gained: 1 } });
+        expect(JSON.stringify(await moderator.next())).not.toMatch(/"correct"/);
+    });
 
-  it('rejects answers from unknown players', async () => {
-    expect(await post('/api/answer', { token: 'nope', answer: 'A' })).toEqual({ status: 403, body: { error: 'unknown-player' } });
-  });
+    it('rejects answers from unknown players', async () => {
+        expect(await post('/api/answer', { token: 'nope', answer: 'A' })).toEqual({ status: 403, body: { error: 'unknown-player' } });
+    });
 });
 
 describe('persistence', () => {
-  it('resumes the saved game after a restart', async () => {
-    const ann = await join('Ann');
-    for (let i = 0; i < 4; i++) {
-      await moderate('next');
-    }
-    await post('/api/answer', { token: ann.token, answer: 'C' });
-    await moderate('next');
-    const code = quizServer.game.code;
+    it('resumes the saved game after a restart', async () => {
+        const ann = await join('Ann');
+        for (let i = 0; i < 4; i++) {
+            await moderate('next');
+        }
+        await post('/api/answer', { token: ann.token, answer: 'C' });
+        await moderate('next');
+        const code = quizServer.game.code;
 
-    await quizServer.stop();
-    await startServer();
+        await quizServer.stop();
+        await startServer();
 
-    expect(quizServer.resumed).toBe(true);
-    expect(quizServer.game).toMatchObject({ code, stage: 'running', slideIndex: 2, questionPhase: 'closed' });
-    const player = await openEvents(`role=player&token=${ann.token}`);
-    expect(await player.next()).toMatchObject({ stage: 'running', me: { name: 'Ann', score: 1 } });
-  });
+        expect(quizServer.resumed).toBe(true);
+        expect(quizServer.game).toMatchObject({ code, stage: 'running', slideIndex: 2, questionPhase: 'closed' });
+        const player = await openEvents(`role=player&token=${ann.token}`);
+        expect(await player.next()).toMatchObject({ stage: 'running', me: { name: 'Ann', score: 1 } });
+    });
 
-  it('starts fresh when asked for a new game or when the questions changed', async () => {
-    await join('Ann');
-    await quizServer.stop();
-    await startServer({ newGame: true });
-    expect(quizServer.resumed).toBe(false);
-    expect(quizServer.game.players).toEqual([]);
+    it('starts fresh when asked for a new game or when the questions changed', async () => {
+        await join('Ann');
+        await quizServer.stop();
+        await startServer({ newGame: true });
+        expect(quizServer.resumed).toBe(false);
+        expect(quizServer.game.players).toEqual([]);
 
-    await join('Bob');
-    await quizServer.stop();
-    const changed = { ...quiz, slides: quiz.slides.slice(0, 3) };
-    await startServer({ quiz: changed });
-    expect(quizServer.resumed).toBe(false);
-    expect(quizServer.game.players).toEqual([]);
-  });
+        await join('Bob');
+        await quizServer.stop();
+        const changed = { ...quiz, slides: quiz.slides.slice(0, 3) };
+        await startServer({ quiz: changed });
+        expect(quizServer.resumed).toBe(false);
+        expect(quizServer.game.players).toEqual([]);
+    });
 });

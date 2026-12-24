@@ -8,31 +8,31 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import qrcode from 'qrcode-generator';
 import {
-  advance,
-  createGame,
-  findPlayerByToken,
-  GameError,
-  joinPlayer,
-  moderatorView,
-  playerView,
-  presenterView,
-  removePlayer,
-  submitAnswer,
+    advance,
+    createGame,
+    findPlayerByToken,
+    GameError,
+    joinPlayer,
+    moderatorView,
+    playerView,
+    presenterView,
+    removePlayer,
+    submitAnswer,
 } from './game.js';
 
 const WEB_ROOT = fileURLToPath(new URL('./web/', import.meta.url));
 const PROJECT_ROOT = fileURLToPath(new URL('../', import.meta.url));
 
 const PAGES = {
-  '/': 'player.html',
-  '/presenter': 'presenter.html',
-  '/moderator': 'moderator.html',
+    '/': 'player.html',
+    '/presenter': 'presenter.html',
+    '/moderator': 'moderator.html',
 };
 const ASSET_RE = /^\/assets\/([a-z0-9-]+\.(?:js|css))$/;
 const CONTENT_TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
+    '.html': 'text/html; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.js': 'text/javascript; charset=utf-8',
 };
 
 // Letters that are easy to read aloud and hard to confuse on a screen.
@@ -43,80 +43,80 @@ const MAX_BODY_BYTES = 10_000;
 const HEARTBEAT_MS = 20_000;
 
 const STATUS_BY_ERROR = {
-  'invalid-request': 400,
-  'invalid-name': 400,
-  'invalid-answer': 400,
-  'unknown-action': 400,
-  'wrong-code': 403,
-  'wrong-pin': 403,
-  'unknown-player': 403,
-  'not-found': 404,
+    'invalid-request': 400,
+    'invalid-name': 400,
+    'invalid-answer': 400,
+    'unknown-action': 400,
+    'wrong-code': 403,
+    'wrong-pin': 403,
+    'unknown-player': 403,
+    'not-found': 404,
 };
 const DEFAULT_ERROR_STATUS = 409;
 
 class RequestError extends Error {
-  constructor(code) {
-    super(code);
-    this.code = code;
-  }
+    constructor(code) {
+        super(code);
+        this.code = code;
+    }
 }
 
 function newCode() {
-  let code = '';
-  for (let i = 0; i < CODE_LENGTH; i++) {
-    code += CODE_ALPHABET[randomInt(CODE_ALPHABET.length)];
-  }
-  return code;
+    let code = '';
+    for (let i = 0; i < CODE_LENGTH; i++) {
+        code += CODE_ALPHABET[randomInt(CODE_ALPHABET.length)];
+    }
+    return code;
 }
 
 function newModeratorPin() {
-  return String(randomInt(10_000)).padStart(4, '0');
+    return String(randomInt(10_000)).padStart(4, '0');
 }
 
 const ids = {
-  newId: () => randomBytes(4).toString('hex'),
-  newToken: () => randomBytes(16).toString('hex'),
+    newId: () => randomBytes(4).toString('hex'),
+    newToken: () => randomBytes(16).toString('hex'),
 };
 
 function fingerprint(slides) {
-  return createHash('sha256').update(JSON.stringify(slides)).digest('hex');
+    return createHash('sha256').update(JSON.stringify(slides)).digest('hex');
 }
 
 function sendJson(response, status, body) {
-  response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-  response.end(JSON.stringify(body));
+    response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    response.end(JSON.stringify(body));
 }
 
 function sendText(response, contentType, body) {
-  response.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': 'no-store' });
-  response.end(body);
+    response.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': 'no-store' });
+    response.end(body);
 }
 
 async function readJsonBody(request) {
-  const chunks = [];
-  let size = 0;
-  for await (const chunk of request) {
-    size += chunk.length;
-    if (size > MAX_BODY_BYTES) {
-      throw new RequestError('invalid-request');
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of request) {
+        size += chunk.length;
+        if (size > MAX_BODY_BYTES) {
+            throw new RequestError('invalid-request');
+        }
+        chunks.push(chunk);
     }
-    chunks.push(chunk);
-  }
-  try {
-    const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-    if (body === null || typeof body !== 'object') {
-      throw new RequestError('invalid-request');
+    try {
+        const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        if (body === null || typeof body !== 'object') {
+            throw new RequestError('invalid-request');
+        }
+        return body;
     }
-    return body;
-  }
-  catch {
-    throw new RequestError('invalid-request');
-  }
+    catch {
+        throw new RequestError('invalid-request');
+    }
 }
 
 // quiz-snow.js is a pandoc include file, so its code sits between <script> tags.
 function stripScriptTags(source) {
-  return source.replace(/^\s*<script>\s*/i, '').replace(/\s*<\/script>\s*$/i, '\n');
+    return source.replace(/^\s*<script>\s*/i, '').replace(/\s*<\/script>\s*$/i, '\n');
 }
 
 /**
@@ -128,213 +128,213 @@ function stripScriptTags(source) {
  * @param {object} options.logger
  */
 export function createQuizServer({ quiz, statePath, moderatorPin = null, newGame = false, logger }) {
-  const { slides } = quiz;
-  const questionsFingerprint = fingerprint(slides);
-  const clients = new Set();
-  let publicUrl = '';
-  let heartbeat = null;
-  let resumed = false;
-  let game = loadGame();
-  moderatorPin ??= newModeratorPin();
+    const { slides } = quiz;
+    const questionsFingerprint = fingerprint(slides);
+    const clients = new Set();
+    let publicUrl = '';
+    let heartbeat = null;
+    let resumed = false;
+    let game = loadGame();
+    moderatorPin ??= newModeratorPin();
 
-  function loadGame() {
-    if (!newGame && existsSync(statePath)) {
-      try {
-        const saved = JSON.parse(readFileSync(statePath, 'utf8'));
-        if (saved.version === STATE_VERSION && saved.questionsFingerprint === questionsFingerprint) {
-          resumed = true;
-          moderatorPin ??= saved.moderatorPin ?? null;
-          return saved.game;
+    function loadGame() {
+        if (!newGame && existsSync(statePath)) {
+            try {
+                const saved = JSON.parse(readFileSync(statePath, 'utf8'));
+                if (saved.version === STATE_VERSION && saved.questionsFingerprint === questionsFingerprint) {
+                    resumed = true;
+                    moderatorPin ??= saved.moderatorPin ?? null;
+                    return saved.game;
+                }
+                logger.warn('The saved game belongs to other questions; starting a new game.', 'server');
+            }
+            catch (error) {
+                logger.warn(`Could not read the saved game (${error.message}); starting a new game.`, 'server');
+            }
         }
-        logger.warn('The saved game belongs to other questions; starting a new game.', 'server');
-      }
-      catch (error) {
-        logger.warn(`Could not read the saved game (${error.message}); starting a new game.`, 'server');
-      }
+        return createGame(newCode());
     }
-    return createGame(newCode());
-  }
 
-  function saveGame() {
-    const temporaryPath = `${statePath}.tmp`;
-    const state = { version: STATE_VERSION, questionsFingerprint, moderatorPin, game };
-    writeFileSync(temporaryPath, JSON.stringify(state, null, 2), 'utf8');
-    renameSync(temporaryPath, statePath);
-  }
-
-  function joinUrl() {
-    return `${publicUrl}/?code=${game.code}`;
-  }
-
-  function viewFor(client) {
-    const shared = { quizTitle: quiz.title };
-    if (client.role === 'presenter') {
-      return { ...presenterView(game, slides), ...shared, joinUrl: joinUrl(), joinHost: publicUrl.replace(/^http:\/\//, '') };
+    function saveGame() {
+        const temporaryPath = `${statePath}.tmp`;
+        const state = { version: STATE_VERSION, questionsFingerprint, moderatorPin, game };
+        writeFileSync(temporaryPath, JSON.stringify(state, null, 2), 'utf8');
+        renameSync(temporaryPath, statePath);
     }
-    if (client.role === 'moderator') {
-      if (client.pin !== moderatorPin) {
-        return { role: 'moderator', stage: 'unauthorized' };
-      }
-      return { ...moderatorView(game, slides), ...shared, joinHost: publicUrl.replace(/^http:\/\//, '') };
-    }
-    const player = findPlayerByToken(game, client.token);
-    if (!player) {
-      return { role: 'player', stage: 'unknown' };
-    }
-    return { ...playerView(game, slides, player.id), ...shared };
-  }
 
-  // Sends a client its view, unless nothing it can see has changed.
-  function push(client) {
-    const payload = JSON.stringify(viewFor(client));
-    if (payload !== client.lastPayload) {
-      client.lastPayload = payload;
-      client.response.write(`data: ${payload}\n\n`);
+    function joinUrl() {
+        return `${publicUrl}/?code=${game.code}`;
     }
-  }
 
-  function gameChanged() {
-    saveGame();
-    for (const client of clients) {
-      push(client);
+    function viewFor(client) {
+        const shared = { quizTitle: quiz.title };
+        if (client.role === 'presenter') {
+            return { ...presenterView(game, slides), ...shared, joinUrl: joinUrl(), joinHost: publicUrl.replace(/^http:\/\//, '') };
+        }
+        if (client.role === 'moderator') {
+            if (client.pin !== moderatorPin) {
+                return { role: 'moderator', stage: 'unauthorized' };
+            }
+            return { ...moderatorView(game, slides), ...shared, joinHost: publicUrl.replace(/^http:\/\//, '') };
+        }
+        const player = findPlayerByToken(game, client.token);
+        if (!player) {
+            return { role: 'player', stage: 'unknown' };
+        }
+        return { ...playerView(game, slides, player.id), ...shared };
     }
-  }
 
-  function openEvents(request, response, url) {
-    const role = url.searchParams.get('role');
-    if (!['presenter', 'player', 'moderator'].includes(role)) {
-      throw new RequestError('invalid-request');
+    // Sends a client its view, unless nothing it can see has changed.
+    function push(client) {
+        const payload = JSON.stringify(viewFor(client));
+        if (payload !== client.lastPayload) {
+            client.lastPayload = payload;
+            client.response.write(`data: ${payload}\n\n`);
+        }
     }
-    response.writeHead(200, {
-      'Content-Type': 'text/event-stream; charset=utf-8',
-      'Cache-Control': 'no-store',
-      'Connection': 'keep-alive',
-    });
-    response.write('retry: 2000\n\n');
-    const client = {
-      response,
-      role,
-      token: url.searchParams.get('token'),
-      pin: url.searchParams.get('pin'),
-      lastPayload: null,
-    };
-    clients.add(client);
-    request.on('close', () => clients.delete(client));
-    logger.debug(`Event stream opened for a ${role}; ${clients.size} connected.`, 'server');
-    push(client);
-  }
 
-  function handleJoin(body) {
-    const player = joinPlayer(game, body, ids);
-    logger.detail(`${player.name} registered; ${game.players.length} players.`, 'game');
-    gameChanged();
-    return { playerId: player.id, token: player.token, name: player.name };
-  }
-
-  function handleAnswer(body) {
-    submitAnswer(game, slides, body.token, body.answer);
-    logger.debug(`${findPlayerByToken(game, body.token).name} answered.`, 'game');
-    gameChanged();
-    return { ok: true };
-  }
-
-  function handleModerator(body) {
-    if (body.pin !== moderatorPin) {
-      throw new RequestError('wrong-pin');
+    function gameChanged() {
+        saveGame();
+        for (const client of clients) {
+            push(client);
+        }
     }
-    switch (body.action) {
-      case 'check':
+
+    function openEvents(request, response, url) {
+        const role = url.searchParams.get('role');
+        if (!['presenter', 'player', 'moderator'].includes(role)) {
+            throw new RequestError('invalid-request');
+        }
+        response.writeHead(200, {
+            'Content-Type': 'text/event-stream; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'Connection': 'keep-alive',
+        });
+        response.write('retry: 2000\n\n');
+        const client = {
+            response,
+            role,
+            token: url.searchParams.get('token'),
+            pin: url.searchParams.get('pin'),
+            lastPayload: null,
+        };
+        clients.add(client);
+        request.on('close', () => clients.delete(client));
+        logger.debug(`Event stream opened for a ${role}; ${clients.size} connected.`, 'server');
+        push(client);
+    }
+
+    function handleJoin(body) {
+        const player = joinPlayer(game, body, ids);
+        logger.detail(`${player.name} registered; ${game.players.length} players.`, 'game');
+        gameChanged();
+        return { playerId: player.id, token: player.token, name: player.name };
+    }
+
+    function handleAnswer(body) {
+        submitAnswer(game, slides, body.token, body.answer);
+        logger.debug(`${findPlayerByToken(game, body.token).name} answered.`, 'game');
+        gameChanged();
         return { ok: true };
-      case 'next':
-        advance(game, slides, body.expected ?? null);
-        logger.detail(describeGame(), 'game');
-        break;
-      case 'remove':
-        removePlayer(game, body.playerId);
-        break;
-      case 'reset':
-        game = createGame(newCode());
-        logger.info(`The moderator started a new game with code ${game.code}.`, 'game');
-        break;
-      default:
-        throw new RequestError('unknown-action');
     }
-    gameChanged();
-    return { ok: true };
-  }
 
-  function describeGame() {
-    if (game.stage !== 'running') {
-      return `The quiz is ${game.stage}.`;
-    }
-    const phase = game.questionPhase ? ` (${game.questionPhase})` : '';
-    return `Now at "${slides[game.slideIndex].title}"${phase}.`;
-  }
-
-  function joinQrSvg() {
-    const qr = qrcode(0, 'M');
-    qr.addData(joinUrl());
-    qr.make();
-    return qr.createSvgTag({ cellSize: 8, margin: 16, scalable: true });
-  }
-
-  async function route(request, response) {
-    const url = new URL(request.url, 'http://localhost');
-    const { pathname } = url;
-
-    if (request.method === 'GET') {
-      if (PAGES[pathname]) {
-        return sendText(response, CONTENT_TYPES['.html'], await readFile(path.join(WEB_ROOT, PAGES[pathname])));
-      }
-      const asset = pathname.match(ASSET_RE);
-      if (asset && existsSync(path.join(WEB_ROOT, 'assets', asset[1]))) {
-        const content = await readFile(path.join(WEB_ROOT, 'assets', asset[1]));
-        return sendText(response, CONTENT_TYPES[path.extname(asset[1])], content);
-      }
-      switch (pathname) {
-        case '/shared/quiz-styles.css':
-          return sendText(response, CONTENT_TYPES['.css'], await readFile(path.join(PROJECT_ROOT, 'quiz-styles.css')));
-        case '/shared/quiz-snow.js': {
-          const source = await readFile(path.join(PROJECT_ROOT, 'quiz-snow.js'), 'utf8');
-          return sendText(response, CONTENT_TYPES['.js'], stripScriptTags(source));
+    function handleModerator(body) {
+        if (body.pin !== moderatorPin) {
+            throw new RequestError('wrong-pin');
         }
-        case '/qr.svg':
-          return sendText(response, 'image/svg+xml; charset=utf-8', joinQrSvg());
-        case '/api/events':
-          return openEvents(request, response, url);
-      }
+        switch (body.action) {
+            case 'check':
+                return { ok: true };
+            case 'next':
+                advance(game, slides, body.expected ?? null);
+                logger.detail(describeGame(), 'game');
+                break;
+            case 'remove':
+                removePlayer(game, body.playerId);
+                break;
+            case 'reset':
+                game = createGame(newCode());
+                logger.info(`The moderator started a new game with code ${game.code}.`, 'game');
+                break;
+            default:
+                throw new RequestError('unknown-action');
+        }
+        gameChanged();
+        return { ok: true };
     }
-    else if (request.method === 'POST') {
-      switch (pathname) {
-        case '/api/join':
-          return sendJson(response, 200, handleJoin(await readJsonBody(request)));
-        case '/api/answer':
-          return sendJson(response, 200, handleAnswer(await readJsonBody(request)));
-        case '/api/moderator':
-          return sendJson(response, 200, handleModerator(await readJsonBody(request)));
-      }
-    }
-    throw new RequestError('not-found');
-  }
 
-  const httpServer = createServer((request, response) => {
-    route(request, response).catch((error) => {
-      if (error instanceof GameError || error instanceof RequestError) {
-        sendJson(response, STATUS_BY_ERROR[error.code] ?? DEFAULT_ERROR_STATUS, { error: error.code });
-      }
-      else {
-        logger.error(`${request.method} ${new URL(request.url, 'http://localhost').pathname} failed: ${error.stack}`, 'server');
-        if (!response.headersSent) {
-          sendJson(response, 500, { error: 'internal-error' });
+    function describeGame() {
+        if (game.stage !== 'running') {
+            return `The quiz is ${game.stage}.`;
         }
-        else {
-          response.end();
+        const phase = game.questionPhase ? ` (${game.questionPhase})` : '';
+        return `Now at "${slides[game.slideIndex].title}"${phase}.`;
+    }
+
+    function joinQrSvg() {
+        const qr = qrcode(0, 'M');
+        qr.addData(joinUrl());
+        qr.make();
+        return qr.createSvgTag({ cellSize: 8, margin: 16, scalable: true });
+    }
+
+    async function route(request, response) {
+        const url = new URL(request.url, 'http://localhost');
+        const { pathname } = url;
+
+        if (request.method === 'GET') {
+            if (PAGES[pathname]) {
+                return sendText(response, CONTENT_TYPES['.html'], await readFile(path.join(WEB_ROOT, PAGES[pathname])));
+            }
+            const asset = pathname.match(ASSET_RE);
+            if (asset && existsSync(path.join(WEB_ROOT, 'assets', asset[1]))) {
+                const content = await readFile(path.join(WEB_ROOT, 'assets', asset[1]));
+                return sendText(response, CONTENT_TYPES[path.extname(asset[1])], content);
+            }
+            switch (pathname) {
+                case '/shared/quiz-styles.css':
+                    return sendText(response, CONTENT_TYPES['.css'], await readFile(path.join(PROJECT_ROOT, 'quiz-styles.css')));
+                case '/shared/quiz-snow.js': {
+                    const source = await readFile(path.join(PROJECT_ROOT, 'quiz-snow.js'), 'utf8');
+                    return sendText(response, CONTENT_TYPES['.js'], stripScriptTags(source));
+                }
+                case '/qr.svg':
+                    return sendText(response, 'image/svg+xml; charset=utf-8', joinQrSvg());
+                case '/api/events':
+                    return openEvents(request, response, url);
+            }
         }
-      }
+        else if (request.method === 'POST') {
+            switch (pathname) {
+                case '/api/join':
+                    return sendJson(response, 200, handleJoin(await readJsonBody(request)));
+                case '/api/answer':
+                    return sendJson(response, 200, handleAnswer(await readJsonBody(request)));
+                case '/api/moderator':
+                    return sendJson(response, 200, handleModerator(await readJsonBody(request)));
+            }
+        }
+        throw new RequestError('not-found');
+    }
+
+    const httpServer = createServer((request, response) => {
+        route(request, response).catch((error) => {
+            if (error instanceof GameError || error instanceof RequestError) {
+                sendJson(response, STATUS_BY_ERROR[error.code] ?? DEFAULT_ERROR_STATUS, { error: error.code });
+            }
+            else {
+                logger.error(`${request.method} ${new URL(request.url, 'http://localhost').pathname} failed: ${error.stack}`, 'server');
+                if (!response.headersSent) {
+                    sendJson(response, 500, { error: 'internal-error' });
+                }
+                else {
+                    response.end();
+                }
+            }
+        });
     });
-  });
 
-  /**
+    /**
    * Starts listening.
    * @param {object} options
    * @param {number} options.port 0 picks a free port
@@ -342,50 +342,50 @@ export function createQuizServer({ quiz, statePath, moderatorPin = null, newGame
    * @param {string} [options.publicHost] host name or address players use to reach the server
    * @returns {Promise<number>} the port in use
    */
-  async function start({ port, host = undefined, publicHost = 'localhost' }) {
-    await new Promise((resolve, reject) => {
-      httpServer.once('error', reject);
-      httpServer.listen(port, host, resolve);
-    });
-    const actualPort = httpServer.address().port;
-    publicUrl = `http://${publicHost}:${actualPort}`;
-    saveGame();
-    heartbeat = setInterval(() => {
-      for (const client of clients) {
-        client.response.write(': ping\n\n');
-      }
-    }, HEARTBEAT_MS);
-    heartbeat.unref();
-    return actualPort;
-  }
-
-  async function stop() {
-    clearInterval(heartbeat);
-    for (const client of clients) {
-      client.response.end();
+    async function start({ port, host = undefined, publicHost = 'localhost' }) {
+        await new Promise((resolve, reject) => {
+            httpServer.once('error', reject);
+            httpServer.listen(port, host, resolve);
+        });
+        const actualPort = httpServer.address().port;
+        publicUrl = `http://${publicHost}:${actualPort}`;
+        saveGame();
+        heartbeat = setInterval(() => {
+            for (const client of clients) {
+                client.response.write(': ping\n\n');
+            }
+        }, HEARTBEAT_MS);
+        heartbeat.unref();
+        return actualPort;
     }
-    clients.clear();
-    if (httpServer.listening) {
-      const closed = new Promise((resolve) => httpServer.close(resolve));
-      httpServer.closeAllConnections();
-      await closed;
-    }
-  }
 
-  return {
-    start,
-    stop,
-    get game() {
-      return game;
-    },
-    get resumed() {
-      return resumed;
-    },
-    get publicUrl() {
-      return publicUrl;
-    },
-    get moderatorPin() {
-      return moderatorPin;
-    },
-  };
+    async function stop() {
+        clearInterval(heartbeat);
+        for (const client of clients) {
+            client.response.end();
+        }
+        clients.clear();
+        if (httpServer.listening) {
+            const closed = new Promise((resolve) => httpServer.close(resolve));
+            httpServer.closeAllConnections();
+            await closed;
+        }
+    }
+
+    return {
+        start,
+        stop,
+        get game() {
+            return game;
+        },
+        get resumed() {
+            return resumed;
+        },
+        get publicUrl() {
+            return publicUrl;
+        },
+        get moderatorPin() {
+            return moderatorPin;
+        },
+    };
 }
