@@ -1,0 +1,223 @@
+.question-container {
+    display: grid;
+    gap: 20px;
+    grid-template-areas: "question question"
+        "image    answers";
+    grid-template-rows: min-content auto;
+    grid-template-columns: minmax(0, 40%) auto;
+    align-items: flex-start;
+    justify-items: stretch;
+    user-select: none;
+}
+
+/* When the question has no image, switch to single-column layout and make the answer grid occupy the full width. */
+.question-container.no-image {
+    grid-template-areas:
+        "question"
+        "answers";
+    grid-template-columns: 1fr;
+    grid-template-rows: min-content auto;
+}
+
+.question-text {
+    grid-area: question;
+    font-weight: bold;
+}
+
+.question-image {
+    grid-area: image;
+    display: grid;
+    align-items: start;
+    justify-items: center;
+    user-select: none;
+}
+
+.question-image img {
+    margin: 0;
+    width: 100%;
+    height: auto;
+    max-height: 80%;
+    border-radius: 8px;
+}
+
+/* Answer grid and option styling */
+.answer-grid {
+    grid-area: answers;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 9rem; /* fixed row height so all options match */
+    gap: 1.25rem; /* increased to avoid badge overlap with neighboring boxes */
+}
+
+/* If no image, make the answers span full width */
+.no-image .answer-grid {
+    margin: 0;
+    width: 100%;
+    grid-column: 1 / -1;
+}
+
+.answer-box {
+    position: relative;
+    box-sizing: border-box;
+    padding-left: 3rem; /* space for circular letter */
+    padding-right: 0.75rem;
+    height: 100%;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    border: 2px solid #bbb;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .12s ease;
+    user-select: none;
+}
+
+.answer-box:hover {
+    border-color: rgba(0,0,0,0.6);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Per-letter border coloring using :has() when available */
+.answer-box:has(.answer-option.answer-a) { border-color: #2563eb; background: rgba(37,99,235,0.04); }
+.answer-box:has(.answer-option.answer-b) { border-color: #16a34a; background: rgba(22,163,74,0.04); }
+.answer-box:has(.answer-option.answer-c) { border-color: #d97706; background: rgba(217,119,6,0.04); }
+.answer-box:has(.answer-option.answer-d) { border-color: #dc2626; background: rgba(220,98,38,0.04); }
+
+/* Circular letter badge */
+.answer-option {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%); /* center the badge on the top-left corner */
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    pointer-events: none;
+    border: 1px solid rgba(0,0,0,0.45); /* thin, dark border */
+}
+
+/* color variants for the badge */
+.answer-option.answer-a { background: #2563eb; }
+.answer-option.answer-b { background: #16a34a; }
+.answer-option.answer-c { background: #d97706; }
+.answer-option.answer-d { background: #dc2626; }
+
+/* Revealed answers: color the correct one based on its type, and grey out incorrect ones */
+.answer-box.correct.revealed:has(.answer-a) {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: white;
+}
+
+.answer-box.correct.revealed:has(.answer-b) {
+    background-color: #16a34a;
+    border-color: #16a34a;
+    color: white;
+}
+
+.answer-box.correct.revealed:has(.answer-c) {
+    background-color: #d97706;
+    border-color: #d97706;
+    color: white;
+}
+
+.answer-box.correct.revealed:has(.answer-d) {
+    background-color: #dc2626;
+    border-color: #dc2626;
+    color: white;
+}
+
+.answer-box.incorrect.revealed {
+    color: #888;
+    border-color: #888;
+}
+
+.answer-box.incorrect.revealed .answer-option {
+    background-color: #888;
+    color: #eee;
+}
+
+/* Christmas atmosphere: night sky, warm headings and falling snow */
+.reveal-viewport {
+    background: radial-gradient(ellipse at 50% 115%, #1d4a3a 0%, #10283a 45%, #0a1424 100%) fixed;
+}
+
+.reveal h1,
+.reveal h2 {
+    color: #fff8e7;
+    text-shadow: 0 0 24px rgba(255, 214, 130, 0.35);
+}
+
+.reveal h1::before,
+.reveal h1::after {
+    content: "\2744\FE0E";
+    display: inline-block;
+    margin: 0 0.4em;
+    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+    font-size: 0.6em;
+    font-weight: normal;
+    vertical-align: 0.15em;
+    color: #cfe8ff;
+    opacity: 0.85;
+}
+
+.snow-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.snowflake {
+    position: absolute;
+    top: 0;
+    animation-name: snow-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+}
+
+.snowflake-shape {
+    display: block;
+    animation: snow-sway var(--flake-sway-duration, 5s) ease-in-out infinite alternate;
+}
+
+.snowflake-dot .snowflake-shape {
+    width: var(--flake-size, 8px);
+    height: var(--flake-size, 8px);
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0.6) 45%, rgba(255, 255, 255, 0) 72%);
+}
+
+.snowflake-crystal .snowflake-shape {
+    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+    font-size: var(--flake-size, 20px);
+    line-height: 1;
+    color: #eaf6ff;
+    text-shadow: 0 0 6px rgba(200, 230, 255, 0.6);
+}
+
+@keyframes snow-fall {
+    from { transform: translateY(-10vh); }
+    to { transform: translateY(110vh); }
+}
+
+@keyframes snow-sway {
+    from { transform: translateX(calc(var(--flake-sway, 30px) * -1)) rotate(-25deg); }
+    to { transform: translateX(var(--flake-sway, 30px)) rotate(25deg); }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+    .snow-layer {
+        display: none;
+    }
+}

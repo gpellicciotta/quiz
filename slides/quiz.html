@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <title>quiz-slides</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@^5/dist/reset.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@^5/dist/reveal.css">
+  <style>
+    .reveal .sourceCode {  /* see #7635 */
+      overflow: visible;
+    }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@^5/dist/theme/black.css" id="theme">
+  <style>
+.question-container {
+    display: grid;
+    gap: 20px;
+    grid-template-areas: "question question"
+        "image    answers";
+    grid-template-rows: min-content auto;
+    grid-template-columns: minmax(0, 40%) auto;
+    align-items: flex-start;
+    justify-items: stretch;
+    user-select: none;
+}
+
+/* When the question has no image, switch to single-column layout and make the answer grid occupy the full width. */
+.question-container.no-image {
+    grid-template-areas:
+        "question"
+        "answers";
+    grid-template-columns: 1fr;
+    grid-template-rows: min-content auto;
+}
+
+.question-text {
+    grid-area: question;
+    font-weight: bold;
+}
+
+.question-image {
+    grid-area: image;
+    display: grid;
+    align-items: start;
+    justify-items: center;
+    user-select: none;
+}
+
+.question-image img {
+    margin: 0;
+    width: 100%;
+    height: auto;
+    max-height: 80%;
+    border-radius: 8px;
+}
+
+/* Answer grid and option styling */
+.answer-grid {
+    grid-area: answers;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 9rem; /* fixed row height so all options match */
+    gap: 1.25rem; /* increased to avoid badge overlap with neighboring boxes */
+}
+
+/* If no image, make the answers span full width */
+.no-image .answer-grid {
+    margin: 0;
+    width: 100%;
+    grid-column: 1 / -1;
+}
+
+.answer-box {
+    position: relative;
+    box-sizing: border-box;
+    padding-left: 3rem; /* space for circular letter */
+    padding-right: 0.75rem;
+    height: 100%;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    border: 2px solid #bbb;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .12s ease;
+    user-select: none;
+}
+
+.answer-box:hover {
+    border-color: rgba(0,0,0,0.6);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Per-letter border coloring using :has() when available */
+.answer-box:has(.answer-option.answer-a) { border-color: #2563eb; background: rgba(37,99,235,0.04); }
+.answer-box:has(.answer-option.answer-b) { border-color: #16a34a; background: rgba(22,163,74,0.04); }
+.answer-box:has(.answer-option.answer-c) { border-color: #d97706; background: rgba(217,119,6,0.04); }
+.answer-box:has(.answer-option.answer-d) { border-color: #dc2626; background: rgba(220,98,38,0.04); }
+
+/* Circular letter badge */
+.answer-option {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%); /* center the badge on the top-left corner */
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    pointer-events: none;
+    border: 1px solid rgba(0,0,0,0.45); /* thin, dark border */
+}
+
+/* color variants for the badge */
+.answer-option.answer-a { background: #2563eb; }
+.answer-option.answer-b { background: #16a34a; }
+.answer-option.answer-c { background: #d97706; }
+.answer-option.answer-d { background: #dc2626; }
+
+/* Revealed answers: color the correct one based on its type, and grey out incorrect ones */
+.answer-box.correct.revealed:has(.answer-a) {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: white;
+}
+
+.answer-box.correct.revealed:has(.answer-b) {
+    background-color: #16a34a;
+    border-color: #16a34a;
+    color: white;
+}
+
+.answer-box.correct.revealed:has(.answer-c) {
+    background-color: #d97706;
+    border-color: #d97706;
+    color: white;
+}
+
+.answer-box.correct.revealed:has(.answer-d) {
+    background-color: #dc2626;
+    border-color: #dc2626;
+    color: white;
+}
+
+.answer-box.incorrect.revealed {
+    color: #888;
+    border-color: #888;
+}
+
+.answer-box.incorrect.revealed .answer-option {
+    background-color: #888;
+    color: #eee;
+}
+
+/* Christmas atmosphere: night sky, warm headings and falling snow */
+.reveal-viewport {
+    background: radial-gradient(ellipse at 50% 115%, #1d4a3a 0%, #10283a 45%, #0a1424 100%) fixed;
+}
+
+.reveal h1,
+.reveal h2 {
+    color: #fff8e7;
+    text-shadow: 0 0 24px rgba(255, 214, 130, 0.35);
+}
+
+.reveal h1::before,
+.reveal h1::after {
+    content: "\2744\FE0E";
+    display: inline-block;
+    margin: 0 0.4em;
+    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+    font-size: 0.6em;
+    font-weight: normal;
+    vertical-align: 0.15em;
+    color: #cfe8ff;
+    opacity: 0.85;
+}
+
+.snow-layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.snowflake {
+    position: absolute;
+    top: 0;
+    animation-name: snow-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+}
+
+.snowflake-shape {
+    display: block;
+    animation: snow-sway var(--flake-sway-duration, 5s) ease-in-out infinite alternate;
+}
+
+.snowflake-dot .snowflake-shape {
+    width: var(--flake-size, 8px);
+    height: var(--flake-size, 8px);
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0.6) 45%, rgba(255, 255, 255, 0) 72%);
+}
+
+.snowflake-crystal .snowflake-shape {
+    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+    font-size: var(--flake-size, 20px);
+    line-height: 1;
+    color: #eaf6ff;
+    text-shadow: 0 0 6px rgba(200, 230, 255, 0.6);
+}
+
+@keyframes snow-fall {
+    from { transform: translateY(-10vh); }
+    to { transform: translateY(110vh); }
+}
+
+@keyframes snow-sway {
+    from { transform: translateX(calc(var(--flake-sway, 30px) * -1)) rotate(-25deg); }
+    to { transform: translateX(var(--flake-sway, 30px)) rotate(25deg); }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+    .snow-layer {
+        display: none;
+    }
+}
+
+</style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="kerstquiz" class="title-slide slide level1">
+<h1>2026 Kerstquiz</h1>
+
+</section>
+
+<section id="spelregels" class="title-slide slide level1">
+<h1>Spelregels</h1>
+<p>We gaan een quiz spelen in 2 delen van elk 12 vragen.</p>
+<ul>
+<li>Deel 1: kersttradities van over de hele wereld</li>
+<li>Deel 2: het jaar 2026, met 1 vraag per maand</li>
+</ul>
+<p>Ieder goed antwoord levert 1 punt op.</p>
+<p>Einde van de quiz: bonusvraag van 5 punten</p>
+</section>
+
+<section id="deel-1---kerst-rond-de-wereld"
+class="title-slide slide level1">
+<h1>Deel 1 - Kerst rond de wereld</h1>
+<p>12 vragen over kersttradities in 12 verschillende landen.</p>
+</section>
+
+<section id="vraag-1---japan" class="title-slide slide level1">
+<h1>Vraag 1 - Japan</h1>
+<div class="question-container no-image">
+  <div class="question-text">In Japan is het sinds de jaren 70 de gewoonte om met Kerstmis massaal eten te bestellen bij &#233;&#233;n bepaalde fastfoodketen. Welke?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> McDonald&#39;s</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Burger King</div>
+    <div class="answer-box correct"><span class="answer-option answer-c">C</span> KFC</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Pizza Hut</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-2---ijsland" class="title-slide slide level1">
+<h1>Vraag 2 - IJsland</h1>
+<div class="question-container no-image">
+  <div class="question-text">In IJsland komt er niet &#233;&#233;n kerstman langs, maar een hele bende ondeugende &quot;J&#243;lasveinar&quot; (Yule Lads). Om beurten stoppen ze iets in de schoen van de kinderen. Met hoeveel zijn ze?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> 3</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> 7</div>
+    <div class="answer-box correct"><span class="answer-option answer-c">C</span> 13</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> 24</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-3---spanje" class="title-slide slide level1">
+<h1>Vraag 3 - Spanje</h1>
+<div class="question-container no-image">
+  <div class="question-text">In Cataloni&#235; staat rond Kerstmis de &quot;Ti&#243; de Nadal&quot; in huis: een houtblok met een lachend gezicht. Wat doen de kinderen ermee op kerstavond?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> Ze verbranden hem in de open haard</div>
+    <div class="answer-box correct"><span class="answer-option answer-b">B</span> Ze slaan erop met stokken tot hij cadeautjes &quot;poept&quot;</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Ze verstoppen hem in de tuin</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Ze gooien hem in zee</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-4---venezuela" class="title-slide slide level1">
+<h1>Vraag 4 - Venezuela</h1>
+<div class="question-container no-image">
+  <div class="question-text">Hoe trekken inwoners van de Venezolaanse hoofdstad Caracas in de dagen voor Kerstmis traditioneel naar de vroegmis?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> Te paard</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Op blote voeten</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Per boot</div>
+    <div class="answer-box correct"><span class="answer-option answer-d">D</span> Op rolschaatsen</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-5---de-kerstspin" class="title-slide slide level1">
+<h1>Vraag 5 - De kerstspin</h1>
+<div class="question-container no-image">
+  <div class="question-text">In welk land hangt men traditioneel (namaak)spinnenwebben in de kerstboom, omdat een spin volgens de legende ooit de boom van een arme familie versierde?</div>
+  <div class="answer-grid">
+    <div class="answer-box correct"><span class="answer-option answer-a">A</span> Oekra&#239;ne</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Portugal</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Ierland</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Griekenland</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-6---zweden" class="title-slide slide level1">
+<h1>Vraag 6 - Zweden</h1>
+<div class="question-container no-image">
+  <div class="question-text">Elk jaar op kerstavond om 15 uur zit zowat 40% van alle Zweden voor de televisie. Waar kijken ze naar?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> De kersttoespraak van de koning</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Een concert van ABBA</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Pippi Langkous</div>
+    <div class="answer-box correct"><span class="answer-option answer-d">D</span> Donald Duck</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-7---italië" class="title-slide slide level1">
+<h1>Vraag 7 - Italië</h1>
+<div class="question-container no-image">
+  <div class="question-text">In Itali&#235; krijgen kinderen in de nacht van 5 op 6 januari nog eens snoep en cadeautjes, of steenkool als ze stout waren. Wie brengt die?</div>
+  <div class="answer-grid">
+    <div class="answer-box correct"><span class="answer-option answer-a">A</span> La Befana, een oude heks op een bezemsteel</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Babbo Natale, de kerstman</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> De Drie Koningen</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Santa Lucia</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-8---tsjechië" class="title-slide slide level1">
+<h1>Vraag 8 - Tsjechië</h1>
+<div class="question-container no-image">
+  <div class="question-text">In Tsjechi&#235; hoort &#233;&#233;n bepaalde vis op het kerstmenu. Traditioneel zwemt die de dagen voordien nog levend rond in de badkuip. Welke vis?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> Zalm</div>
+    <div class="answer-box correct"><span class="answer-option answer-b">B</span> Karper</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Paling</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Kabeljauw</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-9---verenigd-koninkrijk"
+class="title-slide slide level1">
+<h1>Vraag 9 - Verenigd Koninkrijk</h1>
+<div class="question-container no-image">
+  <div class="question-text">Sinds 1947 staat er elk jaar een reusachtige kerstboom op Trafalgar Square in Londen: een geschenk als dank voor de Britse steun tijdens de Tweede Wereldoorlog. Welk land schenkt die boom?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> Canada</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Zweden</div>
+    <div class="answer-box correct"><span class="answer-option answer-c">C</span> Noorwegen</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Finland</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-10---polen" class="title-slide slide level1">
+<h1>Vraag 10 - Polen</h1>
+<div class="question-container no-image">
+  <div class="question-text">Op kerstavond eten de Polen &quot;Wigilia&quot;, een feestmaal zonder vlees. Uit hoeveel gerechten bestaat dat traditioneel?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> 3</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> 7</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> 9</div>
+    <div class="answer-box correct" title="1 gerecht per apostel"><span class="answer-option answer-d">D</span> 12</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-11---filipijnen" class="title-slide slide level1">
+<h1>Vraag 11 - Filipijnen</h1>
+<div class="question-container no-image">
+  <div class="question-text">De Filipijnen vieren het langste kerstseizoen ter wereld. In welke maand beginnen ze er al met kerstliedjes en versiering?</div>
+  <div class="answer-grid">
+    <div class="answer-box correct"><span class="answer-option answer-a">A</span> September</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Oktober</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> November</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Juli</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-12---stille-nacht" class="title-slide slide level1">
+<h1>Vraag 12 - Stille Nacht</h1>
+<div class="question-container no-image">
+  <div class="question-text">&quot;Stille Nacht&quot; is wellicht het bekendste kerstlied ter wereld. In welk land werd het in 1818 voor het eerst gezongen?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> Duitsland</div>
+    <div class="answer-box correct" title="in Oberndorf bij Salzburg"><span class="answer-option answer-b">B</span> Oostenrijk</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Zwitserland</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Nederland</div>
+  </div>
+</div>
+</section>
+
+<section id="einde-van-deel-1" class="title-slide slide level1">
+<h1>Einde van Deel 1</h1>
+<p>Tijd om de punten te tellen en iets te drinken!</p>
+</section>
+
+<section id="deel-2---het-jaar-2026" class="title-slide slide level1">
+<h1>Deel 2 - Het jaar 2026</h1>
+<p>12 vragen over 2026: de eerste over januari, de laatste over
+december.</p>
+</section>
+
+<section id="vraag-13---januari-2026" class="title-slide slide level1">
+<h1>Vraag 13 - Januari 2026</h1>
+<div class="question-container no-image">
+  <div class="question-text">Op 1 januari werd Bulgarije het 21e land van de eurozone. Welke munt moest daar plaatsmaken voor de euro?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> De leu</div>
+    <div class="answer-box correct"><span class="answer-option answer-b">B</span> De lev</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> De dinar</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> De forint</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-14---februari-2026" class="title-slide slide level1">
+<h1>Vraag 14 - Februari 2026</h1>
+<div class="question-container no-image">
+  <div class="question-text">Belgi&#235; keerde met 1 bronzen medaille terug van de Olympische Winterspelen in het Italiaanse Milaan en Cortina. In welke sport werd die behaald?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> Skeleton</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Langebaanschaatsen</div>
+    <div class="answer-box correct" title="de Belgian Ice Bears op de gemengde aflossing"><span class="answer-option answer-c">C</span> Shorttrack</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Biatlon</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-15---maart-2026" class="title-slide slide level1">
+<h1>Vraag 15 - Maart 2026</h1>
+<div class="question-container no-image">
+  <div class="question-text">Op 15 maart werden in Hollywood de Oscars uitgereikt. Welke film won de Oscar voor beste film?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> Sinners</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Hamnet</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Sentimental Value</div>
+    <div class="answer-box correct"><span class="answer-option answer-d">D</span> One Battle After Another</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-16---april-2026" class="title-slide slide level1">
+<h1>Vraag 16 - April 2026</h1>
+<div class="question-container no-image">
+  <div class="question-text">Met Artemis II vlogen in april voor het eerst sinds 1972 weer mensen rond de maan. Drie van de vier astronauten waren Amerikanen. Uit welk land kwam de vierde?</div>
+  <div class="answer-grid">
+    <div class="answer-box correct" title="Jeremy Hansen"><span class="answer-option answer-a">A</span> Canada</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Japan</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Duitsland</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Australi&#235;</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-17---mei-2026" class="title-slide slide level1">
+<h1>Vraag 17 - Mei 2026</h1>
+<div class="question-container no-image">
+  <div class="question-text">Bulgarije won in Wenen voor het eerst het Eurovisiesongfestival. Hoe heet het winnende lied van zangeres Dara?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> Michelle</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Wasted Love</div>
+    <div class="answer-box correct"><span class="answer-option answer-c">C</span> Bangaranga</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Espresso Macchiato</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-18---juni-2026" class="title-slide slide level1">
+<h1>Vraag 18 - Juni 2026</h1>
+<div class="question-container no-image">
+  <div class="question-text">Op 10 juni, precies 100 jaar na de dood van de architect, zegende paus Leo XIV in Barcelona de hoogste toren van een wereldberoemde kerk in. Wie was die architect?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> Le Corbusier</div>
+    <div class="answer-box correct" title="de Sagrada Fam&#237;lia"><span class="answer-option answer-b">B</span> Antoni Gaud&#237;</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Victor Horta</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Santiago Calatrava</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-19---juli-2026" class="title-slide slide level1">
+<h1>Vraag 19 - Juli 2026</h1>
+<div class="question-container no-image">
+  <div class="question-text">De Rode Duivels haalden op het WK voetbal de kwartfinale, maar verloren daar met 2-1. Tegen welk land, dat later ook wereldkampioen werd?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> Argentini&#235;</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Verenigde Staten</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Senegal</div>
+    <div class="answer-box correct"><span class="answer-option answer-d">D</span> Spanje</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-20---augustus-2026" class="title-slide slide level1">
+<h1>Vraag 20 - Augustus 2026</h1>
+<div class="question-container no-image">
+  <div class="question-text">Op 12 augustus was er een zonsverduistering: in Spanje was ze totaal, bij ons gedeeltelijk. Hoeveel procent van de zon was in Belgi&#235; op het hoogtepunt bedekt?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> Ongeveer 30%</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Ongeveer 50%</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Ongeveer 70%</div>
+    <div class="answer-box correct"><span class="answer-option answer-d">D</span> Ongeveer 90%</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-21---september-2026"
+class="title-slide slide level1">
+<h1>Vraag 21 - September 2026</h1>
+<div class="question-container no-image">
+  <div class="question-text">Op het WK wielrennen in Montreal reed een Amerikaan verrassend solo naar de regenboogtrui, als eerste Amerikaan sinds Lance Armstrong in 1993. Wie?</div>
+  <div class="answer-grid">
+    <div class="answer-box correct"><span class="answer-option answer-a">A</span> Brandon McNulty</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Sepp Kuss</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Matteo Jorgenson</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Neilson Powless</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-22---oktober-2026" class="title-slide slide level1">
+<h1>Vraag 22 - Oktober 2026</h1>
+<div class="question-container no-image">
+  <div class="question-text">De Nobelprijs voor de Vrede ging in oktober naar juriste Navi Pillay, voormalig VN-commissaris voor de Mensenrechten. Uit welk land komt zij?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> India</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> Kenia</div>
+    <div class="answer-box correct"><span class="answer-option answer-c">C</span> Zuid-Afrika</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Sri Lanka</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-23---november-2026" class="title-slide slide level1">
+<h1>Vraag 23 - November 2026</h1>
+<div class="question-container no-image">
+  <div class="question-text">Op 3 november waren er in de Verenigde Staten tussentijdse verkiezingen, de &quot;midterms&quot;. Wat was het resultaat?</div>
+  <div class="answer-grid">
+    <div class="answer-box correct"><span class="answer-option answer-a">A</span> De Democraten veroverden het Huis van Afgevaardigden &#233;n de Senaat</div>
+    <div class="answer-box"><span class="answer-option answer-b">B</span> De Democraten veroverden enkel het Huis van Afgevaardigden</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> De Democraten veroverden enkel de Senaat</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> De Republikeinen behielden beide kamers</div>
+  </div>
+</div>
+</section>
+
+<section id="vraag-24---december-2026" class="title-slide slide level1">
+<h1>Vraag 24 - December 2026</h1>
+<div class="question-container no-image">
+  <div class="question-text">De Warmste Week van de VRT loopt dit jaar van 18 tot 24 december, met als thema &quot;een warme thuis voor iedereen&quot;. In welke stad staat Het Warmste Huis?</div>
+  <div class="answer-grid">
+    <div class="answer-box"><span class="answer-option answer-a">A</span> Genk</div>
+    <div class="answer-box correct" title="in domein De Nekker"><span class="answer-option answer-b">B</span> Mechelen</div>
+    <div class="answer-box"><span class="answer-option answer-c">C</span> Kortrijk</div>
+    <div class="answer-box"><span class="answer-option answer-d">D</span> Leuven</div>
+  </div>
+</div>
+</section>
+
+<section id="eind-van-de-quiz" class="title-slide slide level1">
+<h1>Eind van de Quiz</h1>
+
+</section>
+
+<section id="vraag-25---bonusvraag" class="title-slide slide level1">
+<h1>Vraag 25 - Bonusvraag</h1>
+<div class="question-container no-image">
+  <div class="question-text">Goed voor 5 extra punten: welk van deze landen kwam in deze quiz het vaakst aan bod?</div>
+  <div class="answer-grid">
+    <div class="answer-box" title="2 keer: La Befana en de Winterspelen"><span class="answer-option answer-a">A</span> Itali&#235;</div>
+    <div class="answer-box" title="2 keer: Stille Nacht en het Songfestival in Wenen"><span class="answer-option answer-b">B</span> Oostenrijk</div>
+    <div class="answer-box" title="2 keer: de euro en het Songfestival"><span class="answer-option answer-c">C</span> Bulgarije</div>
+    <div class="answer-box correct" title="4 keer: Ti&#243; de Nadal, de Sagrada Fam&#237;lia, het WK voetbal en de zonsverduistering"><span class="answer-option answer-d">D</span> Spanje</div>
+  </div>
+</div>
+</section>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/reveal.js@^5/dist/reveal.js"></script>
+
+  <!-- reveal.js plugins -->
+  <script src="https://unpkg.com/reveal.js@^5/plugin/notes/notes.js"></script>
+  <script src="https://unpkg.com/reveal.js@^5/plugin/search/search.js"></script>
+  <script src="https://unpkg.com/reveal.js@^5/plugin/zoom/zoom.js"></script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: false,
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: false,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: true,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'default',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // reveal.js plugins
+        plugins: [
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+        (function() {
+            // This function handles the reveal/unreveal logic on double-click
+            function toggleAnswers(event) {
+                const currentSlide = Reveal.getCurrentSlide();
+
+                // Make sure we are on a question slide, otherwise do nothing
+                if (!currentSlide || !currentSlide.querySelector('.answer-grid')) {
+                    return;
+                }
+
+                const answerBoxes = currentSlide.querySelectorAll('.answer-box');
+                if (answerBoxes.length === 0) {
+                    return;
+                }
+
+                // Check if the answers are already revealed by inspecting the first box
+                const isAlreadyRevealed = answerBoxes[0].classList.contains('revealed');
+
+                if (isAlreadyRevealed) {
+                    // If they are revealed, hide them all by removing the classes
+                    answerBoxes.forEach(box => {
+                        box.classList.remove('revealed', 'incorrect');
+                    });
+                } else {
+                    // If they are not revealed, show the answers by adding the classes
+                    answerBoxes.forEach(box => {
+                        box.classList.add('revealed');
+                        if (!box.classList.contains('correct')) {
+                            box.classList.add('incorrect');
+                        }
+                    });
+                }
+            }
+
+        // Wait for reveal.js to be ready before attaching the event listener
+        Reveal.on('ready', event => {
+            const revealContainer = document.querySelector('.reveal .slides');
+            if (revealContainer) {
+              // Attach a single event listener to the slides container
+              revealContainer.addEventListener('dblclick', toggleAnswers);
+            }
+        });
+
+    })();
+    </script>
+    <script>
+        (function() {
+            // Sparse, decorative snowfall drawn behind the slide content.
+            const FLAKE_COUNT = 36;
+            const CRYSTAL_RATIO = 0.25; // share of flakes drawn as a crystal glyph instead of a soft dot
+
+            function random(min, max) {
+                return min + Math.random() * (max - min);
+            }
+
+            function createFlake() {
+                const flake = document.createElement('span');
+                const isCrystal = Math.random() < CRYSTAL_RATIO;
+                flake.className = isCrystal ? 'snowflake snowflake-crystal' : 'snowflake snowflake-dot';
+
+                const size = isCrystal ? random(14, 30) : random(4, 11);
+                const duration = random(12, 28);
+                flake.style.setProperty('--flake-size', size.toFixed(1) + 'px');
+                flake.style.setProperty('--flake-sway', random(15, 60).toFixed(0) + 'px');
+                flake.style.setProperty('--flake-sway-duration', random(3, 7).toFixed(1) + 's');
+                flake.style.left = random(0, 100).toFixed(2) + '%';
+                flake.style.opacity = random(0.25, 0.8).toFixed(2);
+                flake.style.animationDuration = duration.toFixed(1) + 's';
+                // A negative delay starts each flake mid-fall, so the sky is filled from the first frame.
+                flake.style.animationDelay = (-random(0, duration)).toFixed(1) + 's';
+
+                const shape = document.createElement('span');
+                shape.className = 'snowflake-shape';
+                if (isCrystal) {
+                    // U+FE0E forces the monochrome text glyph instead of a color emoji.
+                    shape.textContent = '\u2744\uFE0E';
+                }
+                flake.appendChild(shape);
+                return flake;
+            }
+
+            function startSnow() {
+                if (document.querySelector('.snow-layer')) {
+                    return;
+                }
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    return;
+                }
+
+                const layer = document.createElement('div');
+                layer.className = 'snow-layer';
+                layer.setAttribute('aria-hidden', 'true');
+                for (let i = 0; i < FLAKE_COUNT; i++) {
+                    layer.appendChild(createFlake());
+                }
+                // As the first child of the body, the layer paints below the slides.
+                document.body.insertBefore(layer, document.body.firstChild);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', startSnow);
+            }
+            else {
+                startSnow();
+            }
+        })();
+    </script>
+    </body>
+</html>
+
