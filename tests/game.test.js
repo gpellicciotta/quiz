@@ -1,0 +1,256 @@
+import { readFile } from 'node:fs/promises';
+import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  advance,
+  createGame,
+  GameError,
+  joinPlayer,
+  moderatorView,
+  playerView,
+  presenterView,
+  ranking,
+  removePlayer,
+  submitAnswer,
+} from '../src/game.js';
+import { parseQuiz } from '../src/questions.js';
+
+const sample = await readFile(new URL('./fixtures/sample-quiz.md', import.meta.url), 'utf8');
+// Slides: 0 = title, 1 = rules, 2 = question (correct C, 1 point), 3 = bonus question (correct D, 5 points).
+const { slides } = parseQuiz(sample);
+
+let counter;
+const ids = {
+  newId: () => `p${++counter}`,
+  newToken: () => `t${counter}`,
+};
+
+function errorCode(action) {
+  try {
+    action();
+  }
+  catch (error) {
+    if (error instanceof GameError) {
+      return error.code;
+    }
+    throw error;
+  }
+  return null;
+}
+
+function join(game, name) {
+  return joinPlayer(game, { code: game.code, name }, ids);
+}
+
+function advanceTimes(game, times) {
+  for (let i = 0; i < times; i++) {
+    advance(game, slides);
+  }
+}
+
+let game;
+let ann;
+let bob;
+
+beforeEach(() => {
+  counter = 0;
+  game = createGame('ABCD');
+  ann = join(game, 'Ann');
+  bob = join(game, 'Bob');
+});
+
+describe('registration', () => {
+  it('registers players with an id and a token', () => {
+    expect(ann).toEqual({ id: 'p1', token: 't1', name: 'Ann' });
+    expect(game.players.map((player) => player.name)).toEqual(['Ann', 'Bob']);
+  });
+
+  it('accepts the code in any case and trims the name', () => {
+    const player = joinPlayer(game, { code: ' abcd ', name: '  Carl   the  Great ' }, ids);
+    expect(player.name).toBe('Carl the Great');
+  });
+
+  it('rejects a wrong code, an invalid name and a taken name', () => {
+    expect(errorCode(() => joinPlayer(game, { code: 'XXXX', name: 'Carl' }, ids))).toBe('wrong-code');
+    expect(errorCode(() => join(game, '   '))).toBe('invalid-name');
+    expect(errorCode(() => join(game, 'x'.repeat(21)))).toBe('invalid-name');
+    expect(errorCode(() => join(game, 'ann'))).toBe('name-taken');
+  });
+
+  it('stops when the quiz starts', () => {
+    advance(game, slides);
+    expect(game.stage).toBe('running');
+    expect(errorCode(() => join(game, 'Carl'))).toBe('registration-closed');
+    expect(errorCode(() => removePlayer(game, ann.id))).toBe('registration-closed');
+  });
+
+  it('lets the moderator remove a player before the start', () => {
+    removePlayer(game, ann.id);
+    expect(game.players.map((player) => player.name)).toEqual(['Bob']);
+  });
+
+  it('needs at least one player to start', () => {
+    const empty = createGame('ABCD');
+    expect(errorCode(() => advance(empty, slides))).toBe('no-players');
+  });
+});
+
+describe('driving the quiz', () => {
+  it('walks through info slides and the three phases of each question', () => {
+    const trail = [];
+    while (game.stage !== 'finished') {
+      advance(game, slides);
+      trail.push(`${game.stage}:${game.slideIndex}:${game.questionPhase}`);
+    }
+    expect(trail).toEqual([
+      'running:0:null',
+      'running:1:null',
+      'running:2:show',
+      'running:2:open',
+      'running:2:closed',
+      'running:3:show',
+      'running:3:open',
+      'running:3:closed',
+      'finished:4:null',
+    ]);
+    expect(errorCode(() => advance(game, slides))).toBe('finished');
+  });
+
+  it('tells the moderator which action comes next', () => {
+    const actions = [];
+    while (game.stage !== 'finished') {
+      actions.push(moderatorView(game, slides).nextAction);
+      advance(game, slides);
+    }
+    actions.push(moderatorView(game, slides).nextAction);
+    expect(actions).toEqual(['start', 'next', 'next', 'open', 'close', 'next', 'open', 'close', 'finish', null]);
+  });
+
+  it('refuses an action the moderator did not expect', () => {
+    expect(errorCode(() => advance(game, slides, 'open'))).toBe('out-of-sync');
+    advance(game, slides, 'start');
+    expect(game.stage).toBe('running');
+  });
+});
+
+describe('answering', () => {
+  it('only accepts answers while the question is open', () => {
+    advanceTimes(game, 3);
+    expect(errorCode(() => submitAnswer(game, slides, ann.token, 'C'))).toBe('answers-closed');
+    advance(game, slides);
+    submitAnswer(game, slides, ann.token, 'C');
+    advance(game, slides);
+    expect(errorCode(() => submitAnswer(game, slides, bob.token, 'C'))).toBe('answers-closed');
+  });
+
+  it('rejects unknown players and invalid answers', () => {
+    advanceTimes(game, 4);
+    expect(errorCode(() => submitAnswer(game, slides, 'nope', 'C'))).toBe('unknown-player');
+    expect(errorCode(() => submitAnswer(game, slides, ann.token, 'E'))).toBe('invalid-answer');
+  });
+
+  it('keeps the last answer a player gave', () => {
+    advanceTimes(game, 4);
+    submitAnswer(game, slides, ann.token, 'A');
+    submitAnswer(game, slides, ann.token, 'c');
+    expect(playerView(game, slides, ann.id).slide.myAnswer).toBe('C');
+  });
+});
+
+describe('scoring', () => {
+  it('grades a question only when it closes', () => {
+    advanceTimes(game, 4);
+    submitAnswer(game, slides, ann.token, 'C');
+    submitAnswer(game, slides, bob.token, 'A');
+    expect(ranking(game, slides).map((player) => player.score)).toEqual([0, 0]);
+    advance(game, slides);
+    expect(ranking(game, slides)).toEqual([
+      { id: 'p1', name: 'Ann', score: 1, rank: 1 },
+      { id: 'p2', name: 'Bob', score: 0, rank: 2 },
+    ]);
+  });
+
+  it('awards 5 points for the bonus question and reorders the ranking', () => {
+    advanceTimes(game, 4);
+    submitAnswer(game, slides, ann.token, 'C');
+    advanceTimes(game, 3);
+    submitAnswer(game, slides, bob.token, 'D');
+    advanceTimes(game, 2);
+    expect(game.stage).toBe('finished');
+    expect(ranking(game, slides)).toEqual([
+      { id: 'p2', name: 'Bob', score: 5, rank: 1 },
+      { id: 'p1', name: 'Ann', score: 1, rank: 2 },
+    ]);
+  });
+
+  it('gives tied players the same rank', () => {
+    const carl = join(game, 'Carl');
+    advanceTimes(game, 4);
+    submitAnswer(game, slides, bob.token, 'C');
+    submitAnswer(game, slides, carl.token, 'C');
+    advance(game, slides);
+    expect(ranking(game, slides).map((player) => [player.name, player.rank])).toEqual([
+      ['Bob', 1],
+      ['Carl', 1],
+      ['Ann', 3],
+    ]);
+  });
+});
+
+describe('views', () => {
+  it('never reveal the correct answer before the question closes', () => {
+    advanceTimes(game, 4);
+    submitAnswer(game, slides, ann.token, 'C');
+    const views = [presenterView(game, slides), playerView(game, slides, ann.id), moderatorView(game, slides)];
+    for (const view of views) {
+      const json = JSON.stringify(view);
+      expect(json).not.toMatch(/correct/i);
+      expect(json).not.toContain('Kentucky');
+      expect(json).not.toContain('example.com/kfc');
+    }
+  });
+
+  it('show the presenter who has answered, but not what', () => {
+    advanceTimes(game, 4);
+    submitAnswer(game, slides, ann.token, 'C');
+    const view = presenterView(game, slides);
+    expect(view.players.map((player) => [player.name, player.answered])).toEqual([['Ann', true], ['Bob', false]]);
+    expect(view.slide.answers.every((answer) => answer.picks === undefined)).toBe(true);
+    expect(view.progress).toEqual({ question: 1, questions: 2 });
+  });
+
+  it('reveal the correct answer, extras and picks once the question closes', () => {
+    advanceTimes(game, 4);
+    submitAnswer(game, slides, ann.token, 'C');
+    submitAnswer(game, slides, bob.token, 'A');
+    advance(game, slides);
+
+    const presenter = presenterView(game, slides);
+    expect(presenter.slide.correct).toBe('C');
+    expect(presenter.slide.extra).toBe('since the seventies');
+    expect(presenter.slide.answers.map((answer) => answer.picks)).toEqual([['Bob'], [], ['Ann'], []]);
+    expect(presenter.slide.answers[2].extra).toBe('Kentucky for Christmas');
+
+    expect(playerView(game, slides, ann.id).slide).toMatchObject({ correct: 'C', myAnswer: 'C', gained: 1 });
+    expect(playerView(game, slides, bob.id).slide).toMatchObject({ correct: 'C', myAnswer: 'A', gained: 0 });
+    expect(playerView(game, slides, ann.id).me).toEqual({ id: 'p1', name: 'Ann', score: 1, rank: 1 });
+  });
+
+  it('give players only the title of an info slide', () => {
+    advanceTimes(game, 2);
+    expect(playerView(game, slides, ann.id).slide).toEqual({ kind: 'info', title: 'Rules' });
+    expect(presenterView(game, slides).slide.blocks).toHaveLength(2);
+  });
+
+  it('never hand out player tokens', () => {
+    const views = [presenterView(game, slides), playerView(game, slides, ann.id), moderatorView(game, slides)];
+    expect(JSON.stringify(views)).not.toMatch(/"token"|t1|t2/);
+  });
+
+  it('give the moderator the answer count and the final ranking to players', () => {
+    advanceTimes(game, 4);
+    submitAnswer(game, slides, ann.token, 'C');
+    expect(moderatorView(game, slides)).toMatchObject({ answeredCount: 1, nextAction: 'close' });
+    advanceTimes(game, 5);
+    expect(playerView(game, slides, bob.id).ranking.map((player) => player.name)).toEqual(['Ann', 'Bob']);
+  });
+});

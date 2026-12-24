@@ -1,0 +1,554 @@
+/* Styles of the quiz app; loaded after quiz-styles.css, which supplies the answer boxes and the snow. */
+
+:root {
+    color-scheme: dark;
+    --text: #f4f1e8;
+    --muted: #a9b8c8;
+    --gold: #ffd682;
+    --heading: #fff8e7;
+    --panel: rgba(255, 255, 255, 0.07);
+    --line: rgba(255, 255, 255, 0.18);
+    --right: #4ade80;
+    --wrong: #f87171;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    color: var(--text);
+}
+
+/* Positioned, so the content paints above the snow layer. */
+#app {
+    position: relative;
+}
+
+h1,
+h2 {
+    margin: 0;
+    color: var(--heading);
+    text-shadow: 0 0 24px rgba(255, 214, 130, 0.35);
+    text-wrap: balance;
+}
+
+p {
+    margin: 0;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.lead {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* ---------- Phone pages: player and moderator ---------- */
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 3rem;
+}
+
+.page h1 {
+    font-size: 1.7rem;
+    text-align: center;
+}
+
+.page h2 {
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+    background: rgba(10, 20, 36, 0.9);
+    font-weight: 600;
+}
+
+.topbar-score {
+    color: var(--gold);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.form label {
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--text);
+    font: inherit;
+    font-size: 1.2rem;
+}
+
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+#code {
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+button.primary {
+    padding: 0.9rem 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: #c81e1e;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+button.primary:disabled {
+    opacity: 0.5;
+}
+
+button.action {
+    padding: 1.4rem 1rem;
+    font-size: 1.4rem;
+}
+
+button.action-open {
+    background: #15803d;
+}
+
+button.action-close {
+    background: #b45309;
+}
+
+button.small,
+button.danger {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+}
+
+button.danger {
+    align-self: center;
+    margin-top: 2rem;
+}
+
+button.danger.confirm {
+    border-color: var(--wrong);
+    color: var(--wrong);
+}
+
+.form-error {
+    color: var(--wrong);
+    font-weight: 600;
+}
+
+.form-error:empty {
+    display: none;
+}
+
+.join-card {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.code {
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+}
+
+.status {
+    text-align: center;
+    color: var(--muted);
+}
+
+.status.result {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.right {
+    color: var(--right);
+}
+
+.wrong {
+    color: var(--wrong);
+}
+
+.offline-banner {
+    display: none;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    padding: 0.5rem 1rem;
+    background: #7f1d1d;
+    color: #fff;
+    text-align: center;
+}
+
+body.offline .offline-banner {
+    display: block;
+}
+
+/* ---------- Questions and answers ---------- */
+
+.question-title {
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.page .question-text {
+    font-size: 1.2rem;
+}
+
+.question-picture {
+    max-width: 100%;
+    max-height: 30vh;
+    align-self: center;
+    border-radius: 8px;
+}
+
+.answer-box {
+    color: inherit;
+    font: inherit;
+}
+
+.answer-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+/* Phone layout: one answer per row; the left padding leaves room for the round letter badges. */
+.page .answer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(3.8rem, auto);
+    gap: 1.1rem;
+    padding: 0.6rem 0 0 0.9rem;
+}
+
+.page .answer-box {
+    width: 100%;
+    padding: 0.7rem 0.8rem 0.7rem 1.7rem;
+    font-size: 1.15rem;
+}
+
+.page .answer-box:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.answer-box:disabled:not(.revealed) {
+    opacity: 0.6;
+}
+
+/* The player's own pick; the selector must outweigh the per-letter rules in quiz-styles.css. */
+.answer-grid .answer-box.selected {
+    border-width: 4px;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4), 0 0 20px rgba(255, 214, 130, 0.5);
+}
+
+.answer-grid .answer-box.selected:not(.revealed) {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- Ranking ---------- */
+
+.ranking {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ranking-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+}
+
+.ranking-row.me {
+    border-color: var(--gold);
+}
+
+.ranking-rank {
+    min-width: 1.6em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.ranking-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ranking-score {
+    color: var(--gold);
+    font-size: 1.2em;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.badge {
+    font-weight: 700;
+}
+
+.badge.answered {
+    color: var(--gold);
+}
+
+.badge.right {
+    color: var(--right);
+}
+
+.badge.wrong {
+    color: var(--wrong);
+}
+
+/* ---------- Presenter: the big screen ---------- */
+
+/* All presenter sizes derive from the screen width, so the layout scales to any 16:9 display. */
+html.presenter {
+    font-size: 1.25vw;
+}
+
+.presenter body {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    height: 100vh;
+}
+
+.stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    min-width: 0;
+    padding: 2rem 3rem;
+    text-align: center;
+}
+
+.stage h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.stage h1::before,
+.stage h1::after {
+    content: "\2744\FE0E";
+    display: inline-block;
+    margin: 0 0.4em;
+    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+    font-size: 0.6em;
+    font-weight: normal;
+    vertical-align: 0.15em;
+    color: #cfe8ff;
+    opacity: 0.85;
+}
+
+.stage-note {
+    min-height: 1.4em;
+    color: var(--muted);
+    font-size: 1.5rem;
+}
+
+.stage-note.phase-open {
+    color: var(--gold);
+}
+
+.stage-note.phase-closed {
+    color: var(--text);
+}
+
+.info-text,
+.info-list {
+    max-width: 44rem;
+    font-size: 2rem;
+}
+
+.info-list {
+    margin: 0;
+    padding-left: 1.5em;
+    text-align: left;
+}
+
+.stage-question {
+    align-items: stretch;
+}
+
+.stage .question-title {
+    font-size: 1.6rem;
+}
+
+.stage .question-text {
+    font-size: 2.1rem;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+.stage .answer-box {
+    font-size: 1.8rem;
+}
+
+.answer-extra {
+    font-size: 0.6em;
+    opacity: 0.9;
+}
+
+.answer-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.pick {
+    padding: 0.05rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 0.55em;
+    font-weight: 600;
+}
+
+.join {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding: 2rem 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: 1.2rem;
+    background: var(--panel);
+    text-align: left;
+}
+
+.join-qr {
+    width: 17rem;
+    height: 17rem;
+    border-radius: 0.8rem;
+}
+
+.join-label {
+    color: var(--muted);
+    font-size: 1.5rem;
+}
+
+.join-host {
+    margin-bottom: 1.2rem;
+    font-size: 2.6rem;
+    font-weight: 700;
+}
+
+.join-code {
+    color: var(--gold);
+    font-size: 5.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0.2em;
+}
+
+.winner-label {
+    color: var(--muted);
+    font-size: 2rem;
+}
+
+.winner-name {
+    color: var(--gold);
+    font-size: 6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-shadow: 0 0 40px rgba(255, 214, 130, 0.5);
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    border-left: 1px solid var(--line);
+    background: rgba(0, 0, 0, 0.28);
+}
+
+.sidebar h2 {
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.sidebar .ranking-row {
+    font-size: 1.4rem;
+}
+
+.sidebar-progress {
+    margin-top: auto;
+    color: var(--muted);
+    font-size: 1.1rem;
+    text-align: center;
+}

@@ -1,0 +1,31 @@
+{
+  "name": "kerstquiz",
+  "version": "1.0.0",
+  "description": "Christmas quiz for one moderator and a few players on a home network.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Giovanni Pellicciotta",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "kerstquiz": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js serve",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:slow": "vitest run --config vitest.slow.config.js"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "vitest": "^5.1.2"
+  }
+}

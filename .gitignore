@@ -16,3 +16,7 @@ old/
 *.sublime-workspace
 *.old
 media/
+
+# quiz server
+quiz-state.json
+*.log
