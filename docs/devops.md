@@ -19,6 +19,7 @@ python scripts/bootstrap-dev-environment.py
 ```
 
 The script creates `.venv`, installs the Python tools and the npm packages, and runs all checks.
+Run `npm link` once to put the `quiz` command on the path; `npm unlink -g quiz` removes it.
 
 Run the fast tests, the slow tests, or all checks:
 
@@ -56,8 +57,8 @@ The support.python release pipeline runs all checks, freezes the version, tags, 
 List the quizzes, then start the server for one of them:
 
 ```bash
-node src/cli.js list
-python scripts/devops.py serve {{quiz}}
+quiz list
+quiz serve {{quiz}}
 ```
 
 - The server prints the presenter address, the player address with the join code, and the moderator address with its PIN.

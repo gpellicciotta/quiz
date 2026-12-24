@@ -25,6 +25,7 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 - [game.js](src/game.js): the game rules and the views per role, as pure functions on plain data.
 - [server.js](src/server.js): the HTTP server, the server-sent events, and the saved game state.
 - [src/web/](src/web/): the presenter, moderator, and player pages, served without a build step.
+- [docs/img/](docs/img/): the screenshots that the README shows.
 - [tests/](tests/): Vitest tests; files named `*.slow.test.js` form the slow suite.
 - [scripts/](scripts/): the bootstrap and devops scripts, with the pinned support.python requirement.
 
