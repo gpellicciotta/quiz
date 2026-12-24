@@ -60,7 +60,7 @@ describe('loadQuiz', () => {
 describe('the quizzes of this project', () => {
     it('all parse without errors', () => {
         const quizzes = listQuizzes(realQuizzes);
-        expect(quizzes.map((quiz) => quiz.name)).toContain('kerstquiz-2026');
+        expect(quizzes.map((quiz) => quiz.name)).toEqual(['kerstquiz-2026', 'sport-2026']);
         expect(quizzes.filter((quiz) => quiz.error !== null)).toEqual([]);
     });
 });

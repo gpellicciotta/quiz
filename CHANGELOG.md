@@ -6,7 +6,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v0.1.0-pre
-- Content: Added the [2026 Kerstquiz](quizzes/kerstquiz-2026.md) with 25 questions.
+- Content: Added the [Sport in 2026](quizzes/sport-2026.md) quiz next to the [2026 Kerstquiz](quizzes/kerstquiz-2026.md).
 - CLI: Added `quiz serve {{quiz}}` to pick the quiz to play, and `quiz list` to list the quizzes.
 - BackEnd: Added the live quiz server with registration by code, automatic grading, and saved games per quiz.
 - FrontEnd: Added the presenter, moderator, and player screens with a Christmas theme and falling snow.

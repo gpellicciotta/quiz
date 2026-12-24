@@ -6,6 +6,7 @@ Quiz is a live quiz server for one moderator and a few players on a home network
 ## Status
 The server plays any quiz from [quizzes/](quizzes/):
 - [kerstquiz-2026.md](quizzes/kerstquiz-2026.md): the 2026 Kerstquiz, with Christmas traditions and the year 2026.
+- [sport-2026.md](quizzes/sport-2026.md): Sport in 2026, with the sports achievements of the year.
 
 ---
 
@@ -16,7 +17,7 @@ The moderator and the players use their phones on the same wifi network.
 ```bash
 npm install
 node src/cli.js list
-node src/cli.js serve kerstquiz-2026
+node src/cli.js serve sport-2026
 ```
 
 1. Open the presenter address that the server prints, on the big screen.
