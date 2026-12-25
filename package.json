@@ -1,6 +1,6 @@
 {
   "name": "quiz",
-  "version": "0.1.0-pre",
+  "version": "1.0.0-pre",
   "description": "Live quizzes for one moderator and a few players on a home network.",
   "private": true,
   "type": "module",
