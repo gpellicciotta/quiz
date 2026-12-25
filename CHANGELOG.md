@@ -5,7 +5,7 @@ All notable changes to this project are documented here.
 
 ---
 
-## v1.1.0-pre
+## v2.0.0-pre
 - FrontEnd: Added English, French, and Italian screens next to Dutch, with one language per game and English as default.
 - CLI: Added `--language` to `quiz serve`, and the language of each quiz to `quiz list`.
 - Content: A quiz can set its screen language and points per question in YAML front matter, with `(Points: {{number}})` per question.
