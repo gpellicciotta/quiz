@@ -7,7 +7,7 @@ Development environment, checks, running a quiz evening, and releases of the qui
 ### Prerequisites
 - Git.
 - Python 3.15 or later, to install the tools below.
-- Node.js 22.13 or later, with npm.
+- Node.js 22.12 or later, with npm.
 - The [plan](https://github.com/gpellicciotta/plan) CLI, for tasks.
 - [support.python](https://github.com/gpellicciotta/support.python) v4.0.0, installed by the bootstrap script.
 

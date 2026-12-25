@@ -7,7 +7,7 @@
   "license": "MIT",
   "author": "Giovanni Pellicciotta",
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.12"
   },
   "bin": {
     "quiz": "src/cli.js"
