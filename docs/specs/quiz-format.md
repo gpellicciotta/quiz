@@ -10,12 +10,29 @@ The markdown format of a quiz file, as [questions.js](../../src/questions.js) pa
 
 ---
 
+## Front Matter
+A quiz file can start with YAML front matter that holds its metadata:
+
+```markdown
+---
+language: nl
+---
+
+# 2026 Kerstquiz
+```
+
+- The front matter starts on the first line of the file and sits between two `---` lines.
+- Each line is one `{{key}}: {{value}}` pair; blank lines and `#` comment lines are allowed.
+- `language` names the language of the screens: `en`, `nl`, `fr`, or `it`.
+- Without `language`, the screens are English; `quiz serve --language {{code}}` overrides the quiz.
+- `language` sets the interface only; write the questions and answers in any language.
+- The parser reads flat `{{key}}: {{value}}` pairs only, not nested YAML, and rejects unknown keys.
+
+---
+
 ## Slides
 - Every heading starts a new slide, whatever its level.
 - The first heading is the title of the quiz.
-- A line `Language: {{code}}` below the title names the language of the screens: `en`, `nl`, `fr`, or `it`.
-- Without that line, the screens are English; `quiz serve --language {{code}}` overrides the quiz.
-- The language line sets the interface only; write the questions and answers in any language.
 - A heading that begins with the word `Vraag`, `Question`, or `Domanda` starts a question slide.
 - Every other heading starts an info slide.
 - An info slide shows its paragraphs and its `-` bullet lists on the presenter screen only.

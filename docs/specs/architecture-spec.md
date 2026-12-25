@@ -123,7 +123,7 @@ Moderator            Server                      Presenter and players
 
 ## Interface Languages
 - A game has one interface language for all three screens: `en`, `nl`, `fr`, or `it`.
-- The language comes from `--language`, else from the `Language:` line of the quiz, else it is English.
+- The language comes from `--language`, else from the front matter of the quiz, else it is English.
 - [languages.js](../../src/languages.js) lists the languages; each has a file `lang-{{code}}.js` in [assets/](../../src/web/assets/).
 - A language file maps the same keys to texts, with placeholders such as `{{count}}`.
 - The server writes the language into the `lang` attribute of each page and into every view.

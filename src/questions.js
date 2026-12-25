@@ -11,7 +11,9 @@ const EXTRA_RE = /\s*\(Extra:\s*(.+)\)\s*$/;
 const CORRECT_RE = /\s*\(Correct(?::\s*([^)]*))?\)/;
 // A question heading starts with the word for "question" in one of the interface languages.
 const QUESTION_TITLE_RE = /^(Vraag|Question|Domanda)\b/i;
-const LANGUAGE_RE = /^\s*Language:\s*(\S+)\s*$/i;
+const FRONT_MATTER_FENCE = '---';
+const FRONT_MATTER_ENTRY_RE = /^\s*([A-Za-z][\w-]*)\s*:\s*(.*)$/;
+const FRONT_MATTER_KEYS = ['language'];
 const BONUS_TITLE_RE = /bonus/i;
 
 const ANSWER_LETTERS = ['A', 'B', 'C', 'D'];
@@ -147,29 +149,56 @@ function parseQuestionSlide(section) {
     };
 }
 
-// Removes the "Language: xx" line from the title section and returns its language, or null.
-function takeLanguage(section) {
-    const index = section ? section.lines.findIndex((line) => LANGUAGE_RE.test(line)) : -1;
-    if (index < 0) {
+// Splits off the YAML front matter: "key: value" lines between two "---" lines at the very top of the file.
+function splitFrontMatter(markdown) {
+    const lines = markdown.split(/\r?\n/);
+    if (lines[0].trim() !== FRONT_MATTER_FENCE) {
+        return { metadata: {}, body: markdown };
+    }
+    const end = lines.findIndex((line, index) => index > 0 && line.trim() === FRONT_MATTER_FENCE);
+    if (end < 0) {
+        throw new QuizFormatError('The front matter is not closed; end it with a "---" line.');
+    }
+    const metadata = {};
+    lines.slice(1, end).forEach((line, index) => {
+        if (line.trim() === '' || line.trim().startsWith('#')) {
+            return;
+        }
+        const entry = line.match(FRONT_MATTER_ENTRY_RE);
+        if (!entry) {
+            throw new QuizFormatError(`Front matter line ${index + 2} is not "key: value": ${line.trim()}`);
+        }
+        const key = entry[1].toLowerCase();
+        if (!FRONT_MATTER_KEYS.includes(key)) {
+            throw new QuizFormatError(`Unknown front matter key "${entry[1]}"; expected one of ${FRONT_MATTER_KEYS.join(', ')}.`);
+        }
+        metadata[key] = entry[2].trim().replace(/^(["'])(.*)\1$/, '$2');
+    });
+    return { metadata, body: lines.slice(end + 1).join('\n') };
+}
+
+function languageOf(metadata) {
+    if (!metadata.language) {
         return null;
     }
-    const language = section.lines[index].match(LANGUAGE_RE)[1].toLowerCase();
+    const language = metadata.language.toLowerCase();
     if (!LANGUAGES.includes(language)) {
-        throw new QuizFormatError(`Unknown language "${language}"; expected one of ${LANGUAGES.join(', ')}.`);
+        throw new QuizFormatError(`Unknown language "${metadata.language}"; expected one of ${LANGUAGES.join(', ')}.`);
     }
-    section.lines.splice(index, 1);
     return language;
 }
 
 /**
  * Parses the quiz markdown.
+ * Front matter at the top holds the metadata, such as the interface language.
  * Every heading starts a slide; a heading such as "Vraag 1" or "Question 1" starts a question slide.
  * @param {string} markdown
  * @returns {{ title: string, language: string | null, slides: object[] }}
  */
 export function parseQuiz(markdown) {
-    const sections = splitSections(markdown);
-    const language = takeLanguage(sections[0]);
+    const { metadata, body } = splitFrontMatter(markdown);
+    const language = languageOf(metadata);
+    const sections = splitSections(body);
     const slides = sections.map((section) => {
         return QUESTION_TITLE_RE.test(section.title) ? parseQuestionSlide(section) : parseInfoSlide(section);
     });

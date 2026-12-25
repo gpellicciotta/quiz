@@ -101,7 +101,7 @@ Saved games:
 
 Languages:
   The screens use one language per game: ${LANGUAGES.join(', ')}.
-  A quiz names its language in a "Language: <code>" line below its title; --language overrides it.
+  A quiz names its language in its front matter, as "language: <code>"; --language overrides it.
   The questions and answers stay in the language the quiz was written in.
 
 Stopping:

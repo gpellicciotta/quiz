@@ -8,7 +8,7 @@ All notable changes to this project are documented here.
 ## v1.1.0-pre
 - FrontEnd: Added English, French, and Italian screens next to Dutch, with one language per game and English as default.
 - CLI: Added `--language` to `quiz serve`, and the language of each quiz to `quiz list`.
-- Content: A quiz can name its screen language, and question headings can start with `Question` or `Domanda`.
+- Content: A quiz can name its screen language in YAML front matter, and question headings can start with `Question` or `Domanda`.
 - DevEx: Lowered the required Node.js version to 22.12.
 
 ## v1.0.0 [released: 2026-12-25]

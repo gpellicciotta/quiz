@@ -84,25 +84,54 @@ describe('the real quiz file', () => {
     });
 });
 
-describe('the interface language of a quiz', () => {
+describe('the front matter of a quiz', () => {
     const answers = 'A. One\nB. Two (Correct)\nC. Three\nD. Four';
+    const body = `# Title\n\nWelcome.\n\n# Vraag 1\n\nWhat?\n\n${answers}\n`;
 
-    it('reads a "Language:" line below the title and keeps it off the title slide', () => {
-        const quiz = parseQuiz(`# Title\n\nLanguage: nl\n\nWelcome.\n\n# Vraag 1\n\nWhat?\n\n${answers}\n`);
+    it('reads the language from the front matter and keeps it off the slides', () => {
+        const quiz = parseQuiz(`---\nlanguage: nl\n---\n\n${body}`);
         expect(quiz.language).toBe('nl');
+        expect(quiz.title).toBe('Title');
+        expect(quiz.slides).toHaveLength(2);
         expect(quiz.slides[0].blocks).toEqual([{ type: 'paragraph', text: 'Welcome.' }]);
     });
 
-    it('accepts the language in any case and leaves it null when the quiz names none', () => {
-        expect(parseQuiz(`# Title\nlanguage: FR\n\n# Vraag 1\n\nWhat?\n\n${answers}\n`).language).toBe('fr');
+    it('accepts quotes, comments, blank lines, any case and Windows line endings', () => {
+        expect(parseQuiz(`---\n# The screens\n\nLanguage: "FR"\n---\n${body}`).language).toBe('fr');
+        expect(parseQuiz(`---\r\nlanguage: 'it'  \r\n---\r\n${body}`).language).toBe('it');
+    });
+
+    it('leaves the language null without front matter or without a language', () => {
         expect(parseQuiz(sample).language).toBeNull();
+        expect(parseQuiz(`---\n---\n${body}`).language).toBeNull();
+    });
+
+    it('no longer reads a "Language:" line below the title', () => {
+        const quiz = parseQuiz(`# Title\n\nLanguage: nl\n\n# Vraag 1\n\nWhat?\n\n${answers}\n`);
+        expect(quiz.language).toBeNull();
+        expect(quiz.slides[0].blocks).toEqual([{ type: 'paragraph', text: 'Language: nl' }]);
     });
 
     it('rejects a language the interface does not have', () => {
-        const markdown = `# Title\n\nLanguage: de\n\n# Vraag 1\n\nWhat?\n\n${answers}\n`;
-        expect(() => parseQuiz(markdown)).toThrow(QuizFormatError);
-        expect(() => parseQuiz(markdown)).toThrow(/en, nl, fr, it/);
+        expect(() => parseQuiz(`---\nlanguage: de\n---\n${body}`)).toThrow(QuizFormatError);
+        expect(() => parseQuiz(`---\nlanguage: de\n---\n${body}`)).toThrow(/en, nl, fr, it/);
     });
+
+    it('rejects unknown keys, malformed lines and front matter that never closes', () => {
+        expect(() => parseQuiz(`---\nlangauge: nl\n---\n${body}`)).toThrow(/Unknown front matter key "langauge"/);
+        expect(() => parseQuiz(`---\njust some text\n---\n${body}`)).toThrow(/line 2/);
+        expect(() => parseQuiz(`---\nlanguage: nl\n${body}`)).toThrow(/never closes|not closed/);
+    });
+
+    it('treats a "---" line further down as ordinary content', () => {
+        const quiz = parseQuiz(`# Title\n\n---\n\n# Vraag 1\n\nWhat?\n\n${answers}\n`);
+        expect(quiz.language).toBeNull();
+        expect(quiz.slides).toHaveLength(2);
+    });
+});
+
+describe('question headings', () => {
+    const answers = 'A. One\nB. Two (Correct)\nC. Three\nD. Four';
 
     it('recognizes a question heading in Dutch, English, French and Italian', () => {
         for (const heading of ['Vraag 1', 'Question 1 - Sport', 'question 2', 'Domanda 3']) {

@@ -1,6 +1,8 @@
-# 2026 Kerstquiz
+---
+language: nl
+---
 
-Language: nl
+# 2026 Kerstquiz
 
 # Spelregels
 

@@ -1,6 +1,8 @@
-# Sport in 2026
+---
+language: nl
+---
 
-Language: nl
+# Sport in 2026
 
 # Spelregels
 
