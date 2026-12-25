@@ -1,0 +1,188 @@
+# Architecture Specification
+How the parts of the quiz work together, how they communicate, and where they keep data.
+The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-spec.md](rest-api-spec.md) describes the HTTP interface.
+
+---
+
+## Overview
+- One Node.js process on one computer serves everything: the pages, the HTTP interface, and the game.
+- Three kinds of browser clients connect over the home wifi network: one presenter, one moderator, and the players.
+- The server owns the game; the browsers only draw the view that the server sends them.
+- The project has no database, no accounts, no internet dependency, and no build step.
+
+---
+
+## Architectural Principles
+- Server authority: the server alone holds the game and the correct answers, and it grades every question.
+- A view per role: each screen receives only what its role may see at that moment.
+- Pure rules: the game rules are pure functions on plain data, tested without a server.
+- Push, not poll: the server pushes a new view to every screen as soon as the game changes.
+- Recoverable: the server saves the game after every change, and screens reconnect by themselves.
+- Small: the server has one runtime dependency, and the pages use plain HTML, CSS, and ES modules.
+
+---
+
+## System Diagram
+```text
++----------------------------------------------------------------+
+|                 Browsers on the home network                   |
+|  +---------------+   +-----------------+   +----------------+  |
+|  |   Presenter   |   |    Moderator    |   |    Players     |  |
+|  |  big screen   |   |      phone      |   |     phones     |  |
+|  +-------+-------+   +--------+--------+   +--------+-------+  |
++----------|--------------------|---------------------|----------+
+           | views: server-sent events (GET /api/events)
+           | actions: JSON over HTTP POST (/api/join, /api/answer, /api/moderator)
+           v                    v                     v
++----------------------------------------------------------------+
+|                 Quiz server (one Node.js process)              |
+|  +----------------------------------------------------------+  |
+|  | cli.js: arguments, logging, start and stop               |  |
+|  +----------------------------+-----------------------------+  |
+|  | server.js: pages, assets, QR code, actions, event streams|  |
+|  +----------------------------+-----------------------------+  |
+|  | game.js: rules, grading, ranking, one view per role      |  |
+|  +----------------------------+-----------------------------+  |
+|  | quizzes.js and questions.js: catalog and markdown parser |  |
+|  +-------------+-------------------------------+------------+  |
++----------------|-------------------------------|---------------+
+                 | reads at start                | writes after every change
+                 v                               v
+        quizzes/{{quiz}}.md             work/games/{{quiz}}.json
+```
+
+---
+
+## Components
+
+### Command Line
+- [cli.js](../../src/cli.js) parses the arguments and offers the `serve`, `list`, `help`, and `version` subcommands.
+- `quiz serve {{quiz}}` loads one quiz, starts the server, and prints the three addresses, the join code, and the PIN.
+- [network.js](../../src/network.js) picks the home network address that phones can reach, preferring `192.168.*` over virtual adapters.
+- [logger.js](../../src/logger.js) writes log entries to the console and, with `--log-file`, to a file.
+- Typing `q` and Enter stops the server gracefully, as do `SIGINT` and `SIGTERM`.
+
+### Quiz Catalog and Parser
+- [quizzes.js](../../src/quizzes.js) lists the markdown files in [quizzes/](../../quizzes/) and loads one by name.
+- [questions.js](../../src/questions.js) parses a file into a title and a list of slides, per the [quiz format](quiz-format.md).
+- A slide is an info slide or a question slide with four answers, the correct letter, and its points.
+- The server parses the quiz once at start and keeps the slides in memory.
+
+### Game Rules
+- [game.js](../../src/game.js) holds all rules as pure functions on one plain game object.
+- A game moves through the stages `lobby`, `running`, and `finished`.
+- A question slide moves through the phases `show`, `open`, and `closed`; an info slide has no phase.
+- `advance` moves the game one step: start, open the question, close the question, next slide, or finish.
+- A question counts for the score once it is closed; tied players share a rank.
+- `presenterView`, `playerView`, and `moderatorView` build what each role may see.
+
+### HTTP Server
+- [server.js](../../src/server.js) uses the built-in `node:http` module and listens on IPv4 and IPv6.
+- It serves the three pages, their assets, and the join QR code as an SVG image.
+- It accepts actions as JSON `POST` requests and applies them to the game through the game rules.
+- It keeps one open event stream per connected screen and pushes views over it.
+- The `qrcode-generator` package draws the QR code and is the only runtime dependency.
+
+### Web Pages
+- [src/web/](../../src/web/) holds one HTML page per role and one ES module per page.
+- [common.js](../../src/web/assets/common.js) shares the DOM helpers, the event stream client, the answer grid, and the ranking list.
+- The server sends the files as they are; nothing bundles, compiles, or minifies them.
+
+---
+
+## Communication
+
+### Views: Server to Browser
+- Each screen opens one server-sent events stream with `GET /api/events` and its role.
+- The server sends the full view for that role as one JSON message, not a difference.
+- After every game change, the server builds each client's view again and sends it only when it changed.
+- A comment line every 20 seconds keeps idle connections open.
+- The browser reconnects after 2 seconds, and again when a sleeping phone shows the page.
+- A reconnecting screen needs no catch-up, because the first message is always the complete current view.
+
+### Actions: Browser to Server
+- A screen sends an action as a JSON `POST` request and gets a small JSON reply.
+- The reply only confirms or rejects; the new state arrives over the event stream.
+- A rejected action carries a machine-readable error code that the page turns into a Dutch message.
+
+### Sequence of One Question
+```text
+Moderator            Server                      Presenter and players
+    | POST next (open)  |                                 |
+    |------------------>| phase: show -> open             |
+    |<-- { ok: true } --| -- view: answers enabled ------>|
+    |                   |                                 |
+    |                   |<------ POST /api/answer --------| a player picks C
+    |                   | -- view: "3 of 4 answered" ---->|
+    | POST next (close) |                                 |
+    |------------------>| phase: open -> closed, grading  |
+    |<-- { ok: true } --| -- view: correct answer, scores>|
+```
+
+---
+
+## Identity and Access
+- The presenter needs no identification and never receives a secret.
+- A player joins with the four-letter join code and a name, and receives a random 32-character token.
+- The player page keeps that token in `localStorage`, so a reload or a sleeping phone rejoins as the same player.
+- The moderator enters a PIN of 4 to 8 digits, which the server prints in its terminal window.
+- The moderator page keeps the PIN in `localStorage` and sends it with every action.
+- Player tokens and the PIN never appear in a view, a log entry, or a log file.
+- The join code and the PIN protect against accidents on a trusted home network, not against attackers.
+- All traffic is plain HTTP; the server is not meant to be reachable from the internet.
+
+---
+
+## Answer Secrecy
+- The correct answer lives only in the server's memory and in the quiz file until the moderator closes the question.
+- The presenter and player views get the `correct` field only in the `closed` phase.
+- The moderator view never gets a correct answer, so the moderator can play along.
+- A player view contains only that player's own pick; the presenter shows all picks after closing.
+
+---
+
+## Data Storage
+- Quiz content: markdown files in [quizzes/](../../quizzes/), read-only for the server and under version control.
+- Game state: one JSON file per quiz, by default `work/games/{{quiz}}.json`, outside version control.
+- Browser storage: the player token under `quiz-player-token` and the PIN under `quiz-moderator-pin`.
+- Logs: the console, and optionally the file that `--log-file` names.
+
+### Game State File
+```json
+{
+  "version": 1,
+  "questionsFingerprint": "{{sha-256-of-the-slides}}",
+  "moderatorPin": "{{pin}}",
+  "game": {
+    "code": "NBCF",
+    "stage": "running",
+    "players": [{ "id": "{{player-id}}", "token": "{{player-token}}", "name": "Anna" }],
+    "slideIndex": 4,
+    "questionPhase": "open",
+    "answers": { "4": { "{{player-id}}": "C" } }
+  }
+}
+```
+- The server writes the file after every change, through a temporary file and a rename.
+- At start, the server resumes the saved game when the version and the fingerprint match.
+- The fingerprint is a SHA-256 hash of the slides, so an edited quiz starts a new game.
+- `--new-game` ignores the saved game, and `--state-file` names another file.
+- Scores are not stored; the server computes them from the answers and the slides.
+
+---
+
+## Technologies
+- Runtime: Node.js 22 with ECMAScript modules and only built-in modules, apart from `qrcode-generator`.
+- Transport: HTTP 1.1 with JSON request bodies and server-sent events.
+- Pages: HTML, CSS, and browser-native ES modules, with `EventSource`, `fetch`, and `localStorage`.
+- Tests: Vitest, with a fast suite and a slow suite that starts the real command line.
+- Checks: ESLint with the Stroustrup style, Ruff for the scripts, and `lint-markdown` for the documentation.
+- Scripts: Python scripts built on support.python, as [devops.md](../devops.md) describes.
+
+---
+
+## Limits
+- One server runs one game of one quiz at a time.
+- A game takes at most 12 players, with names of at most 20 characters.
+- A request body is limited to 10,000 bytes.
+- The views are small enough to send whole; the design does not target large audiences.

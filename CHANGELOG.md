@@ -12,4 +12,4 @@ All notable changes to this project are documented here.
 - FrontEnd: Added the presenter, moderator, and player screens with a Christmas theme and falling snow.
 - Content: **[breaking]** Removed the reveal.js slide deck and its PowerShell generators.
 - DevEx: Added the bootstrap and devops scripts, the CI workflow, and the plan store.
-- Docs: Added the requirements, the devops guide, the quiz format specification, and README screenshots of the three screens.
+- Docs: Added the requirements, the devops guide, README screenshots, and specifications for the architecture, web UI, REST API, and quiz format.

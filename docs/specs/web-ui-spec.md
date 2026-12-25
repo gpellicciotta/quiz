@@ -1,0 +1,224 @@
+# Web UI Specification
+Screens, main elements, and key flows of the quiz, from the point of view of the people in the room.
+It implements [requirements.md](../requirements.md), citing requirement identifiers such as `FUN-4`.
+The [architecture-spec.md](architecture-spec.md) explains the parts behind the screens.
+
+---
+
+## Design Principles
+- One room, one big screen: everybody reads the question on the big screen and answers on a phone.
+- The server decides: a page draws the view it receives and holds no game logic.
+- One obvious step: the moderator page always offers exactly one large button for the next step.
+- No spoilers: no page shows a correct answer before the moderator closes the question (`TEC-2`).
+- Forgiving: a player can change an answer while the question is open (`FUN-5`), and pages reconnect by themselves.
+- Dutch on screen: all text on the three pages is Dutch; the examples below quote it as shown.
+
+---
+
+## Roles and Pages
+- Presenter at `/presenter`: the big screen, a 16:9 display that nobody touches during the quiz.
+- Moderator at `/moderator`: a phone page for the person who drives the quiz.
+- Player at `/`: a phone page for each participant.
+- The moderator can also play, by opening the player page in a second browser tab (`FUN-8`).
+- Each page is a single screen without navigation; its content follows the stage of the game.
+
+---
+
+## Game Flow
+```text
+lobby ----------------> running ----------------------------> finished
+registration open       per slide:                            final ranking
+                        info slide ----------------> next
+                        question: show -> open -> closed -> next
+```
+- Lobby: players register; the moderator starts the quiz, which closes registration (`FUN-3`).
+- Info slide: a title, rules, or section slide, shown in full on the big screen only (`FUN-7`).
+- Question, shown: everybody reads the question; answering is not possible yet.
+- Question, open: players pick and can change an answer.
+- Question, closed: the correct answer appears, and the ranking updates (`FUN-6`).
+- Finished: the big screen names the winner, and every player sees the final ranking.
+
+---
+
+## Visual Style
+- Background: a dark night sky with a green glow, with slowly falling snowflakes on the presenter and player pages.
+- Snow stops for users who ask for reduced motion.
+- Text: light on dark, in the system sans-serif font, with gold for titles, codes, and scores.
+- Panels: translucent cards with a thin light border.
+- Answers: each letter has a fixed color: `A` blue, `B` green, `C` orange, `D` red.
+- Results: green marks a correct answer and red a wrong one.
+- The pages use their own stylesheets, [theme.css](../../src/web/assets/theme.css) and [app.css](../../src/web/assets/app.css), not a shared design system.
+
+---
+
+## Shared Components
+
+### Answer Grid
+- Four boxes, each with a round colored letter badge and the answer text.
+- The presenter shows the boxes in two columns; a phone shows them in one column.
+- On the player page, the boxes are buttons, disabled unless the question is open.
+- The player's own pick gets a highlighted border.
+- After closing, the correct box fills with its color, and the other boxes turn gray.
+- After closing, the presenter also shows a remark per answer and the names of the players who picked it.
+
+### Ranking List
+- One row per player with the rank, the name, and the score; tied players share a rank.
+- A badge next to the name shows the player's status for the current question:
+  - `●`: the player has answered the open question.
+  - `✓` or `✗`: the player was right or wrong, on the presenter after closing.
+- The player page highlights the player's own row.
+
+### Offline Banner
+- Every page shows "Verbinding verbroken. Even geduld…" while its connection to the server is lost.
+- The banner disappears when the page reconnects, and the page then shows the current state.
+
+### Forms and Messages
+- The join form and the PIN form show errors below the fields, in Dutch.
+- A rejected action shows a short message, such as "Die naam is al gekozen. Kies een andere naam."
+
+---
+
+## Presenter Screen
+```text
++------------------------------------------------+----------------+
+|                                                |     Stand      |
+|               VRAAG 1 - DARTS                  | 1. Anna    v 1 |
+|                                                | 1. Lisa    v 1 |
+|        Question text, large and centered       | 3. Tom     x 0 |
+|                                                | 3. Noor    x 0 |
+|   (A) answer             (B) answer            |                |
+|   (C) answer             (D) answer            |                |
+|                                                |                |
+|               phase note                       | Vraag 1 van 25 |
++------------------------------------------------+----------------+
+                    stage                             sidebar
+```
+- The stage on the left shows the current slide; the sidebar on the right always shows the players (`FUN-6`).
+- The sidebar is titled "Deelnemers" in the lobby and "Stand", with scores, after the start.
+- The sidebar ends with the progress, such as "Vraag 1 van 25".
+
+### Presenter Stages
+- Lobby (`FUN-2`):
+  - The quiz title.
+  - A QR code that opens the player page with the join code filled in.
+  - The address to type and the four-letter join code in large gold letters.
+  - A note with the number of registered players.
+- Info slide: the slide title with its paragraphs and bullet lists.
+- Question:
+  - The question title, with the points when the question is worth more than one.
+  - The question text, an optional picture, and the answer grid.
+  - A phase note: "Lees de vraag. Antwoorden kan zo meteen.", then the answered count, then the closing remark.
+- Finished: "Eindstand" with the winner or the tied winners and their points.
+
+---
+
+## Player Page
+```text
++----------------------------+
+| Anna              1 punt   |  top bar: name and score
++----------------------------+
+| VRAAG 1 - DARTS            |
+| Question text              |
+|                            |
+| (A) answer                 |
+| (B) answer                 |
+| (C) answer   <- selected   |
+| (D) answer                 |
+|                            |
+| Je koos C. Wijzigen kan    |  status line
+| nog.                       |
++----------------------------+
+```
+
+### Player Stages
+- Join form: the fields "Code van het grote scherm" and "Je naam", and the button "Doe mee".
+- The QR code fills in the code, so the player only types a name.
+- Lobby: a welcome with the player's name and the names of everybody who registered.
+- Info slide: the slide title and "Kijk naar het grote scherm."
+- Question, shown: the question and disabled answers, with "Lees de vraag. Antwoorden kan zo meteen."
+- Question, open: enabled answers; the status line reads "Kies je antwoord." or names the pick.
+- Question, closed: the correct answer, and "Juist!" with the points, "Helaas." with the right letter, or "Geen antwoord gegeven."
+- Finished: the player's place and points, and the full ranking.
+
+### Player Behavior
+- A tap on an answer highlights it at once, before the server confirms.
+- The page remembers the player on the phone, so a reload or a sleeping phone rejoins as the same player (`TEC-4`).
+- A player whom the server no longer knows returns to the join form.
+
+---
+
+## Moderator Page
+```text
++----------------------------+
+|        Quizmaster          |
+| Code NBCF   192.168.x.x    |  join card
++----------------------------+
+| Vraag 1 van 25             |
+| Vraag 1 - Darts            |  status card
+| Open voor antwoorden ·     |
+| 3 van 4 geantwoord         |
++----------------------------+
+| [     Sluit de vraag     ] |  action button
++----------------------------+
+| Stand                      |
+| 1. Anna            *  0    |  player list
+| 1. Tom             *  0    |
++----------------------------+
+| [ Nieuw spel ]             |  reset button
++----------------------------+
+```
+
+### Moderator Elements
+- PIN form: the field "Pincode uit het servervenster" and the button "Verder"; the page remembers the PIN.
+- Join card: the join code and the address, to read aloud to players.
+- Status card: the progress, the slide title, and the phase with the answered count.
+- Action button: one large button whose label is the next step (`FUN-4`):
+  - "Start de quiz": starts the quiz; disabled while nobody has registered.
+  - "Open voor antwoorden": opens the shown question.
+  - "Sluit de vraag": closes the question and reveals the answer.
+  - "Volgende": moves to the next slide.
+  - "Toon de eindstand": ends the quiz after the last slide.
+- Player list: in the lobby, each name has a "Verwijder" button; afterwards it is the ranking (`FUN-9`).
+- Reset button: "Nieuw spel" asks for a second tap within 4 seconds, then starts a new game.
+
+### Moderator Behavior
+- The page never shows the question text, the answers, or a correct answer (`FUN-8`).
+- The action button is disabled while a step is in progress.
+- A double tap cannot skip a step: the server rejects a step that the page no longer shows.
+- A new game gets a new join code, and all players must register again.
+
+---
+
+## Key Flows
+
+### Starting an Evening
+- The operator starts the server with the name of a quiz (`FUN-1`) and opens the presenter page on the big screen.
+- The moderator opens the moderator page on a phone and enters the PIN from the server window.
+- Players scan the QR code, enter a name, and appear on the big screen.
+- The moderator presses "Start de quiz"; the first slide appears on every screen.
+
+### Playing One Question
+- The moderator presses "Volgende"; everybody reads the question on the big screen.
+- The moderator presses "Open voor antwoorden"; the answer buttons on the phones become active.
+- The big screen and the moderator page count the answers that came in.
+- The moderator presses "Sluit de vraag"; every screen shows the correct answer and the new scores.
+
+### Recovering From Trouble
+- A phone that slept reconnects when its page is visible again and shows the current question.
+- A restarted server resumes the saved game; the pages reconnect without anybody registering again.
+- A player who joined with a wrong name can be removed before the start and can register again.
+
+---
+
+## Responsive Behavior
+- The player and moderator pages use one column of at most 34rem and work from 360 px wide (`TEC-5`).
+- The presenter screen fills the window, with a fixed sidebar of 19rem, and targets 16:9 displays.
+- The presenter screen has no phone layout.
+
+---
+
+## Accessibility
+- The pages declare Dutch as their language.
+- Answer buttons report their pressed state, and error messages are announced as alerts.
+- The answer colors always come with a letter, and results with a symbol or text, so color is never the only signal.
+- The pages have no light theme and no keyboard shortcuts.

@@ -24,6 +24,7 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 - [quizzes.js](src/quizzes.js) and [questions.js](src/questions.js): the quiz catalog and the markdown parser.
 - [game.js](src/game.js): the game rules and the views per role, as pure functions on plain data.
 - [server.js](src/server.js): the HTTP server, the server-sent events, and the saved game state.
+- [docs/specs/](docs/specs/): the [architecture](docs/specs/architecture-spec.md), [web UI](docs/specs/web-ui-spec.md), and [REST API](docs/specs/rest-api-spec.md) specifications.
 - [src/web/](src/web/): the presenter, moderator, and player pages, served without a build step.
 - [docs/img/](docs/img/): the screenshots that the README shows.
 - [tests/](tests/): Vitest tests; files named `*.slow.test.js` form the slow suite.
