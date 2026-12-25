@@ -26,12 +26,14 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 - [server.js](src/server.js): the HTTP server, the server-sent events, and the saved game state.
 - [docs/specs/](docs/specs/): the [architecture](docs/specs/architecture-spec.md), [web UI](docs/specs/web-ui-spec.md), and [REST API](docs/specs/rest-api-spec.md) specifications.
 - [src/web/](src/web/): the presenter, moderator, and player pages, served without a build step.
+- [languages.js](src/languages.js): the interface languages; each has a language file in [assets/](src/web/assets/).
 - [docs/img/](docs/img/): the screenshots that the README shows.
 - [tests/](tests/): Vitest tests; files named `*.slow.test.js` form the slow suite.
 - [scripts/](scripts/): the bootstrap and devops scripts, with the pinned support.python requirement.
 
 ## Project Conventions
-- Quiz content and all text on the three screens are Dutch; code, comments, and documentation are US English.
+- The two quizzes are Dutch; code, comments, and documentation are US English.
+- Screen text lives only in the language files `src/web/assets/lang-{{code}}.js`, with identical keys in every language.
 - The server has one runtime dependency, `qrcode-generator`; add no others without need.
 - The pages use their own stylesheet, not the support.webapp design system.
 

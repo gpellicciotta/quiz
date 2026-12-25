@@ -1,5 +1,7 @@
 // Parses the quiz markdown file into an ordered list of slides.
 
+import { LANGUAGES } from './languages.js';
+
 const HEADING_RE = /^#{1,6}\s+(.*?)\s*$/;
 const ANSWER_RE = /^\s*([A-D])\.\s+(.+?)\s*$/;
 const BULLET_RE = /^\s*[-*]\s+(.+?)\s*$/;
@@ -7,7 +9,9 @@ const IMAGE_RE = /!\[([^\]]*)\]\(([^)]+)\)/;
 const LINK_RE = /\[([^\]]+)\]\([^)]+\)/g;
 const EXTRA_RE = /\s*\(Extra:\s*(.+)\)\s*$/;
 const CORRECT_RE = /\s*\(Correct(?::\s*([^)]*))?\)/;
-const QUESTION_TITLE_RE = /^Vraag\b/i;
+// A question heading starts with the word for "question" in one of the interface languages.
+const QUESTION_TITLE_RE = /^(Vraag|Question|Domanda)\b/i;
+const LANGUAGE_RE = /^\s*Language:\s*(\S+)\s*$/i;
 const BONUS_TITLE_RE = /bonus/i;
 
 const ANSWER_LETTERS = ['A', 'B', 'C', 'D'];
@@ -143,19 +147,34 @@ function parseQuestionSlide(section) {
     };
 }
 
+// Removes the "Language: xx" line from the title section and returns its language, or null.
+function takeLanguage(section) {
+    const index = section ? section.lines.findIndex((line) => LANGUAGE_RE.test(line)) : -1;
+    if (index < 0) {
+        return null;
+    }
+    const language = section.lines[index].match(LANGUAGE_RE)[1].toLowerCase();
+    if (!LANGUAGES.includes(language)) {
+        throw new QuizFormatError(`Unknown language "${language}"; expected one of ${LANGUAGES.join(', ')}.`);
+    }
+    section.lines.splice(index, 1);
+    return language;
+}
+
 /**
  * Parses the quiz markdown.
- * Every heading starts a slide; a heading that begins with "Vraag" starts a question slide.
+ * Every heading starts a slide; a heading such as "Vraag 1" or "Question 1" starts a question slide.
  * @param {string} markdown
- * @returns {{ title: string, slides: object[] }}
+ * @returns {{ title: string, language: string | null, slides: object[] }}
  */
 export function parseQuiz(markdown) {
     const sections = splitSections(markdown);
+    const language = takeLanguage(sections[0]);
     const slides = sections.map((section) => {
         return QUESTION_TITLE_RE.test(section.title) ? parseQuestionSlide(section) : parseInfoSlide(section);
     });
     if (!slides.some((slide) => slide.kind === 'question')) {
-        throw new QuizFormatError('The quiz file contains no questions; a question heading starts with "Vraag".');
+        throw new QuizFormatError('The quiz file contains no questions; a question heading starts with "Vraag", "Question" or "Domanda".');
     }
-    return { title: sections[0].title, slides };
+    return { title: sections[0].title, language, slides };
 }

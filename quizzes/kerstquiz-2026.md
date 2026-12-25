@@ -1,5 +1,7 @@
 # 2026 Kerstquiz
 
+Language: nl
+
 # Spelregels
 
 We gaan een quiz spelen in 2 delen van elk 12 vragen.

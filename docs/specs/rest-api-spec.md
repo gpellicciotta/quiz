@@ -62,6 +62,7 @@ GET /presenter
 GET /moderator
 ```
 - `/` is the player page; `/?code={{code}}` fills in the join code.
+- Each page carries the language of the game in its `lang` attribute.
 - Response: `200 OK` with `text/html`.
 
 ### Assets
@@ -103,6 +104,7 @@ Response: `200 OK` with `text/event-stream`.
 - `role`: the role the view is for.
 - `stage`: `lobby`, `running`, or `finished`.
 - `quizTitle`: the title of the quiz.
+- `language`: the interface language of the game: `en`, `nl`, `fr`, or `it`; present in every view.
 - `progress`: `{ "question": 3, "questions": 25 }`, the number of questions reached and the total.
 - `slide`: the current slide, or `null` outside the `running` stage.
 
@@ -120,6 +122,7 @@ Response: `200 OK` with `text/event-stream`.
   "role": "presenter",
   "stage": "running",
   "quizTitle": "Sport in 2026",
+  "language": "nl",
   "code": "NBCF",
   "joinUrl": "http://192.168.129.2:2512/?code=NBCF",
   "joinHost": "192.168.129.2:2512",
@@ -153,6 +156,7 @@ Response: `200 OK` with `text/event-stream`.
   "role": "player",
   "stage": "running",
   "quizTitle": "Sport in 2026",
+  "language": "nl",
   "me": { "id": "{{player-id}}", "name": "Anna", "score": 1, "rank": 1 },
   "players": ["Anna", "Tom", "Lisa", "Noor"],
   "progress": { "question": 1, "questions": 25 },
@@ -174,7 +178,7 @@ Response: `200 OK` with `text/event-stream`.
 - `correct` and `gained`, the points earned, appear only in the `closed` phase.
 - An info slide has only `kind` and `title`.
 - `ranking`, the full ranking, appears only in the `finished` stage.
-- An unknown token gives `{ "role": "player", "stage": "unknown" }`.
+- An unknown token gives a view with only `role`, the stage `unknown`, and `language`.
 
 ### Moderator View
 ```json
@@ -182,6 +186,7 @@ Response: `200 OK` with `text/event-stream`.
   "role": "moderator",
   "stage": "running",
   "quizTitle": "Sport in 2026",
+  "language": "nl",
   "code": "NBCF",
   "joinHost": "192.168.129.2:2512",
   "players": [
@@ -195,7 +200,7 @@ Response: `200 OK` with `text/event-stream`.
 ```
 - `nextAction` is `start`, `next`, `open`, `close`, `finish`, or `null` when the quiz is over.
 - The slide never holds the question text, the answers, or the correct letter.
-- A wrong PIN gives `{ "role": "moderator", "stage": "unauthorized" }`.
+- A wrong PIN gives a view with only `role`, the stage `unauthorized`, and `language`.
 
 ---
 

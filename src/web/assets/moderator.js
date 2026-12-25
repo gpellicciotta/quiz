@@ -1,18 +1,11 @@
 // Moderator screen: start the quiz and drive through the questions.
 // It never shows a correct answer, so the moderator can play along.
 
-import { connectEvents, el, errorMessage, offlineBanner, postJson, rankingList, render } from './common.js';
+import { connectEvents, el, errorMessage, offlineBanner, plural, postJson, rankingList, render, t } from './common.js';
 
 const PIN_KEY = 'quiz-moderator-pin';
 const RESET_CONFIRM_MS = 4000;
 
-const ACTION_LABELS = {
-    start: 'Start de quiz',
-    next: 'Volgende',
-    open: 'Open voor antwoorden',
-    close: 'Sluit de vraag',
-    finish: 'Toon de eindstand',
-};
 
 let pin = localStorage.getItem(PIN_KEY);
 let events = null;
@@ -27,7 +20,7 @@ function showPinForm(message = null) {
     const input = el('input', {
         id: 'pin', name: 'pin', inputmode: 'numeric', maxlength: 8, required: true, autocomplete: 'off', placeholder: '0000',
     });
-    const submit = el('button', { class: 'primary', type: 'submit' }, 'Verder');
+    const submit = el('button', { class: 'primary', type: 'submit' }, t('pin.submit'));
 
     async function onSubmit(event) {
         event.preventDefault();
@@ -46,9 +39,9 @@ function showPinForm(message = null) {
 
     render(
         el('main', { class: 'page' },
-            el('h1', {}, 'Quizmaster'),
+            el('h1', {}, t('moderator.title')),
             el('form', { class: 'card form', onsubmit: onSubmit },
-                el('label', { for: 'pin' }, 'Pincode uit het servervenster'),
+                el('label', { for: 'pin' }, t('pin.label')),
                 input,
                 error,
                 submit,
@@ -75,19 +68,19 @@ async function act(action, extra = {}) {
 function statusLines() {
     const playerCount = state.players.length;
     if (state.stage === 'lobby') {
-        return ['Registratie open', `${playerCount} ${playerCount === 1 ? 'speler' : 'spelers'} aangemeld`];
+        return [t('moderator.registration-open'), plural('players-registered', playerCount)];
     }
     if (state.stage === 'finished') {
-        return ['De quiz is afgelopen', 'De eindstand staat op het grote scherm'];
+        return [t('moderator.finished'), t('moderator.final-on-screen')];
     }
     const { slide } = state;
     if (slide.kind === 'info') {
-        return [slide.title, 'Infodia op het grote scherm'];
+        return [slide.title, t('moderator.info-slide')];
     }
     const phases = {
-        show: 'De vraag wordt getoond',
-        open: `Open voor antwoorden · ${state.answeredCount} van ${playerCount} geantwoord`,
-        closed: 'Gesloten · het antwoord wordt getoond',
+        show: t('moderator.phase-show'),
+        open: t('moderator.phase-open', { answered: state.answeredCount, total: playerCount }),
+        closed: t('moderator.phase-closed'),
     };
     return [slide.title, phases[slide.phase]];
 }
@@ -108,7 +101,7 @@ function resetButton() {
         act('reset');
     }
     return el('button', { class: confirmingReset ? 'danger confirm' : 'danger', type: 'button', onclick: onClick },
-        confirmingReset ? 'Zeker? Tik opnieuw om alles te wissen' : 'Nieuw spel');
+        confirmingReset ? t('reset.confirm') : t('reset.button'));
 }
 
 function playerList() {
@@ -121,7 +114,7 @@ function playerList() {
     return el('ul', { class: 'ranking' }, state.players.map((player) => {
         return el('li', { class: 'ranking-row' },
             el('span', { class: 'ranking-name' }, player.name),
-            el('button', { class: 'small', type: 'button', onclick: () => act('remove', { playerId: player.id }) }, 'Verwijder'),
+            el('button', { class: 'small', type: 'button', onclick: () => act('remove', { playerId: player.id }) }, t('moderator.remove')),
         );
     }));
 }
@@ -132,14 +125,14 @@ function draw() {
     const waitingForPlayers = action === 'start' && state.players.length === 0;
     render(
         el('main', { class: 'page' },
-            el('h1', {}, 'Quizmaster'),
+            el('h1', {}, t('moderator.title')),
             el('div', { class: 'card join-card' },
-                el('span', {}, 'Code ', el('strong', { class: 'code' }, state.code)),
+                el('span', {}, t('moderator.code'), ' ', el('strong', { class: 'code' }, state.code)),
                 el('span', { class: 'muted' }, state.joinHost),
             ),
             el('div', { class: 'card' },
                 state.stage === 'running' && state.progress.question > 0
-          && el('p', { class: 'muted' }, `Vraag ${state.progress.question} van ${state.progress.questions}`),
+          && el('p', { class: 'muted' }, t('progress', state.progress)),
                 el('p', { class: 'lead' }, title),
                 el('p', {}, detail),
             ),
@@ -148,9 +141,9 @@ function draw() {
                 type: 'button',
                 disabled: busy || waitingForPlayers,
                 onclick: () => act('next', { expected: action }),
-            }, ACTION_LABELS[action]),
+            }, t(`action.${action}`)),
             notice && el('p', { class: 'form-error', role: 'alert' }, notice),
-            el('h2', {}, state.stage === 'lobby' ? 'Deelnemers' : 'Stand'),
+            el('h2', {}, state.stage === 'lobby' ? t('heading.players') : t('heading.ranking')),
             playerList(),
             resetButton(),
         ),
@@ -164,7 +157,7 @@ function onState(next) {
         events = null;
         pin = null;
         localStorage.removeItem(PIN_KEY);
-        showPinForm('Vul de pincode opnieuw in.');
+        showPinForm(t('pin.again'));
         return;
     }
     state = next;

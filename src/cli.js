@@ -7,6 +7,7 @@ import path from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { DEFAULT_LANGUAGE, LANGUAGES } from './languages.js';
 import { createLogger, LOG_LEVELS } from './logger.js';
 import { pickLanAddress } from './network.js';
 import { QuizFormatError } from './questions.js';
@@ -34,6 +35,7 @@ const OPTIONS = {
     'format': { type: 'string' },
     'state-file': { type: 'string' },
     'new-game': { type: 'boolean' },
+    'language': { type: 'string' },
     'moderator-pin': { type: 'string' },
     'log-file': { type: 'string' },
     'log-level': { type: 'string' },
@@ -65,6 +67,7 @@ Options:
   --address <address>      Address of this computer that players use. Default: detected.
   --state-file <file>      File the running game is saved to. Default: work/games/<quiz>.json.
   --new-game               Ignore a saved game and start a new one.
+  --language <code>        Language of the screens: ${LANGUAGES.join(', ')}. Default: the quiz's language, else ${DEFAULT_LANGUAGE}.
   --moderator-pin <pin>    PIN for the moderator page. Default: a random 4-digit PIN.
   --log-file <file>        Also append log entries to this file.
   --log-level <level>      Logging threshold: ${LOG_LEVELS.join(', ')}. Default: INFO.
@@ -94,7 +97,12 @@ Quizzes:
 
 Saved games:
   The server saves the game of each quiz after every change, so a restart continues where it stopped.
-  Start with --new-game, or use "Nieuw spel" on the moderator page, to begin again.
+  Start with --new-game, or use the new game button on the moderator page, to begin again.
+
+Languages:
+  The screens use one language per game: ${LANGUAGES.join(', ')}.
+  A quiz names its language in a "Language: <code>" line below its title; --language overrides it.
+  The questions and answers stay in the language the quiz was written in.
 
 Stopping:
   Type q and press Enter in the terminal, or press Ctrl+C.
@@ -138,6 +146,10 @@ function parseCommandLine(argv) {
     if (!LOG_LEVELS.includes(logLevel)) {
         throw new UsageError(`Invalid log level "${values['log-level']}"; expected one of ${LOG_LEVELS.join(', ')}.`);
     }
+    const language = values.language?.toLowerCase() ?? null;
+    if (language !== null && !LANGUAGES.includes(language)) {
+        throw new UsageError(`Invalid language "${values.language}"; expected one of ${LANGUAGES.join(', ')}.`);
+    }
     const pin = values['moderator-pin'];
     if (pin !== undefined && !/^\d{4,8}$/.test(pin)) {
         throw new UsageError('Invalid moderator PIN; expected 4 to 8 digits.');
@@ -154,6 +166,7 @@ function parseCommandLine(argv) {
         format,
         statePath: values['state-file'] ? path.resolve(values['state-file']) : null,
         newGame: Boolean(values['new-game']),
+        language,
         moderatorPin: pin ?? null,
         logFile: values['log-file'] ? path.resolve(values['log-file']) : null,
         logLevel,
@@ -171,12 +184,15 @@ async function serve(options, logger) {
     const { quiz } = loaded;
     const statePath = options.statePath ?? path.join(STATE_DIRECTORY, `${loaded.name}.json`);
     mkdirSync(path.dirname(statePath), { recursive: true });
+    const language = options.language ?? quiz.language ?? DEFAULT_LANGUAGE;
+    const languageSource = options.language ? '--language' : (quiz.language ? 'the quiz' : 'the default');
     const questionCount = quiz.slides.filter((slide) => slide.kind === 'question').length;
     const quizServer = createQuizServer({
         quiz,
         statePath,
         moderatorPin: options.moderatorPin,
         newGame: options.newGame,
+        language,
         logger,
     });
 
@@ -190,6 +206,7 @@ async function serve(options, logger) {
         `Starting ${packageInfo.name} v${packageInfo.version} with configuration:`,
         '- Command: serve',
         `- Quiz: ${quiz.title} (${relativeToCwd(loaded.path)}, ${questionCount} questions, ${quiz.slides.length} slides)`,
+        `- Language: ${language} (from ${languageSource})`,
         `- State file: ${relativeToCwd(statePath)} (${quizServer.resumed ? 'resumed the saved game' : 'new game'})`,
         `- Port: ${port}`,
         `- Player address: ${quizServer.publicUrl}`,
@@ -235,7 +252,7 @@ function list(options) {
     const width = Math.max(0, ...quizzes.map((quiz) => quiz.name.length));
     const titleWidth = Math.max(0, ...quizzes.map((quiz) => (quiz.title ?? '').length));
     for (const quiz of quizzes) {
-        const detail = quiz.error ? `invalid: ${quiz.error}` : `${quiz.questions} questions, ${quiz.points} points`;
+        const detail = quiz.error ? `invalid: ${quiz.error}` : `${quiz.questions} questions, ${quiz.points} points, language ${quiz.language ?? DEFAULT_LANGUAGE}`;
         process.stdout.write(`${quiz.name.padEnd(width)}  ${(quiz.title ?? '').padEnd(titleWidth)}  ${detail}\n`);
     }
 }

@@ -13,7 +13,11 @@ The markdown format of a quiz file, as [questions.js](../../src/questions.js) pa
 ## Slides
 - Every heading starts a new slide, whatever its level.
 - The first heading is the title of the quiz.
-- A heading that begins with `Vraag` starts a question slide; every other heading starts an info slide.
+- A line `Language: {{code}}` below the title names the language of the screens: `en`, `nl`, `fr`, or `it`.
+- Without that line, the screens are English; `quiz serve --language {{code}}` overrides the quiz.
+- The language line sets the interface only; write the questions and answers in any language.
+- A heading that begins with the word `Vraag`, `Question`, or `Domanda` starts a question slide.
+- Every other heading starts an info slide.
 - An info slide shows its paragraphs and its `-` bullet lists on the presenter screen only.
 
 ---

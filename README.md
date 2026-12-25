@@ -19,7 +19,8 @@ Players answer on their phone, and the moderator drives the quiz from a second p
 
 ![The player page with a selected answer](docs/img/player.png) ![The moderator page with an open question](docs/img/moderator.png)
 
-The quizzes and all text on the three screens are Dutch.
+The screens come in English, Dutch, French, and Italian; the screenshots show the Dutch screens.
+Both quizzes are written in Dutch.
 
 ---
 
@@ -48,12 +49,13 @@ quiz serve sport-2026
 1. Open the presenter address that the server prints, on the big screen.
 2. Open the moderator address on a phone and enter the PIN that the server prints.
 3. Let the players scan the QR code on the big screen and enter their name.
-4. Press the start button, labeled "Start de quiz", on the moderator page; registration closes at that moment.
+4. Press the start button on the moderator page; registration closes at that moment.
 5. For each question, show it, open it for answers, and close it.
 
 - Players can change their answer until the moderator closes the question.
 - A closed question shows the correct answer and updates the ranking on the big screen.
 - The moderator page never shows a correct answer, so the moderator can play in a second browser tab.
+- The screens use the language the quiz names, or English; `--language fr` picks another one.
 - The server saves each game, and a restart resumes it; pass `--new-game` to start again.
 - Type `q` and press Enter to stop the server.
 - Windows asks once to allow Node.js through the firewall; allow it for private networks.

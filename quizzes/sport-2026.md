@@ -1,5 +1,7 @@
 # Sport in 2026
 
+Language: nl
+
 # Spelregels
 
 We blikken terug op het sportjaar 2026, in 2 delen van elk 12 vragen.

@@ -19,6 +19,7 @@ import {
     removePlayer,
     submitAnswer,
 } from './game.js';
+import { DEFAULT_LANGUAGE } from './languages.js';
 
 const WEB_ROOT = fileURLToPath(new URL('./web/', import.meta.url));
 
@@ -119,9 +120,10 @@ async function readJsonBody(request) {
  * @param {string} options.statePath file the game state is saved to
  * @param {string | null} [options.moderatorPin] defaults to the saved PIN, or else a random one
  * @param {boolean} [options.newGame] ignore a saved game
+ * @param {string} [options.language] interface language of the three screens
  * @param {object} options.logger
  */
-export function createQuizServer({ quiz, statePath, moderatorPin = null, newGame = false, logger }) {
+export function createQuizServer({ quiz, statePath, moderatorPin = null, newGame = false, language = DEFAULT_LANGUAGE, logger }) {
     const { slides } = quiz;
     const questionsFingerprint = fingerprint(slides);
     const clients = new Set();
@@ -161,19 +163,19 @@ export function createQuizServer({ quiz, statePath, moderatorPin = null, newGame
     }
 
     function viewFor(client) {
-        const shared = { quizTitle: quiz.title };
+        const shared = { quizTitle: quiz.title, language };
         if (client.role === 'presenter') {
             return { ...presenterView(game, slides), ...shared, joinUrl: joinUrl(), joinHost: publicUrl.replace(/^http:\/\//, '') };
         }
         if (client.role === 'moderator') {
             if (client.pin !== moderatorPin) {
-                return { role: 'moderator', stage: 'unauthorized' };
+                return { role: 'moderator', stage: 'unauthorized', language };
             }
             return { ...moderatorView(game, slides), ...shared, joinHost: publicUrl.replace(/^http:\/\//, '') };
         }
         const player = findPlayerByToken(game, client.token);
         if (!player) {
-            return { role: 'player', stage: 'unknown' };
+            return { role: 'player', stage: 'unknown', language };
         }
         return { ...playerView(game, slides, player.id), ...shared };
     }
@@ -278,7 +280,8 @@ export function createQuizServer({ quiz, statePath, moderatorPin = null, newGame
 
         if (request.method === 'GET') {
             if (PAGES[pathname]) {
-                return sendText(response, CONTENT_TYPES['.html'], await readFile(path.join(WEB_ROOT, PAGES[pathname])));
+                const page = await readFile(path.join(WEB_ROOT, PAGES[pathname]), 'utf8');
+                return sendText(response, CONTENT_TYPES['.html'], page.replace('{{language}}', language));
             }
             const asset = pathname.match(ASSET_RE);
             if (asset && existsSync(path.join(WEB_ROOT, 'assets', asset[1]))) {
@@ -371,6 +374,9 @@ export function createQuizServer({ quiz, statePath, moderatorPin = null, newGame
         },
         get publicUrl() {
             return publicUrl;
+        },
+        get language() {
+            return language;
         },
         get moderatorPin() {
             return moderatorPin;

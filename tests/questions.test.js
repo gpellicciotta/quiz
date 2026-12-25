@@ -83,3 +83,32 @@ describe('the real quiz file', () => {
         expect(questions.at(-1).points).toBe(5);
     });
 });
+
+describe('the interface language of a quiz', () => {
+    const answers = 'A. One\nB. Two (Correct)\nC. Three\nD. Four';
+
+    it('reads a "Language:" line below the title and keeps it off the title slide', () => {
+        const quiz = parseQuiz(`# Title\n\nLanguage: nl\n\nWelcome.\n\n# Vraag 1\n\nWhat?\n\n${answers}\n`);
+        expect(quiz.language).toBe('nl');
+        expect(quiz.slides[0].blocks).toEqual([{ type: 'paragraph', text: 'Welcome.' }]);
+    });
+
+    it('accepts the language in any case and leaves it null when the quiz names none', () => {
+        expect(parseQuiz(`# Title\nlanguage: FR\n\n# Vraag 1\n\nWhat?\n\n${answers}\n`).language).toBe('fr');
+        expect(parseQuiz(sample).language).toBeNull();
+    });
+
+    it('rejects a language the interface does not have', () => {
+        const markdown = `# Title\n\nLanguage: de\n\n# Vraag 1\n\nWhat?\n\n${answers}\n`;
+        expect(() => parseQuiz(markdown)).toThrow(QuizFormatError);
+        expect(() => parseQuiz(markdown)).toThrow(/en, nl, fr, it/);
+    });
+
+    it('recognizes a question heading in Dutch, English, French and Italian', () => {
+        for (const heading of ['Vraag 1', 'Question 1 - Sport', 'question 2', 'Domanda 3']) {
+            const quiz = parseQuiz(`# Title\n\n# ${heading}\n\nWhat?\n\n${answers}\n`);
+            expect(quiz.slides[1].kind, heading).toBe('question');
+        }
+        expect(parseQuiz(`# Title\n\n# Questions and rules\n\nText.\n\n# Vraag 1\n\nWhat?\n\n${answers}\n`).slides[1].kind).toBe('info');
+    });
+});

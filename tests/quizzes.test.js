@@ -25,9 +25,9 @@ afterEach(async () => {
 describe('listQuizzes', () => {
     it('lists every markdown file by name, with its title and question count', () => {
         expect(listQuizzes(directory)).toEqual([
-            { name: 'another-one', title: 'Test Quiz', questions: 2, points: 6, error: null },
-            { name: 'broken', title: null, questions: 0, points: 0, error: expect.stringContaining('no questions') },
-            { name: 'sample', title: 'Test Quiz', questions: 2, points: 6, error: null },
+            { name: 'another-one', title: 'Test Quiz', questions: 2, points: 6, language: null, error: null },
+            { name: 'broken', title: null, questions: 0, points: 0, language: null, error: expect.stringContaining('no questions') },
+            { name: 'sample', title: 'Test Quiz', questions: 2, points: 6, language: null, error: null },
         ]);
     });
 
@@ -62,5 +62,6 @@ describe('the quizzes of this project', () => {
         const quizzes = listQuizzes(realQuizzes);
         expect(quizzes.map((quiz) => quiz.name)).toEqual(['kerstquiz-2026', 'sport-2026']);
         expect(quizzes.filter((quiz) => quiz.error !== null)).toEqual([]);
+        expect(quizzes.map((quiz) => quiz.language)).toEqual(['nl', 'nl']);
     });
 });

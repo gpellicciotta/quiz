@@ -64,7 +64,8 @@ quiz serve {{quiz}}
 - The server prints the presenter address, the player address with the join code, and the moderator address with its PIN.
 - Windows asks once to allow Node.js through the firewall; allow it for private networks.
 - The server saves each game under `work/games/`, and a restart resumes it.
-- Pass `--new-game` to start again, or use "Nieuw spel" on the moderator page.
+- Pass `--new-game` to start again, or use the new game button on the moderator page.
+- Pass `--language {{code}}` to show the screens in `en`, `nl`, `fr`, or `it`.
 - Type `q` and press Enter to stop the server.
 - Run `quiz help --verbose` for all server options.
 

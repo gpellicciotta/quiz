@@ -1,22 +1,22 @@
 // Presenter screen: the big screen everybody watches.
 
-import { answerGrid, connectEvents, el, offlineBanner, points, rankingList, render } from './common.js';
+import { answerGrid, connectEvents, el, offlineBanner, plural, points, rankingList, render, t } from './common.js';
 
 function lobby(state) {
     const count = state.players.length;
     return [
         el('h1', {}, state.quizTitle),
         el('div', { class: 'join' },
-            el('img', { class: 'join-qr', src: `/qr.svg?code=${state.code}`, alt: 'QR-code om mee te doen' }),
+            el('img', { class: 'join-qr', src: `/qr.svg?code=${state.code}`, alt: t('presenter.qr-alt') }),
             el('div', { class: 'join-steps' },
-                el('p', { class: 'join-label' }, 'Scan de code, of ga op je telefoon naar'),
+                el('p', { class: 'join-label' }, t('presenter.scan')),
                 el('p', { class: 'join-host' }, state.joinHost),
-                el('p', { class: 'join-label' }, 'en vul deze code in'),
+                el('p', { class: 'join-label' }, t('presenter.enter-code')),
                 el('p', { class: 'join-code' }, state.code),
             ),
         ),
         el('p', { class: 'stage-note' },
-            count === 0 ? 'Nog niemand aangemeld.' : `${count} ${count === 1 ? 'speler' : 'spelers'} aangemeld. Wachten op de quizmaster…`),
+            count === 0 ? t('presenter.nobody') : plural('presenter.waiting', count)),
     ];
 }
 
@@ -35,13 +35,13 @@ function infoSlide(slide) {
 function phaseNote(state) {
     const { slide, players } = state;
     if (slide.phase === 'show') {
-        return 'Lees de vraag. Antwoorden kan zo meteen.';
+        return t('question.read');
     }
     const answered = players.filter((player) => player.answered).length;
     if (slide.phase === 'open') {
-        return `Antwoord op je telefoon · ${answered} van ${players.length} geantwoord`;
+        return t('presenter.phase-open', { answered, total: players.length });
     }
-    return slide.extra ?? 'Antwoorden gesloten.';
+    return slide.extra ?? t('presenter.closed');
 }
 
 function questionSlide(state) {
@@ -61,10 +61,10 @@ function questionSlide(state) {
 function finished(state) {
     const winners = state.players.filter((player) => player.rank === 1);
     return [
-        el('h1', {}, 'Eindstand'),
-        el('p', { class: 'winner-label' }, winners.length === 1 ? 'De winnaar is' : 'De winnaars zijn'),
+        el('h1', {}, t('final.title')),
+        el('p', { class: 'winner-label' }, plural('presenter.winner', winners.length)),
         el('p', { class: 'winner-name' }, winners.map((player) => player.name).join(' & ')),
-        el('p', { class: 'stage-note' }, winners.length > 0 && `met ${points(winners[0].score)}`),
+        el('p', { class: 'stage-note' }, winners.length > 0 && t('presenter.with-points', { points: points(winners[0].score) })),
     ];
 }
 
@@ -81,17 +81,17 @@ function playerBadge(state) {
             return el('span', { class: isRight ? 'badge right' : 'badge wrong' }, isRight ? '✓' : '✗');
         };
     }
-    return (player) => player.answered && el('span', { class: 'badge answered', title: 'Heeft geantwoord' }, '●');
+    return (player) => player.answered && el('span', { class: 'badge answered', title: t('presenter.answered') }, '●');
 }
 
 function sidebar(state) {
     const inLobby = state.stage === 'lobby';
     const { question, questions } = state.progress;
     return el('aside', { class: 'sidebar' },
-        el('h2', {}, inLobby ? 'Deelnemers' : 'Stand'),
+        el('h2', {}, inLobby ? t('heading.players') : t('heading.ranking')),
         rankingList(state.players, { showScores: !inLobby, badge: playerBadge(state) }),
-        state.stage === 'finished' && el('p', { class: 'sidebar-progress' }, `${questions} vragen gespeeld`),
-        state.stage === 'running' && question > 0 && el('p', { class: 'sidebar-progress' }, `Vraag ${question} van ${questions}`),
+        state.stage === 'finished' && el('p', { class: 'sidebar-progress' }, plural('presenter.played', questions)),
+        state.stage === 'running' && question > 0 && el('p', { class: 'sidebar-progress' }, t('progress', { question, questions })),
     );
 }
 

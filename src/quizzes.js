@@ -26,7 +26,7 @@ function quizNames(directory) {
 /**
  * Describes every quiz in the directory; a quiz that does not parse is listed with its error.
  * @param {string} directory
- * @returns {{ name: string, title: string | null, questions: number, points: number, error: string | null }[]}
+ * @returns {{ name: string, title: string | null, questions: number, points: number, language: string | null, error: string | null }[]}
  */
 export function listQuizzes(directory) {
     return quizNames(directory).map((name) => {
@@ -38,11 +38,12 @@ export function listQuizzes(directory) {
                 title: quiz.title,
                 questions: questions.length,
                 points: questions.reduce((sum, slide) => sum + slide.points, 0),
+                language: quiz.language,
                 error: null,
             };
         }
         catch (error) {
-            return { name, title: null, questions: 0, points: 0, error: error.message };
+            return { name, title: null, questions: 0, points: 0, language: null, error: error.message };
         }
     });
 }
@@ -51,7 +52,7 @@ export function listQuizzes(directory) {
  * Loads a quiz by its name in the directory, or from a path to a markdown file.
  * @param {string} directory the quizzes directory
  * @param {string} reference a quiz name or a file path
- * @returns {{ name: string, path: string, quiz: { title: string, slides: object[] } }}
+ * @returns {{ name: string, path: string, quiz: { title: string, language: string | null, slides: object[] } }}
  */
 export function loadQuiz(directory, reference) {
     const names = quizNames(directory);

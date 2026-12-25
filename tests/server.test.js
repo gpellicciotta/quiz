@@ -112,12 +112,39 @@ describe('static content', () => {
             '/assets/moderator.js': /javascript/,
             '/assets/theme.css': /^text\/css/,
             '/assets/snow.js': /javascript/,
+            '/assets/i18n.js': /javascript/,
+            '/assets/lang-en.js': /javascript/,
+            '/assets/lang-nl.js': /javascript/,
+            '/assets/lang-fr.js': /javascript/,
+            '/assets/lang-it.js': /javascript/,
         };
         for (const [pathname, type] of Object.entries(assets)) {
             const response = await fetch(baseUrl + pathname);
             expect(response.status, pathname).toBe(200);
             expect(response.headers.get('content-type'), pathname).toMatch(type);
         }
+    });
+
+    it('serves the pages and the views in English by default', async () => {
+        for (const pathname of ['/', '/presenter', '/moderator']) {
+            expect(await (await fetch(baseUrl + pathname)).text(), pathname).toContain('<html lang="en"');
+        }
+        const presenter = await openEvents('role=presenter');
+        expect((await presenter.next()).language).toBe('en');
+        const stranger = await openEvents('role=player&token=nope');
+        expect(await stranger.next()).toEqual({ role: 'player', stage: 'unknown', language: 'en' });
+    });
+
+    it('serves the pages and the views in the language of the game', async () => {
+        await quizServer.stop();
+        await startServer({ language: 'fr' });
+        for (const pathname of ['/', '/presenter', '/moderator']) {
+            expect(await (await fetch(baseUrl + pathname)).text(), pathname).toContain('<html lang="fr"');
+        }
+        const moderator = await openEvents(`role=moderator&pin=${PIN}`);
+        expect((await moderator.next()).language).toBe('fr');
+        const intruder = await openEvents('role=moderator&pin=0000');
+        expect(await intruder.next()).toEqual({ role: 'moderator', stage: 'unauthorized', language: 'fr' });
     });
 
     it('serves the snow script as plain JavaScript', async () => {
@@ -170,7 +197,7 @@ describe('registration', () => {
 
     it('tells a player with an unknown token to register again', async () => {
         const player = await openEvents('role=player&token=unknown');
-        expect(await player.next()).toEqual({ role: 'player', stage: 'unknown' });
+        expect(await player.next()).toEqual({ role: 'player', stage: 'unknown', language: 'en' });
     });
 });
 
@@ -182,7 +209,7 @@ describe('moderator', () => {
         expect((await moderate('check')).status).toBe(200);
 
         const intruder = await openEvents('role=moderator&pin=0000');
-        expect(await intruder.next()).toEqual({ role: 'moderator', stage: 'unauthorized' });
+        expect(await intruder.next()).toEqual({ role: 'moderator', stage: 'unauthorized', language: 'en' });
     });
 
     it('cannot start without players or skip a phase by tapping twice', async () => {

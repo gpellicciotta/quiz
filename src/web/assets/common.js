@@ -1,23 +1,34 @@
 // Helpers shared by the player, presenter and moderator screens.
 
+import { createTranslator } from './i18n.js';
+import english from './lang-en.js';
+
 const RECONNECT_DELAY_MS = 2000;
 
-const ERROR_MESSAGES = {
-    'wrong-code': 'Die code klopt niet. Kijk op het grote scherm.',
-    'invalid-name': 'Vul een naam in van maximaal 20 tekens.',
-    'name-taken': 'Die naam is al gekozen. Kies een andere naam.',
-    'registration-closed': 'De quiz is al gestart; meedoen kan niet meer.',
-    'game-full': 'Er doen al te veel spelers mee.',
-    'answers-closed': 'Deze vraag is niet open voor antwoorden.',
-    'unknown-player': 'Je bent niet meer aangemeld. Meld je opnieuw aan.',
-    'wrong-pin': 'Die pincode klopt niet.',
-    'no-players': 'Er is nog niemand aangemeld.',
-    'out-of-sync': 'Het scherm liep achter; probeer het opnieuw.',
-    'finished': 'De quiz is afgelopen.',
-};
+const ERROR_CODES = [
+    'wrong-code', 'invalid-name', 'name-taken', 'registration-closed', 'game-full', 'answers-closed',
+    'unknown-player', 'wrong-pin', 'no-players', 'out-of-sync', 'finished',
+];
+
+// The server puts the language of the game in the lang attribute of every page.
+const language = document.documentElement.lang || 'en';
+
+async function loadMessages() {
+    if (language === 'en') {
+        return english;
+    }
+    try {
+        return (await import(`./lang-${language}.js`)).default;
+    }
+    catch {
+        return english;
+    }
+}
+
+export const { t, plural } = createTranslator(language, await loadMessages(), english);
 
 export function errorMessage(error) {
-    return ERROR_MESSAGES[error.code] ?? 'Er ging iets mis. Probeer het opnieuw.';
+    return ERROR_CODES.includes(error.code) ? t(`error.${error.code}`) : t('error.unknown');
 }
 
 /** Creates an element; "on..." attributes become event listeners and empty children are skipped. */
@@ -80,7 +91,13 @@ export function connectEvents(url, onState) {
         source.onopen = () => setOnline(true);
         source.onmessage = (event) => {
             setOnline(true);
-            onState(JSON.parse(event.data));
+            const view = JSON.parse(event.data);
+            // The server restarted in another language: load the page again in that language.
+            if (view.language && view.language !== language) {
+                location.reload();
+                return;
+            }
+            onState(view);
         };
         source.onerror = () => {
             setOnline(false);
@@ -111,11 +128,11 @@ export function connectEvents(url, onState) {
 }
 
 export function points(count) {
-    return count === 1 ? '1 punt' : `${count} punten`;
+    return plural('points', count);
 }
 
 export function offlineBanner() {
-    return el('div', { class: 'offline-banner', role: 'status' }, 'Verbinding verbroken. Even geduld…');
+    return el('div', { class: 'offline-banner', role: 'status' }, t('offline'));
 }
 
 /**

@@ -99,6 +99,7 @@ describe('quiz CLI', () => {
             ['serve', fixturePath, '--port', 'abc'],
             ['serve', fixturePath, '--log-level', 'LOUD'],
             ['list', '--format', 'xml'],
+            ['serve', fixturePath, '--language', 'de'],
         ];
         for (const args of invalid) {
             const result = await runCli(args);
@@ -130,6 +131,17 @@ describe('quiz CLI', () => {
         expect(json.code).toBe(0);
         const quizzes = JSON.parse(json.stdout);
         expect(quizzes.find((quiz) => quiz.name === 'kerstquiz-2026')).toMatchObject({ title: '2026 Kerstquiz', questions: 25 });
+    });
+
+    it('serves in English by default and in the language that --language names', async () => {
+        for (const [extra, language] of [[[], 'en'], [['--language', 'IT'], 'it']]) {
+            const cli = startCli(['serve', fixturePath, '--port', '0', '--state-file', path.join(directory, `${language}.json`), ...extra]);
+            const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
+            expect(await (await fetch(presenterUrl)).text(), language).toContain(`<html lang="${language}"`);
+            cli.child.stdin.write('q\n');
+            const result = await cli.exited;
+            expect(result.stdout, language).toContain(`- Language: ${language}`);
+        }
     });
 
     it('serves the quiz, writes a log file and stops cleanly on "q"', async () => {

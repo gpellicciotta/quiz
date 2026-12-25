@@ -1,6 +1,6 @@
 // Player screen: register with the code and a name, then answer the questions.
 
-import { answerGrid, connectEvents, el, errorMessage, offlineBanner, points, postJson, rankingList, render } from './common.js';
+import { answerGrid, connectEvents, el, errorMessage, offlineBanner, points, postJson, rankingList, render, t } from './common.js';
 
 const TOKEN_KEY = 'quiz-player-token';
 
@@ -17,8 +17,8 @@ function showJoinForm(message = null) {
         id: 'code', name: 'code', value: codeFromLink, maxlength: 4, required: true,
         autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: 'ABCD',
     });
-    const name = el('input', { id: 'name', name: 'name', maxlength: 20, required: true, autocomplete: 'off', placeholder: 'Je naam' });
-    const submit = el('button', { class: 'primary', type: 'submit' }, 'Doe mee');
+    const name = el('input', { id: 'name', name: 'name', maxlength: 20, required: true, autocomplete: 'off', placeholder: t('join.name') });
+    const submit = el('button', { class: 'primary', type: 'submit' }, t('join.submit'));
 
     async function onSubmit(event) {
         event.preventDefault();
@@ -39,9 +39,9 @@ function showJoinForm(message = null) {
         el('main', { class: 'page' },
             el('h1', {}, 'Quiz'),
             el('form', { class: 'card form', onsubmit: onSubmit },
-                el('label', { for: 'code' }, 'Code van het grote scherm'),
+                el('label', { for: 'code' }, t('join.code')),
                 code,
-                el('label', { for: 'name' }, 'Je naam'),
+                el('label', { for: 'name' }, t('join.name')),
                 name,
                 error,
                 submit,
@@ -62,9 +62,9 @@ function lobby() {
     return [
         el('h1', {}, state.quizTitle),
         el('div', { class: 'card' },
-            el('p', { class: 'lead' }, `Welkom, ${state.me.name}!`),
-            el('p', {}, 'Wacht tot de quizmaster de quiz start.'),
-            el('p', { class: 'muted' }, `Aangemeld: ${state.players.join(', ')}`),
+            el('p', { class: 'lead' }, t('player.welcome', { name: state.me.name })),
+            el('p', {}, t('player.wait')),
+            el('p', { class: 'muted' }, t('player.registered', { names: state.players.join(', ') })),
         ),
     ];
 }
@@ -72,24 +72,24 @@ function lobby() {
 function infoSlide() {
     return [
         el('h1', {}, state.slide.title),
-        el('div', { class: 'card' }, el('p', { class: 'lead' }, 'Kijk naar het grote scherm.')),
+        el('div', { class: 'card' }, el('p', { class: 'lead' }, t('player.look-up'))),
     ];
 }
 
 function questionStatus(slide, selected) {
     if (slide.phase === 'show') {
-        return el('p', { class: 'status' }, 'Lees de vraag. Antwoorden kan zo meteen.');
+        return el('p', { class: 'status' }, t('question.read'));
     }
     if (slide.phase === 'open') {
-        return el('p', { class: 'status' }, selected ? `Je koos ${selected}. Wijzigen kan nog.` : 'Kies je antwoord.');
+        return el('p', { class: 'status' }, selected ? t('player.picked', { letter: selected }) : t('player.pick'));
     }
     if (slide.myAnswer === null) {
-        return el('p', { class: 'status result wrong' }, 'Geen antwoord gegeven.');
+        return el('p', { class: 'status result wrong' }, t('player.no-answer'));
     }
     if (slide.gained > 0) {
-        return el('p', { class: 'status result right' }, `Juist! +${points(slide.gained)}`);
+        return el('p', { class: 'status result right' }, t('player.right', { points: points(slide.gained) }));
     }
-    return el('p', { class: 'status result wrong' }, `Helaas. Het juiste antwoord was ${slide.correct}.`);
+    return el('p', { class: 'status result wrong' }, t('player.wrong', { letter: slide.correct }));
 }
 
 async function pick(letter) {
@@ -122,10 +122,10 @@ function questionSlide() {
 function finished() {
     const winner = state.me.rank === 1;
     return [
-        el('h1', {}, 'Eindstand'),
+        el('h1', {}, t('final.title')),
         el('div', { class: 'card' },
-            el('p', { class: 'lead' }, winner ? 'Gewonnen! Proficiat!' : `Je eindigde op plaats ${state.me.rank}.`),
-            el('p', {}, `Je behaalde ${points(state.me.score)}.`),
+            el('p', { class: 'lead' }, winner ? t('player.won') : t('player.place', { rank: state.me.rank })),
+            el('p', {}, t('player.score', { points: points(state.me.score) })),
         ),
         rankingList(state.ranking, { highlightId: state.me.id }),
     ];
@@ -154,7 +154,7 @@ function onState(next) {
         events = null;
         token = null;
         localStorage.removeItem(TOKEN_KEY);
-        showJoinForm('Meld je aan om mee te doen.');
+        showJoinForm(t('join.again'));
         return;
     }
     state = next;

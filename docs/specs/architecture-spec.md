@@ -103,7 +103,7 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 ### Actions: Browser to Server
 - A screen sends an action as a JSON `POST` request and gets a small JSON reply.
 - The reply only confirms or rejects; the new state arrives over the event stream.
-- A rejected action carries a machine-readable error code that the page turns into a Dutch message.
+- A rejected action carries a machine-readable error code that the page turns into a message in the language of the game.
 
 ### Sequence of One Question
 ```text
@@ -118,6 +118,20 @@ Moderator            Server                      Presenter and players
     |------------------>| phase: open -> closed, grading  |
     |<-- { ok: true } --| -- view: correct answer, scores>|
 ```
+
+---
+
+## Interface Languages
+- A game has one interface language for all three screens: `en`, `nl`, `fr`, or `it`.
+- The language comes from `--language`, else from the `Language:` line of the quiz, else it is English.
+- [languages.js](../../src/languages.js) lists the languages; each has a file `lang-{{code}}.js` in [assets/](../../src/web/assets/).
+- A language file maps the same keys to texts, with placeholders such as `{{count}}`.
+- The server writes the language into the `lang` attribute of each page and into every view.
+- [i18n.js](../../src/web/assets/i18n.js) looks up texts, fills in placeholders, and picks plural forms with `Intl.PluralRules`.
+- A key that a language lacks falls back to English; a test keeps the keys of all languages identical.
+- A page reloads itself when a view names another language, which happens after a restart with another language.
+- Quiz content is not translated: questions and answers appear as the quiz file has them.
+- To add a language, add its code to [languages.js](../../src/languages.js) and add its language file.
 
 ---
 

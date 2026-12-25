@@ -11,7 +11,8 @@ The [architecture-spec.md](architecture-spec.md) explains the parts behind the s
 - One obvious step: the moderator page always offers exactly one large button for the next step.
 - No spoilers: no page shows a correct answer before the moderator closes the question (`TEC-2`).
 - Forgiving: a player can change an answer while the question is open (`FUN-5`), and pages reconnect by themselves.
-- Dutch on screen: all text on the three pages is Dutch; the examples below quote it as shown.
+- One language per game: all three screens use English, Dutch, French, or Italian (`FUN-10`).
+- The examples below quote the Dutch texts; quiz content keeps the language of its quiz file.
 
 ---
 
@@ -73,7 +74,7 @@ registration open       per slide:                            final ranking
 - The banner disappears when the page reconnects, and the page then shows the current state.
 
 ### Forms and Messages
-- The join form and the PIN form show errors below the fields, in Dutch.
+- The join form and the PIN form show errors below the fields, in the language of the game.
 - A rejected action shows a short message, such as "Die naam is al gekozen. Kies een andere naam."
 
 ---
@@ -218,7 +219,7 @@ registration open       per slide:                            final ranking
 ---
 
 ## Accessibility
-- The pages declare Dutch as their language.
+- The pages declare the language of the game.
 - Answer buttons report their pressed state, and error messages are announced as alerts.
 - The answer colors always come with a letter, and results with a symbol or text, so color is never the only signal.
 - The pages have no light theme and no keyboard shortcuts.

@@ -21,6 +21,7 @@ Scope and requirements of the quiz project.
 - `FUN-7`: The presenter screen also shows the title, rules, and section slides of a quiz.
 - `FUN-8`: The moderator can play along, so the moderator page never shows a correct answer.
 - `FUN-9`: The moderator can remove a player before the start and can start a new game.
+- `FUN-10`: The three screens use one language per game: English, Dutch, French, or Italian, with English as the default.
 
 ---
 
