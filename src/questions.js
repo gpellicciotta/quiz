@@ -16,11 +16,9 @@ const FRONT_MATTER_ENTRY_RE = /^\s*([A-Za-z][\w-]*)\s*:\s*(.*)$/;
 const FRONT_MATTER_KEYS = ['language', 'points'];
 const POINTS_RE = /\s*\(Points:\s*([^)]*)\)\s*$/i;
 const MAX_POINTS = 100;
-const BONUS_TITLE_RE = /bonus/i;
 
 const ANSWER_LETTERS = ['A', 'B', 'C', 'D'];
 const DEFAULT_POINTS = 1;
-const BONUS_POINTS = 5;
 
 export class QuizFormatError extends Error {
     constructor(message) {
@@ -159,7 +157,7 @@ function parseQuestionSlide(section, defaultPoints) {
         answers: parsed.map((entry) => entry.answer),
         correct: correct[0].answer.letter,
         source: correct[0].source,
-        points: ownPoints ?? (BONUS_TITLE_RE.test(title) ? BONUS_POINTS : defaultPoints),
+        points: ownPoints ?? defaultPoints,
     };
 }
 

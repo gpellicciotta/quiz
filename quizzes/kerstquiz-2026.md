@@ -245,7 +245,7 @@ D. Leuven
 
 # Eind van de Quiz
 
-# Vraag 25 - Bonusvraag
+# Vraag 25 - Bonusvraag (Points: 5)
 
 Goed voor 5 extra punten: welk van deze landen kwam in deze quiz het vaakst aan bod?
 

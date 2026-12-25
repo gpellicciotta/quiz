@@ -247,7 +247,7 @@ D. Roos Vanotterdijk (Correct: https://sporza.be/nl/2026/12/16/de-bonus-van-even
 
 Nog één vraag te gaan, en die kan alles nog omgooien.
 
-# Vraag 25 - Bonusvraag
+# Vraag 25 - Bonusvraag (Points: 5)
 
 Goed voor 5 extra punten: de vijf grootste eendagskoersen heten de monumenten. Welke renner won er in 2026 het meeste?
 

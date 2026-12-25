@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 - CLI: Added `--language` to `quiz serve`, and the language of each quiz to `quiz list`.
 - Content: A quiz can set its screen language and points per question in YAML front matter, with `(Points: {{number}})` per question.
 - Content: Question headings can start with `Question` or `Domanda`.
+- Content: **[breaking]** A heading with `bonus` no longer scores 5 points; use `(Points: 5)` in the heading.
 - DevEx: Lowered the required Node.js version to 22.12.
 
 ## v1.0.0 [released: 2026-12-25]

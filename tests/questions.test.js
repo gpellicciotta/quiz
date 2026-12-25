@@ -164,8 +164,8 @@ describe('points per question', () => {
         expect(quiz.slides.map((slide) => slide.title)).toEqual(['Title', 'Vraag 1', 'Vraag 2 - Final', 'Question 3']);
     });
 
-    it('still gives a bonus heading 5 points, unless the heading names its points', () => {
-        expect(pointsOf(quizWith('---\npoints: 2\n---\n', ['Vraag 1 - Bonusvraag', 'Vraag 2 - Bonus (Points: 4)']))).toEqual([5, 4]);
+    it('gives a heading with the word bonus no extra points', () => {
+        expect(pointsOf(quizWith('---\npoints: 2\n---\n', ['Vraag 1 - Bonusvraag', 'Vraag 2 - Bonus (Points: 4)']))).toEqual([2, 4]);
     });
 
     it('rejects points that are not a whole number from 1 to 100', () => {

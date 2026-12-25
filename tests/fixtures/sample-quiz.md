@@ -19,7 +19,7 @@ B. Burger King
 C. KFC (Correct: https://example.com/kfc) (Extra: Kentucky for Christmas)
 D. Pizza Hut
 
-# Vraag 2 - Bonusvraag
+# Vraag 2 - Bonusvraag (Points: 5)
 
 Which one?
 

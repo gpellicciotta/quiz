@@ -59,8 +59,8 @@ D. Pizza Hut
 - Answers start with `A.` to `D.`, each on its own line, in that order.
 - Exactly one answer carries `(Correct)` or `(Correct: {{source-url}})`.
 - `(Extra: {{text}})` after the question or an answer adds a note that appears once the question is closed.
-- A question scores the `points` of the front matter, or 5 points when its heading contains `bonus`.
-- `(Points: {{number}})` at the end of a question heading sets the points of that question and wins over both.
+- A question scores the `points` of the front matter.
+- `(Points: {{number}})` at the end of a question heading sets the points of that question instead.
 - The screens show the heading without the points marker.
 - Markdown links in text are reduced to their link text.
 - The server refuses to start a quiz that breaks these rules and names the question at fault.
