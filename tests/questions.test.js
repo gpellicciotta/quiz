@@ -141,3 +141,42 @@ describe('question headings', () => {
         expect(parseQuiz(`# Title\n\n# Questions and rules\n\nText.\n\n# Vraag 1\n\nWhat?\n\n${answers}\n`).slides[1].kind).toBe('info');
     });
 });
+
+describe('points per question', () => {
+    const answers = 'A. One\nB. Two (Correct)\nC. Three\nD. Four';
+    const quizWith = (frontMatter, headings) => {
+        const questions = headings.map((heading) => `# ${heading}\n\nWhat?\n\n${answers}\n`).join('\n');
+        return parseQuiz(`${frontMatter}# Title\n\n${questions}`);
+    };
+    const pointsOf = (quiz) => quiz.slides.filter((slide) => slide.kind === 'question').map((slide) => slide.points);
+
+    it('gives every question 1 point by default', () => {
+        expect(pointsOf(quizWith('', ['Vraag 1', 'Vraag 2']))).toEqual([1, 1]);
+    });
+
+    it('takes the points of every question from the front matter', () => {
+        expect(pointsOf(quizWith('---\npoints: 2\n---\n', ['Vraag 1', 'Vraag 2']))).toEqual([2, 2]);
+    });
+
+    it('lets a question override the points in its heading and keeps the marker off the title', () => {
+        const quiz = quizWith('---\npoints: 2\n---\n', ['Vraag 1', 'Vraag 2 - Final (Points: 10)', 'Question 3 (points:3)']);
+        expect(pointsOf(quiz)).toEqual([2, 10, 3]);
+        expect(quiz.slides.map((slide) => slide.title)).toEqual(['Title', 'Vraag 1', 'Vraag 2 - Final', 'Question 3']);
+    });
+
+    it('still gives a bonus heading 5 points, unless the heading names its points', () => {
+        expect(pointsOf(quizWith('---\npoints: 2\n---\n', ['Vraag 1 - Bonusvraag', 'Vraag 2 - Bonus (Points: 4)']))).toEqual([5, 4]);
+    });
+
+    it('rejects points that are not a whole number from 1 to 100', () => {
+        for (const value of ['0', '-1', '1.5', 'many', '101']) {
+            expect(() => quizWith(`---\npoints: ${value}\n---\n`, ['Vraag 1']), value).toThrow(/points/i);
+            expect(() => quizWith('', [`Vraag 1 (Points: ${value})`]), value).toThrow(QuizFormatError);
+        }
+    });
+
+    it('ignores a points marker on an info slide heading', () => {
+        const quiz = parseQuiz(`# Title (Points: 3)\n\n# Vraag 1\n\nWhat?\n\n${answers}\n`);
+        expect(quiz.title).toBe('Title (Points: 3)');
+    });
+});

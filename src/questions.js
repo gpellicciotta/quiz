@@ -13,7 +13,9 @@ const CORRECT_RE = /\s*\(Correct(?::\s*([^)]*))?\)/;
 const QUESTION_TITLE_RE = /^(Vraag|Question|Domanda)\b/i;
 const FRONT_MATTER_FENCE = '---';
 const FRONT_MATTER_ENTRY_RE = /^\s*([A-Za-z][\w-]*)\s*:\s*(.*)$/;
-const FRONT_MATTER_KEYS = ['language'];
+const FRONT_MATTER_KEYS = ['language', 'points'];
+const POINTS_RE = /\s*\(Points:\s*([^)]*)\)\s*$/i;
+const MAX_POINTS = 100;
 const BONUS_TITLE_RE = /bonus/i;
 
 const ANSWER_LETTERS = ['A', 'B', 'C', 'D'];
@@ -106,8 +108,20 @@ function parseAnswer(line, title) {
     };
 }
 
-function parseQuestionSlide(section) {
-    const { title, lines } = section;
+// Reads points from the front matter or from a heading marker: a whole number from 1 to MAX_POINTS.
+function parsePoints(value, where) {
+    const points = Number(value);
+    if (!/^\d+$/.test(String(value).trim()) || points < 1 || points > MAX_POINTS) {
+        throw new QuizFormatError(`Invalid points "${value}" ${where}; expected a whole number from 1 to ${MAX_POINTS}.`);
+    }
+    return points;
+}
+
+function parseQuestionSlide(section, defaultPoints) {
+    const { lines } = section;
+    const marker = section.title.match(POINTS_RE);
+    const title = marker ? section.title.slice(0, marker.index) : section.title;
+    const ownPoints = marker ? parsePoints(marker[1], `in the heading of "${title}"`) : null;
     const answerLines = lines.filter((line) => ANSWER_RE.test(line));
     const letters = answerLines.map((line) => line.match(ANSWER_RE)[1]);
     if (letters.join('') !== ANSWER_LETTERS.join('')) {
@@ -145,7 +159,7 @@ function parseQuestionSlide(section) {
         answers: parsed.map((entry) => entry.answer),
         correct: correct[0].answer.letter,
         source: correct[0].source,
-        points: BONUS_TITLE_RE.test(title) ? BONUS_POINTS : DEFAULT_POINTS,
+        points: ownPoints ?? (BONUS_TITLE_RE.test(title) ? BONUS_POINTS : defaultPoints),
     };
 }
 
@@ -198,9 +212,10 @@ function languageOf(metadata) {
 export function parseQuiz(markdown) {
     const { metadata, body } = splitFrontMatter(markdown);
     const language = languageOf(metadata);
+    const defaultPoints = metadata.points === undefined ? DEFAULT_POINTS : parsePoints(metadata.points, 'in the front matter');
     const sections = splitSections(body);
     const slides = sections.map((section) => {
-        return QUESTION_TITLE_RE.test(section.title) ? parseQuestionSlide(section) : parseInfoSlide(section);
+        return QUESTION_TITLE_RE.test(section.title) ? parseQuestionSlide(section, defaultPoints) : parseInfoSlide(section);
     });
     if (!slides.some((slide) => slide.kind === 'question')) {
         throw new QuizFormatError('The quiz file contains no questions; a question heading starts with "Vraag", "Question" or "Domanda".');

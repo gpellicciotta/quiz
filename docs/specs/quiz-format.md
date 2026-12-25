@@ -26,6 +26,7 @@ language: nl
 - `language` names the language of the screens: `en`, `nl`, `fr`, or `it`.
 - Without `language`, the screens are English; `quiz serve --language {{code}}` overrides the quiz.
 - `language` sets the interface only; write the questions and answers in any language.
+- `points` sets the points for each correct answer: a whole number from 1 to 100, by default 1.
 - The parser reads flat `{{key}}: {{value}}` pairs only, not nested YAML, and rejects unknown keys.
 
 ---
@@ -58,6 +59,8 @@ D. Pizza Hut
 - Answers start with `A.` to `D.`, each on its own line, in that order.
 - Exactly one answer carries `(Correct)` or `(Correct: {{source-url}})`.
 - `(Extra: {{text}})` after the question or an answer adds a note that appears once the question is closed.
-- A question scores 1 point, or 5 points when its heading contains `bonus`.
+- A question scores the `points` of the front matter, or 5 points when its heading contains `bonus`.
+- `(Points: {{number}})` at the end of a question heading sets the points of that question and wins over both.
+- The screens show the heading without the points marker.
 - Markdown links in text are reduced to their link text.
 - The server refuses to start a quiz that breaks these rules and names the question at fault.
