@@ -1,11 +1,11 @@
 ---
 id: T0004
-owner: ~
-needs: [T0003]
-branch: —
-worktree: —
-status: ready
-started_at: —
+owner: "@claude"
+needs: []
+branch: task/T0004-resolve-local-image-paths-in-a-quiz-to
+worktree: .plan/work/T0004-resolve-local-image-paths-in-a-quiz-to
+status: active
+started_at: "2026-12-26T14:48:50Z"
 ended_at: —
 review: agent
 preview: none
