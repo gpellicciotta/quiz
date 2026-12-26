@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 583.8, input: 110, output: 35065, cache_read: 6434315, cache_write: 150295}
 work_duration: 572.6
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T15:10:47Z"
 ---
 # T0005: Show an image as an answer in the question views and on the screens
 
@@ -72,4 +75,7 @@ The quiz format cannot express image answers until T0006, so no quiz changes in 
 
 - [2026-12-26] **[Doc]**
   Updated the REST API and web UI specifications and added a FrontEnd entry to CHANGELOG.md.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
