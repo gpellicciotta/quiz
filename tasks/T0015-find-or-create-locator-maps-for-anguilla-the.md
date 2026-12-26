@@ -24,7 +24,7 @@ Anyone can draw them again with one devops action, and change the colors in one 
 - [x] **[Implement]** Author the failing tests that the technical specification names.
 - [x] **[Verify]**    Run the new tests and record their failure output.
 - [x] **[Implement]** Implement the world file, the drawing, and the import change until the new tests pass.
-- [ ] **[Implement]** Build the world file, run the import, and look at all 249 maps.
+- [x] **[Implement]** Build the world file, run the import, and look at all 249 maps.
 - [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
 - [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
