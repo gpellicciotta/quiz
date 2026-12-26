@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 2, duration_s: 1826.2, input: 10, output: 1538, cache_read: 724203, cache_write: 7195}
+  worker: {turns: 3, duration_s: 1940.4, input: 32, output: 5495, cache_read: 2614669, cache_write: 16041}
 work_duration: 1891.5
 ---
 # T0011: Add items and templates to the bank format and generate questions from them
