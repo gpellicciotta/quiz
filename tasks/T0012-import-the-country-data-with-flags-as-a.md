@@ -31,7 +31,7 @@ Generated quizzes are exempt from the rule that every source link was fetched an
 - [x] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [x] **[Implement]** Run the import and commit the bank data, the flags, and `SOURCES.md`.
 - [x] **[Verify]**    Run `quiz banks check countries`, then generate and play one quiz per template.
-- [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
+- [x] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
 - [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
