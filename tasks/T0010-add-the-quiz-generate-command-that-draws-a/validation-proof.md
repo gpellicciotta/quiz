@@ -95,7 +95,7 @@ Questions: iden-c31, rec-f117, rec-a14, sit-28-parkeren-trottoir-verbod, iden-b1
 Media: 26 files in C:/Users/giova/AppData/Local/Temp/quiz-t0010-MCki/quizzes/traffic/
 ```
 
-The media folder held `q01-a.svg` to `q01-d.svg`, `q02.svg`, `q04.jpg`, and so on, with no sign codes in the names.
+The media folder held the image answers of question 1 as q01-a to q01-d, the sign of question 2 as q02, and so on, with no sign codes in the names.
 The correct answers of that draw fell on A 6 times, B 7, C 6, and D once; seven questions have three answers.
 
 ### Visual Check and Play-Through
