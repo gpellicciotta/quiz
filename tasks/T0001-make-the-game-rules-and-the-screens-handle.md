@@ -71,3 +71,9 @@ All 120 screenshots and the [script](T0001-make-the-game-rules-and-the-screens-h
 - [2026-12-26] **[Doc]**
   Updated the web UI, REST API, and architecture specifications and CHANGELOG.md; quiz-format.md stays for T0002.
 
+- [2026-12-26] **[Verify]**
+  Recorded the task outcomes.
+  - Files touched: 10.
+  - Lines touched: 167.
+  - Reopenings: 0.
+
