@@ -24,7 +24,7 @@ Generated quizzes are exempt from the rule that every source link was fetched an
 
 ## Task Execution Steps
 - [x] **[Read]**      Read the technical specification and the code it names.
-- [ ] **[Verify]**    Fetch and read the license pages of the country data and the flag images.
+- [x] **[Verify]**    Fetch and read the license pages of the country data and the flag images.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Implement the change until the new tests pass.
