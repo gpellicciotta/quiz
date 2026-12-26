@@ -36,3 +36,7 @@ A bank may hold written questions, items with templates, or both.
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Decided]**
+  A pair carries the tags of its item and its template; --templates also drops written questions. Both are documented in question-bank-format.md.
+
