@@ -20,6 +20,7 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 
 ## Architecture
 - [quizzes/](quizzes/): one markdown file per quiz, in the [quiz format](docs/specs/quiz-format.md).
+  - Image files of a quiz go in a flat folder beside it, `quizzes/{{quiz}}/`, served at `/media/{{file}}`.
 - [cli.js](src/cli.js): the `quiz` command line, with the `serve` and `list` subcommands.
 - [quizzes.js](src/quizzes.js) and [questions.js](src/questions.js): the quiz catalog and the markdown parser.
 - [game.js](src/game.js): the game rules and the views per role, as pure functions on plain data.

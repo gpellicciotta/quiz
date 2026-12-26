@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -168,11 +168,33 @@ describe('quiz CLI', () => {
         const result = await cli.exited;
         expect(result.code).toBe(0);
         expect(result.stdout).toMatch(/Starting quiz v/);
+        expect(result.stdout).toMatch(/- Media folder: none\n/);
         expect(result.stdout).toMatch(/Stopped quiz after .+ with status: ok/);
 
         const log = await readFile(logPath, 'utf8');
         expect(log).toMatch(/^\[\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\] \*\*\[INFO\]\*\* {2}Starting quiz v/);
         expect(log).not.toContain('2468');
+    });
+
+    it('serves the media folder beside the quiz file and names it at startup', async () => {
+        const quizPath = path.join(directory, 'flags.md');
+        await copyFile(fixturePath, quizPath);
+        await mkdir(path.join(directory, 'flags'));
+        await writeFile(path.join(directory, 'flags', 'be.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+        await writeFile(path.join(directory, 'flags', 'nl.png'), 'png');
+        await writeFile(path.join(directory, 'flags', 'README.md'), 'not media');
+        const cli = startCli(['serve', quizPath, '--port', '0', '--state-file', path.join(directory, 'flags.json')]);
+        const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
+
+        const svg = await fetch(new URL('/media/be.svg', presenterUrl));
+        expect(svg.status).toBe(200);
+        expect(svg.headers.get('content-type')).toBe('image/svg+xml');
+        expect((await fetch(new URL('/media/README.md', presenterUrl))).status).toBe(404);
+
+        cli.child.stdin.write('q\n');
+        const result = await cli.exited;
+        expect(result.code).toBe(0);
+        expect(result.stdout).toMatch(/- Media folder: flags \(2 files\)\n/);
     });
 
     it('serves a quiz that mixes two, four and six answers per question', async () => {

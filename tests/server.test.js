@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -198,6 +198,72 @@ describe('registration', () => {
     it('tells a player with an unknown token to register again', async () => {
         const player = await openEvents('role=player&token=unknown');
         expect(await player.next()).toEqual({ role: 'player', stage: 'unknown', language: 'en' });
+    });
+});
+
+describe('media files', () => {
+    const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 1"><rect width="2" height="1"/></svg>';
+    const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x01, 0x02]);
+    let mediaDirectory;
+
+    beforeEach(async () => {
+        mediaDirectory = path.join(directory, 'media');
+        await mkdir(path.join(mediaDirectory, 'nested'), { recursive: true });
+        await mkdir(path.join(mediaDirectory, 'folder.png'));
+        await writeFile(path.join(mediaDirectory, 'flag-be.svg'), SVG);
+        await writeFile(path.join(mediaDirectory, 'sign_a1.png'), PNG);
+        await writeFile(path.join(mediaDirectory, 'notes.txt'), 'notes');
+        await writeFile(path.join(mediaDirectory, 'nested', 'deep.png'), PNG);
+        await writeFile(path.join(directory, 'secret.png'), PNG);
+        await quizServer.stop();
+        await startServer({ mediaDirectory });
+    });
+
+    it('serves SVG and PNG files from the media folder with their content type', async () => {
+        const svg = await fetch(`${baseUrl}/media/flag-be.svg`);
+        expect(svg.status).toBe(200);
+        expect(svg.headers.get('content-type')).toBe('image/svg+xml');
+        expect(svg.headers.get('x-content-type-options')).toBe('nosniff');
+        expect(svg.headers.get('content-security-policy')).toMatch(/default-src 'none'/);
+        expect(svg.headers.get('content-security-policy')).toMatch(/sandbox/);
+        expect(await svg.text()).toBe(SVG);
+
+        const png = await fetch(`${baseUrl}/media/sign_a1.png`);
+        expect(png.status).toBe(200);
+        expect(png.headers.get('content-type')).toBe('image/png');
+        expect(png.headers.get('x-content-type-options')).toBe('nosniff');
+        expect(Buffer.from(await png.arrayBuffer())).toEqual(PNG);
+    });
+
+    it('serves nothing outside the folder, in a subfolder, or with another name or extension', async () => {
+        const refused = [
+            '/media/..%2Fsecret.png',
+            '/media/..%5Csecret.png',
+            '/media/%2E%2E%2Fsecret.png',
+            '/media/nested/deep.png',
+            '/media/nested%2Fdeep.png',
+            '/media/notes.txt',
+            '/media/folder.png',
+            '/media/missing.png',
+            '/media/Flag-BE.svg',
+            '/media/.flag-be.svg',
+            '/media/',
+            '/media',
+        ];
+        for (const pathname of refused) {
+            const response = await fetch(baseUrl + pathname);
+            expect(response.status, pathname).toBe(404);
+            expect(await response.json(), pathname).toEqual({ error: 'not-found' });
+        }
+    });
+});
+
+describe('a quiz without media', () => {
+    it('returns 404 for every media file', async () => {
+        await writeFile(path.join(directory, 'x.png'), 'png');
+        const response = await fetch(`${baseUrl}/media/x.png`);
+        expect(response.status).toBe(404);
+        expect(await response.json()).toEqual({ error: 'not-found' });
     });
 });
 

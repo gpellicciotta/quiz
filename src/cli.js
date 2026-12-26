@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Command-line entry point of the quiz server.
 
-import { mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
@@ -12,7 +12,7 @@ import { createLogger, LOG_LEVELS } from './logger.js';
 import { pickLanAddress } from './network.js';
 import { QuizFormatError } from './questions.js';
 import { listQuizzes, loadQuiz, QuizNotFoundError } from './quizzes.js';
-import { createQuizServer } from './server.js';
+import { createQuizServer, listMediaFiles } from './server.js';
 
 const EXIT_OK = 0;
 const EXIT_FAILURE = 1;
@@ -177,6 +177,20 @@ function relativeToCwd(filePath) {
     return path.relative(process.cwd(), filePath).split(path.sep).join('/') || '.';
 }
 
+// The media folder of a quiz sits beside its file and carries the same name without the extension.
+function mediaDirectoryOf(quizPath) {
+    const directory = path.join(path.dirname(quizPath), path.basename(quizPath, path.extname(quizPath)));
+    return existsSync(directory) && statSync(directory).isDirectory() ? directory : null;
+}
+
+function describeMedia(mediaDirectory) {
+    if (!mediaDirectory) {
+        return 'none';
+    }
+    const count = listMediaFiles(mediaDirectory).length;
+    return `${relativeToCwd(mediaDirectory)} (${count} ${count === 1 ? 'file' : 'files'})`;
+}
+
 async function serve(options, logger) {
     const startedAt = Date.now();
     const loaded = loadQuiz(QUIZZES_DIRECTORY, options.quizReference);
@@ -186,12 +200,14 @@ async function serve(options, logger) {
     const language = options.language ?? quiz.language ?? DEFAULT_LANGUAGE;
     const languageSource = options.language ? '--language' : (quiz.language ? 'the quiz' : 'the default');
     const questionCount = quiz.slides.filter((slide) => slide.kind === 'question').length;
+    const mediaDirectory = mediaDirectoryOf(loaded.path);
     const quizServer = createQuizServer({
         quiz,
         statePath,
         moderatorPin: options.moderatorPin,
         newGame: options.newGame,
         language,
+        mediaDirectory,
         logger,
     });
 
@@ -205,6 +221,7 @@ async function serve(options, logger) {
         `Starting ${packageInfo.name} v${packageInfo.version} with configuration:`,
         '- Command: serve',
         `- Quiz: ${quiz.title} (${relativeToCwd(loaded.path)}, ${questionCount} questions, ${quiz.slides.length} slides)`,
+        `- Media folder: ${describeMedia(mediaDirectory)}`,
         `- Language: ${language} (from ${languageSource})`,
         `- State file: ${relativeToCwd(statePath)} (${quizServer.resumed ? 'resumed the saved game' : 'new game'})`,
         `- Port: ${port}`,

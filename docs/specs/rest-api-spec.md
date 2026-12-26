@@ -14,7 +14,7 @@ The [architecture-spec.md](architecture-spec.md) explains how the screens use it
 ## Conventions
 - Base URL: `http://{{host}}:{{port}}`, with port `2512` by default.
 - Request bodies: one JSON object of at most 10,000 bytes.
-- Response bodies: `application/json; charset=utf-8`, except pages, assets, the QR code, and the event stream.
+- Response bodies: `application/json; charset=utf-8`, except pages, assets, media files, the QR code, and the event stream.
 - Caching: every response carries `Cache-Control: no-store`.
 - Authentication: a player token or the moderator PIN, sent in the body or the query, as each route describes.
 - Field names use camel case, such as `playerId` and `nextAction`.
@@ -71,6 +71,23 @@ GET /assets/{{name}}
 ```
 - `{{name}}` is a lowercase file name that ends in `.js` or `.css`.
 - Response: `200 OK` with the file, or `404 Not Found`.
+
+### Media Files
+```http
+GET /media/{{file}}
+```
+- `{{file}}` names a file directly inside the media folder of the quiz; subfolders are not served.
+- A name holds lowercase letters, digits, dots, dashes, and underscores, and starts with a letter or digit.
+- Extensions and content types:
+  - `.svg`: `image/svg+xml`.
+  - `.png`: `image/png`.
+  - `.jpg` and `.jpeg`: `image/jpeg`.
+  - `.webp`: `image/webp`.
+  - `.gif`: `image/gif`.
+- Every media file carries `X-Content-Type-Options: nosniff`.
+- SVG files also carry a `Content-Security-Policy` with `sandbox` that blocks scripts.
+- Response: `200 OK` with the file.
+- Response: `404 Not Found` with `not-found` for any other name, a missing file, or a quiz without media.
 
 ### Join QR Code
 ```http

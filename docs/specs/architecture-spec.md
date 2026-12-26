@@ -39,7 +39,7 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 |  +----------------------------------------------------------+  |
 |  | cli.js: arguments, logging, start and stop               |  |
 |  +----------------------------+-----------------------------+  |
-|  | server.js: pages, assets, QR code, actions, event streams|  |
+|  | server.js: pages, assets, media, QR code, actions, events|  |
 |  +----------------------------+-----------------------------+  |
 |  | game.js: rules, grading, ranking, one view per role      |  |
 |  +----------------------------+-----------------------------+  |
@@ -49,6 +49,7 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
                  | reads at start                | writes after every change
                  v                               v
         quizzes/{{quiz}}.md             work/games/{{quiz}}.json
+        quizzes/{{quiz}}/: media, read per request
 ```
 
 ---
@@ -80,6 +81,7 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 ### HTTP Server
 - [server.js](../../src/server.js) uses the built-in `node:http` module and listens on IPv4 and IPv6.
 - It serves the three pages, their assets, and the join QR code as an SVG image.
+- It serves the image files in the media folder of the quiz at `/media/{{file}}`, and nothing outside it.
 - It accepts actions as JSON `POST` requests and applies them to the game through the game rules.
 - It keeps one open event stream per connected screen and pushes views over it.
 - The `qrcode-generator` package draws the QR code and is the only runtime dependency.
@@ -158,6 +160,9 @@ Moderator            Server                      Presenter and players
 
 ## Data Storage
 - Quiz content: markdown files in [quizzes/](../../quizzes/), read-only for the server and under version control.
+- Quiz media: the image files in `quizzes/{{quiz}}/`, beside the quiz file; a quiz without that folder has no media.
+  - The folder is flat; the server serves only lowercase file names with an image extension.
+  - [cli.js](../../src/cli.js) derives the folder from the quiz file path and names it at startup.
 - Game state: one JSON file per quiz, by default `work/games/{{quiz}}.json`, outside version control.
 - Browser storage: the player token under `quiz-player-token` and the PIN under `quiz-moderator-pin`.
 - Logs: the console, and optionally the file that `--log-file` names.

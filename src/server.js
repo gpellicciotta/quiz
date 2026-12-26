@@ -1,8 +1,8 @@
 // HTTP server: serves the three screens, accepts actions and pushes the game state with server-sent events.
 
 import { createHash, randomBytes, randomInt } from 'node:crypto';
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { lstat, readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,6 +34,19 @@ const CONTENT_TYPES = {
     '.css': 'text/css; charset=utf-8',
     '.js': 'text/javascript; charset=utf-8',
 };
+// A media file name: lowercase letters, digits, dots, dashes and underscores, with an image extension.
+const MEDIA_NAME_RE = /^[a-z0-9][a-z0-9._-]*\.(?:svg|png|jpg|jpeg|webp|gif)$/;
+const MEDIA_ROUTE_PREFIX = '/media/';
+const MEDIA_TYPES = {
+    '.svg': 'image/svg+xml',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.gif': 'image/gif',
+};
+// Keeps scripts in an SVG file from running when someone opens the file directly.
+const SVG_CONTENT_SECURITY_POLICY = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; sandbox";
 
 // Letters that are easy to read aloud and hard to confuse on a screen.
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPRSTUVWXYZ';
@@ -92,6 +105,35 @@ function sendText(response, contentType, body) {
     response.end(body);
 }
 
+function sendMedia(response, name, content) {
+    const extension = path.extname(name);
+    const headers = {
+        'Content-Type': MEDIA_TYPES[extension],
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff',
+    };
+    if (extension === '.svg') {
+        headers['Content-Security-Policy'] = SVG_CONTENT_SECURITY_POLICY;
+    }
+    response.writeHead(200, headers);
+    response.end(content);
+}
+
+/**
+ * Lists the files that the server serves from a media folder.
+ * @param {string | null} directory the media folder of a quiz
+ * @returns {string[]} the file names, sorted; empty when the folder does not exist
+ */
+export function listMediaFiles(directory) {
+    if (!directory || !existsSync(directory)) {
+        return [];
+    }
+    return readdirSync(directory, { withFileTypes: true })
+        .filter((entry) => entry.isFile() && MEDIA_NAME_RE.test(entry.name))
+        .map((entry) => entry.name)
+        .sort();
+}
+
 async function readJsonBody(request) {
     const chunks = [];
     let size = 0;
@@ -121,9 +163,18 @@ async function readJsonBody(request) {
  * @param {string | null} [options.moderatorPin] defaults to the saved PIN, or else a random one
  * @param {boolean} [options.newGame] ignore a saved game
  * @param {string} [options.language] interface language of the three screens
+ * @param {string | null} [options.mediaDirectory] folder whose image files are served at /media/
  * @param {object} options.logger
  */
-export function createQuizServer({ quiz, statePath, moderatorPin = null, newGame = false, language = DEFAULT_LANGUAGE, logger }) {
+export function createQuizServer({
+    quiz,
+    statePath,
+    moderatorPin = null,
+    newGame = false,
+    language = DEFAULT_LANGUAGE,
+    mediaDirectory = null,
+    logger,
+}) {
     const { slides } = quiz;
     const questionsFingerprint = fingerprint(slides);
     const clients = new Set();
@@ -274,6 +325,21 @@ export function createQuizServer({ quiz, statePath, moderatorPin = null, newGame
         return qr.createSvgTag({ cellSize: 8, margin: 16, scalable: true });
     }
 
+    // Serves a file directly inside the media folder; the name check rules out other folders.
+    async function serveMedia(response, pathname) {
+        const name = pathname.slice(MEDIA_ROUTE_PREFIX.length);
+        if (!mediaDirectory || !MEDIA_NAME_RE.test(name)) {
+            return false;
+        }
+        const filePath = path.join(mediaDirectory, name);
+        const stats = await lstat(filePath).catch(() => null);
+        if (!stats?.isFile()) {
+            return false;
+        }
+        sendMedia(response, name, await readFile(filePath));
+        return true;
+    }
+
     async function route(request, response) {
         const url = new URL(request.url, 'http://localhost');
         const { pathname } = url;
@@ -287,6 +353,9 @@ export function createQuizServer({ quiz, statePath, moderatorPin = null, newGame
             if (asset && existsSync(path.join(WEB_ROOT, 'assets', asset[1]))) {
                 const content = await readFile(path.join(WEB_ROOT, 'assets', asset[1]));
                 return sendText(response, CONTENT_TYPES[path.extname(asset[1])], content);
+            }
+            if (pathname.startsWith(MEDIA_ROUTE_PREFIX) && await serveMedia(response, pathname)) {
+                return;
             }
             switch (pathname) {
                 case '/qr.svg':
