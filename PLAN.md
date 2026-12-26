@@ -6,8 +6,8 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [x] T0002 Allow two to six answers per question in the quiz format.
 - [x] T0003 Serve the media files of a quiz from a folder beside its quiz file.
 - [x] T0004 Resolve local image paths in a quiz to its media folder and check them at startup.
-- [~] T0005 [owner: @claude] Show an image as an answer in the question views and on the screens.
-- [ ] T0006 [needs: T0005] Allow an image as an answer in the quiz format.
+- [x] T0005 Show an image as an answer in the question views and on the screens.
+- [ ] T0006 Allow an image as an answer in the quiz format.
 - [ ] T0007 Define the question bank format and add a loader that validates the banks in the data folder.
 - [ ] T0008 [needs: T0007] Add the quiz banks list and quiz banks check commands.
 - [ ] T0009 [needs: T0007, T0008] Import the Belgian traffic rules as a question bank with a repeatable devops action.

@@ -5,9 +5,9 @@ session: claude-20261226-202a79
 needs: []
 branch: task/T0005-show-an-image-as-an-answer-in-the
 worktree: .plan/work/T0005-show-an-image-as-an-answer-in-the
-status: active
+status: completed
 started_at: "2026-12-26T15:00:29Z"
-ended_at: —
+ended_at: "2026-12-26T15:12:00Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-26T15:10:47Z"
 reviewed_by: "@claude"
 review_session: claude-20261226-5a42b1
+completion-commit: 63241f4b598eeddbc44fc4ebcf6fdd7dbeaff353
 ---
 # T0005: Show an image as an answer in the question views and on the screens
 
@@ -85,4 +86,7 @@ The quiz format cannot express image answers until T0006, so no quiz changes in 
 - [2026-12-26] **[Review]**
   Round 1 approved by @claude: The work meets the goals and the technical specification.
   - Findings: [review-findings-1.md](T0005-show-an-image-as-an-answer-in-the/review-findings-1.md).
+
+- [2026-12-26] **[Complete]**
+  Task completed successfully.
 
