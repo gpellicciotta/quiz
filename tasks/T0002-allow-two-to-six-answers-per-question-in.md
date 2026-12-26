@@ -49,3 +49,6 @@ Both existing quizzes keep parsing to the same slides.
   - [Six answers, presenter](T0002-allow-two-to-six-answers-per-question-in/visual/after-q3-closed-presenter.png).
   - [Three answers, player](T0002-allow-two-to-six-answers-per-question-in/visual/after-q2-closed-player.png).
 
+- [2026-12-26] **[Doc]**
+  Updated quiz-format.md with a three-answer example, requirements.md with TEC-7, README.md, and CHANGELOG.md.
+
