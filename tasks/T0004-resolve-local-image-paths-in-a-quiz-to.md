@@ -62,3 +62,6 @@ The server refuses to start a quiz that names a missing file and names the quest
   - TF017.
   - TF020.
 
+- [2026-12-26] **[Read]**
+  Read the technical specification, the parser, the catalog, the media serving, and the existing tests.
+
