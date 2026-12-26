@@ -5,9 +5,9 @@ session: claude-20261226-eabc17
 needs: []
 branch: task/T0009-import-the-belgian-traffic-rules-as-a-question
 worktree: .plan/work/T0009-import-the-belgian-traffic-rules-as-a-question
-status: active
+status: completed
 started_at: "2026-12-26T15:37:48Z"
-ended_at: —
+ended_at: "2026-12-26T15:51:45Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-26T15:50:04Z"
 reviewed_by: "@claude"
 review_session: claude-20261226-5c521c
+completion-commit: 0de62eca85f036cd5ce8c02f8654ea9bc4ebaecb
 ---
 # T0009: Import the Belgian traffic rules as a question bank with a repeatable devops action
 
@@ -87,4 +88,7 @@ The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and 
 - [2026-12-26] **[Review]**
   Round 1 approved by @claude: Approved.
   - Findings: [review-findings-1.md](T0009-import-the-belgian-traffic-rules-as-a-question/review-findings-1.md).
+
+- [2026-12-26] **[Complete]**
+  Task completed successfully.
 
