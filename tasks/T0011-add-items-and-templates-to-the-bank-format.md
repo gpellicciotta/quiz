@@ -1,6 +1,7 @@
 ---
 id: T0011
 owner: "@claude"
+session: claude-20261226-a1b88f
 needs: []
 branch: task/T0011-add-items-and-templates-to-the-bank-format
 worktree: .plan/work/T0011-add-items-and-templates-to-the-bank-format
