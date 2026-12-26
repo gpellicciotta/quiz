@@ -1,6 +1,7 @@
 ---
 id: T0012
 owner: "@claude"
+session: claude-20261226-d0cf75
 needs: []
 branch: task/T0012-import-the-country-data-with-flags-as-a
 worktree: .plan/work/T0012-import-the-country-data-with-flags-as-a
