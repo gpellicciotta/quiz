@@ -27,7 +27,7 @@ Anyone can draw them again with one devops action, and change the colors in one 
 - [x] **[Implement]** Build the world file, run the import, and look at all 249 maps.
 - [x] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [x] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
-- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
+- [x] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
