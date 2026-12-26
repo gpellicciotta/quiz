@@ -73,3 +73,7 @@ A seed makes a draw repeatable.
 - [2026-12-26] **[Read]**
   Read the technical specification, banks.js, questions.js, quizzes.js, devops.py, and the import script.
 
+- [2026-12-26] **[Verify]**
+  Generated a seeded 20-question quiz from belgian-traffic-rules and played four questions to closed with the real CLI.
+  - CLI on a free port, temporary state file, stopped with q.
+
