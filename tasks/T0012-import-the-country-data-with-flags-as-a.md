@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 3, duration_s: 1850.7, input: 18, output: 2568, cache_read: 1408856, cache_write: 18864}
-work_duration: 1878.1
+work_duration: 1902.3
 ---
 # T0012: Import the country data with flags as a question bank with the repeatable devops action
 
