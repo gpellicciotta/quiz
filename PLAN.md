@@ -16,4 +16,4 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0012 [needs: T0011] Import the country data with flags as a question bank with a repeatable import script.
 
 ## Backlog
-*(Currently no tasks)*
+- [ ] T0013 [needs: T0012] Shrink the country locator maps and add them to the country bank.
