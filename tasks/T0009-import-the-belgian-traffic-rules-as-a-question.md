@@ -13,6 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 670.6, input: 122, output: 45926, cache_read: 6955135, cache_write: 144144}
+work_duration: 670.6
 ---
 # T0009: Import the Belgian traffic rules as a question bank with a repeatable devops action
 
