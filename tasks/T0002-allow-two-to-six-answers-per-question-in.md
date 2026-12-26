@@ -60,3 +60,7 @@ Both existing quizzes keep parsing to the same slides.
   - Lines touched: 186.
   - Reopenings: 0.
 
+- [2026-12-26] **[Verify]**
+  Completion validation found 1 errors; pending fix turn 1 of 2.
+  - TF017.
+
