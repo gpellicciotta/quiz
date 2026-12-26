@@ -37,3 +37,7 @@ Credit each map with its file, author, and license.
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Doc]**
+  Studied drawing maps from Natural Earth data; see study/study.md for the recommendation, the prototype, and all 249 maps.
+
