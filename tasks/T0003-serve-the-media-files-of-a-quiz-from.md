@@ -13,6 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 268.6, input: 66, output: 17414, cache_read: 2357304, cache_write: 76070}
+work_duration: 268.6
 ---
 # T0003: Serve the media files of a quiz from a folder beside its quiz file
 
