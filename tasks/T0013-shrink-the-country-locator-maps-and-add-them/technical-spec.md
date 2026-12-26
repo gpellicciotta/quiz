@@ -7,9 +7,11 @@
 ### Requirements
 - Compare at least two ways to shrink the maps, such as simplified SVG and a raster format at a fixed width.
 - Measure the total size and judge the quality of each on five maps, including a small island state.
-- Propose a size budget for all maps together and get the user's agreement before the full run.
-- Add no runtime dependency; a development dependency or an external tool needs the user's agreement.
-- Extend `scripts/import-countries.js` with the map step, so the import stays repeatable.
+- Size budget: at most 25 MB for all maps together and 250 KB for one map.
+- Choose the smallest way in which a player can still tell the country, and log the comparison.
+- Suspend the task with the measured sizes when no way meets the budget at a usable quality.
+- Add no runtime dependency; at most one development dependency is allowed when the comparison shows the need.
+- Extend `scripts/import-countries.js` with the map step, so `import-bank countries` stays repeatable.
 - Add the field `map` to the items and the templates `map-to-name` and `name-to-map`.
 - Record the origin and the license of the maps in `data/countries/SOURCES.md`, with a link that was fetched and read.
 
@@ -31,5 +33,5 @@ The size estimate leaves out the new files and folders at the end of this list.
 
 Completion check: `node src/cli.js banks check countries`
 Size estimate: 4 files, 150 lines
-Mechanical command: `node scripts/import-countries.js --source {{path-to-country-study-help}}`
+Mechanical command: `python scripts/devops.py import-bank countries`
 Mechanical files: data/countries/**
