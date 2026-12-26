@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 699.6, input: 130, output: 47103, cache_read: 7626482, cache_write: 151759}
 work_duration: 685.7
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T15:50:04Z"
 ---
 # T0009: Import the Belgian traffic rules as a question bank with a repeatable devops action
 
@@ -74,4 +77,7 @@ The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and 
 
 - [2026-12-26] **[Doc]**
   Documented the import in devops.md, the bank in README.md, the import in architecture-spec.md and AGENTS.md, and updated CHANGELOG.md.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
