@@ -37,3 +37,6 @@ Anyone can draw them again with one devops action, and change the colors in one 
 - [2026-12-26] **[Doc]**
   Studied drawing maps from Natural Earth data; see study/study.md for the recommendation, the prototype, and all 249 maps.
 
+- [2026-12-26] **[Decided]**
+  Used the deu variant of Natural Earth, which keeps Crimea with Ukraine, and the ISO layer for 11 territories and their 5 parent countries.
+
