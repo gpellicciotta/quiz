@@ -1,0 +1,71 @@
+GET /presenter -> 200
+presenter-2-long-open: {"boxes":2,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-2-long-open: {"boxes":2,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+presenter-2-long-closed: {"boxes":2,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-2-long-closed: {"boxes":2,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+presenter-3-long-open: {"boxes":3,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":3}
+player-3-long-open: {"boxes":3,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":3}
+presenter-3-long-closed: {"boxes":3,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-3-long-closed: {"boxes":3,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+presenter-4-long-open: {"boxes":4,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":4}
+player-4-long-open: {"boxes":4,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":4}
+presenter-4-long-closed: {"boxes":4,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":1,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-4-long-closed: {"boxes":4,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+5-long: Anna answer E -> 400 invalid-answer
+presenter-5-long-open: {"boxes":5,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":5}
+player-5-long-open: {"boxes":5,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":5}
+presenter-5-long-closed: {"boxes":5,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":1,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-5-long-closed: {"boxes":5,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+6-long: Anna answer F -> 400 invalid-answer
+6-long: Bram answer E -> 400 invalid-answer
+presenter-6-long-open: {"boxes":6,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":5}
+player-6-long-open: {"boxes":6,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":5}
+presenter-6-long-closed: {"boxes":6,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-6-long-closed: {"boxes":6,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+presenter-2-image-long-open: {"boxes":2,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":1,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-2-image-long-open: {"boxes":2,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+presenter-2-image-long-closed: {"boxes":2,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":1,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-2-image-long-closed: {"boxes":2,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+presenter-3-image-long-open: {"boxes":3,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":1,"gridBelowStage":false,"contentOffScreen":false,"colors":3}
+player-3-image-long-open: {"boxes":3,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":3}
+presenter-3-image-long-closed: {"boxes":3,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":1,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-3-image-long-closed: {"boxes":3,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+presenter-4-image-long-open: {"boxes":4,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":2,"gridBelowStage":false,"contentOffScreen":false,"colors":4}
+player-4-image-long-open: {"boxes":4,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":4}
+presenter-4-image-long-closed: {"boxes":4,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":2,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-4-image-long-closed: {"boxes":4,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+5-image-long: Anna answer E -> 400 invalid-answer
+presenter-5-image-long-open: {"boxes":5,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":2,"gridBelowStage":false,"contentOffScreen":false,"colors":5}
+player-5-image-long-open: {"boxes":5,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":5}
+presenter-5-image-long-closed: {"boxes":5,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":2,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-5-image-long-closed: {"boxes":5,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+6-image-long: Anna answer F -> 400 invalid-answer
+6-image-long: Bram answer E -> 400 invalid-answer
+presenter-6-image-long-open: {"boxes":6,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":2,"gridBelowStage":false,"contentOffScreen":false,"colors":5}
+player-6-image-long-open: {"boxes":6,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":5}
+presenter-6-image-long-closed: {"boxes":6,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":2,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-6-image-long-closed: {"boxes":6,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+presenter-2-image-open: {"boxes":2,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":1,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-2-image-open: {"boxes":2,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+presenter-2-image-closed: {"boxes":2,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":1,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-2-image-closed: {"boxes":2,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+presenter-3-image-open: {"boxes":3,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":1,"gridBelowStage":false,"contentOffScreen":false,"colors":3}
+player-3-image-open: {"boxes":3,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":3}
+presenter-3-image-closed: {"boxes":3,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":1,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-3-image-closed: {"boxes":3,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+presenter-4-image-open: {"boxes":4,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":2,"gridBelowStage":false,"contentOffScreen":false,"colors":4}
+player-4-image-open: {"boxes":4,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":4}
+presenter-4-image-closed: {"boxes":4,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":2,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-4-image-closed: {"boxes":4,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+5-image: Anna answer E -> 400 invalid-answer
+presenter-5-image-open: {"boxes":5,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":2,"gridBelowStage":false,"contentOffScreen":false,"colors":5}
+player-5-image-open: {"boxes":5,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":5}
+presenter-5-image-closed: {"boxes":5,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":2,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-5-image-closed: {"boxes":5,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+6-image: Anna answer F -> 400 invalid-answer
+6-image: Bram answer E -> 400 invalid-answer
+presenter-6-image-open: {"boxes":6,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":2,"gridBelowStage":false,"contentOffScreen":false,"colors":5}
+player-6-image-open: {"boxes":6,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":5}
+presenter-6-image-closed: {"boxes":6,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":2,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+player-6-image-closed: {"boxes":6,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"gridBelowStage":false,"contentOffScreen":false,"colors":2}
+Browser problems: none

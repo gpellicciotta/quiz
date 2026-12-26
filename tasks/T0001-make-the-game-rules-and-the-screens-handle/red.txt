@@ -1,0 +1,77 @@
+
+ RUN  v5.1.2 C:/Dev-Projects/2026-kerstquiz/.plan/work/T0001-make-the-game-rules-and-the-screens-handle
+
+ ❯ tests/game.test.js (24 tests | 2 failed) 80ms
+   ❯ questions with two to six answers (3)
+     × accepts letter F on a six-answer question and grades E as correct 22ms
+     × rejects letter D on a three-answer question 9ms
+ ❯ tests/server.test.js (19 tests | 1 failed) 808ms
+   ❯ playing a question (3)
+     × accepts letter F on a six-answer question and shows six answers to the player 31ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/game.test.js > questions with two to six answers > accepts letter F on a six-answer question and grades E as correct
+GameError: invalid-answer
+ ❯ submitAnswer src/game.js:142:15
+    140|     const letter = String(answer ?? '').trim().toUpperCase();
+    141|     if (!ANSWER_LETTERS.includes(letter)) {
+    142|         throw new GameError('invalid-answer');
+       |               ^
+    143|     }
+    144|     game.answers[game.slideIndex] ??= {};
+ ❯ tests/game.test.js:189:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/game.test.js > questions with two to six answers > rejects letter D on a three-answer question
+AssertionError: expected null to be 'invalid-answer' // Object.is equality
+
+- Expected:
+"invalid-answer"
+
++ Received:
+null
+
+ ❯ tests/game.test.js:204:77
+    202|     it('rejects letter D on a three-answer question', () => {
+    203|         openSlide(1);
+    204|         expect(errorCode(() => submitAnswer(game, varied, ann.token, '…
+       |                                                                             ^
+    205|         expect(errorCode(() => submitAnswer(game, varied, ann.token, '…
+    206|         submitAnswer(game, varied, ann.token, 'C');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/server.test.js > playing a question > accepts letter F on a six-answer question and shows six answers to the player
+AssertionError: expected { status: 400, …(1) } to deeply equal { status: 200, body: { ok: true } }
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "ok": true,
++     "error": "invalid-answer",
+    },
+-   "status": 200,
++   "status": 400,
+  }
+
+ ❯ tests/server.test.js:311:78
+    309|         await moderate('next', { expected: 'open' });
+    310|
+    311|         expect(await post('/api/answer', { token: ann.token, answer: '…
+       |                                                                              ^
+    312|         const view = await (await openEvents(`role=player&token=${ann.…
+    313|         expect(view.slide.answers.map((answer) => answer.letter)).toEq…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 40 passed (43)
+   Start at  15:17:51
+   Duration  1.30s (tests 77%, import 16%, transform 4%, worker 3%)
+
+exit 1

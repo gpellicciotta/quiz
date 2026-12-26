@@ -1,0 +1,32 @@
+Command: C:\Dev-Projects\2026-kerstquiz\.plan\work\T0001-make-the-game-rules-and-the-screens-handle\.venv\Scripts\lint-markdown.EXE check --offline
+Process ID: 2012
+All 11 markdown files passed linting.
+Command: C:\Dev-Projects\2026-kerstquiz\.plan\work\T0001-make-the-game-rules-and-the-screens-handle\.venv\Scripts\python.exe -m ruff check scripts
+Process ID: 29780
+All checks passed!
+Command: C:\Dev-Projects\2026-kerstquiz\.plan\work\T0001-make-the-game-rules-and-the-screens-handle\.venv\Scripts\python.exe -m ruff format --check scripts
+Process ID: 31484
+2 files already formatted
+Command: "C:\Program Files\nodejs\npm.CMD" run lint
+Process ID: 6216
+> quiz@2.0.0-pre lint
+> eslint .
+Command: "C:\Program Files\nodejs\npm.CMD" test
+Process ID: 24696
+> quiz@2.0.0-pre test
+> vitest run
+ RUN  v5.1.2 C:/Dev-Projects/2026-kerstquiz/.plan/work/T0001-make-the-game-rules-and-the-screens-handle
+ Test Files  6 passed (6)
+      Tests  92 passed (92)
+   Start at  15:24:22
+   Duration  1.24s (tests 51%, transform 23%, import 21%, worker 5%)
+Command: "C:\Program Files\nodejs\npm.CMD" run test:slow
+Process ID: 11220
+> quiz@2.0.0-pre test:slow
+> vitest run --config vitest.slow.config.js
+ RUN  v5.1.2 C:/Dev-Projects/2026-kerstquiz/.plan/work/T0001-make-the-game-rules-and-the-screens-handle
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  15:24:25
+   Duration  3.52s (tests 98%, transform 1%, import 1%)
+No build step: the server runs from src/.
