@@ -1,6 +1,7 @@
 ---
 id: T0013
 owner: "@claude"
+session: claude-20261226-6fdd0b
 needs: []
 branch: task/T0013-shrink-the-country-locator-maps-and-add-them
 worktree: .plan/work/T0013-shrink-the-country-locator-maps-and-add-them
