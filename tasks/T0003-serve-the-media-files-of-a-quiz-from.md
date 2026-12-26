@@ -32,3 +32,8 @@ The quiz format does not refer to these files yet; T0004 adds that.
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Implement]**
+  Added the media route and the startup line; added a slow CLI test to the undeclared tests/cli.slow.test.js.
+  - Counted: 7 files, 215 lines, below the typical line.
+
