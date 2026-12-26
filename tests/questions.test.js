@@ -264,3 +264,52 @@ describe('image references', () => {
         }
     });
 });
+
+describe('image answers', () => {
+    const slideOf = (answers) => parseQuiz(`# Title\n\n# Vraag 1 - Flags\n\nWhich flag?\n\n${answers.join('\n')}\n`).slides[1];
+
+    it('parse an answer that is one image into an empty text and the image', () => {
+        const slide = slideOf(['A. ![Three vertical bands](flag-be.svg)', 'B. ![A red disc](https://example.com/jp.png) (Correct)']);
+        expect(slide.answers).toEqual([
+            { letter: 'A', text: '', image: { url: '/media/flag-be.svg', alt: 'Three vertical bands' }, extra: null },
+            { letter: 'B', text: '', image: { url: 'https://example.com/jp.png', alt: 'A red disc' }, extra: null },
+        ]);
+        expect(slide.correct).toBe('B');
+        expect(slide.source).toBeNull();
+    });
+
+    it('keep the correct marker, its source, and the extra text after an image', () => {
+        const slide = slideOf(['A. ![A flag](flag-de.svg)', 'B. ![A flag](flag-be.svg) (Correct: https://example.com/be) (Extra: black, yellow, red)']);
+        expect(slide.answers[1]).toEqual({ letter: 'B', text: '', image: { url: '/media/flag-be.svg', alt: 'A flag' }, extra: 'black, yellow, red' });
+        expect(slide.correct).toBe('B');
+        expect(slide.source).toBe('https://example.com/be');
+    });
+
+    it('keep text next to the image as the answer text', () => {
+        const slide = slideOf(['A. ![A flag](flag-be.svg) Belgium (Correct)', 'B. Germany ![A flag](flag-de.svg)']);
+        expect(slide.answers[0]).toEqual({ letter: 'A', text: 'Belgium', image: { url: '/media/flag-be.svg', alt: 'A flag' }, extra: null });
+        expect(slide.answers[1]).toEqual({ letter: 'B', text: 'Germany', image: { url: '/media/flag-de.svg', alt: 'A flag' }, extra: null });
+    });
+
+    it('mix text answers and image answers, with no image key on a text answer', () => {
+        const slide = slideOf(['A. Belgium (Correct)', 'B. ![A flag](flag-de.svg)', 'C. France']);
+        expect(slide.answers[0]).toEqual({ letter: 'A', text: 'Belgium', extra: null });
+        expect(slide.answers[1].image).toEqual({ url: '/media/flag-de.svg', alt: 'A flag' });
+        expect(Object.hasOwn(slide.answers[2], 'image')).toBe(false);
+    });
+
+    it('reject an answer with neither text nor image, naming the question and the letter', () => {
+        for (const answer of ['B. (Correct)', 'B. (Extra: nothing)', 'B. (Correct) (Extra: x)']) {
+            const answers = answer.includes('Correct') ? ['A. One', answer] : ['A. One (Correct)', answer];
+            expect(() => slideOf(answers), answer).toThrow(QuizFormatError);
+            expect(() => slideOf(answers), answer).toThrow('Question "Vraag 1 - Flags" has an empty answer B.');
+        }
+    });
+
+    it('reject an invalid image reference or two images, naming the question and the letter', () => {
+        for (const answer of ['B. ![A flag](img/flag.png)', 'B. ![A flag](Flag.png)', 'B. ![A flag](a.svg) ![A flag](b.svg)']) {
+            expect(() => slideOf(['A. One (Correct)', answer]), answer).toThrow(QuizFormatError);
+            expect(() => slideOf(['A. One (Correct)', answer]), answer).toThrow(/Question "Vraag 1 - Flags" answer B /);
+        }
+    });
+});

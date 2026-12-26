@@ -87,6 +87,25 @@ A question can show one image, written as `![{{alt}}]({{reference}})` between th
 - The phones receive the file name and the alt text while the question is still open.
 - Neither the file name nor the alt text may reveal the answer.
 
+### Image Answers
+An answer can be an image instead of text, written as `![{{alt}}]({{reference}})` after its letter:
+
+```markdown
+A. ![Flag with three vertical bands](flag-a.svg)
+B. ![Flag with three horizontal bands](flag-b.svg) (Correct: {{source-url}}) (Extra: red, white, and blue)
+C. Neither of these
+```
+
+- An answer image follows the rules of a question image, including the check that its file exists.
+- An error about an answer image names the question and the answer letter.
+- `(Correct)`, `(Correct: {{source-url}})`, and `(Extra: {{text}})` after the image keep their meaning.
+- Text next to the image stays as the answer text; the screens show both.
+- An answer holds at most one image, and an answer with neither text nor image is an error.
+- A question may mix text answers and image answers.
+- The phones receive every answer image and its alt text while the question is still open.
+- Give the files neutral names, such as `flag-a.svg`, not `flag-belgium.svg`.
+- Keep the alt text neutral too, such as `Flag A`, so that neither reveals the correct answer.
+
 ### Example
 A question with three answers and its own points:
 

@@ -101,3 +101,25 @@ describe('local images', () => {
         });
     });
 });
+
+describe('local answer images', () => {
+    const answerQuiz = '# Flags\n\n# Vraag 1 - Belgium\n\nWhich flag?\n\nA. ![A flag](flag-be.svg) (Correct)\nB. ![A flag](flag-de.svg)\n';
+
+    beforeEach(async () => {
+        await writeFile(path.join(directory, 'flags.md'), answerQuiz);
+        await mkdir(path.join(directory, 'flags'));
+        await writeFile(path.join(directory, 'flags', 'flag-be.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+    });
+
+    it('fail to load while the media folder lacks one, naming the question, the letter, and the file', () => {
+        expect(() => loadQuiz(directory, 'flags')).toThrow(QuizFormatError);
+        expect(() => loadQuiz(directory, 'flags')).toThrow(
+            'Question "Vraag 1 - Belgium" answer B shows the image "flag-de.svg", which is missing from the media folder "flags/".');
+    });
+
+    it('load once every answer image exists', async () => {
+        await writeFile(path.join(directory, 'flags', 'flag-de.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+        const answers = loadQuiz(directory, 'flags').quiz.slides[1].answers;
+        expect(answers.map((answer) => answer.image.url)).toEqual(['/media/flag-be.svg', '/media/flag-de.svg']);
+    });
+});

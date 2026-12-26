@@ -70,6 +70,19 @@ function runCli(args) {
     return cli.exited;
 }
 
+// Reads the first view that the presenter event stream sends, then closes the stream.
+async function firstPresenterView(base) {
+    const controller = new AbortController();
+    const response = await fetch(new URL('/api/events?role=presenter', base), { signal: controller.signal });
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let text = '';
+    while (!/^data: .*\n/m.test(text)) {
+        text += (await reader.read()).value;
+    }
+    controller.abort();
+    return JSON.parse(text.match(/^data: (.*)$/m)[1]);
+}
+
 describe('quiz CLI', () => {
     it('prints a single version line', async () => {
         for (const args of [['version'], ['--version']]) {
@@ -211,18 +224,7 @@ describe('quiz CLI', () => {
         const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
         const base = new URL('/', presenterUrl);
         const post = (pathname, body) => fetch(new URL(pathname, base), { method: 'POST', body: JSON.stringify(body) });
-        // Reads the first view that the event stream sends, then closes the stream.
-        const presenterView = async () => {
-            const controller = new AbortController();
-            const response = await fetch(new URL('/api/events?role=presenter', base), { signal: controller.signal });
-            const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-            let text = '';
-            while (!/^data: .*\n/m.test(text)) {
-                text += (await reader.read()).value;
-            }
-            controller.abort();
-            return JSON.parse(text.match(/^data: (.*)$/m)[1]);
-        };
+        const presenterView = () => firstPresenterView(base);
 
         const { token } = await (await post('/api/join', { code: (await presenterView()).code, name: 'Anna' })).json();
         const seen = [];
@@ -239,6 +241,40 @@ describe('quiz CLI', () => {
 
         cli.child.stdin.write('q\n');
         expect((await cli.exited).code).toBe(0);
+    });
+
+    it('serves a quiz with four image answers and their files', async () => {
+        const quizPath = path.join(directory, 'flags.md');
+        await writeFile(quizPath, '# Flags\n\n# Vraag 1 - Belgium\n\nWhich flag is Belgian?\n\n'
+            + 'A. ![Flag A](flag-a.svg)\nB. ![Flag B](flag-b.svg) (Correct)\nC. ![Flag C](flag-c.svg)\nD. ![Flag D](flag-d.svg)\n');
+        await mkdir(path.join(directory, 'flags'));
+        for (const letter of 'abcd') {
+            await writeFile(path.join(directory, 'flags', `flag-${letter}.svg`), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+        }
+        const cli = startCli(['serve', quizPath, '--port', '0', '--state-file', path.join(directory, 'flags.json'), '--moderator-pin', '1357']);
+        const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
+        const base = new URL('/', presenterUrl);
+        const join = { code: (await firstPresenterView(base)).code, name: 'Anna' };
+        expect((await fetch(new URL('/api/join', base), { method: 'POST', body: JSON.stringify(join) })).status).toBe(200);
+        let slide = null;
+        while (slide?.kind !== 'question') {
+            const next = await fetch(new URL('/api/moderator', base), { method: 'POST', body: JSON.stringify({ pin: '1357', action: 'next' }) });
+            expect(next.status).toBe(200);
+            ({ slide } = await firstPresenterView(base));
+        }
+        expect(slide.answers).toEqual(['A', 'B', 'C', 'D'].map((letter) => ({
+            letter,
+            text: '',
+            image: { url: `/media/flag-${letter.toLowerCase()}.svg`, alt: `Flag ${letter}` },
+        })));
+        for (const answer of slide.answers) {
+            expect((await fetch(new URL(answer.image.url, base))).status, answer.letter).toBe(200);
+        }
+
+        cli.child.stdin.write('q\n');
+        const result = await cli.exited;
+        expect(result.code).toBe(0);
+        expect(result.stdout).toMatch(/- Media folder: flags \(4 files\)\n/);
     });
 
     it('refuses a quiz with seven answers and names the question', async () => {

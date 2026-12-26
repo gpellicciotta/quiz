@@ -8,6 +8,7 @@ const ANSWER_RE = /^\s*([A-F])\.\s+(.+?)\s*$/;
 const LATER_ANSWER_RE = /^\s*([A-Z])\.\s+(.+?)\s*$/;
 const BULLET_RE = /^\s*[-*]\s+(.+?)\s*$/;
 const IMAGE_RE = /!\[([^\]]*)\]\(([^)]+)\)/;
+const IMAGES_RE = new RegExp(IMAGE_RE.source, 'g');
 const LINK_RE = /\[([^\]]+)\]\([^)]+\)/g;
 const EXTRA_RE = /\s*\(Extra:\s*(.+)\)\s*$/;
 const CORRECT_RE = /\s*\(Correct(?::\s*([^)]*))?\)/;
@@ -42,7 +43,8 @@ function plainText(text) {
 }
 
 // Keeps an http or https address; any other reference names a file in the media folder of the quiz.
-function imageUrl(reference, title) {
+// The owner names where the image appears, such as 'Question "Vraag 1"' or 'Question "Vraag 1" answer B'.
+function imageUrl(reference, owner) {
     if (REMOTE_IMAGE_RE.test(reference)) {
         return reference;
     }
@@ -57,7 +59,7 @@ function imageUrl(reference, title) {
         problem = 'is not a valid file name; use lowercase letters, digits, dots, dashes and underscores, and an svg, png, jpg, jpeg, webp, or gif extension';
     }
     if (problem) {
-        throw new QuizFormatError(`Question "${title}" has an image reference "${reference}" that ${problem}.`);
+        throw new QuizFormatError(`${owner} has an image reference "${reference}" that ${problem}.`);
     }
     return MEDIA_URL_PREFIX + reference;
 }
@@ -122,16 +124,28 @@ function parseInfoSlide(section) {
     return { kind: 'info', title: section.title, blocks };
 }
 
+// An answer holds text, one image, or both; text answers get no image key.
 function parseAnswer(line, title) {
     const match = line.match(LATER_ANSWER_RE);
+    const letter = match[1];
     const withExtra = splitExtra(match[2]);
     const correct = withExtra.text.match(CORRECT_RE);
-    const text = plainText(withExtra.text.replace(CORRECT_RE, ''));
-    if (text === '') {
-        throw new QuizFormatError(`Question "${title}" has an empty answer ${match[1]}.`);
+    const content = withExtra.text.replace(CORRECT_RE, '');
+    const images = [...content.matchAll(IMAGES_RE)];
+    if (images.length > 1) {
+        throw new QuizFormatError(`Question "${title}" answer ${letter} has ${images.length} images; an answer can show one image.`);
+    }
+    const text = plainText(content.replace(IMAGE_RE, ' ').replace(/\s+/g, ' '));
+    if (text === '' && images.length === 0) {
+        throw new QuizFormatError(`Question "${title}" has an empty answer ${letter}.`);
+    }
+    const answer = { letter, text, extra: withExtra.extra };
+    if (images.length === 1) {
+        const [, alt, reference] = images[0];
+        answer.image = { url: imageUrl(reference.trim(), `Question "${title}" answer ${letter}`), alt: alt.trim() };
     }
     return {
-        answer: { letter: match[1], text, extra: withExtra.extra },
+        answer,
         isCorrect: Boolean(correct),
         source: correct?.[1]?.trim() || null,
     };
@@ -170,7 +184,7 @@ function parseQuestionSlide(section, defaultPoints) {
     for (const line of lines.slice(0, lines.indexOf(answerLines[0]))) {
         const imageMatch = line.match(IMAGE_RE);
         if (imageMatch) {
-            image = { url: imageUrl(imageMatch[2].trim(), title), alt: imageMatch[1].trim() };
+            image = { url: imageUrl(imageMatch[2].trim(), `Question "${title}"`), alt: imageMatch[1].trim() };
         }
         else if (line.trim() !== '') {
             textLines.push(line.trim());

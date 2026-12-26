@@ -68,7 +68,7 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - [questions.js](../../src/questions.js) parses a file into a title and a list of slides, per the [quiz format](quiz-format.md).
 - A slide is an info slide or a question slide with answers, the correct letter, and its points.
 - The parser turns a local image reference into `/media/{{file}}` and reads no files.
-- Loading or listing a quiz fails when its media folder lacks a local image that a question names.
+- Loading or listing a quiz fails when its media folder lacks a local image that a question or answer names.
 - The game rules handle two to six answers per question; the quiz format yields four.
 - The server parses the quiz once at start and keeps the slides in memory.
 

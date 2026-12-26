@@ -33,19 +33,35 @@ export function mediaDirectoryOf(quizPath) {
     return existsSync(directory) && statSync(directory).isDirectory() ? directory : null;
 }
 
+// Lists every image of a quiz with the question, or the question and answer, that shows it.
+function imagesOf(quiz) {
+    const images = [];
+    for (const slide of quiz.slides) {
+        if (slide.image) {
+            images.push({ image: slide.image, owner: `Question "${slide.title}"` });
+        }
+        for (const answer of slide.answers ?? []) {
+            if (answer.image) {
+                images.push({ image: answer.image, owner: `Question "${slide.title}" answer ${answer.letter}` });
+            }
+        }
+    }
+    return images;
+}
+
 // Parses a quiz file and checks that every local image exists in its media folder.
 function readQuiz(quizPath) {
     const quiz = parseQuiz(readFileSync(quizPath, 'utf8'));
     const mediaDirectory = mediaDirectoryOf(quizPath);
-    for (const slide of quiz.slides) {
-        if (!slide.image?.url.startsWith(MEDIA_URL_PREFIX)) {
+    for (const { image, owner } of imagesOf(quiz)) {
+        if (!image.url.startsWith(MEDIA_URL_PREFIX)) {
             continue;
         }
-        const file = slide.image.url.slice(MEDIA_URL_PREFIX.length);
+        const file = image.url.slice(MEDIA_URL_PREFIX.length);
         const stats = mediaDirectory ? lstatSync(path.join(mediaDirectory, file), { throwIfNoEntry: false }) : undefined;
         if (!stats?.isFile()) {
             const folder = path.basename(quizPath, path.extname(quizPath));
-            throw new QuizFormatError(`Question "${slide.title}" shows the image "${file}", which is missing from the media folder "${folder}/".`);
+            throw new QuizFormatError(`${owner} shows the image "${file}", which is missing from the media folder "${folder}/".`);
         }
     }
     return { quiz, mediaDirectory };
