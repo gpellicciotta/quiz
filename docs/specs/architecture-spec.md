@@ -72,6 +72,12 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - The game rules handle two to six answers per question; the quiz format yields four.
 - The server parses the quiz once at start and keeps the slides in memory.
 
+### Question Banks
+- A question bank is a pool of questions, larger than one game, in a folder below `data/`.
+- [banks.js](../../src/banks.js) lists, checks, and loads banks, per the [question bank format](question-bank-format.md).
+- A bank holds one `bank.json`, its translation files, a `media/` folder, and `SOURCES.md`.
+- No command or route uses the banks yet.
+
 ### Game Rules
 - [game.js](../../src/game.js) holds all rules as pure functions on one plain game object.
 - A game moves through the stages `lobby`, `running`, and `finished`.
@@ -165,6 +171,7 @@ Moderator            Server                      Presenter and players
 - Quiz media: the image files in `quizzes/{{quiz}}/`, beside the quiz file; a quiz without that folder has no media.
   - The folder is flat; the server serves only lowercase file names with an image extension.
   - [quizzes.js](../../src/quizzes.js) derives the folder from the quiz file path; [cli.js](../../src/cli.js) names it at startup.
+- Question banks: one folder per bank in `data/`, read-only and under version control.
 - Game state: one JSON file per quiz, by default `work/games/{{quiz}}.json`, outside version control.
 - Browser storage: the player token under `quiz-player-token` and the PIN under `quiz-moderator-pin`.
 - Logs: the console, and optionally the file that `--log-file` names.

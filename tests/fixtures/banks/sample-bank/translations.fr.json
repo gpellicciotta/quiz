@@ -1,0 +1,18 @@
+{
+  "questions": {
+    "rec-a1a": {
+      "question": "Que signifie ce panneau ?",
+      "options": ["Virage à gauche", "Virage à droite"],
+      "explanation": "Le panneau montre un virage à gauche."
+    },
+    "pick-sign": {
+      "question": "Quel panneau annonce un virage à gauche ?",
+      "options": ["Panneau A", "Panneau B", "Aucun des deux"]
+    },
+    "speed-1": {
+      "question": "À quelle vitesse peut-on rouler ici ?",
+      "options": ["30 km/h", "50 km/h", "70 km/h", "90 km/h"],
+      "explanation": "En agglomération, la limite est de 50 km/h."
+    }
+  }
+}

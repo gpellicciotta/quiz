@@ -20,6 +20,7 @@ All notable changes to this project are documented here.
 - Content: A question image can name a file in the media folder of its quiz; a missing file stops `quiz serve`.
 - FrontEnd: The screens can show an image in an answer box, next to or instead of the answer text.
 - Content: An answer can be an image, `A. ![{{alt}}]({{file}})`, with the same rules as a question image.
+- Content: Added the question bank format and a loader that lists, checks, and loads the banks in `data/`.
 
 ## v1.0.0 [released: 2026-12-25]
 - Content: Added the [Sport in 2026](quizzes/sport-2026.md) quiz next to the [2026 Kerstquiz](quizzes/kerstquiz-2026.md).

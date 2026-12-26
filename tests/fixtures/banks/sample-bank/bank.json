@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "title": "Sample bank",
+  "language": "nl",
+  "questions": [
+    {
+      "id": "rec-a1a",
+      "tags": ["recognize", "danger"],
+      "question": "Wat betekent dit bord?",
+      "media": { "file": "signs/a1a.svg", "alt": "Bord" },
+      "options": ["Bocht naar links", "Bocht naar rechts"],
+      "correct": 0,
+      "explanation": "Het bord toont een bocht naar links.",
+      "source": "https://example.org/rules#art-1"
+    },
+    {
+      "id": "pick-sign",
+      "tags": ["recognize"],
+      "question": "Welk bord waarschuwt voor een bocht naar links?",
+      "options": [
+        { "media": { "file": "answers/left.svg", "alt": "Bord A" } },
+        { "media": { "file": "answers/right.svg" } },
+        "Geen van beide"
+      ],
+      "correct": 0,
+      "source": "https://example.org/rules#art-2"
+    },
+    {
+      "id": "speed-1",
+      "tags": [],
+      "question": "Hoe snel mag je hier rijden?",
+      "options": ["30 km/u", "50 km/u", "70 km/u", "90 km/u"],
+      "correct": 1,
+      "explanation": "Binnen de bebouwde kom geldt 50 km/u.",
+      "source": "http://example.org/rules#art-3"
+    }
+  ]
+}
