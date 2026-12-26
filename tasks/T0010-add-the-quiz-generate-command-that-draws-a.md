@@ -65,3 +65,8 @@ A seed makes a draw repeatable.
   - Lines touched: 106.
   - Reopenings: 0.
 
+- [2026-12-26] **[Verify]**
+  Completion validation found 2 errors; pending fix turn 1 of 2.
+  - TF017.
+  - TF020.
+
