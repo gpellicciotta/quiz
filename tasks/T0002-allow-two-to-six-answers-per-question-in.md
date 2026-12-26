@@ -44,3 +44,8 @@ Both existing quizzes keep parsing to the same slides.
 - [2026-12-26] **[Verify]**
   Ran python scripts/devops.py check with exit code 0: 97 fast and 10 slow tests passed, lint clean.
 
+- [2026-12-26] **[Visual]**
+  Played a quiz with two, three and six answers on all screens; old code crashed, new code works, no console errors.
+  - [Six answers, presenter](T0002-allow-two-to-six-answers-per-question-in/visual/after-q3-closed-presenter.png).
+  - [Three answers, player](T0002-allow-two-to-six-answers-per-question-in/visual/after-q2-closed-player.png).
+
