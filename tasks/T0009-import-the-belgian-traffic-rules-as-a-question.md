@@ -72,3 +72,6 @@ The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and 
 - [2026-12-26] **[Implement]**
   Added the import-bank devops action and import-traffic-rules.js; the generated SOURCES.md now passes the Markdown lint.
 
+- [2026-12-26] **[Doc]**
+  Documented the import in devops.md, the bank in README.md, the import in architecture-spec.md and AGENTS.md, and updated CHANGELOG.md.
+
