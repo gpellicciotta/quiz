@@ -67,3 +67,9 @@ Generated quizzes are exempt from the rule that every source link was fetched an
 - [2026-12-26] **[Implement]**
   Ran the import and committed the bank data, 237 flags, and SOURCES.md; a rerun left every file unchanged.
 
+- [2026-12-26] **[Verify]**
+  quiz banks check countries exited 0; banks list shows 249 items, 4 templates, and 964 pool questions.
+  - Generated one Dutch quiz per template, seed 12, five questions each.
+  - Europe flag quiz: 20 answers, all from region Europe.
+  - Alt texts only Vlag; media names q01 to q05.
+
