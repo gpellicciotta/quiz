@@ -5,9 +5,9 @@ session: claude-20261226-2961d5
 needs: []
 branch: task/T0008-add-the-quiz-banks-list-and-quiz-banks
 worktree: .plan/work/T0008-add-the-quiz-banks-list-and-quiz-banks
-status: active
+status: completed
 started_at: "2026-12-26T15:30:13Z"
-ended_at: —
+ended_at: "2026-12-26T15:37:24Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-26T15:36:09Z"
 reviewed_by: "@claude"
 review_session: claude-20261226-160df8
+completion-commit: 55c42834b7ae8c90415c62af36dc01cf28076883
 ---
 # T0008: Add the quiz banks list and quiz banks check commands
 
@@ -74,4 +75,7 @@ Both commands support `--format text|json`.
 - [2026-12-26] **[Review]**
   Round 1 approved by @claude: Approved.
   - Findings: [review-findings-1.md](T0008-add-the-quiz-banks-list-and-quiz-banks/review-findings-1.md).
+
+- [2026-12-26] **[Complete]**
+  Task completed successfully.
 
