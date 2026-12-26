@@ -40,3 +40,6 @@ The quiz format does not refer to these files yet; T0004 adds that.
 - [2026-12-26] **[Verify]**
   New tests failed first, then passed; python scripts/devops.py check passed with exit code 0.
 
+- [2026-12-26] **[Doc]**
+  Documented the route, the media folder, and the changelog entry; README waits for T0004 to reference media.
+
