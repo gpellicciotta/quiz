@@ -56,3 +56,6 @@ A seed makes a draw repeatable.
 - [2026-12-26] **[Decided]**
   Generated quizzes stay under version control, recorded in docs/devops.md; .gitignore stays unchanged.
 
+- [2026-12-26] **[Doc]**
+  Updated README, devops.md, the architecture, quiz format, and bank format specifications, AGENTS.md, and CHANGELOG.md.
+
