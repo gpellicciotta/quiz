@@ -41,3 +41,7 @@ A seed makes a draw repeatable.
   - Fast: Cannot find module ../src/generate.js.
   - Slow: 8 failed, unknown subcommand and missing script.
 
+- [2026-12-26] **[Implement]**
+  Added src/generate.js, scripts/generate-quiz.js, and the devops generate action; every written question is parsed back against the bank text.
+  - devops.py check: exit 0, 215 fast and 26 slow tests.
+
