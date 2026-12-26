@@ -23,7 +23,7 @@ Add a `map` field to the country items and templates that ask for a country by i
 ## Task Execution Steps
 - [x] **[Read]**      Read the technical specification and the code it names.
 - [x] **[Decide]**    Compare ways to shrink the maps, choose one within the size budget, and log the sizes.
-- [ ] **[Implement]** Author the failing tests that the technical specification names.
+- [x] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Implement the change until the new tests pass.
 - [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
