@@ -1,0 +1,101 @@
+
+ RUN  v5.1.2 C:/Dev-Projects/2026-kerstquiz/.plan/work/T0002-allow-two-to-six-answers-per-question-in
+
+ ❯ tests/questions.test.js (29 tests | 5 failed) 54ms
+   ❯ the number of answers (5)
+     × accepts two answers 14ms
+     × accepts three answers 2ms
+     × accepts six answers, with the correct marker on F 1ms
+     × rejects one answer, seven answers, a gap and a wrong order, naming the question and the rule 7ms
+     × keeps a line that starts with "E." or "F." on an info slide as ordinary text 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/questions.test.js > the number of answers > accepts two answers
+QuizFormatError: Question "Vraag 1 - Count" needs exactly four answers, A to D, in order.
+ ❯ parseQuestionSlide src/questions.js:126:15
+    124|     const letters = answerLines.map((line) => line.match(ANSWER_RE)[1]…
+    125|     if (letters.join('') !== ANSWER_LETTERS.join('')) {
+    126|         throw new QuizFormatError(`Question "${title}" needs exactly f…
+       |               ^
+    127|     }
+    128|
+ ❯ src/questions.js:216:56
+ ❯ parseQuiz src/questions.js:215:29
+ ❯ quizWith tests/questions.test.js:74:53
+ ❯ tests/questions.test.js:78:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/questions.test.js > the number of answers > accepts three answers
+QuizFormatError: Question "Vraag 1 - Count" needs exactly four answers, A to D, in order.
+ ❯ parseQuestionSlide src/questions.js:126:15
+    124|     const letters = answerLines.map((line) => line.match(ANSWER_RE)[1]…
+    125|     if (letters.join('') !== ANSWER_LETTERS.join('')) {
+    126|         throw new QuizFormatError(`Question "${title}" needs exactly f…
+       |               ^
+    127|     }
+    128|
+ ❯ src/questions.js:216:56
+ ❯ parseQuiz src/questions.js:215:29
+ ❯ quizWith tests/questions.test.js:74:53
+ ❯ tests/questions.test.js:85:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/questions.test.js > the number of answers > accepts six answers, with the correct marker on F
+QuizFormatError: Question "Vraag 1 - Count" needs exactly one answer marked (Correct), found 0.
+ ❯ parseQuestionSlide src/questions.js:132:15
+    130|     const correct = parsed.filter((entry) => entry.isCorrect);
+    131|     if (correct.length !== 1) {
+    132|         throw new QuizFormatError(`Question "${title}" needs exactly o…
+       |               ^
+    133|     }
+    134|
+ ❯ src/questions.js:216:56
+ ❯ parseQuiz src/questions.js:215:29
+ ❯ quizWith tests/questions.test.js:74:53
+ ❯ tests/questions.test.js:97:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/questions.test.js > the number of answers > rejects one answer, seven answers, a gap and a wrong order, naming the question and the rule
+AssertionError: one answer: expected [Function] to throw error matching /"Vraag 1 - Count" needs two to six an…/ but got 'Question "Vraag 1 - Count" needs exac…'
+
+- Expected:
+/"Vraag 1 - Count" needs two to six answers, A to F in order/
+
++ Received:
+"Question \"Vraag 1 - Count\" needs exactly four answers, A to D, in order."
+
+ ❯ tests/questions.test.js:114:51
+    112|         for (const [name, answers] of Object.entries(wrongLists)) {
+    113|             expect(() => quizWith(answers), name).toThrow(QuizFormatEr…
+    114|             expect(() => quizWith(answers), name).toThrow(/"Vraag 1 - …
+       |                                                   ^
+    115|         }
+    116|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/questions.test.js > the number of answers > keeps a line that starts with "E." or "F." on an info slide as ordinary text
+QuizFormatError: Question "Vraag 1" needs exactly four answers, A to D, in order.
+ ❯ parseQuestionSlide src/questions.js:126:15
+    124|     const letters = answerLines.map((line) => line.match(ANSWER_RE)[1]…
+    125|     if (letters.join('') !== ANSWER_LETTERS.join('')) {
+    126|         throw new QuizFormatError(`Question "${title}" needs exactly f…
+       |               ^
+    127|     }
+    128|
+ ❯ src/questions.js:216:56
+ ❯ parseQuiz src/questions.js:215:29
+ ❯ tests/questions.test.js:119:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 24 passed (29)
+   Start at  15:30:55
+   Duration  367ms (tests 54%, import 26%, transform 14%, worker 7%)
+

@@ -1,0 +1,16 @@
+$ node cli.js serve mixed-quiz.md --port 0 --state-file state.json --moderator-pin 4321 --address 127.0.0.1
+Server PID: 26360
+quiz serve exited with code 1 before serving:
+node:path:529
+    validateString(to, 'to');
+    ^
+
+TypeError [ERR_INVALID_ARG_TYPE]: The "to" argument must be of type string. Received undefined
+    at Object.relative (node:path:529:5)
+    at relativeToCwd (file:///C:/Dev-Projects/2026-kerstquiz/.plan/work/T0002-allow-two-to-six-answers-per-question-in/work/before/src/cli.js:177:17)
+    at main (file:///C:/Dev-Projects/2026-kerstquiz/.plan/work/T0002-allow-two-to-six-answers-per-question-in/work/before/src/cli.js:291:29)
+    at async file:///C:/Dev-Projects/2026-kerstquiz/.plan/work/T0002-allow-two-to-six-answers-per-question-in/work/before/src/cli.js:309:20 {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v22.12.0

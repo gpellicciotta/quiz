@@ -1,0 +1,71 @@
+
+ RUN  v5.1.2 C:/Dev-Projects/2026-kerstquiz/.plan/work/T0002-allow-two-to-six-answers-per-question-in
+
+ ❯ tests/cli.slow.test.js (10 tests | 2 failed) 133299ms
+   ❯ quiz CLI (10)
+     × serves a quiz that mixes two, four and six answers per question 229ms
+     × refuses a quiz with seven answers and names the question 130006ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/cli.slow.test.js > quiz CLI > serves a quiz that mixes two, four and six answers per question
+Error: CLI exited before printing /Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/:
+
+node:path:529
+    validateString(to, 'to');
+    ^
+
+TypeError [ERR_INVALID_ARG_TYPE]: The "to" argument must be of type string. Received undefined
+    at Object.relative (node:path:529:5)
+    at relativeToCwd (file:///C:/Dev-Projects/2026-kerstquiz/.plan/work/T0002-allow-two-to-six-answers-per-question-in/src/cli.js:177:17)
+    at main (file:///C:/Dev-Projects/2026-kerstquiz/.plan/work/T0002-allow-two-to-six-answers-per-question-in/src/cli.js:291:29)
+    at async file:///C:/Dev-Projects/2026-kerstquiz/.plan/work/T0002-allow-two-to-six-answers-per-question-in/src/cli.js:309:20 {
+  code: 'ERR_INVALID_ARG_TYPE'
+}
+
+Node.js v22.12.0
+
+ ❯ relativeToCwd src/cli.js:177:17
+ ❯ main src/cli.js:291:29
+ ❯ tests/cli.slow.test.js:57:38
+     55|             };
+     56|             waiters.push(check);
+     57|             exited.then(() => reject(new Error(`CLI exited before prin…
+       |                                      ^
+     58|             check();
+     59|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/cli.slow.test.js > quiz CLI > refuses a quiz with seven answers and names the question
+TestTimeoutError: Test timed out in 120000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/cli.slow.test.js:222:5
+    220|     });
+    221|
+    222|     it('refuses a quiz with seven answers and names the question', asy…
+       |     ^
+    223|         const quizPath = path.join(directory, 'seven.md');
+    224|         await writeFile(quizPath, '# Seven\n\n# Vraag 1 - Too many\n\n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/cli.slow.test.js > quiz CLI > refuses a quiz with seven answers and names the question
+HookTimeoutError: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ tests/cli.slow.test.js:19:1
+     17| });
+     18|
+     19| afterEach(async () => {
+       | ^
+     20|     // A failed test must not leave a server behind: ask every CLI tha…
+     21|     for (const cli of running) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  15:30:58
+   Duration  133.59s (tests 100%)
+

@@ -1,0 +1,32 @@
+Command: C:\Dev-Projects\2026-kerstquiz\.plan\work\T0002-allow-two-to-six-answers-per-question-in\.venv\Scripts\lint-markdown.EXE check --offline
+Process ID: 1700
+All 11 markdown files passed linting.
+Command: C:\Dev-Projects\2026-kerstquiz\.plan\work\T0002-allow-two-to-six-answers-per-question-in\.venv\Scripts\python.exe -m ruff check scripts
+Process ID: 11168
+All checks passed!
+Command: C:\Dev-Projects\2026-kerstquiz\.plan\work\T0002-allow-two-to-six-answers-per-question-in\.venv\Scripts\python.exe -m ruff format --check scripts
+Process ID: 27940
+2 files already formatted
+Command: "C:\Program Files\nodejs\npm.CMD" run lint
+Process ID: 31164
+> quiz@2.0.0-pre lint
+> eslint .
+Command: "C:\Program Files\nodejs\npm.CMD" test
+Process ID: 23960
+> quiz@2.0.0-pre test
+> vitest run
+ RUN  v5.1.2 C:/Dev-Projects/2026-kerstquiz/.plan/work/T0002-allow-two-to-six-answers-per-question-in
+ Test Files  6 passed (6)
+      Tests  97 passed (97)
+   Start at  15:37:48
+   Duration  1.23s (tests 49%, transform 29%, import 18%, worker 4%)
+Command: "C:\Program Files\nodejs\npm.CMD" run test:slow
+Process ID: 31140
+> quiz@2.0.0-pre test:slow
+> vitest run --config vitest.slow.config.js
+ RUN  v5.1.2 C:/Dev-Projects/2026-kerstquiz/.plan/work/T0002-allow-two-to-six-answers-per-question-in
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  15:37:50
+   Duration  4.00s (tests 99%, import 1%)
+No build step: the server runs from src/.

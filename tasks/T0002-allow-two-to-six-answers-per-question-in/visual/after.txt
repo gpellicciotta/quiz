@@ -1,0 +1,16 @@
+$ node cli.js serve mixed-quiz.md --port 0 --state-file state.json --moderator-pin 4321 --address 127.0.0.1
+Server PID: 23252
+GET /presenter -> 200
+GET /moderator -> 200
+GET / -> 200
+question 1: Anna B -> 200, Bram A -> 200
+q1-open: answer boxes on presenter 2, player 2, moderator 0
+q1-closed: answer boxes on presenter 2, player 2, moderator 0
+question 2: Anna B -> 200, Bram C -> 200
+q2-open: answer boxes on presenter 3, player 3, moderator 0
+q2-closed: answer boxes on presenter 3, player 3, moderator 0
+question 3: Anna F -> 200, Bram E -> 200
+q3-open: answer boxes on presenter 6, player 6, moderator 0
+q3-closed: answer boxes on presenter 6, player 6, moderator 0
+Browser problems: none
+quiz serve exited with code 0
