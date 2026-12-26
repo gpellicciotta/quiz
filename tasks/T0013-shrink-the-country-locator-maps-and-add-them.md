@@ -57,3 +57,6 @@ Add a `map` field to the country items and templates that ask for a country by i
 - [2026-12-26] **[Decided]**
   Fixture has four maps, not one, since name-to-map needs four different map values to pass checkBank.
 
+- [2026-12-26] **[Implement]**
+  Touched undeclared package.json to add sharp as a development dependency.
+
