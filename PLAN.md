@@ -12,6 +12,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0008 [needs: T0007] Add the quiz banks list and quiz banks check commands.
 - [ ] T0009 [needs: T0007, T0008] Import the Belgian traffic rules as a question bank with a repeatable import script.
 - [ ] T0010 [needs: T0002, T0004, T0006, T0009] Add the quiz generate command that draws a quiz file and its media from a question bank.
+- [ ] T0011 [needs: T0010] Add items and templates to the bank format and generate questions from them.
 
 ## Backlog
 *(Currently no tasks)*
