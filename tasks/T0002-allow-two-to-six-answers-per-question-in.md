@@ -1,11 +1,11 @@
 ---
 id: T0002
-owner: ~
-needs: [T0001]
-branch: —
-worktree: —
-status: ready
-started_at: —
+owner: "@claude"
+needs: []
+branch: task/T0002-allow-two-to-six-answers-per-question-in
+worktree: .plan/work/T0002-allow-two-to-six-answers-per-question-in
+status: active
+started_at: "2026-12-26T14:28:44Z"
 ended_at: —
 review: agent
 preview: none

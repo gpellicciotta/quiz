@@ -3,7 +3,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 
 ## Next Milestone
 - [x] T0001 Make the game rules and the screens handle two to six answers per question.
-- [ ] T0002 Allow two to six answers per question in the quiz format.
+- [~] T0002 [owner: @claude] Allow two to six answers per question in the quiz format.
 - [ ] T0003 Serve the media files of a quiz from a folder beside its quiz file.
 - [ ] T0004 [needs: T0003] Resolve local image paths in a quiz to its media folder and check them at startup.
 - [ ] T0005 Show an image as an answer in the question views and on the screens.
