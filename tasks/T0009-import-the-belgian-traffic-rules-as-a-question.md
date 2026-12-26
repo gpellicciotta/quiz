@@ -44,3 +44,9 @@ The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and 
 - [2026-12-26] **[Implement]**
   Touched two undeclared files: .gitattributes stores bank media as binary to keep source hashes valid, and architecture-spec.md documents the import.
 
+- [2026-12-26] **[Verify]**
+  Bank check passed; counts match the source, and all checks passed.
+  - 353 questions, types 197, 12, 89, 55.
+  - 197 signs and 55 photos byte-identical to the source.
+  - Rerun from the same commit changed no file.
+
