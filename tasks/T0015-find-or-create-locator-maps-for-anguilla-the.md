@@ -40,3 +40,6 @@ Anyone can draw them again with one devops action, and change the colors in one 
 - [2026-12-26] **[Decided]**
   Used the deu variant of Natural Earth, which keeps Crimea with Ukraine, and the ISO layer for 11 territories and their 5 parent countries.
 
+- [2026-12-26] **[Verify]**
+  Drew all 249 maps; 351 fast and 28 slow tests passed. Before and after screenshots are linked in validation-proof.md, such as [the player page](T0015-find-or-create-locator-maps-for-anguilla-the/visual/after-check-maps-open-player.png).
+
