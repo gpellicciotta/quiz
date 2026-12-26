@@ -11,7 +11,7 @@ review: agent
 preview: none
 protocol: standard
 ---
-# T0012: Import the country data with flags as a question bank with the repeatable devops action.
+# T0012: Import the country data with flags as a question bank with the repeatable devops action
 
 ## Goals
 Import the country data from the country-study-help project as the question bank `data/countries/`.

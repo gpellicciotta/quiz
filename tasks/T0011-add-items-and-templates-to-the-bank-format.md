@@ -17,7 +17,7 @@ protocol: standard
 Add items and templates to the question bank format, so a bank can hold facts instead of written questions.
 An item is a thing with fields, such as a country with a name, a capital, and a flag.
 A template turns items into questions: it shows one field and asks for another.
-`quiz generate` picks the wrong answers from other items.
+The devops action `generate` picks the wrong answers from other items.
 A bank may hold written questions, items with templates, or both.
 
 ## Task Execution Steps

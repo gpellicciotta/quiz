@@ -15,7 +15,7 @@ protocol: standard
 
 ## Goals
 Define the question bank format and add a loader that validates banks.
-A question bank is a pool of questions, larger than one game, from which `quiz generate` later draws quizzes.
+A question bank is a pool of questions, larger than one game, from which the devops action `generate` later draws quizzes.
 Each bank is a folder in the new `data/` folder with one JSON file, translations, media, and a sources file.
 This task covers written questions only; T0011 adds items and templates.
 It adds no bank data and no command.

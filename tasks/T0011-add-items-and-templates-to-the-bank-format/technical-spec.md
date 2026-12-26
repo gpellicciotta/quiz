@@ -1,7 +1,7 @@
 ## Technical Specifications
 
 ### Context
-- T0007 defined the bank format for written questions; T0010 added `quiz generate`.
+- T0007 defined the bank format for written questions; T0010 added the devops action `generate`.
 - The country data (T0012) is a list of facts: 249 countries with a name, a capital, a region, and a flag.
 
 ### Format
@@ -62,7 +62,7 @@
 ### Generation
 - The pool of a bank is its written questions plus every valid pair of an item and a template.
 - `--tags` matches the tags of a written question, or the tags of the item of a pair.
-- Add `--templates {{ids}}` to `quiz generate`: a comma-separated list that limits the pairs to those templates.
+- Add `--templates {{ids}}` to the devops action `generate`: a comma-separated list that limits the pairs to those templates.
 - An item appears at most once in a quiz as the asked item, unless the pool is too small.
 - The seed fixes the pairs, the wrong answers, and the answer order.
 - `quiz banks list` shows the item count, the templates, and the size of the pool.
@@ -71,9 +71,11 @@
 - src/banks.js
 - src/generate.js
 - src/cli.js
+- scripts/devops.py
+- scripts/generate-quiz.js
 - tests/banks.test.js
 - tests/generate.test.js
-- tests/cli.slow.test.js
+- tests/generate.slow.test.js
 - docs/specs/question-bank-format.md
 - README.md
 
@@ -82,8 +84,9 @@
 - Unit: a template with a media `ask` field yields image answers, and one with a placeholder yields the filled question.
 - Unit: wrong answers come from the same `distractors` value first, never repeat, and never equal the correct answer.
 - Unit: an item without the asked field is skipped, and the same seed gives the same quiz.
-- Integration: `quiz generate` with `--templates` on the fixture bank writes a quiz that `loadQuiz` accepts.
+- Integration: `scripts/generate-quiz.js` with `--templates` on the fixture bank writes a quiz that `loadQuiz` accepts.
 
 Completion check: `python scripts/devops.py check`
-Size estimate: 8 files, 380 lines
+Size estimate: 10 files, 390 lines
+Size note: two of the ten files only pass the new option on, so a split would not make the task smaller to review.
 Combined task: the format and its generation are not verifiable apart, as only generation proves that a template works.

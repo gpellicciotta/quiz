@@ -11,7 +11,7 @@ review: agent
 preview: none
 protocol: standard
 ---
-# T0009: Import the Belgian traffic rules as a question bank with a repeatable devops action.
+# T0009: Import the Belgian traffic rules as a question bank with a repeatable devops action
 
 ## Goals
 Import the Belgian traffic rules from the verkeersregels-quiz project as the question bank `data/belgian-traffic-rules/`.

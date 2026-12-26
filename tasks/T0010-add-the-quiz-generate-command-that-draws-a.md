@@ -11,7 +11,7 @@ review: agent
 preview: none
 protocol: standard
 ---
-# T0010: Add the devops generate action that draws a quiz file and its media from a question bank.
+# T0010: Add the devops generate action that draws a quiz file and its media from a question bank
 
 ## Goals
 Add the devops action `generate`, which draws a quiz from a question bank.
