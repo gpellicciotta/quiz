@@ -37,3 +37,8 @@ It adds no bank data and no command.
 - [2026-12-26] **[Implement]**
   Added the bank loader in src/banks.js with 52 tests and a fixture bank; the new tests failed first on the missing module.
 
+- [2026-12-26] **[Verify]**
+  The check passed with the main checkout's venv, as the worktree has none; proof is in validation-proof.md.
+  - Fast suite: 170 tests passed.
+  - Slow suite: 13 tests passed.
+
