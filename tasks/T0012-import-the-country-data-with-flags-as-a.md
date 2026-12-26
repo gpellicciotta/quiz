@@ -51,3 +51,8 @@ Generated quizzes are exempt from the rule that every source link was fetched an
   - country-study-help on GitHub: public, MIT license.
   - restcountries GitLab: MPL-2.0; restcountries.com names no data license.
 
+- [2026-12-26] **[Verify]**
+  Ran the new tests before the importer existed; the suite failed because scripts/import-countries.js is missing.
+  - Command: npx vitest run tests/import-countries.test.js.
+  - Exit code 1; output in validation-proof.md.
+
