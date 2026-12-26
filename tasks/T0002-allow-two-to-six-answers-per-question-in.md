@@ -37,3 +37,7 @@ Both existing quizzes keep parsing to the same slides.
 - [2026-12-26] **[Verify]**
   Recorded the red phase: five parser tests and two CLI tests failed; see validation-proof.md.
 
+- [2026-12-26] **[Implement]**
+  Fixed two defects the red phase exposed: the parser dropped answer lines after D, and a format error crashed quiz serve.
+  - Undeclared files: src/quizzes.js and src/cli.js, for the crash fix.
+
