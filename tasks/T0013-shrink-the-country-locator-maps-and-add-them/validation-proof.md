@@ -103,7 +103,7 @@ Command: `python scripts/devops.py import-bank countries --source {{country-stud
 Imported 249 countries, 237 flags, 248 maps, 6 templates, and 2 translations (nl, it) from C:/Dev-Projects/country-study-help into data/countries/.
 ```
 
-Size: `du -cb data/countries/media/maps/*.webp | tail -1` reports `6134856 total`; the largest map is `ax.webp`, 55,654 bytes.
+Size: `du -cb data/countries/media/maps/*.webp | tail -1` reports `6134856 total`; the largest map, for item `ax`, has 55,654 bytes.
 A second run compared the MD5 hash of every bank file: `diff work/hash1.txt work/hash2.txt` printed nothing and `IDENTICAL`.
 
 Completion check: `node src/cli.js banks check countries` (exit code 0).
