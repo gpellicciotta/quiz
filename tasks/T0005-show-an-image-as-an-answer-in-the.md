@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 559.3, input: 102, output: 33837, cache_read: 5767740, cache_write: 143926}
-work_duration: 559.3
+work_duration: 572.6
 ---
 # T0005: Show an image as an answer in the question views and on the screens
 
