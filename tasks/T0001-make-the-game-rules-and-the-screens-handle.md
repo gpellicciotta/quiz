@@ -21,7 +21,7 @@ The rules accept an answer letter only when the current question has an answer w
 The screens lay out two to six answer boxes without overflow, on a phone and on the presenter screen.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical specification and the code it names.
+- [x] **[Read]**      Read the technical specification and the code it names.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Implement the change until the new tests pass.
