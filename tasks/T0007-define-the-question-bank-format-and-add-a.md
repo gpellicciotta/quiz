@@ -42,3 +42,6 @@ It adds no bank data and no command.
   - Fast suite: 170 tests passed.
   - Slow suite: 13 tests passed.
 
+- [2026-12-26] **[Doc]**
+  Added the question bank format spec and linked it from the index, architecture spec, AGENTS.md, and CHANGELOG.md.
+
