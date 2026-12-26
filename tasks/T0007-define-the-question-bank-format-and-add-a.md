@@ -58,3 +58,6 @@ It adds no bank data and no command.
   Completion validation found 1 errors; pending fix turn 1 of 2.
   - TF020.
 
+- [2026-12-26] **[Read]**
+  Read the technical spec, src/quizzes.js, its tests, and the architecture spec to match the catalog style.
+
