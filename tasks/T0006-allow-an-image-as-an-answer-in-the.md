@@ -21,7 +21,7 @@ The image follows the rules of the question image from T0004, including the chec
 The correct and extra markers work on image answers as they do on text answers.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical specification and the code it names.
+- [x] **[Read]**      Read the technical specification and the code it names.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Implement the change until the new tests pass.
