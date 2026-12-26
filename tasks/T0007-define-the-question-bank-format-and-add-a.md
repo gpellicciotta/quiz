@@ -22,7 +22,7 @@ This task covers written questions only; T0011 adds items and templates.
 It adds no bank data and no command.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical specification and the code it names.
+- [x] **[Read]**      Read the technical specification and the code it names.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Implement the change until the new tests pass.
