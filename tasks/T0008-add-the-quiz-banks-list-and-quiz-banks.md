@@ -56,3 +56,6 @@ Both commands support `--format text|json`.
 - [2026-12-26] **[Read]**
   Read the technical specification, src/cli.js, src/banks.js, the slow CLI tests, and the bank fixture.
 
+- [2026-12-26] **[Verify]**
+  Recorded the five failing bank command tests in validation-proof.md before the implementation.
+
