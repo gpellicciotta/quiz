@@ -13,6 +13,9 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 793.1, input: 114, output: 41358, cache_read: 6855602, cache_write: 166351}
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T14:27:00Z"
 ---
 # T0001: Make the game rules and the screens handle two to six answers per question
 
@@ -78,4 +81,7 @@ All 120 screenshots and the [script](T0001-make-the-game-rules-and-the-screens-h
   - Files touched: 10.
   - Lines touched: 167.
   - Reopenings: 0.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
