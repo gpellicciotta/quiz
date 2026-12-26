@@ -42,3 +42,9 @@ The correct and extra markers work on image answers as they do on text answers.
 - [2026-12-26] **[Doc]**
   Documented image answers in quiz-format.md, the architecture spec, and CHANGELOG.md; touched undeclared tests/cli.slow.test.js and architecture-spec.md, still below the typical line.
 
+- [2026-12-26] **[Verify]**
+  Recorded task outcomes; check passed with 118 fast and 13 slow tests.
+  - Files touched: 7.
+  - Lines touched: 203.
+  - Reopenings: 0.
+
