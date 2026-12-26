@@ -48,3 +48,7 @@ Both commands support `--format text|json`.
   - Lines touched: 238.
   - Reopenings: 0.
 
+- [2026-12-26] **[Verify]**
+  Completion validation found 1 errors; pending fix turn 1 of 2.
+  - TF020.
+
