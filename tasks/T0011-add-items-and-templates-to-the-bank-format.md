@@ -51,3 +51,7 @@ A bank may hold written questions, items with templates, or both.
 - [2026-12-26] **[Verify]**
   python scripts/devops.py check passed: 293 fast and 28 slow tests, lint clean; proof in validation-proof.md.
 
+- [2026-12-26] **[Verify]**
+  Completion validation found 1 errors; pending fix turn 1 of 2.
+  - TF020.
+
