@@ -58,3 +58,6 @@ Anyone can draw them again with one devops action, and change the colors in one 
 - [2026-12-26] **[Read]**
   Read the study, the import script, its tests, and the devops actions.
 
+- [2026-12-26] **[Implement]**
+  Authored failing tests for the world file, the drawing, and the import with drawn maps.
+
