@@ -5,9 +5,9 @@ session: claude-20261226-94496a
 needs: []
 branch: task/T0006-allow-an-image-as-an-answer-in-the
 worktree: .plan/work/T0006-allow-an-image-as-an-answer-in-the
-status: active
+status: completed
 started_at: "2026-12-26T15:12:20Z"
-ended_at: —
+ended_at: "2026-12-26T15:20:47Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-26T15:19:44Z"
 reviewed_by: "@claude"
 review_session: claude-20261226-f30a22
+completion-commit: de124fdfe8ea40a0d99ed34919a0a29c43790649
 ---
 # T0006: Allow an image as an answer in the quiz format
 
@@ -79,4 +80,7 @@ The correct and extra markers work on image answers as they do on text answers.
 - [2026-12-26] **[Review]**
   Round 1 approved by @claude: The work meets every goal and technical requirement; approved.
   - Findings: [review-findings-1.md](T0006-allow-an-image-as-an-answer-in-the/review-findings-1.md).
+
+- [2026-12-26] **[Complete]**
+  Task completed successfully.
 
