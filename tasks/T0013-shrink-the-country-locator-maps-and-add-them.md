@@ -54,3 +54,6 @@ Add a `map` field to the country items and templates that ask for a country by i
   - Rerun gave identical bytes for every bank file.
   - 248 maps, 6,134,856 bytes, largest 55,654 (ax).
 
+- [2026-12-26] **[Decided]**
+  Fixture has four maps, not one, since name-to-map needs four different map values to pass checkBank.
+
