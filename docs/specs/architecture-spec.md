@@ -57,7 +57,7 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 ## Components
 
 ### Command Line
-- [cli.js](../../src/cli.js) parses the arguments and offers the `serve`, `list`, `help`, and `version` subcommands.
+- [cli.js](../../src/cli.js) parses the arguments and offers the `serve`, `list`, `banks`, `help`, and `version` subcommands.
 - `quiz serve {{quiz}}` loads one quiz, starts the server, and prints the three addresses, the join code, and the PIN.
 - [network.js](../../src/network.js) picks the home network address that phones can reach, preferring `192.168.*` over virtual adapters.
 - [logger.js](../../src/logger.js) writes log entries to the console and, with `--log-file`, to a file.
@@ -76,7 +76,7 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - A question bank is a pool of questions, larger than one game, in a folder below `data/`.
 - [banks.js](../../src/banks.js) lists, checks, and loads banks, per the [question bank format](question-bank-format.md).
 - A bank holds one `bank.json`, its translation files, a `media/` folder, and `SOURCES.md`.
-- No command or route uses the banks yet.
+- `quiz banks list` and `quiz banks check` report on the banks; no route uses them yet.
 
 ### Game Rules
 - [game.js](../../src/game.js) holds all rules as pure functions on one plain game object.

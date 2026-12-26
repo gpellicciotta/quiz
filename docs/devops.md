@@ -71,6 +71,21 @@ quiz serve {{quiz}}
 
 ---
 
+## Checking Question Banks
+List the question banks in `data/`, then check one bank or all of them:
+
+```bash
+quiz banks list --verbose
+quiz banks check {{bank}}
+quiz banks check
+```
+
+- `list` prints each bank with its question count, its languages, and its tags; `--verbose` counts the questions per tag.
+- `check` prints every problem with the bank name and exits with code 1 when it finds one.
+- Both commands accept `--format json` for one JSON document on stdout.
+
+---
+
 ## Task Coordination Protocol
 Tasks are managed only through the `plan` CLI:
 1. Create: `plan tasks create "\{{description}}"`.

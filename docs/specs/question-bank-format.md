@@ -109,3 +109,12 @@ data/{{bank}}/
 - `loadBank(directory, name)` returns the valid bank with its translations by language code.
   - It throws `BankNotFoundError` for an unknown bank and `BankFormatError` for an invalid one.
   - `BankFormatError` names the first problems and holds all of them in `problems`.
+
+---
+
+## Commands
+- `quiz banks list` prints each bank with its title, question count, languages, and tag count.
+  - `--verbose` adds each tag with its question count.
+- `quiz banks check [{{bank}}]` checks one bank, or every bank, and prints every problem with the bank name.
+  - It exits with code 1 when any checked bank has a problem, and with code 2 for an unknown bank.
+- Both commands print one JSON document with `--format json`.

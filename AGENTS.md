@@ -22,7 +22,8 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 - [quizzes/](quizzes/): one markdown file per quiz, in the [quiz format](docs/specs/quiz-format.md).
   - Image files of a quiz go in a flat folder beside it, `quizzes/{{quiz}}/`, served at `/media/{{file}}`.
 - `data/`: one folder per question bank, in the [question bank format](docs/specs/question-bank-format.md).
-- [cli.js](src/cli.js): the `quiz` command line, with the `serve` and `list` subcommands.
+  - Check the banks with `node src/cli.js banks check`.
+- [cli.js](src/cli.js): the `quiz` command line, with the `serve`, `list`, and `banks` subcommands.
 - [quizzes.js](src/quizzes.js) and [questions.js](src/questions.js): the quiz catalog and the markdown parser.
 - [banks.js](src/banks.js): the question bank loader, which lists, checks, and loads banks.
 - [game.js](src/game.js): the game rules and the views per role, as pure functions on plain data.

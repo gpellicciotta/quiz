@@ -67,6 +67,9 @@ Add a markdown file to [quizzes/](quizzes/), following the [quiz format](docs/sp
 Each question has two to six answers, `A.` to `F.`, and exactly one is marked `(Correct)`.
 Check it with `quiz list`, which reports every quiz that does not parse.
 
+Question banks in `data/` follow the [question bank format](docs/specs/question-bank-format.md).
+List them with `quiz banks list`, and check them with `quiz banks check`, which prints every problem.
+
 ---
 
 ## Development

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { checkBank, listBanks } from './banks.js';
 import { DEFAULT_LANGUAGE, LANGUAGES } from './languages.js';
 import { createLogger, LOG_LEVELS } from './logger.js';
 import { pickLanAddress } from './network.js';
@@ -22,7 +23,10 @@ const PROJECT_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const DEFAULT_PORT = 2512;
 const QUIZZES_DIRECTORY = path.join(PROJECT_ROOT, 'quizzes');
 const STATE_DIRECTORY = path.join(PROJECT_ROOT, 'work', 'games');
-const COMMANDS = ['serve', 'list', 'help', 'version'];
+// The tests point the bank commands at fixture banks through this undocumented variable.
+const DATA_DIRECTORY = process.env.QUIZ_DATA_DIRECTORY ? path.resolve(process.env.QUIZ_DATA_DIRECTORY) : path.join(PROJECT_ROOT, 'data');
+const COMMANDS = ['serve', 'list', 'banks', 'help', 'version'];
+const BANK_ACTIONS = ['list', 'check'];
 const FORMATS = ['text', 'json'];
 const STOP_WORDS = ['q', 'quit', 'stop', 'exit'];
 
@@ -52,17 +56,21 @@ ${packageInfo.description}
 Usage:
   quiz serve <quiz> [options]
   quiz list [--format text|json]
+  quiz banks list [--format text|json] [--verbose]
+  quiz banks check [<bank>] [--format text|json]
   quiz help [--verbose]
   quiz version
 
 Subcommands:
   serve <quiz>    Start the server for one quiz: a name from "quiz list", or a path to a markdown file.
   list            List the quizzes in the quizzes directory.
+  banks list      List the question banks in the data directory; add --verbose for their tags.
+  banks check     Check one question bank, or all of them, and print every problem.
   help            Show this help; add --verbose for the full documentation.
   version         Show the version.
 
 Options:
-  --format <format>        Output of "list": text or json. Default: text.
+  --format <format>        Output of "list", "banks list", and "banks check": text or json. Default: text.
   --port <number>          Port to listen on; 0 picks a free port. Default: ${DEFAULT_PORT}.
   --address <address>      Address of this computer that players use. Default: detected.
   --state-file <file>      File the running game is saved to. Default: work/games/<quiz>.json.
@@ -71,14 +79,14 @@ Options:
   --moderator-pin <pin>    PIN for the moderator page. Default: a random 4-digit PIN.
   --log-file <file>        Also append log entries to this file.
   --log-level <level>      Logging threshold: ${LOG_LEVELS.join(', ')}. Default: INFO.
-  -v, --verbose            Log every registration and every step of the quiz.
+  -v, --verbose            Log every registration and every step of the quiz; list the tags of each bank.
   --debug                  Set the logging threshold to DEBUG; implies --verbose.
   -h, --help               Show this help.
   --version                Show the version.
 
 Exit codes:
   0    The command succeeded, or the server stopped normally.
-  1    A runtime error occurred, such as an unknown or invalid quiz, or a port in use.
+  1    A runtime error occurred, such as an invalid quiz or a port in use, or a bank check found a problem.
   2    The arguments were invalid.
 `;
 
@@ -95,6 +103,11 @@ Quizzes:
   Every markdown file in the quizzes directory is one quiz, named after its file.
   docs/specs/quiz-format.md describes the format.
 
+Question banks:
+  Every folder in the data directory is one question bank, named after its folder.
+  docs/specs/question-bank-format.md describes the format.
+  "quiz banks check" exits with code 1 when any checked bank has a problem.
+
 Saved games:
   The server saves the game of each quiz after every change, so a restart continues where it stopped.
   Start with --new-game, or use the new game button on the moderator page, to begin again.
@@ -109,6 +122,36 @@ Stopping:
 `;
 
 class UsageError extends Error {}
+
+const BANKS_USAGE = 'Usage: quiz banks list [--format text|json] [--verbose], or quiz banks check [<bank>] [--format text|json].';
+
+// Returns the bank action and the bank name, both null when only help was asked for.
+function parseBanksArguments(positionals, wantsHelp) {
+    const action = positionals[1] ?? null;
+    if (action === null) {
+        if (wantsHelp) {
+            return { bankAction: null, bankName: null };
+        }
+        throw new UsageError(`Name the bank action.\n${BANKS_USAGE}`);
+    }
+    if (!BANK_ACTIONS.includes(action)) {
+        throw new UsageError(`Unknown bank action "${action}".\n${BANKS_USAGE}`);
+    }
+    const expectedArguments = action === 'check' ? 3 : 2;
+    if (positionals.length > expectedArguments) {
+        throw new UsageError(`Unexpected argument "${positionals[expectedArguments]}".`);
+    }
+    const name = positionals[2] ?? null;
+    if (name === null || wantsHelp) {
+        return { bankAction: action, bankName: null };
+    }
+    const names = listBanks(DATA_DIRECTORY).map((bank) => bank.name);
+    const found = names.find((candidate) => candidate.toLowerCase() === name.toLowerCase());
+    if (!found) {
+        throw new UsageError(`Bank "${name}" not found. Available banks: ${names.join(', ') || 'none'}.`);
+    }
+    return { bankAction: action, bankName: found };
+}
 
 function parseCommandLine(argv) {
     let parsed;
@@ -125,13 +168,14 @@ function parseCommandLine(argv) {
     }
     const wantsHelp = Boolean(values.help || values.version) || command === 'help' || command === 'version';
     const expectedArguments = command === 'serve' ? 1 : 0;
-    if (positionals.length - 1 > expectedArguments) {
+    if (command !== 'banks' && positionals.length - 1 > expectedArguments) {
         throw new UsageError(`Unexpected argument "${positionals[expectedArguments + 1]}".`);
     }
     if (command === 'serve' && positionals.length < 2 && !wantsHelp) {
         const names = listQuizzes(QUIZZES_DIRECTORY).map((quiz) => quiz.name);
         throw new UsageError(`Name the quiz to play: quiz serve <quiz>.\nAvailable quizzes: ${names.join(', ') || 'none'}.`);
     }
+    const { bankAction, bankName } = command === 'banks' ? parseBanksArguments(positionals, wantsHelp) : {};
     const format = values.format ?? 'text';
     if (!FORMATS.includes(format)) {
         throw new UsageError(`Invalid format "${format}"; expected one of ${FORMATS.join(', ')}.`);
@@ -162,7 +206,9 @@ function parseCommandLine(argv) {
         verbose: Boolean(values.verbose || values.debug),
         port,
         address: values.address ?? null,
-        quizReference: positionals[1] ?? null,
+        quizReference: command === 'serve' ? positionals[1] ?? null : null,
+        bankAction,
+        bankName,
         format,
         statePath: values['state-file'] ? path.resolve(values['state-file']) : null,
         newGame: Boolean(values['new-game']),
@@ -267,6 +313,56 @@ function list(options) {
     }
 }
 
+function plural(count, noun) {
+    return `${count} ${noun}${count === 1 ? '' : 's'}`;
+}
+
+function listBankCommand(options) {
+    const banks = listBanks(DATA_DIRECTORY);
+    if (options.format === 'json') {
+        process.stdout.write(JSON.stringify(banks, null, 2) + '\n');
+        return;
+    }
+    if (banks.length === 0) {
+        process.stdout.write(`No question banks in ${relativeToCwd(DATA_DIRECTORY)}.\n`);
+        return;
+    }
+    const width = Math.max(...banks.map((bank) => bank.name.length));
+    const titleWidth = Math.max(...banks.map((bank) => (bank.title ?? '').length));
+    for (const bank of banks) {
+        const languages = [bank.language, ...bank.translations].join(', ');
+        const tags = Object.entries(bank.tags);
+        const detail = bank.error
+            ? `invalid: ${bank.error}`
+            : `${plural(bank.questions, 'question')}, languages ${languages}, ${plural(tags.length, 'tag')}`;
+        process.stdout.write(`${bank.name.padEnd(width)}  ${(bank.title ?? '').padEnd(titleWidth)}  ${detail}\n`);
+        if (options.verbose) {
+            for (const [tag, count] of tags) {
+                process.stdout.write(`    ${tag} (${count})\n`);
+            }
+        }
+    }
+}
+
+// Checks the named bank, or every bank, and returns whether all of them are valid.
+function checkBankCommand(options) {
+    const names = options.bankName ? [options.bankName] : listBanks(DATA_DIRECTORY).map((bank) => bank.name);
+    const results = names.map((name) => ({ name, problems: checkBank(DATA_DIRECTORY, name) }));
+    if (options.format === 'json') {
+        process.stdout.write(JSON.stringify(results, null, 2) + '\n');
+    }
+    else if (results.length === 0) {
+        process.stdout.write(`No question banks in ${relativeToCwd(DATA_DIRECTORY)}.\n`);
+    }
+    else {
+        for (const { name, problems } of results) {
+            const lines = problems.length > 0 ? problems : ['ok'];
+            process.stdout.write(lines.map((line) => `${name}: ${line}\n`).join(''));
+        }
+    }
+    return results.every((result) => result.problems.length === 0);
+}
+
 async function main(argv) {
     let options;
     try {
@@ -289,6 +385,13 @@ async function main(argv) {
     if (options.command === 'list') {
         list(options);
         return EXIT_OK;
+    }
+    if (options.command === 'banks') {
+        if (options.bankAction === 'list') {
+            listBankCommand(options);
+            return EXIT_OK;
+        }
+        return checkBankCommand(options) ? EXIT_OK : EXIT_FAILURE;
     }
 
     const logger = createLogger({ level: options.logLevel, verbose: options.verbose, filePath: options.logFile });

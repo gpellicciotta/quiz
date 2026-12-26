@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const cliPath = fileURLToPath(new URL('../src/cli.js', import.meta.url));
 const fixturePath = fileURLToPath(new URL('./fixtures/sample-quiz.md', import.meta.url));
+const banksFixturePath = fileURLToPath(new URL('./fixtures/banks', import.meta.url));
 
 let directory;
 let running;
@@ -28,8 +29,8 @@ afterEach(async () => {
 });
 
 // Starts the CLI and collects its output; the server is stopped by typing "q" on its standard input.
-function startCli(args) {
-    const child = spawn(process.execPath, [cliPath, ...args], { cwd: directory, stdio: ['pipe', 'pipe', 'pipe'] });
+function startCli(args, env = {}) {
+    const child = spawn(process.execPath, [cliPath, ...args], { cwd: directory, stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, ...env } });
     const output = { stdout: '', stderr: '' };
     const waiters = [];
     child.stdout.on('data', (chunk) => {
@@ -64,8 +65,8 @@ function startCli(args) {
     return cli;
 }
 
-function runCli(args) {
-    const cli = startCli(args);
+function runCli(args, env = {}) {
+    const cli = startCli(args, env);
     cli.child.stdin.end();
     return cli.exited;
 }
@@ -292,5 +293,83 @@ describe('quiz CLI', () => {
         const result = await runCli(['serve', quizPath, '--port', '0', '--state-file', path.join(directory, 'flags.json')]);
         expect(result.code).toBe(1);
         expect(result.stderr).toContain('flags.md: Question "Vraag 1 - Belgium" shows the image "be.svg", which is missing from the media folder "flags/".');
+    });
+
+    describe('banks', () => {
+        // A data folder with the valid fixture bank and, when asked, a bank whose bank.json breaks two rules.
+        async function dataFolder({ broken = false } = {}) {
+            const dataPath = path.join(directory, 'data');
+            await cp(banksFixturePath, dataPath, { recursive: true });
+            if (broken) {
+                await mkdir(path.join(dataPath, 'broken-bank'));
+                await writeFile(path.join(dataPath, 'broken-bank', 'bank.json'), JSON.stringify({ format: 1, title: 'Broken', language: 'nl', questions: [] }));
+            }
+            return { QUIZ_DATA_DIRECTORY: dataPath };
+        }
+
+        it('lists the banks as text, with the tags when verbose', async () => {
+            const env = await dataFolder();
+            const text = await runCli(['banks', 'list'], env);
+            expect(text.code).toBe(0);
+            expect(text.stdout).toMatch(/^sample-bank\s+Sample bank\s+3 questions, languages nl, fr, 2 tags\n$/);
+
+            const verbose = await runCli(['banks', 'list', '--verbose'], env);
+            expect(verbose.code).toBe(0);
+            expect(verbose.stdout).toContain('    danger (1)\n    recognize (2)\n');
+        });
+
+        it('lists the banks as one JSON document', async () => {
+            const json = await runCli(['banks', 'list', '--format', 'json'], await dataFolder({ broken: true }));
+            expect(json.code).toBe(0);
+            const banks = JSON.parse(json.stdout);
+            expect(banks.map((bank) => bank.name)).toEqual(['broken-bank', 'sample-bank']);
+            expect(banks[1]).toEqual({
+                name: 'sample-bank',
+                title: 'Sample bank',
+                language: 'nl',
+                translations: ['fr'],
+                questions: 3,
+                tags: { danger: 1, recognize: 2 },
+                error: null,
+            });
+            expect(banks[0].error).toContain('"questions" must be a list of at least one question.');
+        });
+
+        it('checks one bank or all banks and exits 1 on a problem', async () => {
+            const env = await dataFolder({ broken: true });
+            const valid = await runCli(['banks', 'check', 'sample-bank'], env);
+            expect(valid.code).toBe(0);
+            expect(valid.stdout).toBe('sample-bank: ok\n');
+
+            const all = await runCli(['banks', 'check'], env);
+            expect(all.code).toBe(1);
+            expect(all.stdout).toContain('broken-bank: bank.json "questions" must be a list of at least one question.\n');
+            expect(all.stdout).toContain('broken-bank: SOURCES.md is missing;');
+            expect(all.stdout).toContain('sample-bank: ok\n');
+
+            const json = await runCli(['banks', 'check', '--format', 'json'], env);
+            expect(json.code).toBe(1);
+            const results = JSON.parse(json.stdout);
+            expect(results.map((result) => [result.name, result.problems.length])).toEqual([['broken-bank', 2], ['sample-bank', 0]]);
+        });
+
+        it('exits 2 for an unknown bank, a missing action, or extra arguments', async () => {
+            const env = await dataFolder();
+            const unknown = await runCli(['banks', 'check', 'nope'], env);
+            expect(unknown.code).toBe(2);
+            expect(unknown.stderr).toContain('Bank "nope" not found. Available banks: sample-bank.');
+            for (const args of [['banks'], ['banks', 'dance'], ['banks', 'list', 'extra'], ['banks', 'check', 'a', 'b'], ['banks', 'list', '--format', 'xml']]) {
+                const result = await runCli(args, env);
+                expect(result.code, args.join(' ')).toBe(2);
+                expect(result.stderr, args.join(' ')).toContain('**[ERROR]**');
+            }
+            expect((await runCli(['banks'], env)).stderr).toContain('quiz banks list');
+        });
+
+        it('names both bank commands in the help', async () => {
+            const result = await runCli(['help']);
+            expect(result.stdout).toContain('quiz banks list');
+            expect(result.stdout).toContain('quiz banks check [<bank>]');
+        });
     });
 });
