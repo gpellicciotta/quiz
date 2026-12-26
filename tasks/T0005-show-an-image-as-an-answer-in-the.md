@@ -21,7 +21,7 @@ The screens show the image inside the answer box, with the letter badge and all 
 The quiz format cannot express image answers until T0006, so no quiz changes in this task.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical specification and the code it names.
+- [x] **[Read]**      Read the technical specification and the code it names.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Implement the change until the new tests pass.
