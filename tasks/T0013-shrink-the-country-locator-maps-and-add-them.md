@@ -48,3 +48,9 @@ Add a `map` field to the country items and templates that ask for a country by i
   - Sample be, dk, hm, li, tv judged; tv island circle stays clear.
   - yt.svg is a coat of arms, so yt gets no map.
 
+- [2026-12-26] **[Implement]**
+  The first full import deleted the old bank, then hit EPERM renaming the staged folder; replaceDirectory now keeps a backup and retries.
+  - Restored data/countries from Git; four new tests cover the swap.
+  - Rerun gave identical bytes for every bank file.
+  - 248 maps, 6,134,856 bytes, largest 55,654 (ax).
+
