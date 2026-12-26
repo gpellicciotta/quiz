@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 322.1, input: 54, output: 15007, cache_read: 2013403, cache_write: 84144}
 work_duration: 314.0
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T15:36:09Z"
 ---
 # T0008: Add the quiz banks list and quiz banks check commands
 
@@ -61,4 +64,7 @@ Both commands support `--format text|json`.
 
 - [2026-12-26] **[Doc]**
   Documented both commands in README.md, docs/devops.md, AGENTS.md, both specifications, and CHANGELOG.md.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
