@@ -30,7 +30,7 @@ All notable changes to this project are documented here.
 - CLI: `quiz banks list` shows the item count, the templates, and the pool size of a bank with templates.
 - Content: Added the `countries` bank: 249 countries with name, capital, region, and flag, in English, Dutch, and Italian.
 - DevEx: Added `python scripts/devops.py import-bank countries` to import that bank again from country-study-help.
-- Content: Added 248 locator maps to the `countries` bank, shrunk to WebP, with `map-to-name` and `name-to-map` templates.
+- Content: Added 245 credited locator maps to the `countries` bank, shrunk to WebP, with `map-to-name` and `name-to-map` templates.
 - DevEx: The `countries` import keeps the old bank folder when Windows refuses to move the new one into place.
 
 ## v1.0.0 [released: 2026-12-25]

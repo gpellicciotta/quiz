@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync, renameSync } from 'node:fs';
@@ -9,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { checkBank, listBanks, loadBank } from '../src/banks.js';
 import { generateQuiz } from '../src/generate.js';
 import {
-    BANK_NAME, buildSources, importBank, MAP_LIMIT, MAP_WIDTH, mapCountry, mapItemTranslation, replaceDirectory, sharedFlags, shrinkMap, TEMPLATES,
+    BANK_NAME, buildSources, importBank, MAP_CREDITS, MAP_LIMIT, MAP_WIDTH, mapCountry, mapCredit, mapItemTranslation, replaceDirectory, sharedFlags, shrinkMap, TEMPLATES,
 } from '../scripts/import-countries.js';
 
 const run = promisify(execFile);
@@ -224,7 +225,7 @@ describe('shrinkMap', () => {
 
 describe('buildSources', () => {
     it('records the commit, the date, both licenses, the unchecked facts, and the left-out flags', () => {
-        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map([['gf', 'fr'], ['xx', null]]), unmapped: new Map() });
+        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map([['gf', 'fr'], ['xx', null]]), unmapped: new Map(), credits: new Map() });
         expect(text).toContain('commit `abc123`.');
         expect(text).toContain(`- Imported on ${DATE}.`);
         expect(text).toContain('https://github.com/lipis/flag-icons');
@@ -238,21 +239,59 @@ describe('buildSources', () => {
     });
 
     it('says so when the source is not a Git checkout or has uncommitted changes', () => {
-        expect(buildSources({ commit: null, dirty: false, date: DATE, shared: new Map(), unmapped: new Map() })).toMatch(/not a Git checkout/);
-        expect(buildSources({ commit: 'abc123', dirty: true, date: DATE, shared: new Map(), unmapped: new Map() })).toMatch(/uncommitted changes/);
+        expect(buildSources({ commit: null, dirty: false, date: DATE, shared: new Map(), unmapped: new Map(), credits: new Map() })).toMatch(/not a Git checkout/);
+        expect(buildSources({ commit: 'abc123', dirty: true, date: DATE, shared: new Map(), unmapped: new Map(), credits: new Map() })).toMatch(/uncommitted changes/);
     });
 
     it('records the origin and the license of the maps, a fetched Commons link, and the items without a map', () => {
         const unmapped = new Map([['de', 'missing'], ['yt', 'not a map']]);
-        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map(), unmapped });
+        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map(), unmapped, credits: new Map() });
         expect(text).toContain('## Maps');
         expect(text).toContain('Wikimedia Commons');
         expect(text).toContain('https://commons.wikimedia.org/wiki/Commons:Licensing');
-        expect(text).toContain('Creative Commons Attribution-Share Alike 3.0 Unported');
         expect(text).toContain(`${MAP_WIDTH} pixels wide`);
         expect(text).toMatch(/`de` has no map file in the source project\./);
         expect(text).toMatch(/`yt`.*not a map/);
         expect(text).not.toMatch(/:\n\n- /);
+    });
+
+    it('credits each map with its Commons file, author, and license, and names the maps without a known author', () => {
+        const credit = { file: 'Belgium [new].svg', page: 'https://commons.wikimedia.org/wiki/File:Belgium_(new).svg', author: 'Rob_984', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0' };
+        const free = { ...credit, file: 'Mali.svg', author: 'Ann', license: 'Public domain', licenseUrl: null };
+        const credits = new Map([['be', credit], ['ge', null], ['ml', free]]);
+        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map(), unmapped: new Map(), credits });
+        expect(text).toContain('- `be`: [Belgium \\[new\\].svg](https://commons.wikimedia.org/wiki/File:Belgium_%28new%29.svg) by Rob\\_984, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).');
+        expect(text).toContain('- `ml`: [Mali.svg](https://commons.wikimedia.org/wiki/File:Belgium_%28new%29.svg) by Ann, Public domain.');
+        expect(text).toMatch(/## Maps Without a Known Author\n[^#]*- `ge`\n/);
+        expect(text).not.toContain('- `ge`:');
+    });
+});
+
+describe('mapCredit', () => {
+    const map = '<svg>\n</svg>\n';
+    const sha1 = createHash('sha1').update(map).digest('hex');
+
+    it('finds the credit of a map by its content, whatever its line endings', () => {
+        const credits = { be: { sha1, author: 'Rob' } };
+        expect(mapCredit('be', Buffer.from(map), credits)).toBe(credits.be);
+        expect(mapCredit('be', Buffer.from('<svg>\r\n</svg>\r\n'), credits)).toBe(credits.be);
+    });
+
+    it('gives no credit to a changed map or a map that is not listed', () => {
+        expect(mapCredit('be', Buffer.from('<svg/>'), { be: { sha1, author: 'Rob' } })).toBeNull();
+        expect(mapCredit('nl', Buffer.from(map), { be: { sha1, author: 'Rob' } })).toBeNull();
+    });
+});
+
+describe('MAP_CREDITS', () => {
+    it('gives every listed map a Commons page, an author, and a license', () => {
+        expect(Object.keys(MAP_CREDITS).length).toBeGreaterThan(200);
+        for (const credit of Object.values(MAP_CREDITS)) {
+            expect(credit.sha1).toMatch(/^[0-9a-f]{40}$/);
+            expect(credit.page).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+            expect(credit.author).not.toBe('');
+            expect(credit.license).not.toBe('');
+        }
     });
 });
 

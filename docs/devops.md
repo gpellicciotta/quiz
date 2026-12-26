@@ -111,8 +111,9 @@ python scripts/devops.py import-bank countries
   - Its `SOURCES.md` lists those items; without that, a flag question would have two correct answers.
 - The `countries` import shrinks each SVG locator map to a WebP image 600 pixels wide.
   - It uses the `sharp` development dependency and takes about two minutes for all maps.
-  - A map above 250 KB stops the import; the 248 maps take about 6 MB together.
-  - Its `SOURCES.md` lists the items without a map.
+  - A map above 250 KB stops the import; the 245 maps take about 6 MB together.
+  - Its `SOURCES.md` lists the items without a map, and the author and license of each map.
+  - The credits come from [country-map-credits.json](../scripts/country-map-credits.json), which holds for unchanged source maps only.
 
 ### Generating a Quiz from a Bank
 Draw a quiz from a bank into [quizzes/](../quizzes/); preview the draw first, then write it:

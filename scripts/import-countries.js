@@ -4,6 +4,7 @@
 // The mapping is pure functions; file access stays in importBank and main.
 
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,8 +46,16 @@ const REGION_NAMES = {
 // Flags that show the flag of another country but are drawn differently, so that comparing their content misses them.
 const LOOK_ALIKE_FLAGS = { bv: 'no', sj: 'no' };
 
-// Map files of the source that show something else than a locator map, with what they show.
-const NOT_MAPS = { yt: 'a coat of arms, not a map' };
+// Map files of the source that cannot serve as a quiz question, with what they show.
+const NOT_MAPS = {
+    ai: 'the name of the territory, which gives the answer away',
+    tc: 'all of North America, not the islands',
+    vg: 'the name of the territory, which gives the answer away',
+    yt: 'a coat of arms, not a map',
+};
+
+// The Commons file, author, and license of each source map, found on Commons by the content of the map.
+export const MAP_CREDITS = readJson(fileURLToPath(new URL('./country-map-credits.json', import.meta.url)));
 
 // The shrunk maps: WebP images of a fixed width; a map above the size limit fails the import.
 export const MAP_WIDTH = 600;
@@ -308,12 +317,36 @@ async function mapLimited(values, limit, task) {
 }
 
 /**
+ * Finds the credit of a source map; a map whose content differs from the credited file has none.
+ * @param {string} id the item id, such as `be`
+ * @param {Buffer} content the bytes of the source map
+ * @param {Record<string, { sha1: string }>} credits the credits by item id
+ * @returns {{ sha1: string, file: string, page: string, author: string, license: string, licenseUrl: string | null } | null}
+ */
+export function mapCredit(id, content, credits = MAP_CREDITS) {
+    // Git may check out the source with other line endings, so the hash ignores them.
+    const normalized = Buffer.from(content.toString('latin1').replaceAll('\r\n', '\n'), 'latin1');
+    const credit = credits[id];
+    return credit !== undefined && credit.sha1 === createHash('sha1').update(normalized).digest('hex') ? credit : null;
+}
+
+function escapeMarkdown(text) {
+    return text.replace(/[\\[\]_*`<>]/g, '\\$&');
+}
+
+function creditLine(id, { file, page, author, license, licenseUrl }) {
+    const terms = licenseUrl === null ? license : `[${license}](${licenseUrl})`;
+    return `- \`${id}\`: [${escapeMarkdown(file)}](${page.replaceAll('(', '%28').replaceAll(')', '%29')}) by ${escapeMarkdown(author)}, ${terms}.`;
+}
+
+/**
  * Writes SOURCES.md of the bank: the origin and the licenses of the country data, the flags, and the maps.
- * @param {{ commit: string | null, dirty: boolean, date: string, shared: Map<string, string | null>, unmapped: Map<string, string> }} input
- *   unmapped holds each item id without a map, with "missing" or what its map file shows instead
+ * @param {{ commit: string | null, dirty: boolean, date: string, shared: Map<string, string | null>, unmapped: Map<string, string>, credits: Map<string, object | null> }} input
+ *   unmapped holds each item id without a map, with "missing" or what its map file shows instead;
+ *   credits holds the credit of each item id with a map, or null for a map without a known author
  * @returns {string} the markdown text
  */
-export function buildSources({ commit, dirty, date, shared, unmapped }) {
+export function buildSources({ commit, dirty, date, shared, unmapped, credits }) {
     let version = commit === null ? 'a folder that is not a Git checkout' : `commit \`${commit}\``;
     if (commit !== null && dirty) {
         version += ', with uncommitted changes';
@@ -324,6 +357,8 @@ export function buildSources({ commit, dirty, date, shared, unmapped }) {
     const unmappedLines = [...unmapped].map(([id, reason]) => reason === 'missing'
         ? `- \`${id}\` has no map file in the source project.`
         : `- \`${id}\` has a map file that shows ${reason}.`);
+    const credited = [...credits].filter(([, credit]) => credit !== null).map(([id, credit]) => creditLine(id, credit));
+    const uncredited = [...credits].filter(([, credit]) => credit === null).map(([id]) => `- \`${id}\``);
     return [
         '# Sources of the Countries Bank',
         'The `import-bank countries` action of [devops.py](../../scripts/devops.py) generates this bank.',
@@ -364,15 +399,18 @@ export function buildSources({ commit, dirty, date, shared, unmapped }) {
         `\`media/maps/\` holds the SVG locator maps of \`${MAP_FOLDER}/\` in the source project, shrunk to WebP images.`,
         `Each image is ${MAP_WIDTH} pixels wide, rendered by [sharp](https://sharp.pixelplumbing.com/) at quality ${MAP_QUALITY}.`,
         'The maps come from [Wikimedia Commons](https://commons.wikimedia.org/), as used on Wikipedia.',
-        'The source project records no author or license per map file.',
         `[Commons accepts](${COMMONS_LICENSING}) only free licenses and the public domain.`,
-        'The maps checked on Commons are under Creative Commons Attribution-Share Alike 3.0 Unported:',
-        '- [Belgium (orthographic projection).svg](https://commons.wikimedia.org/wiki/File:Belgium_(orthographic_projection).svg).',
-        '- [Azerbaijan (orthographic projection).svg](https://commons.wikimedia.org/wiki/File:Azerbaijan_(orthographic_projection).svg), also under the GFDL.',
-        '- [Liechtenstein in Europe.svg](https://commons.wikimedia.org/wiki/File:Liechtenstein_in_Europe.svg).',
-        '',
-        'The other maps were not checked one by one.',
         'A shrunk image of a share-alike map keeps the license of its map.',
+        '',
+        '## Map Credits',
+        'Each map was matched by its content with a version of the Commons file that this list names.',
+        'The authors and licenses are those on the page of that file on 2026-12-26.',
+        ...(credited.length > 0 ? credited : ['- None.']),
+        '',
+        '## Maps Without a Known Author',
+        'The owner of the source project states that these maps come from Wikipedia too.',
+        'No Commons file with the same content was found, so their authors are not known:',
+        ...(uncredited.length > 0 ? uncredited : ['- None.']),
         '',
         '## Left-Out Maps',
         'These items have no map:',
@@ -462,6 +500,7 @@ function planBank(source, bankDirectory, date) {
     const shared = sharedFlags(sorted, flags);
     const maps = new Map();
     const unmapped = new Map();
+    const credits = new Map();
     for (const country of sorted) {
         const id = countryId(country);
         const file = path.join(source, ...MAP_FOLDER.split('/'), `${id}.svg`);
@@ -473,6 +512,7 @@ function planBank(source, bankDirectory, date) {
         }
         else {
             maps.set(`media/maps/${id}.webp`, file);
+            credits.set(id, mapCredit(id, readFileSync(file)));
         }
     }
     const items = sorted.map((country) => {
@@ -489,7 +529,7 @@ function planBank(source, bankDirectory, date) {
         files.set(`media/${item.fields.flag.file}`, flags.get(item.id));
     }
     const version = sourceVersion(source);
-    files.set('SOURCES.md', buildSources({ ...version, date: importDate(bankDirectory, version, date), shared, unmapped }));
+    files.set('SOURCES.md', buildSources({ ...version, date: importDate(bankDirectory, version, date), shared, unmapped, credits }));
     const counts = {
         items: items.length,
         flags: items.length - shared.size,
