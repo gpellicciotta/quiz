@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { loadBank } from '../src/banks.js';
 import { createRandom, generateQuiz, GenerateError } from '../src/generate.js';
 import { parseQuiz } from '../src/questions.js';
 import { loadQuiz } from '../src/quizzes.js';
@@ -13,6 +14,7 @@ import { loadQuiz } from '../src/quizzes.js';
 const run = promisify(execFile);
 const script = fileURLToPath(new URL('../scripts/generate-quiz.js', import.meta.url));
 const fixtureBanks = fileURLToPath(new URL('./fixtures/banks/', import.meta.url));
+const fixtureItemBanks = fileURLToPath(new URL('./fixtures/item-banks/', import.meta.url));
 
 // A bank as loadBank returns it, with text that the quiz format reads in a special way.
 const AWKWARD_BANK = {
@@ -65,10 +67,14 @@ const AWKWARD_BANK = {
     ],
     translations: {
         fr: {
-            hash: { question: 'Quel panneau ?', options: ['30', '50', 'Aucun', 'Tous'], explanation: 'Voir art. 22.' },
-            dash: { question: 'Une question ?', options: ['Oui', 'Non'], explanation: 'Explication' },
-            images: { question: 'Quel panneau convient ?', options: ['Panneau A', 'Panneau B', 'Aucun des deux'] },
-            photo: { question: 'Que faites-vous ?', options: ['Arrêter', 'Continuer', 'Klaxonner'] },
+            questions: {
+                hash: { question: 'Quel panneau ?', options: ['30', '50', 'Aucun', 'Tous'], explanation: 'Voir art. 22.' },
+                dash: { question: 'Une question ?', options: ['Oui', 'Non'], explanation: 'Explication' },
+                images: { question: 'Quel panneau convient ?', options: ['Panneau A', 'Panneau B', 'Aucun des deux'] },
+                photo: { question: 'Que faites-vous ?', options: ['Arrêter', 'Continuer', 'Klaxonner'] },
+            },
+            items: {},
+            templates: {},
         },
     },
 };
@@ -263,6 +269,175 @@ describe('generateQuiz', () => {
     });
 });
 
+describe('generateQuiz with items and templates', () => {
+    // The fixture bank: seven countries, of which Antarctica has no capital and no flag, and three templates.
+    const countries = () => structuredClone(loadBank(fixtureItemBanks, 'sample-countries'));
+    const NAMES = { be: 'Belgium', nl: 'Netherlands', fr: 'France', jp: 'Japan', kr: 'South Korea', cn: 'China', aq: 'Antarctica' };
+    const CAPITALS = { be: 'Brussels', nl: 'Amsterdam', fr: 'Paris', jp: 'Tokyo', kr: 'Seoul', cn: 'Beijing' };
+
+    // Pairs each question id of a result with its parsed slide and the bank files of its images.
+    function drawn(result) {
+        const files = Object.fromEntries(result.media.map((entry) => [`/media/${entry.name}`, entry.file]));
+        return questionSlides(result.markdown).map((slide, index) => {
+            const [template, item] = result.questions[index].split(':');
+            const correct = slide.answers.find((answer) => answer.letter === slide.correct);
+            return { template, item, slide, correct, image: slide.image && files[slide.image.url], files };
+        });
+    }
+
+    it('fills the placeholders and asks the text field', () => {
+        const questions = drawn(generateQuiz(countries(), { seed: 1, length: 'all' })).filter((question) => question.template === 'name-to-capital');
+        expect(questions.map((question) => question.item).sort()).toEqual(['be', 'cn', 'fr', 'jp', 'kr', 'nl']);
+        for (const { item, slide, correct } of questions) {
+            expect(slide.text).toBe(`What is the capital of ${NAMES[item]}?`);
+            expect(slide.answers).toHaveLength(3);
+            expect(correct.text).toBe(CAPITALS[item]);
+            expect(slide.source).toBe(`https://en.wikipedia.org/wiki/${NAMES[item].replace(' ', '_')}`);
+            expect(slide.image).toBeNull();
+        }
+    });
+
+    it('shows the media field with the neutral alt text of the template', () => {
+        const questions = drawn(generateQuiz(countries(), { seed: 1, length: 'all' })).filter((question) => question.template === 'flag-to-name');
+        expect(questions).toHaveLength(6);
+        for (const { item, slide, correct, image } of questions) {
+            expect(slide.text).toBe('Which country has this flag?');
+            expect(image).toBe(`flags/${item}.svg`);
+            expect(slide.image.alt).toBe('Flag');
+            expect(slide.answers).toHaveLength(4);
+            expect(correct.text).toBe(NAMES[item]);
+        }
+    });
+
+    it('gives image answers for a media ask field', () => {
+        const questions = drawn(generateQuiz(countries(), { seed: 1, length: 'all' })).filter((question) => question.template === 'name-to-flag');
+        expect(questions).toHaveLength(6);
+        for (const { item, slide, correct, files } of questions) {
+            expect(slide.text).toBe(`Which flag belongs to ${NAMES[item]}?`);
+            expect(slide.answers).toHaveLength(3);
+            expect(slide.answers.every((answer) => answer.text === '' && answer.image.alt === 'Flag')).toBe(true);
+            expect(files[correct.image.url]).toBe(`flags/${item}.svg`);
+            const shown = slide.answers.map((answer) => files[answer.image.url]);
+            expect(new Set(shown).size).toBe(3);
+        }
+    });
+
+    it('takes the wrong answers from items with the same distractors value first', () => {
+        for (const seed of [1, 2, 3, 4, 5]) {
+            for (const { template, item, slide } of drawn(generateQuiz(countries(), { seed, length: 'all' }))) {
+                const texts = slide.answers.map((answer) => answer.text);
+                if (template === 'name-to-capital' && item === 'be') {
+                    expect(texts.sort()).toEqual(['Amsterdam', 'Brussels', 'Paris']);
+                }
+                if (template === 'name-to-capital' && item === 'kr') {
+                    expect(texts.sort()).toEqual(['Beijing', 'Seoul', 'Tokyo']);
+                }
+                if (template === 'flag-to-name' && item === 'jp') {
+                    expect(texts).toEqual(expect.arrayContaining(['Japan', 'South Korea', 'China']));
+                }
+            }
+        }
+    });
+
+    it('never repeats a wrong answer and never repeats the correct answer', () => {
+        const bank = countries();
+        bank.items[1].fields.capital = 'Brussels';
+        bank.items[4].fields.capital = 'Tokyo';
+        for (let seed = 1; seed <= 20; seed++) {
+            for (const { template, slide, correct } of drawn(generateQuiz(bank, { seed, templates: ['name-to-capital'], length: 'all' }))) {
+                expect(template).toBe('name-to-capital');
+                const texts = slide.answers.map((answer) => answer.text);
+                expect(new Set(texts).size, `seed ${seed}: ${texts}`).toBe(texts.length);
+                expect(texts.filter((text) => text === correct.text)).toHaveLength(1);
+            }
+        }
+    });
+
+    it('skips an item without the asked field and never offers its value', () => {
+        const bank = countries();
+        delete bank.items[3].fields.capital;
+        const result = generateQuiz(bank, { seed: 4, length: 'all' });
+        expect(result.questions).toHaveLength(17);
+        expect(result.questions).not.toContain('name-to-capital:jp');
+        expect(result.questions.filter((id) => id.endsWith(':aq'))).toEqual([]);
+        expect(result.markdown).not.toContain('Tokyo');
+    });
+
+    it('gives the same quiz for a seed, and another quiz for another seed', () => {
+        const first = generateQuiz(countries(), { seed: 21, length: 8 });
+        expect(generateQuiz(countries(), { seed: 21, length: 8 }).markdown).toBe(first.markdown);
+        expect(generateQuiz(countries(), { seed: 22, length: 8 }).markdown).not.toBe(first.markdown);
+    });
+
+    it('asks each item once while the pool has enough items', () => {
+        for (let seed = 1; seed <= 10; seed++) {
+            const items = generateQuiz(countries(), { seed, length: 6 }).questions.map((id) => id.split(':')[1]);
+            expect(new Set(items).size, `seed ${seed}`).toBe(6);
+            const longer = generateQuiz(countries(), { seed, length: 7 }).questions.map((id) => id.split(':')[1]);
+            expect(new Set(longer).size, `seed ${seed}`).toBe(6);
+        }
+    });
+
+    it('limits the pairs to the templates and matches the tags of the item and the template', () => {
+        const capitals = generateQuiz(countries(), { seed: 2, length: 'all', templates: ['name-to-capital'] });
+        expect(capitals.questions).toHaveLength(6);
+        expect(capitals.templates).toEqual(['name-to-capital']);
+        expect(capitals.questions.every((id) => id.startsWith('name-to-capital:'))).toBe(true);
+        const benelux = generateQuiz(countries(), { seed: 2, length: 'all', tags: ['benelux'] });
+        expect([...benelux.questions].sort()).toEqual(['flag-to-name:be', 'flag-to-name:nl', 'name-to-capital:be', 'name-to-capital:nl', 'name-to-flag:be', 'name-to-flag:nl']);
+        const flags = generateQuiz(countries(), { seed: 2, length: 'all', tags: ['flag'] });
+        expect(flags.questions).toHaveLength(12);
+        const both = generateQuiz(countries(), { seed: 2, length: 'all', tags: ['asia'], templates: ['flag-to-name'] });
+        expect([...both.questions].sort()).toEqual(['flag-to-name:cn', 'flag-to-name:jp', 'flag-to-name:kr']);
+    });
+
+    it('names the templates on the info slide', () => {
+        const result = generateQuiz(countries(), { seed: 2, length: 2, templates: ['name-to-capital', 'flag-to-name'] });
+        expect(JSON.stringify(parseQuiz(result.markdown).slides[0].blocks)).toContain('name-to-capital, flag-to-name');
+        expect(generateQuiz(countries(), { seed: 2, length: 2 }).markdown).not.toContain('Templates');
+    });
+
+    it('refuses an unknown template and too few pairs, and names the templates', () => {
+        const unknown = () => generateQuiz(countries(), { seed: 1, templates: ['anthem'] });
+        expect(unknown).toThrow(/no template "anthem".*flag-to-name, name-to-capital, name-to-flag/);
+        expect(() => generateQuiz(plainBank(3), { seed: 1, templates: ['anthem'] })).toThrow(/no template "anthem"; it has no templates/);
+        const few = () => generateQuiz(countries(), { seed: 1, length: 7, templates: ['name-to-capital'] });
+        expect(few).toThrow(/7 questions.*only 6 questions from the templates name-to-capital/);
+        for (const draw of [unknown, few]) {
+            try {
+                draw();
+            }
+            catch (error) {
+                expect(error.usage).toBe(true);
+            }
+        }
+    });
+
+    it('draws a translation and skips the items that it leaves out', () => {
+        const result = generateQuiz(countries(), { seed: 3, length: 'all', language: 'nl' });
+        expect(result.questions).toHaveLength(15);
+        expect(result.questions.filter((id) => id.endsWith(':cn'))).toEqual([]);
+        expect(result.markdown).not.toMatch(/China|Beijing|Brussels/);
+        for (const { template, item, slide, correct } of drawn(result)) {
+            if (template === 'name-to-capital' && item === 'be') {
+                expect(slide.text).toBe('Wat is de hoofdstad van België?');
+                expect(correct.text).toBe('Brussel');
+            }
+            if (template === 'flag-to-name') {
+                expect(slide.image.alt).toBe('Vlag');
+            }
+        }
+    });
+
+    it('draws written questions and pairs from a bank that holds both', () => {
+        const bank = countries();
+        bank.questions = plainBank(2, 'en').questions;
+        const result = generateQuiz(bank, { seed: 6, length: 'all' });
+        expect(result.questions).toHaveLength(20);
+        expect(result.questions).toEqual(expect.arrayContaining(['q-1', 'q-2', 'name-to-flag:kr']));
+    });
+});
+
 describe('generate-quiz.js', () => {
     let directory;
     let data;
@@ -307,6 +482,25 @@ describe('generate-quiz.js', () => {
         expect(again.code).toBe(0);
         const first = await readFile(path.join(quizzes, 'sample-bank.md'), 'utf8');
         expect(await readFile(path.join(quizzes, 'copy.md'), 'utf8')).toBe(first);
+    });
+
+    it('draws from the templates that --templates names and writes a quiz that loadQuiz accepts', async () => {
+        await cp(fixtureItemBanks, data, { recursive: true });
+        const result = await generate('sample-countries', '--templates', 'flag-to-name,name-to-flag', '--length', 'all', '--seed', '3', '--format', 'json');
+        expect(result.stderr).toBe('');
+        expect(result.code).toBe(0);
+        const report = JSON.parse(result.stdout);
+        expect(report).toMatchObject({ bank: 'sample-countries', templates: ['flag-to-name', 'name-to-flag'], seed: 3, language: 'en' });
+        expect(report.questions).toHaveLength(12);
+        expect(report.questions.every((id) => /^(?:flag-to-name|name-to-flag):[a-z]{2}$/.test(id))).toBe(true);
+        const loaded = loadQuiz(quizzes, 'sample-countries');
+        expect(loaded.quiz.slides.filter((slide) => slide.kind === 'question')).toHaveLength(12);
+        expect(await readdir(path.join(quizzes, 'sample-countries'))).toHaveLength(6 + 6 * 3);
+        const text = await generate('sample-countries', '--templates', 'name-to-capital', '--length', '2', '--seed', '3', '--name', 'capitals', '--dry-run');
+        expect(text.stdout).toContain('templates name-to-capital');
+        const unknown = await generate('sample-countries', '--templates', 'anthem');
+        expect(unknown.code).toBe(2);
+        expect(unknown.stderr).toContain('no template "anthem"');
     });
 
     it('refuses an existing quiz without --force and replaces it with --force', async () => {

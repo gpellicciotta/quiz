@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "title": "Sample countries",
+  "language": "en",
+  "items": [
+    {
+      "id": "be",
+      "tags": ["europe", "benelux"],
+      "source": "https://en.wikipedia.org/wiki/Belgium",
+      "fields": { "name": "Belgium", "capital": "Brussels", "region": "Europe", "flag": { "file": "flags/be.svg", "alt": "Flag of Belgium" } }
+    },
+    {
+      "id": "nl",
+      "tags": ["europe", "benelux"],
+      "source": "https://en.wikipedia.org/wiki/Netherlands",
+      "fields": { "name": "Netherlands", "capital": "Amsterdam", "region": "Europe", "flag": { "file": "flags/nl.svg" } }
+    },
+    {
+      "id": "fr",
+      "tags": ["europe"],
+      "source": "https://en.wikipedia.org/wiki/France",
+      "fields": { "name": "France", "capital": "Paris", "region": "Europe", "flag": { "file": "flags/fr.svg" } }
+    },
+    {
+      "id": "jp",
+      "tags": ["asia"],
+      "source": "https://en.wikipedia.org/wiki/Japan",
+      "fields": { "name": "Japan", "capital": "Tokyo", "region": "Asia", "flag": { "file": "flags/jp.svg" } }
+    },
+    {
+      "id": "kr",
+      "tags": ["asia"],
+      "source": "https://en.wikipedia.org/wiki/South_Korea",
+      "fields": { "name": "South Korea", "capital": "Seoul", "region": "Asia", "flag": { "file": "flags/kr.svg" } }
+    },
+    {
+      "id": "cn",
+      "tags": ["asia"],
+      "source": "https://en.wikipedia.org/wiki/China",
+      "fields": { "name": "China", "capital": "Beijing", "region": "Asia", "flag": { "file": "flags/cn.svg" } }
+    },
+    {
+      "id": "aq",
+      "tags": [],
+      "source": "https://en.wikipedia.org/wiki/Antarctica",
+      "fields": { "name": "Antarctica", "region": "Antarctica" }
+    }
+  ],
+  "templates": [
+    {
+      "id": "flag-to-name",
+      "tags": ["flag"],
+      "question": "Which country has this flag?",
+      "show": "flag",
+      "alt": "Flag",
+      "ask": "name",
+      "options": 4,
+      "distractors": "region"
+    },
+    {
+      "id": "name-to-capital",
+      "tags": ["capital"],
+      "question": "What is the capital of {{name}}?",
+      "ask": "capital",
+      "options": 3,
+      "distractors": "region"
+    },
+    {
+      "id": "name-to-flag",
+      "tags": ["flag"],
+      "question": "Which flag belongs to {{name}}?",
+      "alt": "Flag",
+      "ask": "flag",
+      "options": 3,
+      "distractors": "region"
+    }
+  ]
+}

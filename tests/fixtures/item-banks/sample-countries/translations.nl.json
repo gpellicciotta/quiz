@@ -1,0 +1,15 @@
+{
+  "items": {
+    "be": { "name": "België", "capital": "Brussel", "region": "Europa" },
+    "nl": { "name": "Nederland", "capital": "Amsterdam", "region": "Europa" },
+    "fr": { "name": "Frankrijk", "capital": "Parijs", "region": "Europa" },
+    "jp": { "name": "Japan", "capital": "Tokio", "region": "Azië" },
+    "kr": { "name": "Zuid-Korea", "capital": "Seoel", "region": "Azië" },
+    "aq": { "name": "Antarctica", "region": "Antarctica" }
+  },
+  "templates": {
+    "flag-to-name": { "question": "Welk land heeft deze vlag?", "alt": "Vlag" },
+    "name-to-capital": { "question": "Wat is de hoofdstad van {{name}}?" },
+    "name-to-flag": { "question": "Welke vlag hoort bij {{name}}?", "alt": "Vlag" }
+  }
+}

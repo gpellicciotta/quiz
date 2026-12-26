@@ -7,8 +7,8 @@ Usage:
   python scripts/devops.py lint | format | test [--slow] | check
   python scripts/devops.py serve QUIZ [--port PORT] [--new-game]
   python scripts/devops.py import-bank BANK [--source PATH] [--dry-run]
-  python scripts/devops.py generate BANK [--name NAME] [--tags TAGS] [--length N] [--language CODE]
-      [--seed N] [--points N] [--force] [--dry-run] [--format text|json] [--quizzes PATH]
+  python scripts/devops.py generate BANK [--name NAME] [--tags TAGS] [--templates IDS] [--length N]
+      [--language CODE] [--seed N] [--points N] [--force] [--dry-run] [--format text|json] [--quizzes PATH]
   python scripts/devops.py release [--dry-run] [--skip-checks] [--yes]
   python scripts/devops.py help [--verbose] | version
 """
@@ -87,6 +87,7 @@ def build_cli(root: Path = REPO_ROOT) -> DevopsCli:
             for flag, value in (
                 ("--name", args.name),
                 ("--tags", args.tags),
+                ("--templates", args.templates),
                 ("--length", args.length),
                 ("--language", args.language),
                 ("--seed", args.seed),
@@ -112,6 +113,9 @@ def build_cli(root: Path = REPO_ROOT) -> DevopsCli:
             parser.add_argument("--name", help="the quiz name (default: the bank name)"),
             parser.add_argument(
                 "--tags", help="comma-separated tags; a question qualifies with any of them (default: all)"
+            ),
+            parser.add_argument(
+                "--templates", help="comma-separated templates; only their questions qualify (default: the whole pool)"
             ),
             parser.add_argument("--length", help='the number of questions, or "all" (default: 20)'),
             parser.add_argument("--language", help="the language of the questions (default: the bank language)"),

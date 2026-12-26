@@ -52,6 +52,12 @@ describe('devops generate', () => {
         expect(await readdir(directory)).toEqual([]);
     });
 
+    it('passes --templates through to the generator', async () => {
+        const result = await capture('python', [devops, 'generate', BANK, '--quizzes', directory, '--templates', 'flag-to-name', '--dry-run']);
+        expect(result.code).toBe(2);
+        expect(result.stderr).toContain('no template "flag-to-name"; it has no templates');
+    });
+
     it('exits 2 for an unknown bank and lists the banks', async () => {
         const result = await capture('python', [devops, 'generate', 'no-such-bank', '--quizzes', directory]);
         expect(result.code).toBe(2);

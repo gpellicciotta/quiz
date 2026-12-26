@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 const cliPath = fileURLToPath(new URL('../src/cli.js', import.meta.url));
 const fixturePath = fileURLToPath(new URL('./fixtures/sample-quiz.md', import.meta.url));
 const banksFixturePath = fileURLToPath(new URL('./fixtures/banks', import.meta.url));
+const itemBanksFixturePath = fileURLToPath(new URL('./fixtures/item-banks', import.meta.url));
 
 let directory;
 let running;
@@ -318,6 +319,18 @@ describe('quiz CLI', () => {
             expect(verbose.stdout).toContain('    danger (1)\n    recognize (2)\n');
         });
 
+        it('lists the items, the templates, and the pool of a bank with items', async () => {
+            const env = await dataFolder();
+            await cp(itemBanksFixturePath, env.QUIZ_DATA_DIRECTORY, { recursive: true });
+            const text = await runCli(['banks', 'list'], env);
+            expect(text.code).toBe(0);
+            expect(text.stdout).toContain('3 questions, languages nl, fr, 2 tags\n');
+            expect(text.stdout).toMatch(/sample-countries\s+Sample countries\s+0 questions, 7 items, 3 templates, a pool of 18 questions, languages en, nl, 5 tags\n/);
+
+            const verbose = await runCli(['banks', 'list', '--verbose'], env);
+            expect(verbose.stdout).toContain('    template flag-to-name (6 questions)\n    template name-to-capital (6 questions)\n    template name-to-flag (6 questions)\n');
+        });
+
         it('lists the banks as one JSON document', async () => {
             const json = await runCli(['banks', 'list', '--format', 'json'], await dataFolder({ broken: true }));
             expect(json.code).toBe(0);
@@ -329,6 +342,9 @@ describe('quiz CLI', () => {
                 language: 'nl',
                 translations: ['fr'],
                 questions: 3,
+                items: 0,
+                templates: {},
+                pool: 3,
                 tags: { danger: 1, recognize: 2 },
                 error: null,
             });

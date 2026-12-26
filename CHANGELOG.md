@@ -25,6 +25,9 @@ All notable changes to this project are documented here.
 - Content: Added the `belgian-traffic-rules` bank: 353 traffic rule questions in five languages, with 197 signs and 55 photos.
 - DevEx: Added `python scripts/devops.py import-bank belgian-traffic-rules` to import that bank again from verkeersregels-quiz.
 - DevEx: Added `python scripts/devops.py generate {{bank}}`, which draws a seeded quiz with neutrally named media from a question bank.
+- Content: A question bank can hold items with fields and templates that turn them into questions, next to written questions.
+- DevEx: `generate` draws template questions with wrong answers from other items, and `--templates {{ids}}` limits the draw to those templates.
+- CLI: `quiz banks list` shows the item count, the templates, and the pool size of a bank with templates.
 
 ## v1.0.0 [released: 2026-12-25]
 - Content: Added the [Sport in 2026](quizzes/sport-2026.md) quiz next to the [2026 Kerstquiz](quizzes/kerstquiz-2026.md).

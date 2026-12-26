@@ -1,6 +1,8 @@
 // Draws a quiz from a question bank and writes it as quiz markdown, as docs/specs/quiz-format.md describes.
 // The functions are pure: the caller loads the bank, writes the markdown, and copies the listed media files.
+// The pool of a bank holds its written questions and every pair of an item and a template that fits it.
 
+import { fillPlaceholders, pairTags, templateItems } from './banks.js';
 import { LANGUAGES } from './languages.js';
 import { MEDIA_NAME_RE, parseQuiz, QuizFormatError } from './questions.js';
 
@@ -17,10 +19,10 @@ const DEFAULT_QUESTION_WORD = 'Question';
 
 // The labels of the first info slide, which only the presenter screen shows.
 const INFO_LABELS = {
-    en: { bank: 'Question bank', tags: 'Tags', allTags: 'all', seed: 'Seed' },
-    nl: { bank: 'Vragenbank', tags: 'Tags', allTags: 'alle', seed: 'Seed' },
-    fr: { bank: 'Banque de questions', tags: 'Tags', allTags: 'tous', seed: 'Graine' },
-    it: { bank: 'Banca di domande', tags: 'Tag', allTags: 'tutti', seed: 'Seme' },
+    en: { bank: 'Question bank', templates: 'Templates', tags: 'Tags', allTags: 'all', seed: 'Seed' },
+    nl: { bank: 'Vragenbank', templates: 'Sjablonen', tags: 'Tags', allTags: 'alle', seed: 'Seed' },
+    fr: { bank: 'Banque de questions', templates: 'Modèles', tags: 'Tags', allTags: 'tous', seed: 'Graine' },
+    it: { bank: 'Banca di domande', templates: 'Modelli', tags: 'Tag', allTags: 'tutti', seed: 'Seme' },
 };
 
 export class GenerateError extends Error {
@@ -84,7 +86,7 @@ function questionLine(text) {
     return text.startsWith('#') ? ` ${text}` : text;
 }
 
-function checkOptions(bank, { tags, length, language, seed, points }) {
+function checkOptions(bank, { tags, templates, length, language, seed, points }) {
     if (!Number.isInteger(seed) || seed < 0 || seed > MAX_SEED) {
         throw new GenerateError(`The seed "${seed}" must be a whole number from 0 to ${MAX_SEED}.`, { usage: true });
     }
@@ -97,37 +99,146 @@ function checkOptions(bank, { tags, length, language, seed, points }) {
     if (!Array.isArray(tags) || !tags.every((tag) => typeof tag === 'string' && tag !== '')) {
         throw new GenerateError('The tags must be a list of tag names.', { usage: true });
     }
+    if (!Array.isArray(templates) || !templates.every((id) => typeof id === 'string' && id !== '')) {
+        throw new GenerateError('The templates must be a list of template ids.', { usage: true });
+    }
+    const known = (bank.templates ?? []).map((template) => template.id);
+    const unknown = templates.find((id) => !known.includes(id));
+    if (unknown !== undefined) {
+        const choice = known.length === 0 ? 'it has no templates' : `use one of ${known.join(', ')}`;
+        throw new GenerateError(`The bank "${bank.name}" has no template "${unknown}"; ${choice}.`, { usage: true });
+    }
     const languages = [bank.language, ...Object.keys(bank.translations)];
     if (!languages.includes(language)) {
         throw new GenerateError(`The bank "${bank.name}" has no language "${language}"; use one of ${languages.join(', ')}.`, { usage: true });
     }
 }
 
-function draw(bank, { tags, length }, random) {
-    const qualifying = tags.length === 0 ? bank.questions : bank.questions.filter((question) => question.tags.some((tag) => tags.includes(tag)));
+// Returns the value of an item field in the language: a translated text, or the media object of the bank.
+function fieldValue(item, field, translation) {
+    const value = item.fields[field];
+    return typeof value === 'string' && translation ? translation.items[item.id][field] : value;
+}
+
+// Two answers are the same when they have the same text, or show the same file.
+function valueKey(value) {
+    return typeof value === 'string' ? value : value.file;
+}
+
+// Lists the pool in the language: each written question, and each pair of an item and a template that has enough wrong answers.
+// An item that a translation leaves out is no part of the pool in that language, not even as a wrong answer.
+function buildPool(bank, language) {
+    const translation = language === bank.language ? null : bank.translations[language];
+    const pool = (bank.questions ?? []).map((question) => ({ id: question.id, tags: question.tags, question }));
+    const items = (bank.items ?? []).filter((item) => translation === null || Object.hasOwn(translation.items, item.id));
+    for (const template of bank.templates ?? []) {
+        const texts = translation ? translation.templates[template.id] : template;
+        const answers = items.filter((item) => Object.hasOwn(item.fields, template.ask));
+        const values = new Set(answers.map((item) => valueKey(fieldValue(item, template.ask, translation))));
+        for (const item of templateItems(template, items, texts.question)) {
+            const others = values.size - (values.has(valueKey(fieldValue(item, template.ask, translation))) ? 1 : 0);
+            if (others >= template.options - 1) {
+                pool.push({ id: `${template.id}:${item.id}`, tags: pairTags(item, template), item, template, texts, answers });
+            }
+        }
+    }
+    return { pool, translation };
+}
+
+function describeSelection({ tags, templates }, bank) {
+    const parts = [];
+    if (templates.length > 0) {
+        parts.push(`from the templates ${templates.join(', ')}`);
+    }
+    if (tags.length > 0) {
+        parts.push(`with any of the tags ${tags.join(', ')}`);
+    }
+    return parts.length === 0 ? `in the bank "${bank.name}"` : parts.join(' ');
+}
+
+// Draws the questions; an item is asked once, unless the qualifying pool has too few items for the length.
+function draw(bank, pool, { tags, templates, length }, random) {
+    let qualifying = templates.length === 0 ? pool : pool.filter((entry) => entry.template && templates.includes(entry.template.id));
+    if (tags.length > 0) {
+        qualifying = qualifying.filter((entry) => entry.tags.some((tag) => tags.includes(tag)));
+    }
     const count = length === 'all' ? qualifying.length : length;
     if (qualifying.length < count || qualifying.length === 0) {
         const asked = length === 'all' ? 'at least 1 question' : plural(count, 'question');
         const verb = qualifying.length === 1 ? 'is' : 'are';
-        const where = tags.length === 0 ? `in the bank "${bank.name}"` : `with any of the tags ${tags.join(', ')}`;
+        const where = describeSelection({ tags, templates }, bank);
         throw new GenerateError(`The quiz needs ${asked}, but there ${verb} only ${plural(qualifying.length, 'question')} ${where}.`, { usage: true });
     }
-    return shuffle(qualifying, random).slice(0, count);
+    const chosen = [];
+    const repeats = [];
+    const asked = new Set();
+    for (const entry of shuffle(qualifying, random)) {
+        if (chosen.length === count) {
+            break;
+        }
+        if (entry.item && asked.has(entry.item.id)) {
+            repeats.push(entry);
+            continue;
+        }
+        if (entry.item) {
+            asked.add(entry.item.id);
+        }
+        chosen.push(entry);
+    }
+    return [...chosen, ...repeats].slice(0, count);
 }
 
-// Returns the texts of a question in the language, with the alt text of each image answer.
-function localize(bank, question, language) {
-    const translated = language === bank.language ? null : bank.translations[language][question.id];
+// Returns a written question in the language, ready to write: its texts, its image, its options, and its correct index.
+function resolveQuestion(question, translation) {
+    const translated = translation ? translation.questions[question.id] : null;
     const texts = translated ?? { question: question.question, explanation: question.explanation };
     return {
-        question: texts.question,
+        id: question.id,
+        text: texts.question,
         explanation: texts.explanation,
+        media: question.media ? { file: question.media.file, alt: question.media.alt } : null,
         options: question.options.map((option, index) => {
             if (typeof option === 'string') {
                 return { text: translated ? translated.options[index] : option };
             }
             return { media: option.media, alt: translated ? translated.options[index] : option.media.alt };
         }),
+        correct: question.correct,
+        source: question.source,
+    };
+}
+
+// Returns the question that a template asks about an item, with wrong answers from other items.
+// Wrong answers come first from items with the same "distractors" value; no two answers have the same value.
+function resolvePair({ id, item, template, texts, answers }, translation, random) {
+    const value = (candidate, field) => fieldValue(candidate, field, translation);
+    const correct = value(item, template.ask);
+    const group = template.distractors === undefined ? undefined : item.fields[template.distractors];
+    const others = answers.filter((candidate) => candidate !== item);
+    const same = others.filter((candidate) => group !== undefined && candidate.fields[template.distractors] === group);
+    const rest = others.filter((candidate) => !same.includes(candidate));
+    const seen = new Set([valueKey(correct)]);
+    const wrong = [];
+    for (const candidate of [...shuffle(same, random), ...shuffle(rest, random)]) {
+        if (wrong.length === template.options - 1) {
+            break;
+        }
+        const answer = value(candidate, template.ask);
+        if (!seen.has(valueKey(answer))) {
+            seen.add(valueKey(answer));
+            wrong.push(answer);
+        }
+    }
+    // The alt text of the template names no item, so no image gives the answer away.
+    const alt = texts.alt;
+    return {
+        id,
+        text: fillPlaceholders(texts.question, (field) => value(item, field)),
+        explanation: undefined,
+        media: template.show === undefined ? null : { file: item.fields[template.show].file, alt },
+        options: [correct, ...wrong].map((answer) => typeof answer === 'string' ? { text: answer } : { media: answer, alt }),
+        correct: 0,
+        source: item.source,
     };
 }
 
@@ -140,12 +251,11 @@ function mediaName(question, file, name) {
     return neutral;
 }
 
-// Writes one question as markdown and returns the lines, the media copies, and the slide that the lines must parse to.
-function writeQuestion(bank, question, { number, width, language, random }) {
-    const texts = localize(bank, question, language);
+// Writes one resolved question as markdown and returns the lines, the media copies, and the slide that the lines must parse to.
+function writeQuestion(question, { number, width, language, random }) {
     const prefix = `q${String(number).padStart(width, '0')}`;
     const media = [];
-    const lines = [`# ${QUESTION_WORDS[language] ?? DEFAULT_QUESTION_WORD} ${number}`, '', questionLine(oneLine(texts.question)), ''];
+    const lines = [`# ${QUESTION_WORDS[language] ?? DEFAULT_QUESTION_WORD} ${number}`, '', questionLine(oneLine(question.text)), ''];
     let image = null;
     if (question.media) {
         const name = mediaName(question, question.media.file, prefix);
@@ -153,9 +263,9 @@ function writeQuestion(bank, question, { number, width, language, random }) {
         image = { url: MEDIA_PREFIX + name, alt: altText(question.media.alt) };
         lines.push(`![${image.alt}](${name})`, '');
     }
-    const order = shuffle(texts.options.map((option, index) => ({ ...option, index })), random);
+    const order = shuffle(question.options.map((option, index) => ({ ...option, index })), random);
     const source = encodeSource(question.source);
-    const extra = texts.explanation === undefined ? null : oneLine(texts.explanation);
+    const extra = question.explanation === undefined ? null : oneLine(question.explanation);
     const answers = order.map((option, position) => {
         const letter = LETTERS[position];
         const answer = { letter, text: '', extra: null, image: null };
@@ -181,7 +291,7 @@ function writeQuestion(bank, question, { number, width, language, random }) {
         return answer;
     });
     const correct = answers[order.findIndex((option) => option.index === question.correct)].letter;
-    return { lines, media, expected: { text: oneLine(texts.question), image, answers, correct, source } };
+    return { lines, media, expected: { text: oneLine(question.text), image, answers, correct, source } };
 }
 
 function sameImage(actual, expected) {
@@ -235,39 +345,42 @@ function checkRoundTrip(question, lines, expected) {
     }
 }
 
-function infoLines(bank, { tags, seed, language }) {
+function infoLines(bank, { tags, templates, seed, language }) {
     const labels = INFO_LABELS[language] ?? INFO_LABELS.en;
-    return [
-        `# ${oneLine(bank.title)}`,
-        '',
-        `- ${labels.bank}: ${bank.name}`,
-        `- ${labels.tags}: ${tags.length === 0 ? labels.allTags : tags.join(', ')}`,
-        `- ${labels.seed}: ${seed}`,
-    ];
+    const lines = [`# ${oneLine(bank.title)}`, '', `- ${labels.bank}: ${bank.name}`];
+    if (templates.length > 0) {
+        lines.push(`- ${labels.templates}: ${templates.join(', ')}`);
+    }
+    lines.push(`- ${labels.tags}: ${tags.length === 0 ? labels.allTags : tags.join(', ')}`, `- ${labels.seed}: ${seed}`);
+    return lines;
 }
 
 /**
- * Draws questions from a bank at random and writes them as a quiz file.
+ * Draws questions from the pool of a bank at random and writes them as a quiz file.
  * Every question is parsed back, so the file holds the bank text unchanged, apart from whitespace and encoded parentheses in sources.
- * @param {{ name: string, title: string, language: string, questions: object[], translations: Record<string, Record<string, object>> }} bank a bank from loadBank
- * @param {{ seed: number, tags?: string[], length?: number | 'all', language?: string, points?: number }} options
- * @returns {{ markdown: string, media: { file: string, name: string }[], questions: string[], seed: number, tags: string[], language: string, title: string }}
- *   media lists each file below the media folder of the bank with its neutral name in the media folder of the quiz
+ * @param {{ name: string, title: string, language: string, questions: object[], items?: object[], templates?: object[], translations: Record<string, { questions: object, items: object, templates: object }> }} bank a bank from loadBank
+ * @param {{ seed: number, tags?: string[], templates?: string[], length?: number | 'all', language?: string, points?: number }} options
+ *   tags match a written question or the item or template of a pair; templates limits the pool to the pairs of those templates
+ * @returns {{ markdown: string, media: { file: string, name: string }[], questions: string[], seed: number, tags: string[], templates: string[], language: string, title: string }}
+ *   media lists each file below the media folder of the bank with its neutral name in the media folder of the quiz;
+ *   questions holds the id of each written question and "{{template}}:{{item}}" for each pair
  * @throws {GenerateError} when the options do not fit the bank, with usage set, or when a question cannot be written
  */
-export function generateQuiz(bank, { seed, tags = [], length = DEFAULT_LENGTH, language = bank.language, points = DEFAULT_POINTS }) {
-    checkOptions(bank, { tags, length, language, seed, points });
+export function generateQuiz(bank, { seed, tags = [], templates = [], length = DEFAULT_LENGTH, language = bank.language, points = DEFAULT_POINTS }) {
+    checkOptions(bank, { tags, templates, length, language, seed, points });
     const random = createRandom(seed);
-    const questions = draw(bank, { tags, length }, random);
-    const width = Math.max(2, String(questions.length).length);
+    const { pool, translation } = buildPool(bank, language);
+    const entries = draw(bank, pool, { tags, templates, length }, random);
+    const width = Math.max(2, String(entries.length).length);
     const lines = ['---'];
     if (LANGUAGES.includes(language)) {
         lines.push(`language: ${language}`);
     }
-    lines.push(`points: ${points}`, '---', '', ...infoLines(bank, { tags, seed, language }));
+    lines.push(`points: ${points}`, '---', '', ...infoLines(bank, { tags, templates, seed, language }));
     const media = [];
-    questions.forEach((question, index) => {
-        const written = writeQuestion(bank, question, { number: index + 1, width, language, random });
+    entries.forEach((entry, index) => {
+        const question = entry.question ? resolveQuestion(entry.question, translation) : resolvePair(entry, translation, random);
+        const written = writeQuestion(question, { number: index + 1, width, language, random });
         checkRoundTrip(question, written.lines, written.expected);
         lines.push('', ...written.lines);
         media.push(...written.media);
@@ -275,7 +388,7 @@ export function generateQuiz(bank, { seed, tags = [], length = DEFAULT_LENGTH, l
     const markdown = `${lines.join('\n')}\n`;
     try {
         const quiz = parseQuiz(markdown);
-        if (quiz.slides.length !== questions.length + 1 || quiz.slides[0].kind !== 'info') {
+        if (quiz.slides.length !== entries.length + 1 || quiz.slides[0].kind !== 'info') {
             throw new QuizFormatError('the title of the bank starts a question slide');
         }
     }
@@ -285,5 +398,5 @@ export function generateQuiz(bank, { seed, tags = [], length = DEFAULT_LENGTH, l
         }
         throw error;
     }
-    return { markdown, media, questions: questions.map((question) => question.id), seed, tags, language, title: oneLine(bank.title) };
+    return { markdown, media, questions: entries.map((entry) => entry.id), seed, tags, templates, language, title: oneLine(bank.title) };
 }

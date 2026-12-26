@@ -64,7 +64,7 @@ Usage:
 Subcommands:
   serve <quiz>    Start the server for one quiz: a name from "quiz list", or a path to a markdown file.
   list            List the quizzes in the quizzes directory.
-  banks list      List the question banks in the data directory; add --verbose for their tags.
+  banks list      List the question banks in the data directory; add --verbose for their templates and tags.
   banks check     Check one question bank, or all of them, and print every problem.
   help            Show this help; add --verbose for the full documentation.
   version         Show the version.
@@ -79,7 +79,7 @@ Options:
   --moderator-pin <pin>    PIN for the moderator page. Default: a random 4-digit PIN.
   --log-file <file>        Also append log entries to this file.
   --log-level <level>      Logging threshold: ${LOG_LEVELS.join(', ')}. Default: INFO.
-  -v, --verbose            Log every registration and every step of the quiz; list the tags of each bank.
+  -v, --verbose            Log every registration and every step of the quiz; list the templates and tags of each bank.
   --debug                  Set the logging threshold to DEBUG; implies --verbose.
   -h, --help               Show this help.
   --version                Show the version.
@@ -332,11 +332,16 @@ function listBankCommand(options) {
     for (const bank of banks) {
         const languages = [bank.language, ...bank.translations].join(', ');
         const tags = Object.entries(bank.tags);
+        const templates = Object.entries(bank.templates);
+        const pool = templates.length === 0 ? '' : `, ${plural(bank.items, 'item')}, ${plural(templates.length, 'template')}, a pool of ${plural(bank.pool, 'question')}`;
         const detail = bank.error
             ? `invalid: ${bank.error}`
-            : `${plural(bank.questions, 'question')}, languages ${languages}, ${plural(tags.length, 'tag')}`;
+            : `${plural(bank.questions, 'question')}${pool}, languages ${languages}, ${plural(tags.length, 'tag')}`;
         process.stdout.write(`${bank.name.padEnd(width)}  ${(bank.title ?? '').padEnd(titleWidth)}  ${detail}\n`);
         if (options.verbose) {
+            for (const [template, count] of templates) {
+                process.stdout.write(`    template ${template} (${plural(count, 'question')})\n`);
+            }
             for (const [tag, count] of tags) {
                 process.stdout.write(`    ${tag} (${count})\n`);
             }

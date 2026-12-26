@@ -68,6 +68,7 @@ Each question has two to six answers, `A.` to `F.`, and exactly one is marked `(
 Check it with `quiz list`, which reports every quiz that does not parse.
 
 Question banks in `data/` follow the [question bank format](docs/specs/question-bank-format.md).
+A bank holds written questions, or items with templates that turn facts into questions, or both.
 List them with `quiz banks list`, and check them with `quiz banks check`, which prints every problem.
 
 The `belgian-traffic-rules` bank holds 353 questions on the Belgian traffic rules, in Dutch with four translations.
@@ -83,6 +84,7 @@ quiz serve verkeer
 ```
 
 [devops.md](docs/devops.md#generating-a-quiz-from-a-bank) lists the options, such as the length, the language, and the seed.
+For a bank with templates, `--templates {{ids}}` draws only the questions of those templates.
 
 ---
 

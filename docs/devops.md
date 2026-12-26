@@ -81,6 +81,7 @@ quiz banks check
 ```
 
 - `list` prints each bank with its question count, its languages, and its tags; `--verbose` counts the questions per tag.
+- For a bank with templates, `list` adds the item count, the template count, and the pool size.
 - `check` prints every problem with the bank name and exits with code 1 when it finds one.
 - Both commands accept `--format json` for one JSON document on stdout.
 
@@ -113,6 +114,8 @@ quiz serve verkeer
 
 - `--name {{quiz}}` names the quiz; the default is the bank name.
 - `--tags {{tags}}` takes the questions that carry any of the comma-separated tags; the default is all questions.
+  - A template question carries the tags of its item and of its template.
+- `--templates {{ids}}` takes only the questions of the comma-separated templates, and no written questions.
 - `--length {{number}}` sets the number of questions, by default 20; `all` takes every qualifying question.
 - `--language {{code}}` picks a language of the bank; the default is the bank language.
 - `--seed {{number}}` repeats a draw and its answer order; without it, the action picks a seed and prints it.
@@ -127,6 +130,8 @@ The action runs [generate-quiz.js](../scripts/generate-quiz.js) and writes an or
 - The front matter sets `language` when the questions use an interface language.
 - Each question heading is `Vraag`, `Domanda`, or `Question` with a number, after the question language.
 - The answers are shuffled, and the correct answer carries the source and the explanation of the bank.
+- A template question takes its wrong answers from other items and its source from its item.
+- A quiz asks each item at most once, unless the pool has too few items.
 - Each media file is copied as `q{{nn}}.{{ext}}` or `q{{nn}}-{{letter}}.{{ext}}`, so no name reveals an answer.
 - The generator parses every question back and stops when the quiz format would change its text.
 - Generated quizzes are not ignored by Git.

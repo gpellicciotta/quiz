@@ -28,7 +28,8 @@ Draws a quiz from the question bank BANK and writes quizzes/{name}.md with its m
 
 Options:
   --name NAME       the quiz name, in lowercase kebab-case (default: the bank name)
-  --tags TAGS       a comma-separated list; a question qualifies when it carries any of them (default: all questions)
+  --tags TAGS       a comma-separated list; a question qualifies when it, its item, or its template carries one (default: all)
+  --templates IDS   a comma-separated list of templates; only their questions qualify (default: the whole pool)
   --length NUMBER   the number of questions, or "all" (default: ${DEFAULT_LENGTH})
   --language CODE   the language of the questions, a language of the bank (default: the bank language)
   --seed NUMBER     a whole number from 0 to ${MAX_SEED} that repeats a draw (default: a random seed)
@@ -45,6 +46,11 @@ Exit codes: 0 on success, 1 when the bank is invalid or the quiz cannot be writt
 
 class UsageError extends Error {}
 
+// Splits a comma-separated option into its non-empty entries.
+function list(value) {
+    return value === undefined ? [] : value.split(',').map((entry) => entry.trim()).filter((entry) => entry !== '');
+}
+
 function wholeNumber(value, option) {
     if (!WHOLE_NUMBER.test(value)) {
         throw new UsageError(`--${option} "${value}" must be a whole number.`);
@@ -60,6 +66,7 @@ function readOptions(argv) {
         options: {
             'name': { type: 'string' },
             'tags': { type: 'string' },
+            'templates': { type: 'string' },
             'length': { type: 'string', default: String(DEFAULT_LENGTH) },
             'language': { type: 'string' },
             'seed': { type: 'string' },
@@ -87,7 +94,8 @@ function readOptions(argv) {
     return {
         bank: positionals[0],
         name: values.name,
-        tags: values.tags === undefined ? [] : values.tags.split(',').map((tag) => tag.trim()).filter((tag) => tag !== ''),
+        tags: list(values.tags),
+        templates: list(values.templates),
         length: values.length === 'all' ? 'all' : wholeNumber(values.length, 'length'),
         language: values.language,
         seed: values.seed === undefined ? randomInt(0, MAX_SEED + 1) : wholeNumber(values.seed, 'seed'),
@@ -120,10 +128,11 @@ function writeQuiz({ quizPath, mediaDirectory, markdown, media, bankMedia }) {
 }
 
 function describeText(report, quizPath, mediaDirectory) {
+    const templates = report.templates.length === 0 ? '' : `templates ${report.templates.join(', ')}, `;
     const tags = report.tags.length === 0 ? 'all tags' : `tags ${report.tags.join(', ')}`;
     const verb = report.dryRun ? 'Dry run: would write' : report.replaced ? 'Replaced' : 'Generated';
     const lines = [
-        `${verb} ${displayPath(quizPath)} with ${report.questions.length} questions from bank "${report.bank}" (${report.language}, ${tags}, seed ${report.seed}).`,
+        `${verb} ${displayPath(quizPath)} with ${report.questions.length} questions from bank "${report.bank}" (${report.language}, ${templates}${tags}, seed ${report.seed}).`,
         `Questions: ${report.questions.join(', ')}`,
     ];
     const mediaFiles = report.files.length - 1;
@@ -165,6 +174,7 @@ export function main(argv) {
             title: result.title,
             language: result.language,
             tags: result.tags,
+            templates: result.templates,
             seed: result.seed,
             questions: result.questions,
             files: [quizPath, ...result.media.map((entry) => path.join(mediaDirectory, entry.name))].map(displayPath),

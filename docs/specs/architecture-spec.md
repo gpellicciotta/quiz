@@ -74,6 +74,7 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 
 ### Question Banks
 - A question bank is a pool of questions, larger than one game, in a folder below `data/`.
+- A bank holds written questions, items with templates that turn them into questions, or both.
 - [banks.js](../../src/banks.js) lists, checks, and loads banks, per the [question bank format](question-bank-format.md).
 - A bank holds one `bank.json`, its translation files, a `media/` folder, and `SOURCES.md`.
 - `quiz banks list` and `quiz banks check` report on the banks; no route uses them yet.
@@ -82,7 +83,8 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
   - Git stores the files below `data/*/media/` as binary, byte for byte, so their recorded hashes stay valid.
 - [generate.js](../../src/generate.js) draws a quiz from a bank and writes it as quiz markdown, as pure functions.
   - A seeded generator picks the questions and shuffles their answers, so a seed repeats a draw.
-  - It parses each written question back and refuses bank text that the quiz format would change.
+  - A template question takes its wrong answers from other items, first from items with the same `distractors` value.
+  - It parses each question back and refuses bank text that the quiz format would change.
   - It names each media copy `q{{nn}}` or `q{{nn}}-{{letter}}`, so no file name reveals an answer.
 - [generate-quiz.js](../../scripts/generate-quiz.js) reads the options, loads the bank, and writes the quiz and its media folder.
   - The `generate` action of [devops.py](../../scripts/devops.py) runs it; the server plays the result as an ordinary quiz.
