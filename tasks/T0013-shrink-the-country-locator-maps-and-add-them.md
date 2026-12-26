@@ -60,3 +60,8 @@ Add a `map` field to the country items and templates that ask for a country by i
 - [2026-12-26] **[Implement]**
   Touched undeclared package.json to add sharp as a development dependency.
 
+- [2026-12-26] **[Visual]**
+  Played question 1 of map-to-name, name-to-map, and flag-to-name quizzes to closed on all three screens; maps load, no browser problems.
+  - Before: old bank has no map-to-name template, exit 2.
+  - Links: validation-proof.md#screenshots and visual/.
+
