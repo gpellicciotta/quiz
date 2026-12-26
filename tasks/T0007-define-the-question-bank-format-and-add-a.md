@@ -5,9 +5,9 @@ session: claude-20261226-30110f
 needs: []
 branch: task/T0007-define-the-question-bank-format-and-add-a
 worktree: .plan/work/T0007-define-the-question-bank-format-and-add-a
-status: active
+status: completed
 started_at: "2026-12-26T15:21:08Z"
-ended_at: —
+ended_at: "2026-12-26T15:29:54Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-26T15:28:19Z"
 reviewed_by: "@claude"
 review_session: claude-20261226-85cf66
+completion-commit: 19dac2b8738667bcbae6c1ecc37f9c9df90e4022
 ---
 # T0007: Define the question bank format and add a loader that validates the banks in the data folder
 
@@ -73,4 +74,7 @@ It adds no bank data and no command.
 - [2026-12-26] **[Review]**
   Round 1 approved by @claude: The work meets every goal and technical specification item.
   - Findings: [review-findings-1.md](T0007-define-the-question-bank-format-and-add-a/review-findings-1.md).
+
+- [2026-12-26] **[Complete]**
+  Task completed successfully.
 
