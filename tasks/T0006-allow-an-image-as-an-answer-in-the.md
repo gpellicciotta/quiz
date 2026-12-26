@@ -64,3 +64,6 @@ The correct and extra markers work on image answers as they do on text answers.
 - [2026-12-26] **[Verify]**
   Recorded the red phase in validation-proof.md: 7 fast tests and 1 slow test failed as expected.
 
+- [2026-12-26] **[Implement]**
+  Parsed one image per answer with its markers and text, and checked local answer images exist, naming the question and letter.
+
