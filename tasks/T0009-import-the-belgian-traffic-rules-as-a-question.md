@@ -63,3 +63,6 @@ The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and 
   Completion validation found 1 errors; pending fix turn 1 of 2.
   - TF020.
 
+- [2026-12-26] **[Read]**
+  Read the technical specification, banks.js, devops.py, and the source questions, translations, and SOURCES.md of verkeersregels-quiz.
+
