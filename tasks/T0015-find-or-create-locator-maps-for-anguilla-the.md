@@ -11,7 +11,7 @@ review: agent
 preview: none
 protocol: standard
 ---
-# T0015: Find or create locator maps for Anguilla, the British Virgin Islands, Mayotte, and the Turks and Caicos Islands
+# T0015: Draw the locator maps of all countries from Natural Earth data instead of shrinking the Wikipedia maps
 
 ## Goals
 Give the four countries without a map in the bank `data/countries/` a locator map that works as a quiz question.

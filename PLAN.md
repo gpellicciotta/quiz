@@ -18,4 +18,4 @@ An overview of all tasks and their planning, possibly split by milestone.
 
 ## Backlog
 - [ ] T0014 Make the traffic rules import keep the old bank when Windows refuses the folder rename.
-- [ ] T0015 Find or create locator maps for Anguilla, the British Virgin Islands, Mayotte, and the Turks and Caicos Islands.
+- [ ] T0015 Draw the locator maps of all countries from Natural Earth data instead of shrinking the Wikipedia maps
