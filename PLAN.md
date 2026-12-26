@@ -9,6 +9,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0005 [needs: T0001] Show an image as an answer in the question views and on the screens.
 - [ ] T0006 [needs: T0004, T0005] Allow an image as an answer in the quiz format.
 - [ ] T0007 Define the question bank format and add a loader that validates the banks in the data folder.
+- [ ] T0008 [needs: T0007] Add the quiz banks list and quiz banks check commands.
 
 ## Backlog
 *(Currently no tasks)*
