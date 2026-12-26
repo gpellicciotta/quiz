@@ -34,3 +34,7 @@ The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and 
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Decided]**
+  Question media keep a Dutch alt text only; the bank format has no translated question alt. Image options get neutral alt texts in all five languages.
+
