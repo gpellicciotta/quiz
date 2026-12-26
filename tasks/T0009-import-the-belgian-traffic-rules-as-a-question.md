@@ -24,7 +24,7 @@ The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and 
 - [x] **[Read]**      Read the technical specification and the code it names.
 - [x] **[Implement]** Author the failing tests that the technical specification names.
 - [x] **[Verify]**    Run the new tests and record their failure output.
-- [ ] **[Implement]** Implement the change until the new tests pass.
+- [x] **[Implement]** Implement the change until the new tests pass.
 - [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [ ] **[Implement]** Run the import and commit the bank data, the media, and `SOURCES.md`.
 - [ ] **[Verify]**    Run `quiz banks check belgian-traffic-rules` and compare the counts with the source.
