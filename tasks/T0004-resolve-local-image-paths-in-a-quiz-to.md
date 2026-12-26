@@ -1,6 +1,7 @@
 ---
 id: T0004
 owner: "@claude"
+session: claude-20261226-06005b
 needs: []
 branch: task/T0004-resolve-local-image-paths-in-a-quiz-to
 worktree: .plan/work/T0004-resolve-local-image-paths-in-a-quiz-to
