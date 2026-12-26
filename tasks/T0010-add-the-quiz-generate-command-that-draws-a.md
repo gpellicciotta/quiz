@@ -1,11 +1,11 @@
 ---
 id: T0010
-owner: ~
-needs: [T0002, T0004, T0006, T0009]
-branch: —
-worktree: —
-status: ready
-started_at: —
+owner: "@claude"
+needs: []
+branch: task/T0010-add-the-quiz-generate-command-that-draws-a
+worktree: .plan/work/T0010-add-the-quiz-generate-command-that-draws-a
+status: active
+started_at: "2026-12-26T15:52:09Z"
 ended_at: —
 review: agent
 preview: none
