@@ -81,3 +81,7 @@ Generated quizzes are exempt from the rule that every source link was fetched an
   - Browser problems: none; no correct answer shown while open.
   - Links: validation-proof.md#screenshots and visual/.
 
+- [2026-12-26] **[Doc]**
+  Updated README, devops.md, AGENTS.md, the architecture spec, and CHANGELOG.md; markdown lint passed.
+  - Undeclared file: docs/specs/architecture-spec.md, 2 lines.
+
