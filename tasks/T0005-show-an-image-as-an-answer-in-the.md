@@ -70,3 +70,6 @@ The quiz format cannot express image answers until T0006, so no quiz changes in 
 - [2026-12-26] **[Verify]**
   Ran python scripts/devops.py check after the implementation and documentation; it exited 0, recorded in check.txt.
 
+- [2026-12-26] **[Doc]**
+  Updated the REST API and web UI specifications and added a FrontEnd entry to CHANGELOG.md.
+
