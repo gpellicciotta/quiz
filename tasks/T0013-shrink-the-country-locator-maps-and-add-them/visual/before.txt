@@ -1,0 +1,12 @@
+$ node work\before\src\cli.js serve work/quizzes-before/land-flag-to-name.md --port 61935 --state-file C:\Users\giova\AppData\Local\Temp\quiz-t0013-state-eT44I2\state.json --moderator-pin 4321 --new-game
+CLI PID: 29536
+start -> 200
+Vraag 1: Anna A -> 200, Bram B -> 200
+land-flag-to-name open presenter: {"question":"Vraag 1","boxes":4,"images":["q01.svg:Vlag:loaded"],"correct":0}
+land-flag-to-name open moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-flag-to-name open player: {"question":"Vraag 1","boxes":4,"images":["q01.svg:Vlag:loaded"],"correct":0}
+land-flag-to-name closed presenter: {"question":"Vraag 1","boxes":4,"images":["q01.svg:Vlag:loaded"],"correct":1}
+land-flag-to-name closed moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-flag-to-name closed player: {"question":"Vraag 1","boxes":4,"images":["q01.svg:Vlag:loaded"],"correct":1}
+Browser problems: none
+CLI exit code: 0

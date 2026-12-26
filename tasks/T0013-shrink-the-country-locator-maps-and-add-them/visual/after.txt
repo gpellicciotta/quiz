@@ -1,0 +1,36 @@
+$ node src\cli.js serve work/quizzes-after/land-flag-to-name.md --port 63481 --state-file C:\Users\giova\AppData\Local\Temp\quiz-t0013-state-9WQQYw\state.json --moderator-pin 4321 --new-game
+CLI PID: 26264
+start -> 200
+Vraag 1: Anna A -> 200, Bram B -> 200
+land-flag-to-name open presenter: {"question":"Vraag 1","boxes":4,"images":["q01.svg:Vlag:loaded"],"correct":0}
+land-flag-to-name open moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-flag-to-name open player: {"question":"Vraag 1","boxes":4,"images":["q01.svg:Vlag:loaded"],"correct":0}
+land-flag-to-name closed presenter: {"question":"Vraag 1","boxes":4,"images":["q01.svg:Vlag:loaded"],"correct":1}
+land-flag-to-name closed moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-flag-to-name closed player: {"question":"Vraag 1","boxes":4,"images":["q01.svg:Vlag:loaded"],"correct":1}
+Browser problems: none
+CLI exit code: 0
+$ node src\cli.js serve work/quizzes-after/land-map-to-name.md --port 63979 --state-file C:\Users\giova\AppData\Local\Temp\quiz-t0013-state-Usc2eR\state.json --moderator-pin 4321 --new-game
+CLI PID: 31852
+start -> 200
+Vraag 1: Anna A -> 200, Bram B -> 200
+land-map-to-name open presenter: {"question":"Vraag 1","boxes":4,"images":["q01.webp:Kaart:loaded"],"correct":0}
+land-map-to-name open moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-map-to-name open player: {"question":"Vraag 1","boxes":4,"images":["q01.webp:Kaart:loaded"],"correct":0}
+land-map-to-name closed presenter: {"question":"Vraag 1","boxes":4,"images":["q01.webp:Kaart:loaded"],"correct":1}
+land-map-to-name closed moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-map-to-name closed player: {"question":"Vraag 1","boxes":4,"images":["q01.webp:Kaart:loaded"],"correct":1}
+Browser problems: none
+CLI exit code: 0
+$ node src\cli.js serve work/quizzes-after/land-name-to-map.md --port 50267 --state-file C:\Users\giova\AppData\Local\Temp\quiz-t0013-state-w2joym\state.json --moderator-pin 4321 --new-game
+CLI PID: 28048
+start -> 200
+Vraag 1: Anna A -> 200, Bram B -> 200
+land-name-to-map open presenter: {"question":"Vraag 1","boxes":4,"images":["q01-a.webp:Kaart:loaded","q01-b.webp:Kaart:loaded","q01-c.webp:Kaart:loaded","q01-d.webp:Kaart:loaded"],"correct":0}
+land-name-to-map open moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-name-to-map open player: {"question":"Vraag 1","boxes":4,"images":["q01-a.webp:Kaart:loaded","q01-b.webp:Kaart:loaded","q01-c.webp:Kaart:loaded","q01-d.webp:Kaart:loaded"],"correct":0}
+land-name-to-map closed presenter: {"question":"Vraag 1","boxes":4,"images":["q01-a.webp:Kaart:loaded","q01-b.webp:Kaart:loaded","q01-c.webp:Kaart:loaded","q01-d.webp:Kaart:loaded"],"correct":1}
+land-name-to-map closed moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-name-to-map closed player: {"question":"Vraag 1","boxes":4,"images":["q01-a.webp:Kaart:loaded","q01-b.webp:Kaart:loaded","q01-c.webp:Kaart:loaded","q01-d.webp:Kaart:loaded"],"correct":1}
+Browser problems: none
+CLI exit code: 0
