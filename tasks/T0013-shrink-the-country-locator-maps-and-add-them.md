@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1801.0, input: 2, output: 8}
 ---
 # T0013: Shrink the country locator maps and add them to the country bank
 
