@@ -1,6 +1,7 @@
 ---
 id: T0003
 owner: "@claude"
+session: claude-20261226-c62cde
 needs: []
 branch: task/T0003-serve-the-media-files-of-a-quiz-from
 worktree: .plan/work/T0003-serve-the-media-files-of-a-quiz-from
