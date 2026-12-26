@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1800.9, input: 2, output: 8}
 ---
 # T0012: Import the country data with flags as a question bank with the repeatable devops action
 
