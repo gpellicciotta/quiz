@@ -95,6 +95,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/ai.svg"
+        },
+        "map": {
+          "file": "maps/ai.webp"
         }
       }
     },
@@ -4145,6 +4148,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/tc.svg"
+        },
+        "map": {
+          "file": "maps/tc.webp"
         }
       }
     },
@@ -4613,6 +4619,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/vg.svg"
+        },
+        "map": {
+          "file": "maps/vg.webp"
         }
       }
     },
@@ -4756,7 +4765,10 @@
       "fields": {
         "name": "Mayotte",
         "capital": "Mamoudzou",
-        "region": "Africa"
+        "region": "Africa",
+        "map": {
+          "file": "maps/yt.webp"
+        }
       }
     },
     {

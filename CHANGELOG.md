@@ -5,7 +5,10 @@ All notable changes to this project are documented here.
 
 ---
 
-## v2.0.1-pre
+## v2.1.0-pre
+- Content: The `countries` bank has a map for all 249 items, drawn in one style from public domain Natural Earth data.
+- DevEx: `import-bank countries` draws the maps with colors from one place, and no longer reads the maps of country-study-help.
+- DevEx: Added `python scripts/devops.py build-world-map` to build the country shapes from a pinned Natural Earth version.
 
 ## v2.0.0 [released: 2026-12-26]
 - FrontEnd: Added English, French, and Italian screens next to Dutch, with one language per game and English as default.

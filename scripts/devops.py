@@ -27,6 +27,7 @@ IMPORT_SCRIPTS = {
     "countries": ("import-countries.js", "country-study-help"),
 }
 GENERATE_SCRIPT = "generate-quiz.js"
+WORLD_MAP_SCRIPT = "build-world-map.js"
 VENV_PYTHON = VENV_DIR / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
 
 if __name__ == "__main__" and VENV_PYTHON.is_file() and Path(sys.prefix).resolve() != VENV_DIR.resolve():
@@ -86,6 +87,14 @@ def build_cli(root: Path = REPO_ROOT) -> DevopsCli:
         script = root / "scripts" / script_name
         return project.runner([resolve_executable("node") or "node", str(script), *options], project.root, logger)
 
+    def build_world_map(args, logger) -> int:
+        """Build the shapes of all countries from Natural Earth data, for the maps of the countries bank."""
+        project.logger = logger
+        options = ["--source", str(Path(args.source).resolve())] if args.source else []
+        options += ["--dry-run"] * args.dry_run
+        script = root / "scripts" / WORLD_MAP_SCRIPT
+        return project.runner([resolve_executable("node") or "node", str(script), *options], project.root, logger)
+
     def generate(args, logger) -> int:
         """Draw a quiz from a question bank; the script prints its own results, so its output passes through as is."""
         options = [
@@ -110,6 +119,15 @@ def build_cli(root: Path = REPO_ROOT) -> DevopsCli:
             [node, str(root / "scripts" / GENERATE_SCRIPT), args.bank, *options], cwd=root, check=False
         ).returncode
 
+    cli.add_action(
+        "build-world-map",
+        "build the country shapes for the maps from Natural Earth data",
+        build_world_map,
+        configure_parser=lambda parser: (
+            parser.add_argument("--source", help="a folder with the three layers (default: download them into work/)"),
+            parser.add_argument("--dry-run", action="store_true", help="report the layers and write nothing"),
+        ),
+    )
     cli.add_action(
         "generate",
         "draw a quiz file and its media from a question bank",

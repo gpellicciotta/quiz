@@ -76,6 +76,7 @@ It comes from [verkeersregels-quiz](https://github.com/gpellicciotta/verkeersreg
 Its [SOURCES.md](data/belgian-traffic-rules/SOURCES.md) states the origin and license of every file.
 The `countries` bank holds 249 countries and territories, with their name, capital, region, flag, and map.
 It comes from [country-study-help](https://github.com/gpellicciotta/country-study-help), in English, Dutch, and Italian.
+This project draws its maps from the public domain data of [Natural Earth](https://www.naturalearthdata.com/).
 Its templates ask for the country by flag, capital, or map, and for the flag, capital, or map by country.
 Its [SOURCES.md](data/countries/SOURCES.md) states the origin and license of the data, the flags, and the maps.
 [devops.md](docs/devops.md#importing-a-question-bank) explains how to import a bank again.

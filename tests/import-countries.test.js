@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync, renameSync } from 'node:fs';
@@ -9,11 +8,20 @@ import { promisify } from 'node:util';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { checkBank, listBanks, loadBank } from '../src/banks.js';
 import { generateQuiz } from '../src/generate.js';
+import { createMapDrawer, loadWorld } from '../scripts/draw-map.js';
 import {
-    BANK_NAME, buildSources, importBank, MAP_CREDITS, MAP_LIMIT, MAP_WIDTH, mapCountry, mapCredit, mapItemTranslation, replaceDirectory, sharedFlags, shrinkMap, TEMPLATES,
+    BANK_NAME, buildSources, importBank, mapCountry, mapItemTranslation, replaceDirectory, sharedFlags, TEMPLATES,
 } from '../scripts/import-countries.js';
 
 const run = promisify(execFile);
+
+// The tests import the same countries many times, so each map is drawn once.
+const { has, image } = createMapDrawer(loadWorld());
+const drawn = new Map();
+const drawer = {
+    has,
+    image: (id) => drawn.get(id) ?? drawn.set(id, image(id)).get(id),
+};
 const script = fileURLToPath(new URL('../scripts/import-countries.js', import.meta.url));
 const fixtureSource = fileURLToPath(new URL('./fixtures/countries-source/', import.meta.url));
 const DATE = '2026-12-26';
@@ -191,41 +199,9 @@ describe('TEMPLATES', () => {
     });
 });
 
-describe('shrinkMap', () => {
-    const svg = (encoding) => `<?xml version="1.0" encoding="${encoding}"?>\n`
-        + '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="#336733"/></svg>\n';
-
-    function webpWidth(buffer) {
-        // A lossy WebP stores the width in 14 bits at byte 26 of its VP8 chunk.
-        return buffer.readUInt16LE(26) & 0x3fff;
-    }
-
-    it('renders an SVG map as a WebP image of the fixed width within the size limit', async () => {
-        const image = await shrinkMap(Buffer.from(svg('UTF-8')), 'be.svg');
-        expect(image.subarray(0, 4).toString('latin1')).toBe('RIFF');
-        expect(image.subarray(8, 12).toString('latin1')).toBe('WEBP');
-        expect(webpWidth(image)).toBe(MAP_WIDTH);
-        expect(image.length).toBeLessThanOrEqual(MAP_LIMIT);
-    });
-
-    it('renders an SVG map saved as UTF-16 with a byte order mark', async () => {
-        const utf16 = Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(svg('utf-16'), 'utf16le')]);
-        expect(webpWidth(await shrinkMap(utf16, 'dk.svg'))).toBe(MAP_WIDTH);
-    });
-
-    it('gives the same bytes for the same map, so that a rerun changes nothing', async () => {
-        const map = Buffer.from(svg('UTF-8'));
-        expect(await shrinkMap(map, 'be.svg')).toEqual(await shrinkMap(map, 'be.svg'));
-    });
-
-    it('rejects a file that is no SVG image and names it', async () => {
-        await expect(shrinkMap(Buffer.from('not an image'), 'xx.svg')).rejects.toThrow(/xx\.svg/);
-    });
-});
-
 describe('buildSources', () => {
     it('records the commit, the date, both licenses, the unchecked facts, and the left-out flags', () => {
-        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map([['gf', 'fr'], ['xx', null]]), unmapped: new Map(), credits: new Map() });
+        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map([['gf', 'fr'], ['xx', null]]), unmapped: [] });
         expect(text).toContain('commit `abc123`.');
         expect(text).toContain(`- Imported on ${DATE}.`);
         expect(text).toContain('https://github.com/lipis/flag-icons');
@@ -239,59 +215,20 @@ describe('buildSources', () => {
     });
 
     it('says so when the source is not a Git checkout or has uncommitted changes', () => {
-        expect(buildSources({ commit: null, dirty: false, date: DATE, shared: new Map(), unmapped: new Map(), credits: new Map() })).toMatch(/not a Git checkout/);
-        expect(buildSources({ commit: 'abc123', dirty: true, date: DATE, shared: new Map(), unmapped: new Map(), credits: new Map() })).toMatch(/uncommitted changes/);
+        expect(buildSources({ commit: null, dirty: false, date: DATE, shared: new Map(), unmapped: [] })).toMatch(/not a Git checkout/);
+        expect(buildSources({ commit: 'abc123', dirty: true, date: DATE, shared: new Map(), unmapped: [] })).toMatch(/uncommitted changes/);
     });
 
-    it('records the origin and the license of the maps, a fetched Commons link, and the items without a map', () => {
-        const unmapped = new Map([['de', 'missing'], ['yt', 'not a map']]);
-        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map(), unmapped, credits: new Map() });
+    it('names the origin and license of the maps, the choice for disputed borders, and the items without a map', () => {
+        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map(), unmapped: ['zz'] });
         expect(text).toContain('## Maps');
-        expect(text).toContain('Wikimedia Commons');
-        expect(text).toContain('https://commons.wikimedia.org/wiki/Commons:Licensing');
-        expect(text).toContain(`${MAP_WIDTH} pixels wide`);
-        expect(text).toMatch(/`de` has no map file in the source project\./);
-        expect(text).toMatch(/`yt`.*not a map/);
+        expect(text).toMatch(/\[Natural Earth\]\(https:\/\/www\.naturalearthdata\.com\/\) \d+\.\d+\.\d+/);
+        expect(text).toContain('https://www.naturalearthdata.com/about/terms-of-use/');
+        expect(text).toMatch(/public domain/);
+        expect(text).toMatch(/Crimea/);
+        expect(text).toMatch(/## Left-Out Maps\n[^#]*- `zz`\n/);
+        expect(text).not.toMatch(/Commons|country-map-credits/);
         expect(text).not.toMatch(/:\n\n- /);
-    });
-
-    it('credits each map with its Commons file, author, and license, and names the maps without a known author', () => {
-        const credit = { file: 'Belgium [new].svg', page: 'https://commons.wikimedia.org/wiki/File:Belgium_(new).svg', author: 'Rob_984', license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0' };
-        const free = { ...credit, file: 'Mali.svg', author: 'Ann', license: 'Public domain', licenseUrl: null };
-        const credits = new Map([['be', credit], ['ge', null], ['ml', free]]);
-        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map(), unmapped: new Map(), credits });
-        expect(text).toContain('- `be`: [Belgium \\[new\\].svg](https://commons.wikimedia.org/wiki/File:Belgium_%28new%29.svg) by Rob\\_984, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).');
-        expect(text).toContain('- `ml`: [Mali.svg](https://commons.wikimedia.org/wiki/File:Belgium_%28new%29.svg) by Ann, Public domain.');
-        expect(text).toMatch(/## Maps Without a Known Author\n[^#]*- `ge`\n/);
-        expect(text).not.toContain('- `ge`:');
-    });
-});
-
-describe('mapCredit', () => {
-    const map = '<svg>\n</svg>\n';
-    const sha1 = createHash('sha1').update(map).digest('hex');
-
-    it('finds the credit of a map by its content, whatever its line endings', () => {
-        const credits = { be: { sha1, author: 'Rob' } };
-        expect(mapCredit('be', Buffer.from(map), credits)).toBe(credits.be);
-        expect(mapCredit('be', Buffer.from('<svg>\r\n</svg>\r\n'), credits)).toBe(credits.be);
-    });
-
-    it('gives no credit to a changed map or a map that is not listed', () => {
-        expect(mapCredit('be', Buffer.from('<svg/>'), { be: { sha1, author: 'Rob' } })).toBeNull();
-        expect(mapCredit('nl', Buffer.from(map), { be: { sha1, author: 'Rob' } })).toBeNull();
-    });
-});
-
-describe('MAP_CREDITS', () => {
-    it('gives every listed map a Commons page, an author, and a license', () => {
-        expect(Object.keys(MAP_CREDITS).length).toBeGreaterThan(200);
-        for (const credit of Object.values(MAP_CREDITS)) {
-            expect(credit.sha1).toMatch(/^[0-9a-f]{40}$/);
-            expect(credit.page).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
-            expect(credit.author).not.toBe('');
-            expect(credit.license).not.toBe('');
-        }
     });
 });
 
@@ -380,8 +317,8 @@ describe('importBank', () => {
     }
 
     it('imports the fixture source into a bank that passes the check', async () => {
-        const result = await importBank({ source, data, date: DATE });
-        expect(result.counts).toEqual({ items: 11, flags: 9, maps: 4, translations: 2, templates: 6 });
+        const result = await importBank({ source, data, date: DATE, drawer });
+        expect(result.counts).toEqual({ items: 11, flags: 9, maps: 11, translations: 2, templates: 6 });
         expect(checkBank(data, BANK_NAME)).toEqual([]);
         const [bank] = listBanks(data);
         expect(bank).toMatchObject({ name: BANK_NAME, language: 'en', items: 11, error: null });
@@ -394,23 +331,19 @@ describe('importBank', () => {
         expect(files).toContain('SOURCES.md');
     });
 
-    it('imports the four maps of the fixture source as shrunk maps that only their items name', async () => {
-        await importBank({ source, data, date: DATE });
-        expect(checkBank(data, BANK_NAME)).toEqual([]);
+    it('draws a map for every item and does not read the maps of the source', async () => {
+        await importBank({ source, data, date: DATE, drawer });
         const files = Object.keys(await snapshot(path.join(data, BANK_NAME)));
-        expect(files.filter((file) => file.startsWith('media/maps/'))).toEqual(['media/maps/be.webp', 'media/maps/de.webp', 'media/maps/fr.webp', 'media/maps/nl.webp']);
-        const map = await readFile(path.join(data, BANK_NAME, 'media', 'maps', 'be.webp'));
-        expect(map.subarray(8, 12).toString('latin1')).toBe('WEBP');
-        expect(map.length).toBeLessThanOrEqual(MAP_LIMIT);
         const bank = loadBank(data, BANK_NAME);
-        const withMap = bank.items.filter((item) => item.fields.map !== undefined).map((item) => item.id);
-        expect(withMap).toEqual(['be', 'de', 'fr', 'nl']);
-        const sources = await readFile(path.join(data, BANK_NAME, 'SOURCES.md'), 'utf8');
-        expect(sources).toMatch(/`no` has no map file in the source project\./);
+        expect(files.filter((file) => file.startsWith('media/maps/'))).toEqual(bank.items.map((item) => `media/maps/${item.id}.webp`));
+        expect(bank.items.every((item) => item.fields.map !== undefined)).toBe(true);
+        const map = await readFile(path.join(data, BANK_NAME, 'media', 'maps', 'be.webp'));
+        expect(map).toEqual(await drawer.image('be'));
+        expect(existsSync(path.join(source, 'img', 'maps'))).toBe(false);
     });
 
     it('generates a map-to-name quiz that shows the map without naming the country in its file name', async () => {
-        await importBank({ source, data, date: DATE });
+        await importBank({ source, data, date: DATE, drawer });
         const bank = loadBank(data, BANK_NAME);
         const quiz = generateQuiz(bank, { seed: 3, templates: ['map-to-name'], length: 'all', language: 'nl' });
         expect(quiz.markdown).toContain('Welk land toont deze kaart?');
@@ -419,22 +352,22 @@ describe('importBank', () => {
     });
 
     it('leaves every file unchanged on a second run over the same source', async () => {
-        await importBank({ source, data, date: DATE });
+        await importBank({ source, data, date: DATE, drawer });
         const first = await snapshot(path.join(data, BANK_NAME));
-        await importBank({ source, data, date: DATE });
+        await importBank({ source, data, date: DATE, drawer });
         expect(await snapshot(path.join(data, BANK_NAME))).toEqual(first);
     });
 
     it('replaces the bank folder as a whole', async () => {
-        await importBank({ source, data, date: DATE });
+        await importBank({ source, data, date: DATE, drawer });
         const stray = path.join(data, BANK_NAME, 'media', 'stray.svg');
         await cp(path.join(source, 'img', 'flags', '4x3', 'be.svg'), stray);
-        await importBank({ source, data, date: DATE });
+        await importBank({ source, data, date: DATE, drawer });
         expect(existsSync(stray)).toBe(false);
     });
 
     it('draws European flags with European wrong answers, and no file name or alt text names a country', async () => {
-        await importBank({ source, data, date: DATE });
+        await importBank({ source, data, date: DATE, drawer });
         const bank = loadBank(data, BANK_NAME);
         const quiz = generateQuiz(bank, { seed: 7, tags: ['europe'], templates: ['flag-to-name'], length: 'all', language: 'nl' });
         const europe = ['België', 'Nederland', 'Frankrijk', 'Duitsland', 'Noorwegen'];
@@ -446,19 +379,19 @@ describe('importBank', () => {
     });
 
     it('writes nothing on a dry run', async () => {
-        const result = await importBank({ source, data, date: DATE, dryRun: true });
+        const result = await importBank({ source, data, date: DATE, dryRun: true, drawer });
         expect(result.counts.items).toBe(11);
         expect(result.files).toContain('bank.json');
         expect(existsSync(data)).toBe(false);
     });
 
     it('rejects a missing source folder and names the --source option', async () => {
-        await expect(importBank({ source: path.join(directory, 'missing'), data, date: DATE })).rejects.toThrow(/missing.*--source/);
+        await expect(importBank({ source: path.join(directory, 'missing'), data, date: DATE, drawer })).rejects.toThrow(/missing.*--source/);
     });
 
     it('rejects a missing flag file and names it', async () => {
         await rm(path.join(source, 'img', 'flags', '4x3', 'de.svg'));
-        await expect(importBank({ source, data, date: DATE })).rejects.toThrow(/de\.svg/);
+        await expect(importBank({ source, data, date: DATE, drawer })).rejects.toThrow(/de\.svg/);
     });
 });
 
@@ -478,7 +411,7 @@ describe('the import script', () => {
         const { stdout } = await run(process.execPath, [script, '--source', fixtureSource, '--data', data, '--dry-run']);
         expect(stdout).toMatch(/11 countries/);
         expect(stdout).toMatch(/9 flags/);
-        expect(stdout).toMatch(/4 maps/);
+        expect(stdout).toMatch(/11 maps/);
         expect(existsSync(data)).toBe(false);
     });
 

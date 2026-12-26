@@ -109,11 +109,27 @@ python scripts/devops.py import-bank countries
 - Review the diff, run `quiz banks check {{bank}}`, and commit the bank.
 - The `countries` import leaves out the flag of a territory that shows the flag of another item.
   - Its `SOURCES.md` lists those items; without that, a flag question would have two correct answers.
-- The `countries` import shrinks each SVG locator map to a WebP image 600 pixels wide.
-  - It uses the `sharp` development dependency and takes about two minutes for all maps.
-  - A map above 250 KB stops the import; the 245 maps take about 6 MB together.
-  - Its `SOURCES.md` lists the items without a map, and the author and license of each map.
-  - The credits come from [country-map-credits.json](../scripts/country-map-credits.json), which holds for unchanged source maps only.
+- The `countries` import draws the locator maps itself, as the next section explains.
+
+### Drawing the Country Maps
+The `countries` import draws a map for every item, 600 by 450 pixels, which takes about two minutes for all 249.
+No map needs a credit, because the shapes come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain.
+
+- [draw-map.js](../scripts/draw-map.js) draws a map from [world-map.json](../scripts/world-map.json), without network access.
+- To change a color, edit `COLORS` in that script and run the import again:
+  ```bash
+  python scripts/devops.py import-bank countries
+  ```
+- A quiz keeps a copy of its maps, so generate it again to get the new color.
+- [build-world-map.js](../scripts/build-world-map.js) writes the world file; run it only for a new version of the data:
+  ```bash
+  python scripts/devops.py build-world-map --dry-run
+  python scripts/devops.py build-world-map
+  ```
+  - It downloads three pinned layers into `work/natural-earth/`, or reads them from `--source {{folder}}`.
+  - It refuses a layer whose SHA-256 differs from the pinned version.
+  - For a new version, update `NATURAL_EARTH_VERSION` and the hashes in the script.
+- Every world map takes a side on disputed borders; [SOURCES.md](../data/countries/SOURCES.md) lists the choices made here.
 
 ### Generating a Quiz from a Bank
 Draw a quiz from a bank into [quizzes/](../quizzes/); preview the draw first, then write it:

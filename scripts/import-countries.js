@@ -4,13 +4,13 @@
 // The mapping is pure functions; file access stays in importBank and main.
 
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import sharp from 'sharp';
 import { checkBank } from '../src/banks.js';
+import { NATURAL_EARTH_VERSION } from './build-world-map.js';
+import { createMapDrawer, loadWorld } from './draw-map.js';
 
 export const BANK_NAME = 'countries';
 
@@ -19,8 +19,6 @@ const DEFAULT_DATA = path.join(REPO_ROOT, 'data');
 const SOURCE_REPOSITORY = 'https://github.com/gpellicciotta/country-study-help';
 const COUNTRIES_FILE = 'data/world-countries.json';
 const FLAG_FOLDER = 'img/flags/4x3';
-const MAP_FOLDER = 'img/maps';
-const COMMONS_LICENSING = 'https://commons.wikimedia.org/wiki/Commons:Licensing';
 const TITLE = 'Countries of the world';
 const LANGUAGE = 'en';
 const STAGING = '.import';
@@ -46,24 +44,7 @@ const REGION_NAMES = {
 // Flags that show the flag of another country but are drawn differently, so that comparing their content misses them.
 const LOOK_ALIKE_FLAGS = { bv: 'no', sj: 'no' };
 
-// Map files of the source that cannot serve as a quiz question, with what they show.
-const NOT_MAPS = {
-    ai: 'the name of the territory, which gives the answer away',
-    tc: 'all of North America, not the islands',
-    vg: 'the name of the territory, which gives the answer away',
-    yt: 'a coat of arms, not a map',
-};
-
-// The Commons file, author, and license of each source map, found on Commons by the content of the map.
-export const MAP_CREDITS = readJson(fileURLToPath(new URL('./country-map-credits.json', import.meta.url)));
-
-// The shrunk maps: WebP images of a fixed width; a map above the size limit fails the import.
-export const MAP_WIDTH = 600;
-export const MAP_LIMIT = 250 * 1024;
-const MAP_QUALITY = 80;
-// The SVG is rendered at a higher resolution than the target width and then scaled down, which smooths thin lines.
-const MAP_OVERSAMPLING = 1.5;
-const MAP_MAX_DENSITY = 2400;
+// The maps are drawn a few at a time.
 const MAP_CONCURRENCY = 4;
 
 // The questions name the country or the capital after a colon, so that no language needs an article before the name.
@@ -120,7 +101,7 @@ SOFTWARE.`;
 const USAGE = `Usage: node scripts/import-countries.js [--source PATH] [--data PATH] [--dry-run]
 
 Imports the country-study-help project as the question bank data/${BANK_NAME}/.
-It renders each locator map as a WebP image ${MAP_WIDTH} pixels wide, which takes a few minutes.
+It draws the locator map of each country from scripts/world-map.json, which takes about two minutes.
 
 Options:
   --source PATH  the country-study-help checkout (default: ../country-study-help)
@@ -266,42 +247,6 @@ export function sharedFlags(countries, flags) {
     return new Map([...shared].sort(([a], [b]) => a.localeCompare(b)));
 }
 
-// Some maps of the source are saved as UTF-16, which the SVG loader of sharp does not recognize.
-function svgText(buffer) {
-    if (buffer[0] === 0xff && buffer[1] === 0xfe) {
-        return Buffer.from(buffer.subarray(2).toString('utf16le').replace(/(<\?xml[^>]*encoding=["'])utf-16(["'])/i, '$1UTF-8$2'));
-    }
-    return buffer;
-}
-
-/**
- * Shrinks one SVG locator map to a WebP image MAP_WIDTH pixels wide on a white background.
- * @param {Buffer} buffer the SVG file, in UTF-8 or in UTF-16 with a byte order mark
- * @param {string} name the file name, for the error message
- * @returns {Promise<Buffer>} the WebP image
- * @throws {ImportError} when the file cannot be rendered or the image exceeds MAP_LIMIT
- */
-export async function shrinkMap(buffer, name) {
-    const svg = svgText(buffer);
-    let image;
-    try {
-        const { width } = await sharp(svg, { unlimited: true }).metadata();
-        const density = Math.min(MAP_MAX_DENSITY, Math.ceil(72 * MAP_WIDTH * MAP_OVERSAMPLING / width));
-        image = await sharp(svg, { unlimited: true, density })
-            .flatten({ background: '#ffffff' })
-            .resize({ width: MAP_WIDTH })
-            .webp({ quality: MAP_QUALITY })
-            .toBuffer();
-    }
-    catch (error) {
-        throw new ImportError(`The map file ${name} cannot be rendered: ${error.message}`);
-    }
-    if (image.length > MAP_LIMIT) {
-        throw new ImportError(`The map file ${name} shrinks to ${image.length} bytes, above the limit of ${MAP_LIMIT}.`);
-    }
-    return image;
-}
-
 // Runs the task on each value, a few at a time, and returns the results in order.
 async function mapLimited(values, limit, task) {
     const results = new Array(values.length);
@@ -317,36 +262,12 @@ async function mapLimited(values, limit, task) {
 }
 
 /**
- * Finds the credit of a source map; a map whose content differs from the credited file has none.
- * @param {string} id the item id, such as `be`
- * @param {Buffer} content the bytes of the source map
- * @param {Record<string, { sha1: string }>} credits the credits by item id
- * @returns {{ sha1: string, file: string, page: string, author: string, license: string, licenseUrl: string | null } | null}
- */
-export function mapCredit(id, content, credits = MAP_CREDITS) {
-    // Git may check out the source with other line endings, so the hash ignores them.
-    const normalized = Buffer.from(content.toString('latin1').replaceAll('\r\n', '\n'), 'latin1');
-    const credit = credits[id];
-    return credit !== undefined && credit.sha1 === createHash('sha1').update(normalized).digest('hex') ? credit : null;
-}
-
-function escapeMarkdown(text) {
-    return text.replace(/[\\[\]_*`<>]/g, '\\$&');
-}
-
-function creditLine(id, { file, page, author, license, licenseUrl }) {
-    const terms = licenseUrl === null ? license : `[${license}](${licenseUrl})`;
-    return `- \`${id}\`: [${escapeMarkdown(file)}](${page.replaceAll('(', '%28').replaceAll(')', '%29')}) by ${escapeMarkdown(author)}, ${terms}.`;
-}
-
-/**
  * Writes SOURCES.md of the bank: the origin and the licenses of the country data, the flags, and the maps.
- * @param {{ commit: string | null, dirty: boolean, date: string, shared: Map<string, string | null>, unmapped: Map<string, string>, credits: Map<string, object | null> }} input
- *   unmapped holds each item id without a map, with "missing" or what its map file shows instead;
- *   credits holds the credit of each item id with a map, or null for a map without a known author
- * @returns {string} the markdown text
+ * @param {{ commit: string | null, dirty: boolean, date: string, shared: Map<string, string | null>, unmapped: string[] }} input
+ *   shared holds each item id without a flag and the owner of that flag; unmapped holds the item ids without a map
+ * @returns {string} the Markdown text
  */
-export function buildSources({ commit, dirty, date, shared, unmapped, credits }) {
+export function buildSources({ commit, dirty, date, shared, unmapped }) {
     let version = commit === null ? 'a folder that is not a Git checkout' : `commit \`${commit}\``;
     if (commit !== null && dirty) {
         version += ', with uncommitted changes';
@@ -354,11 +275,6 @@ export function buildSources({ commit, dirty, date, shared, unmapped, credits })
     const left = [...shared].map(([id, owner]) => owner === null
         ? `- \`${id}\` shares its flag with other territories, none of them the one independent country.`
         : `- \`${id}\` shows the flag of \`${owner}\`.`);
-    const unmappedLines = [...unmapped].map(([id, reason]) => reason === 'missing'
-        ? `- \`${id}\` has no map file in the source project.`
-        : `- \`${id}\` has a map file that shows ${reason}.`);
-    const credited = [...credits].filter(([, credit]) => credit !== null).map(([id, credit]) => creditLine(id, credit));
-    const uncredited = [...credits].filter(([, credit]) => credit === null).map(([id]) => `- \`${id}\``);
     return [
         '# Sources of the Countries Bank',
         'The `import-bank countries` action of [devops.py](../../scripts/devops.py) generates this bank.',
@@ -396,25 +312,20 @@ export function buildSources({ commit, dirty, date, shared, unmapped, credits })
         ...(left.length > 0 ? left : ['- None.']),
         '',
         '## Maps',
-        `\`media/maps/\` holds the SVG locator maps of \`${MAP_FOLDER}/\` in the source project, shrunk to WebP images.`,
-        `Each image is ${MAP_WIDTH} pixels wide, rendered by [sharp](https://sharp.pixelplumbing.com/) at quality ${MAP_QUALITY}.`,
-        'The maps come from [Wikimedia Commons](https://commons.wikimedia.org/), as used on Wikipedia.',
-        `[Commons accepts](${COMMONS_LICENSING}) only free licenses and the public domain.`,
-        'A shrunk image of a share-alike map keeps the license of its map.',
+        '`media/maps/` holds locator maps that [draw-map.js](../../scripts/draw-map.js) draws for this bank.',
+        `The shapes come from [Natural Earth](https://www.naturalearthdata.com/) ${NATURAL_EARTH_VERSION}, by way of [world-map.json](../../scripts/world-map.json).`,
+        'Natural Earth is in the [public domain](https://www.naturalearthdata.com/about/terms-of-use/), and a credit is optional.',
         '',
-        '## Map Credits',
-        'Each map was matched by its content with a version of the Commons file that this list names.',
-        'The authors and licenses are those on the page of that file on 2026-12-26.',
-        ...(credited.length > 0 ? credited : ['- None.']),
-        '',
-        '## Maps Without a Known Author',
-        'The owner of the source project states that these maps come from Wikipedia too.',
-        'No Commons file with the same content was found, so their authors are not known:',
-        ...(uncredited.length > 0 ? uncredited : ['- None.']),
+        '## Disputed Borders',
+        'The maps follow the `deu` variant of Natural Earth, which shows borders from a German point of view.',
+        '- Crimea belongs to Ukraine.',
+        '- Kosovo and Western Sahara are countries of their own on the maps.',
+        '- Northern Cyprus belongs to Cyprus, and Somaliland to Somalia.',
+        '- The Golan Heights belong to no country and are neutral land.',
         '',
         '## Left-Out Maps',
-        'These items have no map:',
-        ...(unmappedLines.length > 0 ? unmappedLines : ['- None.']),
+        'These items have no shape in the data, and so no map:',
+        ...(unmapped.length > 0 ? unmapped.map((id) => `- \`${id}\``) : ['- None.']),
         '',
     ].join('\n');
 }
@@ -448,7 +359,7 @@ function sourceVersion(source) {
         if (!samePath(git(source, ['rev-parse', '--show-toplevel']), source)) {
             return { commit: null, dirty: false };
         }
-        const status = git(source, ['status', '--porcelain', '--', COUNTRIES_FILE, FLAG_FOLDER, MAP_FOLDER]);
+        const status = git(source, ['status', '--porcelain', '--', COUNTRIES_FILE, FLAG_FOLDER]);
         return { commit: git(source, ['rev-parse', 'HEAD']), dirty: status !== '' };
     }
     catch {
@@ -478,7 +389,7 @@ function json(value) {
 }
 
 // Reads the source project and returns the files of the bank by relative path, with the source map file of each map.
-function planBank(source, bankDirectory, date) {
+function planBank(source, bankDirectory, date, hasMap) {
     const countriesFile = path.join(source, ...COUNTRIES_FILE.split('/'));
     const countries = readJson(countriesFile);
     if (!Array.isArray(countries) || countries.length === 0) {
@@ -498,26 +409,10 @@ function planBank(source, bankDirectory, date) {
         flags.set(id, readFileSync(file, 'utf8'));
     }
     const shared = sharedFlags(sorted, flags);
-    const maps = new Map();
-    const unmapped = new Map();
-    const credits = new Map();
-    for (const country of sorted) {
-        const id = countryId(country);
-        const file = path.join(source, ...MAP_FOLDER.split('/'), `${id}.svg`);
-        if (NOT_MAPS[id] !== undefined) {
-            unmapped.set(id, NOT_MAPS[id]);
-        }
-        else if (!existsSync(file)) {
-            unmapped.set(id, 'missing');
-        }
-        else {
-            maps.set(`media/maps/${id}.webp`, file);
-            credits.set(id, mapCredit(id, readFileSync(file)));
-        }
-    }
+    const [mapped, unmapped] = [true, false].map((wanted) => sorted.map(countryId).filter((id) => hasMap(id) === wanted));
     const items = sorted.map((country) => {
         const id = countryId(country);
-        return mapCountry(country, { flag: !shared.has(id), map: maps.has(`media/maps/${id}.webp`) });
+        return mapCountry(country, { flag: !shared.has(id), map: hasMap(id) });
     });
     const files = new Map();
     files.set('bank.json', json({ format: 1, title: TITLE, language: LANGUAGE, items, templates: TEMPLATES }));
@@ -529,15 +424,15 @@ function planBank(source, bankDirectory, date) {
         files.set(`media/${item.fields.flag.file}`, flags.get(item.id));
     }
     const version = sourceVersion(source);
-    files.set('SOURCES.md', buildSources({ ...version, date: importDate(bankDirectory, version, date), shared, unmapped, credits }));
+    files.set('SOURCES.md', buildSources({ ...version, date: importDate(bankDirectory, version, date), shared, unmapped }));
     const counts = {
         items: items.length,
         flags: items.length - shared.size,
-        maps: maps.size,
+        maps: mapped.length,
         translations: Object.keys(TRANSLATIONS).length,
         templates: TEMPLATES.length,
     };
-    return { files, maps, counts };
+    return { files, mapped, counts };
 }
 
 async function renameWithRetry(from, to, rename, wait) {
@@ -592,22 +487,24 @@ function writeFiles(directory, files) {
 
 /**
  * Imports the source project as the bank, replacing its folder as a whole, and checks the result.
- * @param {{ source: string, data: string, date?: string, dryRun?: boolean }} options
+ * @param {{ source: string, data: string, date?: string, dryRun?: boolean, drawer?: { has: function, image: function } }} options
+ *   drawer draws the locator maps, by default those of draw-map.js
  * @returns {Promise<{ bankDirectory: string, files: string[], counts: { items: number, flags: number, maps: number, translations: number, templates: number } }>}
  * @throws {ImportError} when the source is missing or invalid, or the bank fails the check
  */
-export async function importBank({ source, data, date = today(), dryRun = false }) {
+export async function importBank({ source, data, date = today(), dryRun = false, drawer = createMapDrawer(loadWorld()) }) {
     if (!existsSync(source)) {
         throw new ImportError(`The source folder ${source} does not exist; pass the country-study-help checkout with --source.`);
     }
     const bankDirectory = path.join(data, BANK_NAME);
-    const { files, maps, counts } = planBank(source, bankDirectory, date);
-    const result = { bankDirectory, files: [...files.keys(), ...maps.keys()].sort(), counts };
+    const { files, mapped, counts } = planBank(source, bankDirectory, date, drawer.has);
+    const mapFile = (id) => `media/maps/${id}.webp`;
+    const result = { bankDirectory, files: [...files.keys(), ...mapped.map(mapFile)].sort(), counts };
     if (dryRun) {
         return result;
     }
-    const shrunk = await mapLimited([...maps], MAP_CONCURRENCY, async ([relative, file]) => [relative, await shrinkMap(readFileSync(file), file)]);
-    shrunk.forEach(([relative, image]) => files.set(relative, image));
+    const images = await mapLimited(mapped, MAP_CONCURRENCY, drawer.image);
+    mapped.forEach((id, index) => files.set(mapFile(id), images[index]));
     const staging = path.join(data, STAGING);
     rmSync(staging, { recursive: true, force: true });
     try {

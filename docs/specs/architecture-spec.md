@@ -82,7 +82,10 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
   - The `import-bank` action of [devops.py](../../scripts/devops.py) runs it; pure functions map the source data.
 - [import-countries.js](../../scripts/import-countries.js) generates the `countries` bank from country-study-help in the same way.
   - It leaves out a flag that another item shows too, so every flag question has one correct answer.
-  - It renders each SVG locator map as a WebP image 600 pixels wide, with the `sharp` development dependency.
+  - It draws the locator map of each item with [draw-map.js](../../scripts/draw-map.js), as an SVG that `sharp` turns into WebP.
+  - The map shows the country in its region, a small globe, and a magnifier or a ring for a tiny country.
+  - [build-world-map.js](../../scripts/build-world-map.js) writes the shapes from Natural Earth data to [world-map.json](../../scripts/world-map.json).
+  - The drawing packages `d3-geo`, `topojson-*`, and `sharp` are development dependencies; the server needs none of them.
   - It swaps the bank folder in only after the new bank passes the check, and keeps the old one otherwise.
   - Git stores the files below `data/*/media/` as binary, byte for byte, so their recorded hashes stay valid.
 - [generate.js](../../src/generate.js) draws a quiz from a bank and writes it as quiz markdown, as pure functions.

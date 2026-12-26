@@ -1,6 +1,6 @@
 {
   "name": "quiz",
-  "version": "2.0.1-pre",
+  "version": "2.1.0-pre",
   "description": "Live quizzes for one moderator and a few players on a home network.",
   "private": true,
   "type": "module",
@@ -25,9 +25,13 @@
   "devDependencies": {
     "@eslint/js": "^9.39.5",
     "@stylistic/eslint-plugin": "^5.10.0",
+    "d3-geo": "^3.1.2",
     "eslint": "^9.39.5",
     "globals": "^17.15.1",
     "sharp": "^0.35.6",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3",
     "vitest": "^5.1.2"
   }
 }
