@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 2, duration_s: 2622.0, input: 80, output: 17968, cache_read: 6003657, cache_write: 47824}
+  worker: {turns: 3, duration_s: 2637.4, input: 88, output: 18852, cache_read: 6561058, cache_write: 53966}
 work_duration: 2675.5
 ---
 # T0013: Shrink the country locator maps and add them to the country bank
