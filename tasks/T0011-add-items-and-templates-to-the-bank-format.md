@@ -1,11 +1,11 @@
 ---
 id: T0011
-owner: ~
-needs: [T0010]
-branch: —
-worktree: —
-status: ready
-started_at: —
+owner: "@claude"
+needs: []
+branch: task/T0011-add-items-and-templates-to-the-bank-format
+worktree: .plan/work/T0011-add-items-and-templates-to-the-bank-format
+status: active
+started_at: "2026-12-26T16:31:38Z"
 ended_at: —
 review: agent
 preview: none
