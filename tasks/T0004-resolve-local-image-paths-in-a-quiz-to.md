@@ -14,9 +14,11 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 585.0, input: 138, output: 32071, cache_read: 6405576, cache_write: 121562}
 work_duration: 554.6
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-26T14:59:06Z"
+reviewed_by: "@claude"
+review_session: claude-20261226-d32ea0
 ---
 # T0004: Resolve local image paths in a quiz to its media folder and check them at startup
 
@@ -34,7 +36,7 @@ The server refuses to start a quiz that names a missing file and names the quest
 - [x] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [x] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
 - [x] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-26] **[Doc]**
@@ -74,4 +76,8 @@ The server refuses to start a quiz that names a missing file and names the quest
 
 - [2026-12-26] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-26] **[Review]**
+  Round 1 approved by @claude: The work meets all goals and technical requirements.
+  - Findings: [review-findings-1.md](T0004-resolve-local-image-paths-in-a-quiz-to/review-findings-1.md).
 
