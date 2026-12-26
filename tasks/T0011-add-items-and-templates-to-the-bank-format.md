@@ -43,3 +43,8 @@ A bank may hold written questions, items with templates, or both.
 - [2026-12-26] **[Implement]**
   Touched undeclared files: tests/cli.slow.test.js, docs/devops.md, and docs/specs/architecture-spec.md, plus the new sample-countries fixture bank.
 
+- [2026-12-26] **[Implement]**
+  Size note: 13 counted files and 1229 lines exceed the large line; validation tests, translations, and the format spec outgrew the estimate.
+  - banks.js 426, generate.js 197, tests 420 lines.
+  - question-bank-format.md 136 lines.
+
