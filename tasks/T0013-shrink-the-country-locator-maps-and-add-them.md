@@ -21,7 +21,7 @@ Shrink them to a size that fits this repository and that phones load quickly.
 Add a `map` field to the country items and templates that ask for a country by its map.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical specification and the code it names.
+- [x] **[Read]**      Read the technical specification and the code it names.
 - [ ] **[Decide]**    Compare ways to shrink the maps, choose one within the size budget, and log the sizes.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
