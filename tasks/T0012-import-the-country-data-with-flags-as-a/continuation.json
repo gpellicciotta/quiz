@@ -1,0 +1,14 @@
+{"schema": 1,
+ "completed": [
+  {"item": "License pages fetched and read", "evidence": "Verify log entry; validation-proof.md License Verification"},
+  {"item": "Failing tests authored and failure recorded", "evidence": "tests/import-countries.test.js; validation-proof.md"},
+  {"item": "Importer and devops import-bank countries action", "evidence": "commit 157d3d4; 24 tests pass"},
+  {"item": "devops.py check passes", "evidence": "exit 0 after commit 149260c; 317 fast, 28 slow tests"},
+  {"item": "Bank data, 237 flags, SOURCES.md committed; rerun unchanged", "evidence": "commit 157d3d4; banks check countries exit 0"},
+  {"item": "One Dutch quiz per template generated and played", "evidence": "visual/after.txt and before.txt identical; no browser problems"},
+  {"item": "Docs, AGENTS.md, architecture spec, CHANGELOG updated", "evidence": "commit 149260c; markdown lint passed"}
+ ],
+ "remaining": ["Check the Doc step and log it", "Log the files and lines outcome entry", "Run plan tasks validate"],
+ "next_action": "Run plan tasks step T0012 --check 10, log outcomes (5 files, 43 lines, 0 reopenings), validate, end turn for review",
+ "blocker": null,
+ "scope": null}
