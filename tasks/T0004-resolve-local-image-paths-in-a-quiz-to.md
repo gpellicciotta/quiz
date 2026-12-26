@@ -65,3 +65,7 @@ The server refuses to start a quiz that names a missing file and names the quest
 - [2026-12-26] **[Read]**
   Read the technical specification, the parser, the catalog, the media serving, and the existing tests.
 
+- [2026-12-26] **[Implement]**
+  Authored failing unit, server, and CLI tests; they failed as expected before the implementation.
+  - Failure output in validation-proof.md.
+
