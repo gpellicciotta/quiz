@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 4, duration_s: 1893.3, input: 38, output: 5490, cache_read: 3292172, cache_write: 23607}
 work_duration: 1927.7
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T17:42:53Z"
 ---
 # T0012: Import the country data with flags as a question bank with the repeatable devops action
 
@@ -94,4 +97,7 @@ Generated quizzes are exempt from the rule that every source link was fetched an
 - [2026-12-26] **[Verify]**
   Completion validation found 1 errors; pending fix turn 1 of 2.
   - TF017.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
