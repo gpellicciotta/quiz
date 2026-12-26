@@ -11,14 +11,16 @@
 - `img/flags/4x3/`: one SVG per country, from the flag-icons project.
 - `img/maps/`: 250 locator maps, 487 MB in total; they stay out of this task.
 
-### Open Decision
-- `AGENTS.md` forbids a fact in a quiz without a source link that was fetched and read.
-- A generated question carries the Wikipedia link of its country, but nobody reads 249 pages.
-- Ask the user to choose: an explicit exception for generated quizzes, or a check of the facts against a second source.
-- Suspend the task until the user answers; record the answer in `AGENTS.md` and in the bank `SOURCES.md`.
+### Source Rule
+- The user decided on 2026-12-26 that generated quizzes are exempt from the source rule in `AGENTS.md`.
+- Each generated question still carries the Wikipedia link of its country, but nobody has to read those pages.
+- State in the bank `SOURCES.md` that the facts come from the data set and were not checked one by one.
+- The exception does not cover licenses: fetch and read those pages.
 
 ### Import Script
-- Add `scripts/import-countries.js`, run as `node scripts/import-countries.js --source {{path-to-country-study-help}}`.
+- Add the bank `countries` to the devops action `import-bank` of T0009.
+- `--source` defaults to the sibling checkout `../country-study-help`; pass the path from a task worktree.
+- The action runs `scripts/import-countries.js` with Node.js and returns its exit code.
 - Support `--dry-run`, and replace `data/countries/` as a whole, as the traffic rules import does.
 - Keep the mapping in pure functions that the tests call.
 
@@ -44,6 +46,7 @@
 - Document the import in `docs/devops.md` and the bank in `README.md`.
 
 ### Declared Files
+- scripts/devops.py
 - docs/devops.md
 - README.md
 - AGENTS.md
@@ -64,7 +67,7 @@ The size estimate leaves out the new files and folders at the end of this list.
 - Generate and play one quiz per template, in Dutch, through one closed question each.
 
 Completion check: `node src/cli.js banks check countries`
-Size estimate: 3 files, 60 lines
+Size estimate: 4 files, 80 lines
 Size note: the task adds about 255 data and flag files, which the size lines do not count.
-Mechanical command: `node scripts/import-countries.js --source {{path-to-country-study-help}}`
+Mechanical command: `python scripts/devops.py import-bank countries`
 Mechanical files: data/countries/**

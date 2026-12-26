@@ -11,19 +11,18 @@ review: agent
 preview: none
 protocol: standard
 ---
-# T0012: Import the country data with flags as a question bank with a repeatable import script
+# T0012: Import the country data with flags as a question bank with the repeatable devops action.
 
 ## Goals
 Import the country data from the country-study-help project as the question bank `data/countries/`.
-A repeatable import script converts 249 countries with their name, capital, region, and flag into items.
+The repeatable devops action `import-bank` converts 249 countries with their name, capital, region, and flag into items.
 Templates ask for the country by flag, the flag by country, the capital by country, and the country by capital.
 The texts exist in English, Dutch, and Italian.
 The locator maps stay out; T0013 adds them.
-The user must first decide how the source rule of this project applies to generated questions.
+Generated quizzes are exempt from the rule that every source link was fetched and read.
 
 ## Task Execution Steps
 - [ ] **[Read]**      Read the technical specification and the code it names.
-- [ ] **[Decide]**    Ask the user how the source rule applies to generated country questions; suspend until answered.
 - [ ] **[Verify]**    Fetch and read the license pages of the country data and the flag images.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
