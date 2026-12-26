@@ -1,6 +1,7 @@
 ---
 id: T0010
 owner: "@claude"
+session: claude-20261226-2257ec
 needs: []
 branch: task/T0010-add-the-quiz-generate-command-that-draws-a
 worktree: .plan/work/T0010-add-the-quiz-generate-command-that-draws-a
