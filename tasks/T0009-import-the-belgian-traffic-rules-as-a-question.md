@@ -11,12 +11,12 @@ review: agent
 preview: none
 protocol: standard
 ---
-# T0009: Import the Belgian traffic rules as a question bank with a repeatable import script
+# T0009: Import the Belgian traffic rules as a question bank with a repeatable devops action.
 
 ## Goals
 Import the Belgian traffic rules from the verkeersregels-quiz project as the question bank `data/belgian-traffic-rules/`.
-A repeatable import script converts its 353 questions, four translations, 197 traffic signs, and 55 situation photos.
-The script runs again whenever the source project changes, such as for the 2027 traffic code.
+The repeatable devops action `import-bank` converts its 353 questions, four translations, 197 traffic signs, and 55 situation photos.
+The action runs again whenever the source project changes, such as for the 2027 traffic code.
 The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and the license of every file.
 
 ## Task Execution Steps

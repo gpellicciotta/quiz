@@ -13,7 +13,12 @@
 - `data/SOURCES.md` lists the source and the license of every sign and photo.
 
 ### Import Script
-- Add `scripts/import-traffic-rules.js`, run as `node scripts/import-traffic-rules.js --source {{path-to-verkeersregels-quiz}}`.
+- The user decided on 2026-12-26 that the import is an action of `scripts/devops.py`, not a separate script to run.
+- Add the action `import-bank {{bank}} [--source {{path}}] [--dry-run]` to `scripts/devops.py`, with the bank `belgian-traffic-rules`.
+- `--source` defaults to the sibling checkout `../verkeersregels-quiz`; a task worktree sits elsewhere, so pass the path there.
+- A missing source folder is an error that names the path and `--source`.
+- The action stays thin: it runs `scripts/import-traffic-rules.js` with Node.js and returns its exit code.
+- Keep the logic in JavaScript, so that it shares `src/banks.js` and the Vitest suite.
 - Support `--dry-run`, which reports the planned files and counts and writes nothing.
 - The script replaces `data/belgian-traffic-rules/` as a whole, so a second run with the same source changes nothing.
 - Keep the mapping in pure functions that the tests call; keep file access at the edges.
@@ -44,6 +49,7 @@
 
 ### Declared Files
 - eslint.config.js
+- scripts/devops.py
 - docs/devops.md
 - README.md
 - AGENTS.md
@@ -59,9 +65,10 @@ The size estimate leaves out the new files and folders at the end of this list.
 - Unit: the mapping turns a translation entry into the bank format and lowercases media paths.
 - Integration: the script imports a small fixture source into a temporary folder, and `checkBank` reports no problems.
 - Integration: a second run over the same fixture leaves every file unchanged.
+- Integration: record the output of the devops action for `--dry-run` and for a missing source folder.
 
 Completion check: `node src/cli.js banks check belgian-traffic-rules`
-Size estimate: 4 files, 80 lines
+Size estimate: 5 files, 120 lines
 Size note: the task adds about 260 data and media files, 10 MB in total, which the size lines do not count.
-Mechanical command: `node scripts/import-traffic-rules.js --source {{path-to-verkeersregels-quiz}}`
+Mechanical command: `python scripts/devops.py import-bank belgian-traffic-rules`
 Mechanical files: data/belgian-traffic-rules/**
