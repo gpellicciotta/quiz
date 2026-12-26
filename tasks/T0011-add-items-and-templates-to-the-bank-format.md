@@ -58,3 +58,6 @@ A bank may hold written questions, items with templates, or both.
 - [2026-12-26] **[Read]**
   Read the technical specification, banks.js, generate.js, generate-quiz.js, cli.js, devops.py, and their tests.
 
+- [2026-12-26] **[Verify]**
+  New tests failed before the implementation: 81 fast and 3 slow failures, recorded in validation-proof.md.
+
