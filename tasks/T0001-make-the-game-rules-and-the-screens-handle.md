@@ -5,9 +5,9 @@ session: claude-20261226-49d700
 needs: []
 branch: task/T0001-make-the-game-rules-and-the-screens-handle
 worktree: .plan/work/T0001-make-the-game-rules-and-the-screens-handle
-status: active
+status: completed
 started_at: "2026-12-26T14:13:34Z"
-ended_at: —
+ended_at: "2026-12-26T14:28:23Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_requested_at: "2026-12-26T14:27:00Z"
 reviewed_by: "@claude"
 review_session: claude-20261226-73961e
 work_duration: 888.6
+completion-commit: 60e2b77a264945050180193a8d2611dd4b5657c5
 ---
 # T0001: Make the game rules and the screens handle two to six answers per question
 
@@ -92,4 +93,7 @@ All 120 screenshots and the [script](T0001-make-the-game-rules-and-the-screens-h
 - [2026-12-26] **[Review]**
   Round 1 approved by @claude: The work meets every goal and requirement in the technical specification.
   - Findings: [review-findings-1.md](T0001-make-the-game-rules-and-the-screens-handle/review-findings-1.md).
+
+- [2026-12-26] **[Complete]**
+  Task completed successfully.
 
