@@ -27,7 +27,7 @@ Generated quizzes are exempt from the rule that every source link was fetched an
 - [x] **[Verify]**    Fetch and read the license pages of the country data and the flag images.
 - [x] **[Implement]** Author the failing tests that the technical specification names.
 - [x] **[Verify]**    Run the new tests and record their failure output.
-- [ ] **[Implement]** Implement the change until the new tests pass.
+- [x] **[Implement]** Implement the change until the new tests pass.
 - [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [ ] **[Implement]** Run the import and commit the bank data, the flags, and `SOURCES.md`.
 - [ ] **[Verify]**    Run `quiz banks check countries`, then generate and play one quiz per template.
