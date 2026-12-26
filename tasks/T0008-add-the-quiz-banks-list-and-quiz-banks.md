@@ -1,6 +1,7 @@
 ---
 id: T0008
 owner: "@claude"
+session: claude-20261226-2961d5
 needs: []
 branch: task/T0008-add-the-quiz-banks-list-and-quiz-banks
 worktree: .plan/work/T0008-add-the-quiz-banks-list-and-quiz-banks
