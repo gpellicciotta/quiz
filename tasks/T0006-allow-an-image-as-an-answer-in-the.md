@@ -33,3 +33,9 @@ The correct and extra markers work on image answers as they do on text answers.
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Visual]**
+  Captured before and after screenshots of four image answers on the three screens; no browser problems.
+  - Presenter closed: [before](T0006-allow-an-image-as-an-answer-in-the/visual/before-presenter-closed.png), [after](T0006-allow-an-image-as-an-answer-in-the/visual/after-presenter-closed.png).
+  - Player open: [before](T0006-allow-an-image-as-an-answer-in-the/visual/before-player-open.png), [after](T0006-allow-an-image-as-an-answer-in-the/visual/after-player-open.png).
+
