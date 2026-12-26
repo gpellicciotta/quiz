@@ -48,3 +48,6 @@ A bank may hold written questions, items with templates, or both.
   - banks.js 426, generate.js 197, tests 420 lines.
   - question-bank-format.md 136 lines.
 
+- [2026-12-26] **[Verify]**
+  python scripts/devops.py check passed: 293 fast and 28 slow tests, lint clean; proof in validation-proof.md.
+
