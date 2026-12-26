@@ -39,3 +39,7 @@ The server refuses to start a quiz that names a missing file and names the quest
   - Shared the media name rule from questions.js with server.js.
   - Moved the media folder helper from cli.js to quizzes.js.
 
+- [2026-12-26] **[Verify]**
+  Ran the failing tests, then the full check; all 119 tests passed and lint is clean.
+  - Evidence in validation-proof.md.
+
