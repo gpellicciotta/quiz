@@ -26,7 +26,7 @@ Scope and requirements of the quiz project.
 ---
 
 ## Technical Requirements
-- `TEC-1`: The server runs on Node.js without a build step and needs no internet connection for text-only quizzes.
+- `TEC-1`: The server runs on Node.js without a build step and needs no internet connection for quizzes without remote images.
 - `TEC-2`: No screen receives a correct answer before the moderator closes the question.
 - `TEC-3`: The server saves the game after every change and resumes it after a restart.
 - `TEC-4`: A phone that sleeps or reloads rejoins as the same player.

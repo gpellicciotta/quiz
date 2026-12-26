@@ -17,6 +17,7 @@ All notable changes to this project are documented here.
 - Content: A question can have two to six answers, `A.` to `F.` in order; a seventh answer is an error.
 - CLI: A quiz format error now names the quiz file instead of crashing `quiz serve`.
 - BackEnd: The server serves the images in the folder beside a quiz file at `/media/{{file}}`, so quizzes work offline.
+- Content: A question image can name a file in the media folder of its quiz; a missing file stops `quiz serve`.
 
 ## v1.0.0 [released: 2026-12-25]
 - Content: Added the [Sport in 2026](quizzes/sport-2026.md) quiz next to the [2026 Kerstquiz](quizzes/kerstquiz-2026.md).

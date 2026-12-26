@@ -7,6 +7,7 @@ The markdown format of a quiz file, as [questions.js](../../src/questions.js) pa
 - Each quiz is one markdown file in [quizzes/](../../quizzes/).
 - The file name without `.md` is the quiz name that `quiz serve` and `quiz list` use.
 - Name quiz files in lowercase kebab-case, such as `sport-2026.md`.
+- The image files of a quiz go in a flat folder beside it with the quiz name, such as `quizzes/sport-2026/`.
 
 ---
 
@@ -67,7 +68,26 @@ D. Pizza Hut
 - The screens show the heading without the points marker.
 - Markdown links in text are reduced to their link text.
 - The server refuses to start a quiz that breaks these rules and names the file and the question at fault.
+- `quiz list` marks such a quiz as invalid with the same error.
 
+### Images
+A question can show one image, written as `![{{alt}}]({{reference}})` between the question and the answers:
+
+```markdown
+![A flag with three vertical bands](flag-be.svg)
+```
+
+- A reference that starts with `http://` or `https://` is a remote image; the screens load it from the internet.
+- Any other reference is a file name in the media folder of the quiz, such as `flag-be.svg`.
+- A file name uses lowercase letters, digits, dots, dashes, and underscores and starts with a letter or digit.
+- It ends in `.svg`, `.png`, `.jpg`, `.jpeg`, `.webp`, or `.gif`.
+- A reference with a slash, a backslash, or another scheme, such as `file:`, is an error.
+- The screens load a local image from `/media/{{file}}`, so a quiz with local images works offline.
+- The server refuses to start a quiz whose media folder lacks a named file and names the question and the file.
+- The phones receive the file name and the alt text while the question is still open.
+- Neither the file name nor the alt text may reveal the answer.
+
+### Example
 A question with three answers and its own points:
 
 ```markdown

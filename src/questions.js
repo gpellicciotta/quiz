@@ -18,6 +18,13 @@ const FRONT_MATTER_ENTRY_RE = /^\s*([A-Za-z][\w-]*)\s*:\s*(.*)$/;
 const FRONT_MATTER_KEYS = ['language', 'points'];
 const POINTS_RE = /\s*\(Points:\s*([^)]*)\)\s*$/i;
 const MAX_POINTS = 100;
+const REMOTE_IMAGE_RE = /^https?:\/\//i;
+const SCHEME_RE = /^[a-z][a-z0-9+.-]*:/i;
+
+/** A media file name: lowercase letters, digits, dots, dashes and underscores, with an image extension. */
+export const MEDIA_NAME_RE = /^[a-z0-9][a-z0-9._-]*\.(?:svg|png|jpg|jpeg|webp|gif)$/;
+/** The address at which the server serves the media folder of a quiz. */
+export const MEDIA_URL_PREFIX = '/media/';
 
 const ANSWER_LETTERS = 'ABCDEF';
 const MIN_ANSWERS = 2;
@@ -32,6 +39,27 @@ export class QuizFormatError extends Error {
 
 function plainText(text) {
     return text.replace(LINK_RE, '$1').trim();
+}
+
+// Keeps an http or https address; any other reference names a file in the media folder of the quiz.
+function imageUrl(reference, title) {
+    if (REMOTE_IMAGE_RE.test(reference)) {
+        return reference;
+    }
+    let problem = null;
+    if (/[/\\]/.test(reference)) {
+        problem = 'names a folder; put the file directly in the media folder and give its file name only';
+    }
+    else if (SCHEME_RE.test(reference)) {
+        problem = 'uses a scheme other than http or https';
+    }
+    else if (!MEDIA_NAME_RE.test(reference)) {
+        problem = 'is not a valid file name; use lowercase letters, digits, dots, dashes and underscores, and an svg, png, jpg, jpeg, webp, or gif extension';
+    }
+    if (problem) {
+        throw new QuizFormatError(`Question "${title}" has an image reference "${reference}" that ${problem}.`);
+    }
+    return MEDIA_URL_PREFIX + reference;
 }
 
 // Splits "text (Extra: note)" into the text and the note.
@@ -142,7 +170,7 @@ function parseQuestionSlide(section, defaultPoints) {
     for (const line of lines.slice(0, lines.indexOf(answerLines[0]))) {
         const imageMatch = line.match(IMAGE_RE);
         if (imageMatch) {
-            image = { url: imageMatch[2].trim(), alt: imageMatch[1].trim() };
+            image = { url: imageUrl(imageMatch[2].trim(), title), alt: imageMatch[1].trim() };
         }
         else if (line.trim() !== '') {
             textLines.push(line.trim());

@@ -1,8 +1,9 @@
-import { copyFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { QuizFormatError } from '../src/questions.js';
 import { listQuizzes, loadQuiz, QuizNotFoundError } from '../src/quizzes.js';
 
 const fixturePath = fileURLToPath(new URL('./fixtures/sample-quiz.md', import.meta.url));
@@ -63,5 +64,40 @@ describe('the quizzes of this project', () => {
         expect(quizzes.map((quiz) => quiz.name)).toEqual(['kerstquiz-2026', 'sport-2026']);
         expect(quizzes.filter((quiz) => quiz.error !== null)).toEqual([]);
         expect(quizzes.map((quiz) => quiz.language)).toEqual(['nl', 'nl']);
+    });
+});
+
+describe('local images', () => {
+    const imageQuiz = '# Flags\n\n# Vraag 1 - Belgium\n\nWhich flag?\n\n![A flag](flag-be.svg)\n\nA. Belgium (Correct)\nB. Germany\n';
+
+    beforeEach(async () => {
+        await writeFile(path.join(directory, 'flags.md'), imageQuiz);
+    });
+
+    it('fail to load while the media folder lacks the file, naming the question and the file', async () => {
+        expect(() => loadQuiz(directory, 'flags')).toThrow(QuizFormatError);
+        expect(() => loadQuiz(directory, 'flags')).toThrow(/"Vraag 1 - Belgium".*"flag-be\.svg"/);
+        await mkdir(path.join(directory, 'flags', 'flag-be.svg'), { recursive: true });
+        expect(() => loadQuiz(directory, 'flags')).toThrow(/"flag-be\.svg"/);
+    });
+
+    it('load once the file exists in the media folder', async () => {
+        await mkdir(path.join(directory, 'flags'));
+        await writeFile(path.join(directory, 'flags', 'flag-be.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+        const loaded = loadQuiz(directory, 'flags');
+        expect(loaded.mediaDirectory).toBe(path.join(directory, 'flags'));
+        expect(loaded.quiz.slides[1].image).toEqual({ url: '/media/flag-be.svg', alt: 'A flag' });
+    });
+
+    it('make the quiz list show the same error', () => {
+        const flags = listQuizzes(directory).find((quiz) => quiz.name === 'flags');
+        expect(flags).toEqual({
+            name: 'flags',
+            title: null,
+            questions: 0,
+            points: 0,
+            language: null,
+            error: expect.stringMatching(/"Vraag 1 - Belgium".*"flag-be\.svg"/),
+        });
     });
 });

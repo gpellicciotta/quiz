@@ -248,4 +248,13 @@ describe('quiz CLI', () => {
         expect(result.code).toBe(1);
         expect(result.stderr).toContain('"Vraag 1 - Too many" needs two to six answers');
     });
+
+    it('refuses a quiz whose media folder lacks an image and names the question and the file', async () => {
+        const quizPath = path.join(directory, 'flags.md');
+        await writeFile(quizPath, '# Flags\n\n# Vraag 1 - Belgium\n\nWhich flag?\n\n![A flag](be.svg)\n\nA. Belgium (Correct)\nB. Germany\n');
+        await mkdir(path.join(directory, 'flags'));
+        const result = await runCli(['serve', quizPath, '--port', '0', '--state-file', path.join(directory, 'flags.json')]);
+        expect(result.code).toBe(1);
+        expect(result.stderr).toContain('flags.md: Question "Vraag 1 - Belgium" shows the image "be.svg", which is missing from the media folder "flags/".');
+    });
 });

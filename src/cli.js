@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Command-line entry point of the quiz server.
 
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
@@ -177,12 +177,6 @@ function relativeToCwd(filePath) {
     return path.relative(process.cwd(), filePath).split(path.sep).join('/') || '.';
 }
 
-// The media folder of a quiz sits beside its file and carries the same name without the extension.
-function mediaDirectoryOf(quizPath) {
-    const directory = path.join(path.dirname(quizPath), path.basename(quizPath, path.extname(quizPath)));
-    return existsSync(directory) && statSync(directory).isDirectory() ? directory : null;
-}
-
 function describeMedia(mediaDirectory) {
     if (!mediaDirectory) {
         return 'none';
@@ -200,7 +194,7 @@ async function serve(options, logger) {
     const language = options.language ?? quiz.language ?? DEFAULT_LANGUAGE;
     const languageSource = options.language ? '--language' : (quiz.language ? 'the quiz' : 'the default');
     const questionCount = quiz.slides.filter((slide) => slide.kind === 'question').length;
-    const mediaDirectory = mediaDirectoryOf(loaded.path);
+    const { mediaDirectory } = loaded;
     const quizServer = createQuizServer({
         quiz,
         statePath,

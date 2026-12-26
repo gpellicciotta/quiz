@@ -20,6 +20,7 @@ import {
     submitAnswer,
 } from './game.js';
 import { DEFAULT_LANGUAGE } from './languages.js';
+import { MEDIA_NAME_RE, MEDIA_URL_PREFIX } from './questions.js';
 
 const WEB_ROOT = fileURLToPath(new URL('./web/', import.meta.url));
 
@@ -34,9 +35,6 @@ const CONTENT_TYPES = {
     '.css': 'text/css; charset=utf-8',
     '.js': 'text/javascript; charset=utf-8',
 };
-// A media file name: lowercase letters, digits, dots, dashes and underscores, with an image extension.
-const MEDIA_NAME_RE = /^[a-z0-9][a-z0-9._-]*\.(?:svg|png|jpg|jpeg|webp|gif)$/;
-const MEDIA_ROUTE_PREFIX = '/media/';
 const MEDIA_TYPES = {
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
@@ -327,7 +325,7 @@ export function createQuizServer({
 
     // Serves a file directly inside the media folder; the name check rules out other folders.
     async function serveMedia(response, pathname) {
-        const name = pathname.slice(MEDIA_ROUTE_PREFIX.length);
+        const name = pathname.slice(MEDIA_URL_PREFIX.length);
         if (!mediaDirectory || !MEDIA_NAME_RE.test(name)) {
             return false;
         }
@@ -354,7 +352,7 @@ export function createQuizServer({
                 const content = await readFile(path.join(WEB_ROOT, 'assets', asset[1]));
                 return sendText(response, CONTENT_TYPES[path.extname(asset[1])], content);
             }
-            if (pathname.startsWith(MEDIA_ROUTE_PREFIX) && await serveMedia(response, pathname)) {
+            if (pathname.startsWith(MEDIA_URL_PREFIX) && await serveMedia(response, pathname)) {
                 return;
             }
             switch (pathname) {

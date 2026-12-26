@@ -240,3 +240,27 @@ describe('points per question', () => {
         expect(quiz.title).toBe('Title (Points: 3)');
     });
 });
+
+describe('image references', () => {
+    const answers = 'A. One\nB. Two (Correct)';
+    const imageOf = (reference) => parseQuiz(`# Title\n\n# Vraag 1 - Flag\n\nWhat?\n\n![A flag](${reference})\n\n${answers}\n`).slides[1].image;
+
+    it('turns a file name into the address of that file in the media folder', () => {
+        expect(imageOf('flag-be.svg')).toEqual({ url: '/media/flag-be.svg', alt: 'A flag' });
+        expect(imageOf(' sign_a1.jpeg ')).toEqual({ url: '/media/sign_a1.jpeg', alt: 'A flag' });
+    });
+
+    it('keeps an http or https address as it is', () => {
+        expect(imageOf('https://example.com/a/flag.png')).toEqual({ url: 'https://example.com/a/flag.png', alt: 'A flag' });
+        expect(imageOf('http://example.com/flag')).toEqual({ url: 'http://example.com/flag', alt: 'A flag' });
+    });
+
+    it('rejects a folder, another scheme, or a name outside the file name rule, naming the question', () => {
+        const refused = ['img/flag.png', 'img\\flag.png', '../flag.png', '/media/flag.png', 'file:flag.png', 'file:///c:/flag.png',
+            'data:image/png;base64,AAAA', 'C:\\flag.png', 'Flag.png', 'flag.txt', '.flag.png', 'my flag.png'];
+        for (const reference of refused) {
+            expect(() => imageOf(reference), reference).toThrow(QuizFormatError);
+            expect(() => imageOf(reference), reference).toThrow(/Question "Vraag 1 - Flag"/);
+        }
+    });
+});

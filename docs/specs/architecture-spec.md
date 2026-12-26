@@ -67,6 +67,8 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - [quizzes.js](../../src/quizzes.js) lists the markdown files in [quizzes/](../../quizzes/) and loads one by name.
 - [questions.js](../../src/questions.js) parses a file into a title and a list of slides, per the [quiz format](quiz-format.md).
 - A slide is an info slide or a question slide with answers, the correct letter, and its points.
+- The parser turns a local image reference into `/media/{{file}}` and reads no files.
+- Loading or listing a quiz fails when its media folder lacks a local image that a question names.
 - The game rules handle two to six answers per question; the quiz format yields four.
 - The server parses the quiz once at start and keeps the slides in memory.
 
@@ -162,7 +164,7 @@ Moderator            Server                      Presenter and players
 - Quiz content: markdown files in [quizzes/](../../quizzes/), read-only for the server and under version control.
 - Quiz media: the image files in `quizzes/{{quiz}}/`, beside the quiz file; a quiz without that folder has no media.
   - The folder is flat; the server serves only lowercase file names with an image extension.
-  - [cli.js](../../src/cli.js) derives the folder from the quiz file path and names it at startup.
+  - [quizzes.js](../../src/quizzes.js) derives the folder from the quiz file path; [cli.js](../../src/cli.js) names it at startup.
 - Game state: one JSON file per quiz, by default `work/games/{{quiz}}.json`, outside version control.
 - Browser storage: the player token under `quiz-player-token` and the PIN under `quiz-moderator-pin`.
 - Logs: the console, and optionally the file that `--log-file` names.

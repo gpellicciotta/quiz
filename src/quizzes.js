@@ -1,8 +1,8 @@
 // The quiz catalog: every markdown file in the quizzes directory is one quiz, named after its file.
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { parseQuiz, QuizFormatError } from './questions.js';
+import { MEDIA_URL_PREFIX, parseQuiz, QuizFormatError } from './questions.js';
 
 const QUIZ_EXTENSION = '.md';
 
@@ -24,14 +24,42 @@ function quizNames(directory) {
 }
 
 /**
- * Describes every quiz in the directory; a quiz that does not parse is listed with its error.
+ * Finds the media folder of a quiz, which sits beside its file and carries the same name without the extension.
+ * @param {string} quizPath
+ * @returns {string | null} the folder, or null when it does not exist
+ */
+export function mediaDirectoryOf(quizPath) {
+    const directory = path.join(path.dirname(quizPath), path.basename(quizPath, path.extname(quizPath)));
+    return existsSync(directory) && statSync(directory).isDirectory() ? directory : null;
+}
+
+// Parses a quiz file and checks that every local image exists in its media folder.
+function readQuiz(quizPath) {
+    const quiz = parseQuiz(readFileSync(quizPath, 'utf8'));
+    const mediaDirectory = mediaDirectoryOf(quizPath);
+    for (const slide of quiz.slides) {
+        if (!slide.image?.url.startsWith(MEDIA_URL_PREFIX)) {
+            continue;
+        }
+        const file = slide.image.url.slice(MEDIA_URL_PREFIX.length);
+        const stats = mediaDirectory ? lstatSync(path.join(mediaDirectory, file), { throwIfNoEntry: false }) : undefined;
+        if (!stats?.isFile()) {
+            const folder = path.basename(quizPath, path.extname(quizPath));
+            throw new QuizFormatError(`Question "${slide.title}" shows the image "${file}", which is missing from the media folder "${folder}/".`);
+        }
+    }
+    return { quiz, mediaDirectory };
+}
+
+/**
+ * Describes every quiz in the directory; a quiz that does not parse or lacks an image is listed with its error.
  * @param {string} directory
  * @returns {{ name: string, title: string | null, questions: number, points: number, language: string | null, error: string | null }[]}
  */
 export function listQuizzes(directory) {
     return quizNames(directory).map((name) => {
         try {
-            const quiz = parseQuiz(readFileSync(path.join(directory, name + QUIZ_EXTENSION), 'utf8'));
+            const { quiz } = readQuiz(path.join(directory, name + QUIZ_EXTENSION));
             const questions = quiz.slides.filter((slide) => slide.kind === 'question');
             return {
                 name,
@@ -50,9 +78,10 @@ export function listQuizzes(directory) {
 
 /**
  * Loads a quiz by its name in the directory, or from a path to a markdown file.
+ * Fails when the quiz does not parse or names an image that its media folder lacks.
  * @param {string} directory the quizzes directory
  * @param {string} reference a quiz name or a file path
- * @returns {{ name: string, path: string, quiz: { title: string, language: string | null, slides: object[] } }}
+ * @returns {{ name: string, path: string, mediaDirectory: string | null, quiz: { title: string, language: string | null, slides: object[] } }}
  */
 export function loadQuiz(directory, reference) {
     const names = quizNames(directory);
@@ -68,9 +97,9 @@ export function loadQuiz(directory, reference) {
         const available = names.length > 0 ? names.join(', ') : 'none';
         throw new QuizNotFoundError(`Quiz "${reference}" not found. Available quizzes: ${available}.`);
     }
-    let quiz;
+    let read;
     try {
-        quiz = parseQuiz(readFileSync(quizPath, 'utf8'));
+        read = readQuiz(quizPath);
     }
     catch (error) {
         // The caller names the file at fault, which it cannot know before loadQuiz returns.
@@ -79,5 +108,6 @@ export function loadQuiz(directory, reference) {
         }
         throw error;
     }
-    return { name: name ?? path.basename(quizPath, path.extname(quizPath)), path: quizPath, quiz };
+    const { quiz, mediaDirectory } = read;
+    return { name: name ?? path.basename(quizPath, path.extname(quizPath)), path: quizPath, mediaDirectory, quiz };
 }

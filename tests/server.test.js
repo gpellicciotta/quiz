@@ -4,6 +4,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createLogger } from '../src/logger.js';
 import { parseQuiz } from '../src/questions.js';
+import { loadQuiz } from '../src/quizzes.js';
 import { createQuizServer } from '../src/server.js';
 
 const sample = await readFile(new URL('./fixtures/sample-quiz.md', import.meta.url), 'utf8');
@@ -418,5 +419,30 @@ describe('persistence', () => {
         await startServer({ quiz: changed });
         expect(quizServer.resumed).toBe(false);
         expect(quizServer.game.players).toEqual([]);
+    });
+});
+
+describe('a quiz with a local image', () => {
+    it('sends the media address of the image in the views and serves the file there', async () => {
+        const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2"><rect width="3" height="2"/></svg>';
+        await writeFile(path.join(directory, 'flags.md'), '# Flags\n\n# Vraag 1 - Belgium\n\nWhich flag?\n\n![A flag](flag-be.svg)\n\nA. Belgium (Correct)\nB. Germany\n');
+        await mkdir(path.join(directory, 'flags'));
+        await writeFile(path.join(directory, 'flags', 'flag-be.svg'), SVG);
+        const loaded = loadQuiz(directory, 'flags');
+        await quizServer.stop();
+        await startServer({ quiz: loaded.quiz, mediaDirectory: loaded.mediaDirectory, newGame: true });
+        const ann = await join('Ann');
+        await moderate('next', { expected: 'start' });
+        await moderate('next');
+
+        const presenter = await (await openEvents('role=presenter')).next();
+        const player = await (await openEvents(`role=player&token=${ann.token}`)).next();
+        expect(presenter.slide).toMatchObject({ kind: 'question', image: { url: '/media/flag-be.svg', alt: 'A flag' } });
+        expect(player.slide.image).toEqual({ url: '/media/flag-be.svg', alt: 'A flag' });
+
+        const image = await fetch(baseUrl + presenter.slide.image.url);
+        expect(image.status).toBe(200);
+        expect(image.headers.get('content-type')).toBe('image/svg+xml');
+        expect(await image.text()).toBe(SVG);
     });
 });

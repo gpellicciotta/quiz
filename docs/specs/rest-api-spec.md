@@ -128,7 +128,7 @@ Response: `200 OK` with `text/event-stream`.
 ### Question Slide Fields
 - `kind`: `question`.
 - `title`, `text`, and `points`: the heading, the question, and its value.
-- `image`: `{ "url", "alt" }`, or `null`.
+- `image`: `{ "url", "alt" }`, or `null`; `url` is `/media/{{file}}` for a local image, else the remote address.
 - `phase`: `show`, `open`, or `closed`.
 - `answers`: two to six objects with `letter` and `text`, lettered from `A` on.
 - `correct`: the correct letter, present only in the `closed` phase and never for the moderator.
