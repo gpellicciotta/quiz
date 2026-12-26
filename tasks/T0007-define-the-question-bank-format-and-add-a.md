@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 390.9, input: 78, output: 28037, cache_read: 3090073, cache_write: 90904}
 work_duration: 387.5
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T15:28:19Z"
 ---
 # T0007: Define the question bank format and add a loader that validates the banks in the data folder
 
@@ -60,4 +63,7 @@ It adds no bank data and no command.
 
 - [2026-12-26] **[Read]**
   Read the technical spec, src/quizzes.js, its tests, and the architecture spec to match the catalog style.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
