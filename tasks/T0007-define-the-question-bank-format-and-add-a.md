@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 372.9, input: 68, output: 27224, cache_read: 2660074, cache_write: 84383}
+  worker: {turns: 2, duration_s: 390.9, input: 78, output: 28037, cache_read: 3090073, cache_write: 90904}
 work_duration: 387.5
 ---
 # T0007: Define the question bank format and add a loader that validates the banks in the data folder
