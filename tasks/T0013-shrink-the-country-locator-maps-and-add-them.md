@@ -25,7 +25,7 @@ Add a `map` field to the country items and templates that ask for a country by i
 - [x] **[Decide]**    Compare ways to shrink the maps, choose one within the size budget, and log the sizes.
 - [x] **[Implement]** Author the failing tests that the technical specification names.
 - [x] **[Verify]**    Run the new tests and record their failure output.
-- [ ] **[Implement]** Implement the change until the new tests pass.
+- [x] **[Implement]** Implement the change until the new tests pass.
 - [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [ ] **[Implement]** Run the import with maps and commit the shrunk maps.
 - [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
