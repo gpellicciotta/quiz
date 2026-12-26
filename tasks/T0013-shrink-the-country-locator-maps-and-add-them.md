@@ -35,3 +35,13 @@ Add a `map` field to the country items and templates that ask for a country by i
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Decided]**
+  Chose WebP at 600 pixels wide, rendered by sharp, the one new development dependency.
+  - All 250 maps: SVG 510 MB; WebP-600 6.2 MB, largest 56 KB.
+  - WebP-400 3.4 MB; palette PNG-600 14.4 MB, largest 100 KB.
+  - svgo precision 0 fails: li 4.6 MB, hm 956 KB.
+  - resvg-js 2.6.2 panics on az.svg, uncatchable.
+  - Sample be, dk, hm, li, tv judged; tv island circle stays clear.
+  - yt.svg is a coat of arms, so yt gets no map.
+
