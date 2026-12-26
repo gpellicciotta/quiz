@@ -1,11 +1,11 @@
 ---
 id: T0001
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0001-make-the-game-rules-and-the-screens-handle
+worktree: .plan/work/T0001-make-the-game-rules-and-the-screens-handle
+status: active
+started_at: "2026-12-26T14:13:34Z"
 ended_at: —
 review: agent
 preview: none
