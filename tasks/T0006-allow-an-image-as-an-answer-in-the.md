@@ -1,6 +1,7 @@
 ---
 id: T0006
 owner: "@claude"
+session: claude-20261226-94496a
 needs: []
 branch: task/T0006-allow-an-image-as-an-answer-in-the
 worktree: .plan/work/T0006-allow-an-image-as-an-answer-in-the
