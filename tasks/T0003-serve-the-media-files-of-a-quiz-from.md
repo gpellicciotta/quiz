@@ -37,3 +37,6 @@ The quiz format does not refer to these files yet; T0004 adds that.
   Added the media route and the startup line; added a slow CLI test to the undeclared tests/cli.slow.test.js.
   - Counted: 7 files, 215 lines, below the typical line.
 
+- [2026-12-26] **[Verify]**
+  New tests failed first, then passed; python scripts/devops.py check passed with exit code 0.
+
