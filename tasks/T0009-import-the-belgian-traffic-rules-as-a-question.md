@@ -1,11 +1,11 @@
 ---
 id: T0009
-owner: ~
-needs: [T0007, T0008]
-branch: —
-worktree: —
-status: ready
-started_at: —
+owner: "@claude"
+needs: []
+branch: task/T0009-import-the-belgian-traffic-rules-as-a-question
+worktree: .plan/work/T0009-import-the-belgian-traffic-rules-as-a-question
+status: active
+started_at: "2026-12-26T15:37:48Z"
 ended_at: —
 review: agent
 preview: none
