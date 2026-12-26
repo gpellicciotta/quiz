@@ -5,9 +5,9 @@ session: claude-20261226-d0cf75
 needs: []
 branch: task/T0012-import-the-country-data-with-flags-as-a
 worktree: .plan/work/T0012-import-the-country-data-with-flags-as-a
-status: active
+status: completed
 started_at: "2026-12-26T17:09:40Z"
-ended_at: —
+ended_at: "2026-12-26T17:45:47Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-26T17:42:53Z"
 reviewed_by: "@claude"
 review_session: claude-20261226-2b0b77
+completion-commit: 931eecfcad1b01c8aabec8d2846b5993a7f7faac
 ---
 # T0012: Import the country data with flags as a question bank with the repeatable devops action
 
@@ -107,4 +108,7 @@ Generated quizzes are exempt from the rule that every source link was fetched an
 - [2026-12-26] **[Review]**
   Round 1 approved by @claude: The work meets every goal and requirement of the technical specification.
   - Findings: [review-findings-1.md](T0012-import-the-country-data-with-flags-as-a/review-findings-1.md).
+
+- [2026-12-26] **[Complete]**
+  Task completed successfully.
 
