@@ -45,3 +45,7 @@ The quiz format does not refer to these files yet; T0004 adds that.
 - [2026-12-26] **[Doc]**
   Documented the route, the media folder, and the changelog entry; README waits for T0004 to reference media.
 
+- [2026-12-26] **[Verify]**
+  Completion validation found 1 errors; pending fix turn 1 of 2.
+  - TF020.
+
