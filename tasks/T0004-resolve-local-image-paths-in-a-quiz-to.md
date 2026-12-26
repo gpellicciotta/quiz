@@ -5,9 +5,9 @@ session: claude-20261226-06005b
 needs: []
 branch: task/T0004-resolve-local-image-paths-in-a-quiz-to
 worktree: .plan/work/T0004-resolve-local-image-paths-in-a-quiz-to
-status: active
+status: completed
 started_at: "2026-12-26T14:48:50Z"
-ended_at: —
+ended_at: "2026-12-26T15:00:08Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-26T14:59:06Z"
 reviewed_by: "@claude"
 review_session: claude-20261226-d32ea0
+completion-commit: f802700b06208f53b2b76b24e5dd8a27056f85c4
 ---
 # T0004: Resolve local image paths in a quiz to its media folder and check them at startup
 
@@ -81,4 +82,7 @@ The server refuses to start a quiz that names a missing file and names the quest
 - [2026-12-26] **[Review]**
   Round 1 approved by @claude: The work meets all goals and technical requirements.
   - Findings: [review-findings-1.md](T0004-resolve-local-image-paths-in-a-quiz-to/review-findings-1.md).
+
+- [2026-12-26] **[Complete]**
+  Task completed successfully.
 
