@@ -41,3 +41,6 @@ The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and 
 - [2026-12-26] **[Decided]**
   A rerun keeps the recorded import date when the source commit is unchanged and clean, so the import stays repeatable across days.
 
+- [2026-12-26] **[Implement]**
+  Touched two undeclared files: .gitattributes stores bank media as binary to keep source hashes valid, and architecture-spec.md documents the import.
+
