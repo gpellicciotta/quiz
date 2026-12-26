@@ -35,3 +35,9 @@ A seed makes a draw repeatable.
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Verify]**
+  Ran the new tests before implementing; all failed as expected.
+  - Fast: Cannot find module ../src/generate.js.
+  - Slow: 8 failed, unknown subcommand and missing script.
+
