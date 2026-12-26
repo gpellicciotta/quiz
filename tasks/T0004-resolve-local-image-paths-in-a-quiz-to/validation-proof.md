@@ -79,7 +79,7 @@ No build step: the server runs from src/.
 
 ### Visual verification
 Script: a temporary Playwright script with the installed Chrome, kept outside the repository.
-It plays a temporary quiz with `flag-be.svg` and `photo.jpg`, captures both screens, and stops the server with `q`.
+It plays a temporary quiz with one local SVG flag and one local JPEG photo, captures both screens, and stops the server with `q`.
 Command: `node visual.mjs {{repo}} before|after {{companion-dir}}`; `before` runs the unchanged main checkout.
 Exit code: 0 for both runs.
 
