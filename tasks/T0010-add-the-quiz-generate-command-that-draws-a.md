@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 4, duration_s: 1996.0, input: 40, output: 5153, cache_read: 3242289, cache_write: 16753}
 work_duration: 2097.9
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T16:28:48Z"
 ---
 # T0010: Add the devops generate action that draws a quiz file and its media from a question bank
 
@@ -76,4 +79,7 @@ A seed makes a draw repeatable.
 - [2026-12-26] **[Verify]**
   Generated a seeded 20-question quiz from belgian-traffic-rules and played four questions to closed with the real CLI.
   - CLI on a free port, temporary state file, stopped with q.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
