@@ -50,3 +50,7 @@ The screens lay out two to six answer boxes without overflow, on a phone and on 
 - [2026-12-26] **[Verify]**
   Ran python scripts/devops.py check with exit code 0: 92 fast and 8 slow tests passed, lint clean.
 
+- [2026-12-26] **[Visual]**
+  Captured 60 before and 60 after screenshots of 15 slides; no console errors, no failed requests.
+  - Before and after: [6 answers](T0001-make-the-game-rules-and-the-screens-handle/visual/before-presenter-6-long-closed.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-presenter-6-long-closed.png).
+
