@@ -25,6 +25,11 @@
 - tests/server.test.js
 - docs/specs/quiz-format.md
 - docs/requirements.md
+- src/server.js (added during execution: imports the shared media name rule)
+- src/cli.js (added during execution: takes the media folder from `loadQuiz`)
+- tests/cli.slow.test.js (added during execution: `quiz serve` refuses a missing image)
+- docs/specs/architecture-spec.md (added during execution)
+- docs/specs/rest-api-spec.md (added during execution)
 
 ### Tests
 - Unit: a local reference parses to `/media/{{file}}`, and a remote reference stays unchanged.
@@ -37,3 +42,4 @@
 
 Completion check: `python scripts/devops.py check`
 Size estimate: 7 files, 180 lines
+Size note: 12 counted files, 220 lines; one shared media rule and folder helper avoid duplicate code, and no part merges alone.
