@@ -58,3 +58,6 @@ The correct and extra markers work on image answers as they do on text answers.
 - [2026-12-26] **[Read]**
   Read the technical specification, the parser in questions.js, the media check in quizzes.js, and the T0004 and T0005 changes.
 
+- [2026-12-26] **[Implement]**
+  Authored failing tests for image answers in the parser, a missing answer image in loadQuiz, and a served four-image-answer quiz.
+
