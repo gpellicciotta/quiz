@@ -53,3 +53,7 @@ The quiz format cannot express image answers until T0006, so no quiz changes in 
   - [Player after](T0005-show-an-image-as-an-answer-in-the/visual/after-player-4-image-open.png).
   - [All links](T0005-show-an-image-as-an-answer-in-the/validation-proof.md).
 
+- [2026-12-26] **[Verify]**
+  Completion validation found 1 errors; pending fix turn 1 of 2.
+  - TF020.
+
