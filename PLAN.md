@@ -10,6 +10,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0006 [needs: T0004, T0005] Allow an image as an answer in the quiz format.
 - [ ] T0007 Define the question bank format and add a loader that validates the banks in the data folder.
 - [ ] T0008 [needs: T0007] Add the quiz banks list and quiz banks check commands.
+- [ ] T0009 [needs: T0007, T0008] Import the Belgian traffic rules as a question bank with a repeatable import script.
 
 ## Backlog
 *(Currently no tasks)*
