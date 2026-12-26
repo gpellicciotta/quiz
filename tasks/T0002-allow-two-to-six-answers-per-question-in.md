@@ -49,6 +49,7 @@ Both existing quizzes keep parsing to the same slides.
 
 - [2026-12-26] **[Visual]**
   Played a quiz with two, three and six answers on all screens; old code crashed, new code works, no console errors.
+  - Before, terminal capture of the crash: [before](T0002-allow-two-to-six-answers-per-question-in/visual/before-serve-mixed-quiz.png).
   - [Six answers, presenter](T0002-allow-two-to-six-answers-per-question-in/visual/after-q3-closed-presenter.png).
   - [Three answers, player](T0002-allow-two-to-six-answers-per-question-in/visual/after-q2-closed-player.png).
 

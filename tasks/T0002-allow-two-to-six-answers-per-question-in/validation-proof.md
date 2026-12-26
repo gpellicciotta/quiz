@@ -89,6 +89,7 @@ Each question goes through open and closed with two players.
 
 Before, on a copy of commit `60e2b77`: `node visual/shots.mjs {{before-copy}} {{playwright-core-dir}} visual before`. Exit code: 0.
 No screen exists before: the old `quiz serve` crashes on the quiz, so the terminal output is the before evidence.
+[render-before.mjs](visual/render-before.mjs) renders that verbatim output as [before-serve-mixed-quiz.png](visual/before-serve-mixed-quiz.png).
 
 ```text
 $ node cli.js serve mixed-quiz.md --port 0 --state-file state.json --moderator-pin 4321 --address 127.0.0.1
