@@ -70,3 +70,6 @@ Anyone can draw them again with one devops action, and change the colors in one 
 - [2026-12-26] **[Implement]**
   Built the world file from the real download, imported the bank, and looked at all 249 maps.
 
+- [2026-12-26] **[Visual]**
+  Played a map-to-name and a name-to-map question on all three screens, without browser problems.
+
