@@ -23,7 +23,7 @@ The screens lay out two to six answer boxes without overflow, on a phone and on 
 ## Task Execution Steps
 - [x] **[Read]**      Read the technical specification and the code it names.
 - [x] **[Implement]** Author the failing tests that the technical specification names.
-- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [x] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Implement the change until the new tests pass.
 - [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
