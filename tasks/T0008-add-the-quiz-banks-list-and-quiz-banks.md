@@ -40,3 +40,9 @@ Both commands support `--format text|json`.
   Added both bank commands; all checks pass with the primary checkout's .venv, since the worktree has none.
   - Undeclared files touched: docs/specs/architecture-spec.md, docs/specs/question-bank-format.md.
 
+- [2026-12-26] **[Verify]**
+  Recorded task outcomes.
+  - Files touched: 7.
+  - Lines touched: 238.
+  - Reopenings: 0.
+
