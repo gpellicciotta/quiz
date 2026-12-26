@@ -21,7 +21,7 @@ The action runs again whenever the source project changes, such as for the 2027 
 The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and the license of every file.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical specification and the code it names.
+- [x] **[Read]**      Read the technical specification and the code it names.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Implement the change until the new tests pass.
