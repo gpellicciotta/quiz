@@ -53,3 +53,6 @@ The quiz format does not refer to these files yet; T0004 adds that.
 - [2026-12-26] **[Read]**
   Read the technical specification, server.js, cli.js, quizzes.js, and the server and CLI tests.
 
+- [2026-12-26] **[Verify]**
+  Recorded the failing output of the new server and CLI tests in validation-proof.md before implementing.
+
