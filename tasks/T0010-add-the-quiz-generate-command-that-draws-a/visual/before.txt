@@ -1,0 +1,34 @@
+$ node work\before-src\src\cli.js serve C:/Users/giova/AppData/Local/Temp/quiz-t0010-MCki/quizzes/traffic.md --port 61493 --state-file C:\Users\giova\AppData\Local\Temp\quiz-t0010-state-nXocjR\state.json --moderator-pin 4321 --new-game
+CLI PID: 33644
+GET /presenter -> 200
+GET /moderator -> 200
+GET / -> 200
+GET /media/q01-a.svg -> 200
+GET /media/q02.svg -> 200
+GET /media/q04.jpg -> 200
+start -> 200
+info-presenter: {"title":"Belgische verkeersregels","boxes":0,"images":[],"correct":0}
+Vraag 1: Anna A -> 200, Bram B -> 200
+image-answers-open-presenter: {"title":"Stand","boxes":4,"images":["q01-a.svg:loaded","q01-b.svg:loaded","q01-c.svg:loaded","q01-d.svg:loaded"],"correct":0}
+image-answers-open-moderator: {"title":"Quizmaster","boxes":0,"images":[],"correct":0}
+image-answers-open-player: {"title":null,"boxes":4,"images":["q01-a.svg:loaded","q01-b.svg:loaded","q01-c.svg:loaded","q01-d.svg:loaded"],"correct":0}
+image-answers-closed-presenter: {"title":"Stand","boxes":4,"images":["q01-a.svg:loaded","q01-b.svg:loaded","q01-c.svg:loaded","q01-d.svg:loaded"],"correct":1}
+image-answers-closed-moderator: {"title":"Quizmaster","boxes":0,"images":[],"correct":0}
+image-answers-closed-player: {"title":null,"boxes":4,"images":["q01-a.svg:loaded","q01-b.svg:loaded","q01-c.svg:loaded","q01-d.svg:loaded"],"correct":1}
+Vraag 2: Anna A -> 200, Bram B -> 200
+sign-open-presenter: {"title":"Stand","boxes":4,"images":["q02.svg:loaded"],"correct":0}
+sign-open-moderator: {"title":"Quizmaster","boxes":0,"images":[],"correct":0}
+sign-open-player: {"title":null,"boxes":4,"images":["q02.svg:loaded"],"correct":0}
+sign-closed-presenter: {"title":"Stand","boxes":4,"images":["q02.svg:loaded"],"correct":1}
+sign-closed-moderator: {"title":"Quizmaster","boxes":0,"images":[],"correct":0}
+sign-closed-player: {"title":null,"boxes":4,"images":["q02.svg:loaded"],"correct":1}
+Vraag 3: Anna A -> 200, Bram B -> 200
+Vraag 4: Anna A -> 200, Bram B -> 200
+photo-open-presenter: {"title":"Stand","boxes":3,"images":["q04.jpg:loaded"],"correct":0}
+photo-open-moderator: {"title":"Quizmaster","boxes":0,"images":[],"correct":0}
+photo-open-player: {"title":null,"boxes":3,"images":["q04.jpg:loaded"],"correct":0}
+photo-closed-presenter: {"title":"Stand","boxes":3,"images":["q04.jpg:loaded"],"correct":1}
+photo-closed-moderator: {"title":"Quizmaster","boxes":0,"images":[],"correct":0}
+photo-closed-player: {"title":null,"boxes":3,"images":["q04.jpg:loaded"],"correct":1}
+Browser problems: none
+CLI exit code: 0
