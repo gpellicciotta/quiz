@@ -35,7 +35,7 @@ Generated quizzes are exempt from the rule that every source link was fetched an
 - [x] **[Implement]** Run the import and commit the bank data, the flags, and `SOURCES.md`.
 - [x] **[Verify]**    Run `quiz banks check countries`, then generate and play one quiz per template.
 - [x] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
-- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
+- [x] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
