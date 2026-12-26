@@ -28,7 +28,7 @@ A seed makes a draw repeatable.
 - [x] **[Implement]** Implement the change until the new tests pass.
 - [x] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [x] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
-- [ ] **[Verify]**    Generate a quiz from the traffic bank and play it through one closed question.
+- [x] **[Verify]**    Generate a quiz from the traffic bank and play it through one closed question.
 - [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
