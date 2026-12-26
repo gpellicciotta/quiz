@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 610.7, input: 116, output: 31699, cache_read: 5467388, cache_write: 116353}
-work_duration: 610.7
+work_duration: 620.1
 ---
 # T0002: Allow two to six answers per question in the quiz format
 
