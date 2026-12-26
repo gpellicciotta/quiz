@@ -61,3 +61,6 @@ A bank may hold written questions, items with templates, or both.
 - [2026-12-26] **[Verify]**
   New tests failed before the implementation: 81 fast and 3 slow failures, recorded in validation-proof.md.
 
+- [2026-12-26] **[Doc]**
+  Updated question-bank-format.md, architecture-spec.md, devops.md, README.md, and CHANGELOG.md for items, templates, and --templates.
+
