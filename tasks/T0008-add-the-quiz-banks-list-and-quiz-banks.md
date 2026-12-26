@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 301.8, input: 44, output: 14059, cache_read: 1611213, cache_write: 77318}
-work_duration: 301.8
+work_duration: 314.0
 ---
 # T0008: Add the quiz banks list and quiz banks check commands
 
