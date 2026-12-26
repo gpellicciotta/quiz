@@ -38,3 +38,10 @@ Generated quizzes are exempt from the rule that every source link was fetched an
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Read]**
+  Read the technical specification, the traffic rules importer, devops.py, banks.js, generate.js, and the source data.
+  - Nine territories share the French flag byte for byte.
+  - Bouvet and Svalbard draw the Norwegian flag differently.
+  - Kingston is the capital of Jamaica and Norfolk Island.
+
