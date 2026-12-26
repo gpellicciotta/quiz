@@ -69,3 +69,6 @@ The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and 
 - [2026-12-26] **[Implement]**
   Wrote 20 failing tests for the mapping, the sources file, the import, and the script; they failed because the script was missing.
 
+- [2026-12-26] **[Implement]**
+  Added the import-bank devops action and import-traffic-rules.js; the generated SOURCES.md now passes the Markdown lint.
+
