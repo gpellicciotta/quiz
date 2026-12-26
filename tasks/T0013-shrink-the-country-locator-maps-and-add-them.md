@@ -90,3 +90,6 @@ Add a `map` field to the country items and templates that ask for a country by i
 - [2026-12-26] **[Verify]**
   Recorded red runs: 12 failed of 33, then 4 failed for replaceDirectory; see validation-proof.md.
 
+- [2026-12-26] **[Verify]**
+  Ran python scripts/devops.py check with exit code 0: 330 fast and 28 slow tests passed.
+
