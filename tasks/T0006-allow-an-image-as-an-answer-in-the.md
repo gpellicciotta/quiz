@@ -61,3 +61,6 @@ The correct and extra markers work on image answers as they do on text answers.
 - [2026-12-26] **[Implement]**
   Authored failing tests for image answers in the parser, a missing answer image in loadQuiz, and a served four-image-answer quiz.
 
+- [2026-12-26] **[Verify]**
+  Recorded the red phase in validation-proof.md: 7 fast tests and 1 slow test failed as expected.
+
