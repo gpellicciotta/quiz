@@ -14,12 +14,21 @@ protocol: standard
 # T0010: Add the quiz generate command that draws a quiz file and its media from a question bank
 
 ## Goals
-Add the quiz generate command that draws a quiz file and its media from a question bank.
+Add the `quiz generate` command, which draws a quiz from a question bank.
+It picks questions by tag and at random, and writes an ordinary quiz markdown file with its media folder.
+`quiz serve` then plays that file like any other quiz.
+The media files get neutral names, so a file name never reveals an answer to a phone.
+A seed makes a draw repeatable.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0010.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the technical specification and the code it names.
+- [ ] **[Implement]** Author the failing tests that the technical specification names.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Implement the change until the new tests pass.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
+- [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
+- [ ] **[Verify]**    Generate a quiz from the traffic bank and play it through one closed question.
+- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log

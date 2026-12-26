@@ -14,12 +14,19 @@ protocol: standard
 # T0004: Resolve local image paths in a quiz to its media folder and check them at startup
 
 ## Goals
-Resolve local image paths in a quiz to its media folder and check them at startup.
+Let a quiz refer to an image in its media folder by file name.
+An image reference without a scheme names a file in the media folder; `http` and `https` references stay as they are.
+The server refuses to start a quiz that names a missing file and names the question at fault.
+`quiz list` reports the same problem for that quiz.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0004.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the technical specification and the code it names.
+- [ ] **[Implement]** Author the failing tests that the technical specification names.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Implement the change until the new tests pass.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
+- [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
+- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log

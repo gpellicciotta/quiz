@@ -14,12 +14,18 @@ protocol: standard
 # T0003: Serve the media files of a quiz from a folder beside its quiz file
 
 ## Goals
-Serve the media files of a quiz from a folder beside its quiz file.
+Serve image files that belong to one quiz from the server, so quizzes with images work without internet.
+The media folder of a quiz sits beside its file and carries the same name without `.md`.
+The server serves that folder at `/media/{{file}}` and nothing outside it.
+The quiz format does not refer to these files yet; T0004 adds that.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0003.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the technical specification and the code it names.
+- [ ] **[Implement]** Author the failing tests that the technical specification names.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Implement the change until the new tests pass.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
+- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log

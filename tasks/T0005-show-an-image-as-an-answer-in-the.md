@@ -14,12 +14,19 @@ protocol: standard
 # T0005: Show an image as an answer in the question views and on the screens
 
 ## Goals
-Show an image as an answer in the question views and on the screens.
+Show an image as an answer on the three screens.
+A question view can carry an image for any of its answers, next to or instead of the answer text.
+The screens show the image inside the answer box, with the letter badge and all existing answer states.
+The quiz format cannot express image answers until T0006, so no quiz changes in this task.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0005.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the technical specification and the code it names.
+- [ ] **[Implement]** Author the failing tests that the technical specification names.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Implement the change until the new tests pass.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
+- [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
+- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log

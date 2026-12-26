@@ -14,12 +14,19 @@ protocol: standard
 # T0006: Allow an image as an answer in the quiz format
 
 ## Goals
-Allow an image as an answer in the quiz format.
+Allow an image as an answer in the quiz markdown format.
+An answer line can hold an image instead of text: `A. ![{{alt}}]({{file}})`.
+The image follows the rules of the question image from T0004, including the check that the file exists.
+The correct and extra markers work on image answers as they do on text answers.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0006.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the technical specification and the code it names.
+- [ ] **[Implement]** Author the failing tests that the technical specification names.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Implement the change until the new tests pass.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
+- [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
+- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log

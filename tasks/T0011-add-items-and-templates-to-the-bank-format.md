@@ -14,12 +14,19 @@ protocol: standard
 # T0011: Add items and templates to the bank format and generate questions from them
 
 ## Goals
-Add items and templates to the bank format and generate questions from them.
+Add items and templates to the question bank format, so a bank can hold facts instead of written questions.
+An item is a thing with fields, such as a country with a name, a capital, and a flag.
+A template turns items into questions: it shows one field and asks for another.
+`quiz generate` picks the wrong answers from other items.
+A bank may hold written questions, items with templates, or both.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0011.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the technical specification and the code it names.
+- [ ] **[Implement]** Author the failing tests that the technical specification names.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Implement the change until the new tests pass.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
+- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log

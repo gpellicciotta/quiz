@@ -14,12 +14,19 @@ protocol: standard
 # T0002: Allow two to six answers per question in the quiz format
 
 ## Goals
-Allow two to six answers per question in the quiz format.
+Allow two to six answers per question in the quiz markdown format.
+Answers start with `A.` to `F.`, in order and without gaps, and exactly one carries the correct marker.
+The parser names the question at fault when a question has fewer than two or more than six answers.
+Both existing quizzes keep parsing to the same slides.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0002.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the technical specification and the code it names.
+- [ ] **[Implement]** Author the failing tests that the technical specification names.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Implement the change until the new tests pass.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
+- [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
+- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log

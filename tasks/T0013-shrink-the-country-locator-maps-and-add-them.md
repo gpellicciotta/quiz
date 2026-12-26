@@ -14,12 +14,21 @@ protocol: standard
 # T0013: Shrink the country locator maps and add them to the country bank
 
 ## Goals
-Shrink the country locator maps and add them to the country bank.
+Add the country locator maps to the bank `data/countries/`.
+The 250 maps of the country-study-help project take 487 MB, and some exceed 9 MB each.
+Shrink them to a size that fits this repository and that phones load quickly.
+Add a `map` field to the country items and templates that ask for a country by its map.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0013.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the technical specification and the code it names.
+- [ ] **[Decide]**    Compare ways to shrink the maps and propose one, with sizes, to the user.
+- [ ] **[Implement]** Author the failing tests that the technical specification names.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Implement the change until the new tests pass.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
+- [ ] **[Implement]** Run the import with maps and commit the shrunk maps.
+- [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
+- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log

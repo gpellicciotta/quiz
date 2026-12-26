@@ -14,12 +14,19 @@ protocol: standard
 # T0007: Define the question bank format and add a loader that validates the banks in the data folder
 
 ## Goals
-Define the question bank format and add a loader that validates the banks in the data folder.
+Define the question bank format and add a loader that validates banks.
+A question bank is a pool of questions, larger than one game, from which `quiz generate` later draws quizzes.
+Each bank is a folder in the new `data/` folder with one JSON file, translations, media, and a sources file.
+This task covers written questions only; T0011 adds items and templates.
+It adds no bank data and no command.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0007.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the technical specification and the code it names.
+- [ ] **[Implement]** Author the failing tests that the technical specification names.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Implement the change until the new tests pass.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
+- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log

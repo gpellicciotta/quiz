@@ -14,12 +14,19 @@ protocol: standard
 # T0001: Make the game rules and the screens handle two to six answers per question
 
 ## Goals
-Make the game rules and the screens handle two to six answers per question.
+Make the game rules and the three screens handle questions with two to six answers.
+The quiz format still yields four answers until T0002, so no quiz changes in this task.
+The rules accept an answer letter only when the current question has an answer with that letter.
+The screens lay out two to six answer boxes without overflow, on a phone and on the presenter screen.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0001.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the technical specification and the code it names.
+- [ ] **[Implement]** Author the failing tests that the technical specification names.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Implement the change until the new tests pass.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
+- [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
+- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log

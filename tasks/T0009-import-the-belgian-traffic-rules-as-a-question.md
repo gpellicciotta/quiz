@@ -14,12 +14,20 @@ protocol: standard
 # T0009: Import the Belgian traffic rules as a question bank with a repeatable import script
 
 ## Goals
-Import the Belgian traffic rules as a question bank with a repeatable import script.
+Import the Belgian traffic rules from the verkeersregels-quiz project as the question bank `data/belgian-traffic-rules/`.
+A repeatable import script converts its 353 questions, four translations, 197 traffic signs, and 55 situation photos.
+The script runs again whenever the source project changes, such as for the 2027 traffic code.
+The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and the license of every file.
 
 ## Task Execution Steps
-- [ ] **[Implement]** Implement required changes for T0009.
-- [ ] **[Verify]**    Verify implementation with automated test suites.
-- [ ] **[Doc]**       Update documentation and CHANGELOG.md.
+- [ ] **[Read]**      Read the technical specification and the code it names.
+- [ ] **[Implement]** Author the failing tests that the technical specification names.
+- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [ ] **[Implement]** Implement the change until the new tests pass.
+- [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
+- [ ] **[Implement]** Run the import and commit the bank data, the media, and `SOURCES.md`.
+- [ ] **[Verify]**    Run `quiz banks check belgian-traffic-rules` and compare the counts with the source.
+- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
