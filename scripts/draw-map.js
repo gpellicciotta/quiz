@@ -54,7 +54,7 @@ const DOT_BELOW_AREA = 9;
 const DOT_RADIUS = 3;
 const RING_RADIUS = 11;
 const LARGEST_GROUP_RING = 70;
-// The magnifier needs a shape; the data has none for Vatican City.
+// The magnifier needs a usable shape; the one of Vatican City is too small and coarse for it.
 const SMALLEST_SHAPE_KM2 = 1;
 
 // A view takes the level of detail that fits its scale, the radius of the globe in pixels.

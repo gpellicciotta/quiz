@@ -332,6 +332,8 @@ describe('importBank', () => {
     });
 
     it('draws a map for every item and does not read the maps of the source', async () => {
+        await mkdir(path.join(source, 'img', 'maps'), { recursive: true });
+        await writeFile(path.join(source, 'img', 'maps', 'be.svg'), 'not a map');
         await importBank({ source, data, date: DATE, drawer });
         const files = Object.keys(await snapshot(path.join(data, BANK_NAME)));
         const bank = loadBank(data, BANK_NAME);
@@ -339,7 +341,6 @@ describe('importBank', () => {
         expect(bank.items.every((item) => item.fields.map !== undefined)).toBe(true);
         const map = await readFile(path.join(data, BANK_NAME, 'media', 'maps', 'be.webp'));
         expect(map).toEqual(await drawer.image('be'));
-        expect(existsSync(path.join(source, 'img', 'maps'))).toBe(false);
     });
 
     it('generates a map-to-name quiz that shows the map without naming the country in its file name', async () => {
