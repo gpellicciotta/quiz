@@ -40,3 +40,6 @@ The screens lay out two to six answer boxes without overflow, on a phone and on 
 - [2026-12-26] **[Verify]**
   Recorded the red phase: three new tests failed with invalid-answer and a missing rejection; see validation-proof.md.
 
+- [2026-12-26] **[Decided]**
+  Presenter rows grow for long answers, and a fit step zooms the question out to 60% when it would overflow.
+
