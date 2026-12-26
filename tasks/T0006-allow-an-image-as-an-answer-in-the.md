@@ -1,11 +1,11 @@
 ---
 id: T0006
-owner: ~
-needs: [T0004, T0005]
-branch: —
-worktree: —
-status: ready
-started_at: —
+owner: "@claude"
+needs: []
+branch: task/T0006-allow-an-image-as-an-answer-in-the
+worktree: .plan/work/T0006-allow-an-image-as-an-answer-in-the
+status: active
+started_at: "2026-12-26T15:12:20Z"
 ended_at: —
 review: agent
 preview: none
