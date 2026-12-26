@@ -30,6 +30,20 @@ The screens lay out two to six answer boxes without overflow, on a phone and on 
 - [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
+## Visual Verification
+All 120 screenshots and the [script](T0001-make-the-game-rules-and-the-screens-handle/visual/shots.mjs) are in [visual/](T0001-make-the-game-rules-and-the-screens-handle/visual/).
+
+- Presenter, 6 answers, closed: [before](T0001-make-the-game-rules-and-the-screens-handle/visual/before-presenter-6-long-closed.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-presenter-6-long-closed.png).
+- Presenter, 5 answers, open: [before](T0001-make-the-game-rules-and-the-screens-handle/visual/before-presenter-5-long-open.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-presenter-5-long-open.png).
+- Presenter, 3 answers, open: [before](T0001-make-the-game-rules-and-the-screens-handle/visual/before-presenter-3-long-open.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-presenter-3-long-open.png).
+- Presenter, 2 answers, closed: [before](T0001-make-the-game-rules-and-the-screens-handle/visual/before-presenter-2-long-closed.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-presenter-2-long-closed.png).
+- Presenter, 6 answers with picture, closed: [before](T0001-make-the-game-rules-and-the-screens-handle/visual/before-presenter-6-image-closed.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-presenter-6-image-closed.png).
+- Presenter, 4 answers with picture, long, closed: [before](T0001-make-the-game-rules-and-the-screens-handle/visual/before-presenter-4-image-long-closed.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-presenter-4-image-long-closed.png).
+- Presenter, 4 answers, open: [before](T0001-make-the-game-rules-and-the-screens-handle/visual/before-presenter-4-long-open.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-presenter-4-long-open.png).
+- Player, 6 answers, closed: [before](T0001-make-the-game-rules-and-the-screens-handle/visual/before-player-6-long-closed.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-player-6-long-closed.png).
+- Player, 3 answers, open: [before](T0001-make-the-game-rules-and-the-screens-handle/visual/before-player-3-long-open.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-player-3-long-open.png).
+- Player, 2 answers, closed: [before](T0001-make-the-game-rules-and-the-screens-handle/visual/before-player-2-long-closed.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-player-2-long-closed.png).
+
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
@@ -52,5 +66,8 @@ The screens lay out two to six answer boxes without overflow, on a phone and on 
 
 - [2026-12-26] **[Visual]**
   Captured 60 before and 60 after screenshots of 15 slides; no console errors, no failed requests.
-  - Before and after: [6 answers](T0001-make-the-game-rules-and-the-screens-handle/visual/before-presenter-6-long-closed.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-presenter-6-long-closed.png).
+  - Six answers: [before](T0001-make-the-game-rules-and-the-screens-handle/visual/before-presenter-6-long-closed.png), [after](T0001-make-the-game-rules-and-the-screens-handle/visual/after-presenter-6-long-closed.png).
+
+- [2026-12-26] **[Doc]**
+  Updated the web UI, REST API, and architecture specifications and CHANGELOG.md; quiz-format.md stays for T0002.
 
