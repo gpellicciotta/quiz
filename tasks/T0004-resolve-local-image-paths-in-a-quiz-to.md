@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 585.0, input: 138, output: 32071, cache_read: 6405576, cache_write: 121562}
 work_duration: 554.6
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T14:59:06Z"
 ---
 # T0004: Resolve local image paths in a quiz to its media folder and check them at startup
 
@@ -68,4 +71,7 @@ The server refuses to start a quiz that names a missing file and names the quest
 - [2026-12-26] **[Implement]**
   Authored failing unit, server, and CLI tests; they failed as expected before the implementation.
   - Failure output in validation-proof.md.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
