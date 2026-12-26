@@ -1,11 +1,11 @@
 ---
 id: T0007
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0007-define-the-question-bank-format-and-add-a
+worktree: .plan/work/T0007-define-the-question-bank-format-and-add-a
+status: active
+started_at: "2026-12-26T15:21:08Z"
 ended_at: —
 review: agent
 preview: none
