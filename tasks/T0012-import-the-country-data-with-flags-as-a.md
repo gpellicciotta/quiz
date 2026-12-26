@@ -73,3 +73,8 @@ Generated quizzes are exempt from the rule that every source link was fetched an
   - Europe flag quiz: 20 answers, all from region Europe.
   - Alt texts only Vlag; media names q01 to q05.
 
+- [2026-12-26] **[Visual]**
+  Played question 1 of each quiz to closed on the three screens; before and after logs match.
+  - Browser problems: none; no correct answer shown while open.
+  - Links: validation-proof.md#screenshots and visual/.
+
