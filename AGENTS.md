@@ -41,3 +41,4 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 - Never send a correct answer to any screen before the moderator closes the question.
 - Never put player tokens or the moderator PIN in a view, a log entry, or a log file.
 - Never state a fact in a quiz without a source link that was fetched and read.
+  Exception: a quiz generated from a question bank needs only the source link that its bank gives per question.
