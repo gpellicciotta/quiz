@@ -1,6 +1,7 @@
 ---
 id: T0002
 owner: "@claude"
+session: claude-20261226-5d2814
 needs: []
 branch: task/T0002-allow-two-to-six-answers-per-question-in
 worktree: .plan/work/T0002-allow-two-to-six-answers-per-question-in
