@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 1804.5, input: 2, output: 4}
+  worker: {turns: 2, duration_s: 1839.4, input: 12, output: 1661, cache_read: 784541, cache_write: 7936}
 work_duration: 1836.6
 ---
 # T0010: Add the devops generate action that draws a quiz file and its media from a question bank
