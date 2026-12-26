@@ -14,9 +14,11 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 286.0, input: 74, output: 18212, cache_read: 2652331, cache_write: 82594}
 work_duration: 277.4
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-26T14:47:26Z"
+reviewed_by: "@claude"
+review_session: claude-20261226-324575
 ---
 # T0003: Serve the media files of a quiz from a folder beside its quiz file
 
@@ -33,7 +35,7 @@ The quiz format does not refer to these files yet; T0004 adds that.
 - [x] **[Implement]** Implement the change until the new tests pass.
 - [x] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [x] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-26] **[Doc]**
@@ -61,4 +63,8 @@ The quiz format does not refer to these files yet; T0004 adds that.
 
 - [2026-12-26] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-26] **[Review]**
+  Round 1 approved by @claude: The work meets every goal and technical requirement.
+  - Findings: [review-findings-1.md](T0003-serve-the-media-files-of-a-quiz-from/review-findings-1.md).
 
