@@ -50,3 +50,6 @@ The server refuses to start a quiz that names a missing file and names the quest
 - [2026-12-26] **[Doc]**
   Size note: the task crossed the typical line with 12 counted files and 219 lines; the reason is in technical-spec.md.
 
+- [2026-12-26] **[Doc]**
+  Updated the quiz format, REST API, architecture, requirements TEC-1, and CHANGELOG.md.
+
