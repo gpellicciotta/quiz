@@ -1,6 +1,7 @@
 ---
 id: T0001
 owner: "@claude"
+session: claude-20261226-49d700
 needs: []
 branch: task/T0001-make-the-game-rules-and-the-screens-handle
 worktree: .plan/work/T0001-make-the-game-rules-and-the-screens-handle
