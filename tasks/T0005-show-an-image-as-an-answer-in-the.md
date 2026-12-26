@@ -64,3 +64,6 @@ The quiz format cannot express image answers until T0006, so no quiz changes in 
 - [2026-12-26] **[Implement]**
   Authored three view tests for image answers: images per role and phase, none for the moderator, none on text-only answers.
 
+- [2026-12-26] **[Verify]**
+  Ran the new tests before the implementation; the image pass-through test failed as expected, recorded in red.txt.
+
