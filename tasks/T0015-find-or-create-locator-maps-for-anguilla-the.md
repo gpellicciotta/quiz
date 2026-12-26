@@ -22,7 +22,7 @@ Anyone can draw them again with one devops action, and change the colors in one 
 ## Task Execution Steps
 - [x] **[Read]**      Read the technical specification, the study, and the code they name.
 - [x] **[Implement]** Author the failing tests that the technical specification names.
-- [ ] **[Verify]**    Run the new tests and record their failure output.
+- [x] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Implement the world file, the drawing, and the import change until the new tests pass.
 - [ ] **[Implement]** Build the world file, run the import, and look at all 249 maps.
 - [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
