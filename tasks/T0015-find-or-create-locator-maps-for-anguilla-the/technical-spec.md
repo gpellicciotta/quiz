@@ -27,6 +27,12 @@
 - docs/specs/architecture-spec.md
 - README.md
 - AGENTS.md
+- CHANGELOG.md
+- scripts/draw-map.js
+- scripts/build-world-map.js
+- scripts/world-map.json
+- tests/draw-map.test.js
+- tests/build-world-map.test.js
 
 ### Tests
 - Unit: every country of the bank has a shape, disputed places belong to the documented country, and no area is lost.

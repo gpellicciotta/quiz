@@ -10,10 +10,9 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
-review_status: approved
-review_round: 1
-review_requested_at: "2026-12-26T20:53:29Z"
-reviewed_by: "@claude"
+review_status: pending
+review_round: 2
+review_requested_at: "2026-12-26T20:57:31Z"
 review_session: claude-20261226-c27642
 ---
 # T0015: Draw the locator maps of all countries from Natural Earth data instead of shrinking the Wikipedia maps
@@ -33,7 +32,7 @@ Anyone can draw them again with one devops action, and change the colors in one 
 - [x] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [x] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
 - [x] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
-- [x] **[Review]**    Obtain review approval of the finished work before completion.
+- [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-26] **[Doc]**
@@ -81,7 +80,10 @@ Anyone can draw them again with one devops action, and change the colors in one 
 
 - [2026-12-26] **[Verify]**
   Recorded task outcomes; the size excludes added, deleted, and generated files.
-  - Files touched: 7.
-  - Lines touched: 380.
+  - Files touched: 8.
+  - Lines touched: 376.
   - Reopenings: 0.
+
+- [2026-12-26] **[Review]**
+  Round 2 requested (mode: agent); the work changed after the round 1 approval of commit d26c45d.
 
