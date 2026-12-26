@@ -81,3 +81,6 @@ Add a `map` field to the country items and templates that ask for a country by i
   - TF017.
   - TF020.
 
+- [2026-12-26] **[Read]**
+  Read the technical spec, import-countries.js, its tests, banks.js media checks, and the generator media handling.
+
