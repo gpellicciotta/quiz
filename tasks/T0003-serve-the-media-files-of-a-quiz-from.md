@@ -26,7 +26,7 @@ The quiz format does not refer to these files yet; T0004 adds that.
 - [x] **[Verify]**    Run the new tests and record their failure output.
 - [x] **[Implement]** Implement the change until the new tests pass.
 - [x] **[Verify]**    Run `python scripts/devops.py check` and record its output.
-- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
+- [x] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
