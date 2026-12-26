@@ -33,3 +33,9 @@ The server refuses to start a quiz that names a missing file and names the quest
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Implement]**
+  Resolved local image references to /media/{{file}} in the parser and checked their files in loadQuiz and listQuizzes.
+  - Shared the media name rule from questions.js with server.js.
+  - Moved the media folder helper from cli.js to quizzes.js.
+
