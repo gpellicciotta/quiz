@@ -8,6 +8,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0004 [needs: T0003] Resolve local image paths in a quiz to its media folder and check them at startup.
 - [ ] T0005 [needs: T0001] Show an image as an answer in the question views and on the screens.
 - [ ] T0006 [needs: T0004, T0005] Allow an image as an answer in the quiz format.
+- [ ] T0007 Define the question bank format and add a loader that validates the banks in the data folder.
 
 ## Backlog
 *(Currently no tasks)*
