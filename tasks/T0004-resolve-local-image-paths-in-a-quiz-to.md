@@ -47,3 +47,6 @@ The server refuses to start a quiz that names a missing file and names the quest
   Captured before and after screens for a local SVG and JPEG; after shows no console or network errors.
   - Screenshots linked in validation-proof.md.
 
+- [2026-12-26] **[Doc]**
+  Size note: the task crossed the typical line with 12 counted files and 219 lines; the reason is in technical-spec.md.
+
