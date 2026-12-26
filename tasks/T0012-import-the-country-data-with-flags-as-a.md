@@ -45,3 +45,9 @@ Generated quizzes are exempt from the rule that every source link was fetched an
   - Bouvet and Svalbard draw the Norwegian flag differently.
   - Kingston is the capital of Jamaica and Norfolk Island.
 
+- [2026-12-26] **[Verify]**
+  Fetched and read the license pages; both allow copies in a public repository.
+  - flag-icons LICENSE: MIT, Copyright (c) 2013 Panayiotis Lipiridis.
+  - country-study-help on GitHub: public, MIT license.
+  - restcountries GitLab: MPL-2.0; restcountries.com names no data license.
+
