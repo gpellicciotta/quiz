@@ -50,3 +50,7 @@ The correct and extra markers work on image answers as they do on text answers.
   - Lines touched: 203.
   - Reopenings: 0.
 
+- [2026-12-26] **[Verify]**
+  Completion validation found 1 errors; pending fix turn 1 of 2.
+  - TF020.
+
