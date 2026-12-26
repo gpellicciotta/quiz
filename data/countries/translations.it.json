@@ -1256,6 +1256,14 @@
     },
     "capital-to-name": {
       "question": "Quale paese ha questa capitale: {{capital}}?"
+    },
+    "map-to-name": {
+      "question": "Quale paese mostra questa mappa?",
+      "alt": "Mappa"
+    },
+    "name-to-map": {
+      "question": "Quale mappa mostra questo paese: {{name}}?",
+      "alt": "Mappa"
     }
   }
 }

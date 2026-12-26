@@ -82,6 +82,8 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
   - The `import-bank` action of [devops.py](../../scripts/devops.py) runs it; pure functions map the source data.
 - [import-countries.js](../../scripts/import-countries.js) generates the `countries` bank from country-study-help in the same way.
   - It leaves out a flag that another item shows too, so every flag question has one correct answer.
+  - It renders each SVG locator map as a WebP image 600 pixels wide, with the `sharp` development dependency.
+  - It swaps the bank folder in only after the new bank passes the check, and keeps the old one otherwise.
   - Git stores the files below `data/*/media/` as binary, byte for byte, so their recorded hashes stay valid.
 - [generate.js](../../src/generate.js) draws a quiz from a bank and writes it as quiz markdown, as pure functions.
   - A seeded generator picks the questions and shuffles their answers, so a seed repeats a draw.

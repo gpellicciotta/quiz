@@ -17,6 +17,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/ad.svg"
+        },
+        "map": {
+          "file": "maps/ad.webp"
         }
       }
     },
@@ -34,6 +37,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/ae.svg"
+        },
+        "map": {
+          "file": "maps/ae.webp"
         }
       }
     },
@@ -51,6 +57,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/af.svg"
+        },
+        "map": {
+          "file": "maps/af.webp"
         }
       }
     },
@@ -68,6 +77,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/ag.svg"
+        },
+        "map": {
+          "file": "maps/ag.webp"
         }
       }
     },
@@ -83,6 +95,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/ai.svg"
+        },
+        "map": {
+          "file": "maps/ai.webp"
         }
       }
     },
@@ -100,6 +115,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/al.svg"
+        },
+        "map": {
+          "file": "maps/al.webp"
         }
       }
     },
@@ -117,6 +135,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/am.svg"
+        },
+        "map": {
+          "file": "maps/am.webp"
         }
       }
     },
@@ -134,6 +155,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/ao.svg"
+        },
+        "map": {
+          "file": "maps/ao.webp"
         }
       }
     },
@@ -148,6 +172,9 @@
         "region": "Antarctic",
         "flag": {
           "file": "flags/aq.svg"
+        },
+        "map": {
+          "file": "maps/aq.webp"
         }
       }
     },
@@ -165,6 +192,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/ar.svg"
+        },
+        "map": {
+          "file": "maps/ar.webp"
         }
       }
     },
@@ -180,6 +210,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/as.svg"
+        },
+        "map": {
+          "file": "maps/as.webp"
         }
       }
     },
@@ -197,6 +230,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/at.svg"
+        },
+        "map": {
+          "file": "maps/at.webp"
         }
       }
     },
@@ -214,6 +250,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/au.svg"
+        },
+        "map": {
+          "file": "maps/au.webp"
         }
       }
     },
@@ -229,6 +268,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/aw.svg"
+        },
+        "map": {
+          "file": "maps/aw.webp"
         }
       }
     },
@@ -244,6 +286,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/ax.svg"
+        },
+        "map": {
+          "file": "maps/ax.webp"
         }
       }
     },
@@ -261,6 +306,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/az.svg"
+        },
+        "map": {
+          "file": "maps/az.webp"
         }
       }
     },
@@ -278,6 +326,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/ba.svg"
+        },
+        "map": {
+          "file": "maps/ba.webp"
         }
       }
     },
@@ -295,6 +346,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/bb.svg"
+        },
+        "map": {
+          "file": "maps/bb.webp"
         }
       }
     },
@@ -312,6 +366,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/bd.svg"
+        },
+        "map": {
+          "file": "maps/bd.webp"
         }
       }
     },
@@ -329,6 +386,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/be.svg"
+        },
+        "map": {
+          "file": "maps/be.webp"
         }
       }
     },
@@ -346,6 +406,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/bf.svg"
+        },
+        "map": {
+          "file": "maps/bf.webp"
         }
       }
     },
@@ -363,6 +426,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/bg.svg"
+        },
+        "map": {
+          "file": "maps/bg.webp"
         }
       }
     },
@@ -380,6 +446,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/bh.svg"
+        },
+        "map": {
+          "file": "maps/bh.webp"
         }
       }
     },
@@ -397,6 +466,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/bi.svg"
+        },
+        "map": {
+          "file": "maps/bi.webp"
         }
       }
     },
@@ -414,6 +486,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/bj.svg"
+        },
+        "map": {
+          "file": "maps/bj.webp"
         }
       }
     },
@@ -426,7 +501,10 @@
       "fields": {
         "name": "Saint Barthélemy",
         "capital": "Gustavia",
-        "region": "Americas"
+        "region": "Americas",
+        "map": {
+          "file": "maps/bl.webp"
+        }
       }
     },
     {
@@ -441,6 +519,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/bm.svg"
+        },
+        "map": {
+          "file": "maps/bm.webp"
         }
       }
     },
@@ -458,6 +539,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/bn.svg"
+        },
+        "map": {
+          "file": "maps/bn.webp"
         }
       }
     },
@@ -475,6 +559,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/bo.svg"
+        },
+        "map": {
+          "file": "maps/bo.webp"
         }
       }
     },
@@ -490,6 +577,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/bq.svg"
+        },
+        "map": {
+          "file": "maps/bq.webp"
         }
       }
     },
@@ -507,6 +597,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/br.svg"
+        },
+        "map": {
+          "file": "maps/br.webp"
         }
       }
     },
@@ -524,6 +617,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/bs.svg"
+        },
+        "map": {
+          "file": "maps/bs.webp"
         }
       }
     },
@@ -541,6 +637,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/bt.svg"
+        },
+        "map": {
+          "file": "maps/bt.webp"
         }
       }
     },
@@ -552,7 +651,10 @@
       "source": "https://en.wikipedia.org/wiki/Bouvet%20Island",
       "fields": {
         "name": "Bouvet Island",
-        "region": "Antarctic"
+        "region": "Antarctic",
+        "map": {
+          "file": "maps/bv.webp"
+        }
       }
     },
     {
@@ -569,6 +671,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/bw.svg"
+        },
+        "map": {
+          "file": "maps/bw.webp"
         }
       }
     },
@@ -586,6 +691,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/by.svg"
+        },
+        "map": {
+          "file": "maps/by.webp"
         }
       }
     },
@@ -603,6 +711,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/bz.svg"
+        },
+        "map": {
+          "file": "maps/bz.webp"
         }
       }
     },
@@ -620,6 +731,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/ca.svg"
+        },
+        "map": {
+          "file": "maps/ca.webp"
         }
       }
     },
@@ -635,6 +749,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/cc.svg"
+        },
+        "map": {
+          "file": "maps/cc.webp"
         }
       }
     },
@@ -652,6 +769,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/cd.svg"
+        },
+        "map": {
+          "file": "maps/cd.webp"
         }
       }
     },
@@ -669,6 +789,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/cf.svg"
+        },
+        "map": {
+          "file": "maps/cf.webp"
         }
       }
     },
@@ -686,6 +809,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/cg.svg"
+        },
+        "map": {
+          "file": "maps/cg.webp"
         }
       }
     },
@@ -703,6 +829,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/ch.svg"
+        },
+        "map": {
+          "file": "maps/ch.webp"
         }
       }
     },
@@ -720,6 +849,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/ci.svg"
+        },
+        "map": {
+          "file": "maps/ci.webp"
         }
       }
     },
@@ -735,6 +867,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/ck.svg"
+        },
+        "map": {
+          "file": "maps/ck.webp"
         }
       }
     },
@@ -752,6 +887,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/cl.svg"
+        },
+        "map": {
+          "file": "maps/cl.webp"
         }
       }
     },
@@ -769,6 +907,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/cm.svg"
+        },
+        "map": {
+          "file": "maps/cm.webp"
         }
       }
     },
@@ -786,6 +927,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/cn.svg"
+        },
+        "map": {
+          "file": "maps/cn.webp"
         }
       }
     },
@@ -803,6 +947,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/co.svg"
+        },
+        "map": {
+          "file": "maps/co.webp"
         }
       }
     },
@@ -820,6 +967,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/cr.svg"
+        },
+        "map": {
+          "file": "maps/cr.webp"
         }
       }
     },
@@ -837,6 +987,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/cu.svg"
+        },
+        "map": {
+          "file": "maps/cu.webp"
         }
       }
     },
@@ -854,6 +1007,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/cv.svg"
+        },
+        "map": {
+          "file": "maps/cv.webp"
         }
       }
     },
@@ -869,6 +1025,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/cw.svg"
+        },
+        "map": {
+          "file": "maps/cw.webp"
         }
       }
     },
@@ -884,6 +1043,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/cx.svg"
+        },
+        "map": {
+          "file": "maps/cx.webp"
         }
       }
     },
@@ -901,6 +1063,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/cy.svg"
+        },
+        "map": {
+          "file": "maps/cy.webp"
         }
       }
     },
@@ -918,6 +1083,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/cz.svg"
+        },
+        "map": {
+          "file": "maps/cz.webp"
         }
       }
     },
@@ -935,6 +1103,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/de.svg"
+        },
+        "map": {
+          "file": "maps/de.webp"
         }
       }
     },
@@ -952,6 +1123,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/dj.svg"
+        },
+        "map": {
+          "file": "maps/dj.webp"
         }
       }
     },
@@ -969,6 +1143,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/dk.svg"
+        },
+        "map": {
+          "file": "maps/dk.webp"
         }
       }
     },
@@ -986,6 +1163,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/dm.svg"
+        },
+        "map": {
+          "file": "maps/dm.webp"
         }
       }
     },
@@ -1003,6 +1183,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/do.svg"
+        },
+        "map": {
+          "file": "maps/do.webp"
         }
       }
     },
@@ -1020,6 +1203,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/dz.svg"
+        },
+        "map": {
+          "file": "maps/dz.webp"
         }
       }
     },
@@ -1037,6 +1223,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/ec.svg"
+        },
+        "map": {
+          "file": "maps/ec.webp"
         }
       }
     },
@@ -1054,6 +1243,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/ee.svg"
+        },
+        "map": {
+          "file": "maps/ee.webp"
         }
       }
     },
@@ -1071,6 +1263,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/eg.svg"
+        },
+        "map": {
+          "file": "maps/eg.webp"
         }
       }
     },
@@ -1086,6 +1281,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/eh.svg"
+        },
+        "map": {
+          "file": "maps/eh.webp"
         }
       }
     },
@@ -1103,6 +1301,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/er.svg"
+        },
+        "map": {
+          "file": "maps/er.webp"
         }
       }
     },
@@ -1120,6 +1321,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/es.svg"
+        },
+        "map": {
+          "file": "maps/es.webp"
         }
       }
     },
@@ -1137,6 +1341,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/et.svg"
+        },
+        "map": {
+          "file": "maps/et.webp"
         }
       }
     },
@@ -1154,6 +1361,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/fi.svg"
+        },
+        "map": {
+          "file": "maps/fi.webp"
         }
       }
     },
@@ -1171,6 +1381,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/fj.svg"
+        },
+        "map": {
+          "file": "maps/fj.webp"
         }
       }
     },
@@ -1186,6 +1399,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/fk.svg"
+        },
+        "map": {
+          "file": "maps/fk.webp"
         }
       }
     },
@@ -1203,6 +1419,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/fm.svg"
+        },
+        "map": {
+          "file": "maps/fm.webp"
         }
       }
     },
@@ -1218,6 +1437,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/fo.svg"
+        },
+        "map": {
+          "file": "maps/fo.webp"
         }
       }
     },
@@ -1235,6 +1457,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/fr.svg"
+        },
+        "map": {
+          "file": "maps/fr.webp"
         }
       }
     },
@@ -1252,6 +1477,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/ga.svg"
+        },
+        "map": {
+          "file": "maps/ga.webp"
         }
       }
     },
@@ -1269,6 +1497,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/gb.svg"
+        },
+        "map": {
+          "file": "maps/gb.webp"
         }
       }
     },
@@ -1286,6 +1517,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/gd.svg"
+        },
+        "map": {
+          "file": "maps/gd.webp"
         }
       }
     },
@@ -1303,6 +1537,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/ge.svg"
+        },
+        "map": {
+          "file": "maps/ge.webp"
         }
       }
     },
@@ -1315,7 +1552,10 @@
       "fields": {
         "name": "French Guiana",
         "capital": "Cayenne",
-        "region": "Americas"
+        "region": "Americas",
+        "map": {
+          "file": "maps/gf.webp"
+        }
       }
     },
     {
@@ -1330,6 +1570,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/gg.svg"
+        },
+        "map": {
+          "file": "maps/gg.webp"
         }
       }
     },
@@ -1347,6 +1590,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/gh.svg"
+        },
+        "map": {
+          "file": "maps/gh.webp"
         }
       }
     },
@@ -1362,6 +1608,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/gi.svg"
+        },
+        "map": {
+          "file": "maps/gi.webp"
         }
       }
     },
@@ -1377,6 +1626,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/gl.svg"
+        },
+        "map": {
+          "file": "maps/gl.webp"
         }
       }
     },
@@ -1394,6 +1646,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/gm.svg"
+        },
+        "map": {
+          "file": "maps/gm.webp"
         }
       }
     },
@@ -1411,6 +1666,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/gn.svg"
+        },
+        "map": {
+          "file": "maps/gn.webp"
         }
       }
     },
@@ -1423,7 +1681,10 @@
       "fields": {
         "name": "Guadeloupe",
         "capital": "Basse-Terre",
-        "region": "Americas"
+        "region": "Americas",
+        "map": {
+          "file": "maps/gp.webp"
+        }
       }
     },
     {
@@ -1440,6 +1701,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/gq.svg"
+        },
+        "map": {
+          "file": "maps/gq.webp"
         }
       }
     },
@@ -1457,6 +1721,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/gr.svg"
+        },
+        "map": {
+          "file": "maps/gr.webp"
         }
       }
     },
@@ -1472,6 +1739,9 @@
         "region": "Antarctic",
         "flag": {
           "file": "flags/gs.svg"
+        },
+        "map": {
+          "file": "maps/gs.webp"
         }
       }
     },
@@ -1489,6 +1759,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/gt.svg"
+        },
+        "map": {
+          "file": "maps/gt.webp"
         }
       }
     },
@@ -1504,6 +1777,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/gu.svg"
+        },
+        "map": {
+          "file": "maps/gu.webp"
         }
       }
     },
@@ -1520,6 +1796,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/gw.svg"
+        },
+        "map": {
+          "file": "maps/gw.webp"
         }
       }
     },
@@ -1537,6 +1816,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/gy.svg"
+        },
+        "map": {
+          "file": "maps/gy.webp"
         }
       }
     },
@@ -1552,6 +1834,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/hk.svg"
+        },
+        "map": {
+          "file": "maps/hk.webp"
         }
       }
     },
@@ -1563,7 +1848,10 @@
       "source": "https://en.wikipedia.org/wiki/Heard%20Island%20and%20McDonald%20Islands",
       "fields": {
         "name": "Heard Island and McDonald Islands",
-        "region": "Antarctic"
+        "region": "Antarctic",
+        "map": {
+          "file": "maps/hm.webp"
+        }
       }
     },
     {
@@ -1580,6 +1868,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/hn.svg"
+        },
+        "map": {
+          "file": "maps/hn.webp"
         }
       }
     },
@@ -1597,6 +1888,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/hr.svg"
+        },
+        "map": {
+          "file": "maps/hr.webp"
         }
       }
     },
@@ -1614,6 +1908,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/ht.svg"
+        },
+        "map": {
+          "file": "maps/ht.webp"
         }
       }
     },
@@ -1631,6 +1928,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/hu.svg"
+        },
+        "map": {
+          "file": "maps/hu.webp"
         }
       }
     },
@@ -1648,6 +1948,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/id.svg"
+        },
+        "map": {
+          "file": "maps/id.webp"
         }
       }
     },
@@ -1665,6 +1968,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/ie.svg"
+        },
+        "map": {
+          "file": "maps/ie.webp"
         }
       }
     },
@@ -1682,6 +1988,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/il.svg"
+        },
+        "map": {
+          "file": "maps/il.webp"
         }
       }
     },
@@ -1697,6 +2006,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/im.svg"
+        },
+        "map": {
+          "file": "maps/im.webp"
         }
       }
     },
@@ -1714,6 +2026,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/in.svg"
+        },
+        "map": {
+          "file": "maps/in.webp"
         }
       }
     },
@@ -1729,6 +2044,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/io.svg"
+        },
+        "map": {
+          "file": "maps/io.webp"
         }
       }
     },
@@ -1746,6 +2064,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/iq.svg"
+        },
+        "map": {
+          "file": "maps/iq.webp"
         }
       }
     },
@@ -1763,6 +2084,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/ir.svg"
+        },
+        "map": {
+          "file": "maps/ir.webp"
         }
       }
     },
@@ -1780,6 +2104,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/is.svg"
+        },
+        "map": {
+          "file": "maps/is.webp"
         }
       }
     },
@@ -1797,6 +2124,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/it.svg"
+        },
+        "map": {
+          "file": "maps/it.webp"
         }
       }
     },
@@ -1812,6 +2142,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/je.svg"
+        },
+        "map": {
+          "file": "maps/je.webp"
         }
       }
     },
@@ -1829,6 +2162,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/jm.svg"
+        },
+        "map": {
+          "file": "maps/jm.webp"
         }
       }
     },
@@ -1846,6 +2182,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/jo.svg"
+        },
+        "map": {
+          "file": "maps/jo.webp"
         }
       }
     },
@@ -1863,6 +2202,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/jp.svg"
+        },
+        "map": {
+          "file": "maps/jp.webp"
         }
       }
     },
@@ -1880,6 +2222,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/ke.svg"
+        },
+        "map": {
+          "file": "maps/ke.webp"
         }
       }
     },
@@ -1897,6 +2242,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/kg.svg"
+        },
+        "map": {
+          "file": "maps/kg.webp"
         }
       }
     },
@@ -1914,6 +2262,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/kh.svg"
+        },
+        "map": {
+          "file": "maps/kh.webp"
         }
       }
     },
@@ -1931,6 +2282,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/ki.svg"
+        },
+        "map": {
+          "file": "maps/ki.webp"
         }
       }
     },
@@ -1948,6 +2302,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/km.svg"
+        },
+        "map": {
+          "file": "maps/km.webp"
         }
       }
     },
@@ -1965,6 +2322,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/kn.svg"
+        },
+        "map": {
+          "file": "maps/kn.webp"
         }
       }
     },
@@ -1982,6 +2342,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/kp.svg"
+        },
+        "map": {
+          "file": "maps/kp.webp"
         }
       }
     },
@@ -1999,6 +2362,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/kr.svg"
+        },
+        "map": {
+          "file": "maps/kr.webp"
         }
       }
     },
@@ -2016,6 +2382,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/kw.svg"
+        },
+        "map": {
+          "file": "maps/kw.webp"
         }
       }
     },
@@ -2031,6 +2400,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/ky.svg"
+        },
+        "map": {
+          "file": "maps/ky.webp"
         }
       }
     },
@@ -2048,6 +2420,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/kz.svg"
+        },
+        "map": {
+          "file": "maps/kz.webp"
         }
       }
     },
@@ -2065,6 +2440,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/la.svg"
+        },
+        "map": {
+          "file": "maps/la.webp"
         }
       }
     },
@@ -2082,6 +2460,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/lb.svg"
+        },
+        "map": {
+          "file": "maps/lb.webp"
         }
       }
     },
@@ -2099,6 +2480,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/lc.svg"
+        },
+        "map": {
+          "file": "maps/lc.webp"
         }
       }
     },
@@ -2116,6 +2500,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/li.svg"
+        },
+        "map": {
+          "file": "maps/li.webp"
         }
       }
     },
@@ -2133,6 +2520,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/lk.svg"
+        },
+        "map": {
+          "file": "maps/lk.webp"
         }
       }
     },
@@ -2150,6 +2540,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/lr.svg"
+        },
+        "map": {
+          "file": "maps/lr.webp"
         }
       }
     },
@@ -2167,6 +2560,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/ls.svg"
+        },
+        "map": {
+          "file": "maps/ls.webp"
         }
       }
     },
@@ -2184,6 +2580,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/lt.svg"
+        },
+        "map": {
+          "file": "maps/lt.webp"
         }
       }
     },
@@ -2201,6 +2600,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/lu.svg"
+        },
+        "map": {
+          "file": "maps/lu.webp"
         }
       }
     },
@@ -2218,6 +2620,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/lv.svg"
+        },
+        "map": {
+          "file": "maps/lv.webp"
         }
       }
     },
@@ -2235,6 +2640,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/ly.svg"
+        },
+        "map": {
+          "file": "maps/ly.webp"
         }
       }
     },
@@ -2252,6 +2660,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/ma.svg"
+        },
+        "map": {
+          "file": "maps/ma.webp"
         }
       }
     },
@@ -2269,6 +2680,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/mc.svg"
+        },
+        "map": {
+          "file": "maps/mc.webp"
         }
       }
     },
@@ -2286,6 +2700,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/md.svg"
+        },
+        "map": {
+          "file": "maps/md.webp"
         }
       }
     },
@@ -2303,6 +2720,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/me.svg"
+        },
+        "map": {
+          "file": "maps/me.webp"
         }
       }
     },
@@ -2315,7 +2735,10 @@
       "fields": {
         "name": "Saint Martin",
         "capital": "Marigot",
-        "region": "Americas"
+        "region": "Americas",
+        "map": {
+          "file": "maps/mf.webp"
+        }
       }
     },
     {
@@ -2332,6 +2755,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/mg.svg"
+        },
+        "map": {
+          "file": "maps/mg.webp"
         }
       }
     },
@@ -2349,6 +2775,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/mh.svg"
+        },
+        "map": {
+          "file": "maps/mh.webp"
         }
       }
     },
@@ -2366,6 +2795,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/mk.svg"
+        },
+        "map": {
+          "file": "maps/mk.webp"
         }
       }
     },
@@ -2383,6 +2815,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/ml.svg"
+        },
+        "map": {
+          "file": "maps/ml.webp"
         }
       }
     },
@@ -2400,6 +2835,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/mm.svg"
+        },
+        "map": {
+          "file": "maps/mm.webp"
         }
       }
     },
@@ -2417,6 +2855,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/mn.svg"
+        },
+        "map": {
+          "file": "maps/mn.webp"
         }
       }
     },
@@ -2431,6 +2872,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/mo.svg"
+        },
+        "map": {
+          "file": "maps/mo.webp"
         }
       }
     },
@@ -2446,6 +2890,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/mp.svg"
+        },
+        "map": {
+          "file": "maps/mp.webp"
         }
       }
     },
@@ -2461,6 +2908,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/mq.svg"
+        },
+        "map": {
+          "file": "maps/mq.webp"
         }
       }
     },
@@ -2478,6 +2928,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/mr.svg"
+        },
+        "map": {
+          "file": "maps/mr.webp"
         }
       }
     },
@@ -2493,6 +2946,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/ms.svg"
+        },
+        "map": {
+          "file": "maps/ms.webp"
         }
       }
     },
@@ -2510,6 +2966,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/mt.svg"
+        },
+        "map": {
+          "file": "maps/mt.webp"
         }
       }
     },
@@ -2527,6 +2986,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/mu.svg"
+        },
+        "map": {
+          "file": "maps/mu.webp"
         }
       }
     },
@@ -2544,6 +3006,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/mv.svg"
+        },
+        "map": {
+          "file": "maps/mv.webp"
         }
       }
     },
@@ -2561,6 +3026,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/mw.svg"
+        },
+        "map": {
+          "file": "maps/mw.webp"
         }
       }
     },
@@ -2578,6 +3046,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/mx.svg"
+        },
+        "map": {
+          "file": "maps/mx.webp"
         }
       }
     },
@@ -2595,6 +3066,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/my.svg"
+        },
+        "map": {
+          "file": "maps/my.webp"
         }
       }
     },
@@ -2612,6 +3086,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/mz.svg"
+        },
+        "map": {
+          "file": "maps/mz.webp"
         }
       }
     },
@@ -2629,6 +3106,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/na.svg"
+        },
+        "map": {
+          "file": "maps/na.webp"
         }
       }
     },
@@ -2644,6 +3124,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/nc.svg"
+        },
+        "map": {
+          "file": "maps/nc.webp"
         }
       }
     },
@@ -2661,6 +3144,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/ne.svg"
+        },
+        "map": {
+          "file": "maps/ne.webp"
         }
       }
     },
@@ -2676,6 +3162,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/nf.svg"
+        },
+        "map": {
+          "file": "maps/nf.webp"
         }
       }
     },
@@ -2693,6 +3182,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/ng.svg"
+        },
+        "map": {
+          "file": "maps/ng.webp"
         }
       }
     },
@@ -2710,6 +3202,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/ni.svg"
+        },
+        "map": {
+          "file": "maps/ni.webp"
         }
       }
     },
@@ -2727,6 +3222,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/nl.svg"
+        },
+        "map": {
+          "file": "maps/nl.webp"
         }
       }
     },
@@ -2744,6 +3242,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/no.svg"
+        },
+        "map": {
+          "file": "maps/no.webp"
         }
       }
     },
@@ -2761,6 +3262,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/np.svg"
+        },
+        "map": {
+          "file": "maps/np.webp"
         }
       }
     },
@@ -2778,6 +3282,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/nr.svg"
+        },
+        "map": {
+          "file": "maps/nr.webp"
         }
       }
     },
@@ -2793,6 +3300,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/nu.svg"
+        },
+        "map": {
+          "file": "maps/nu.webp"
         }
       }
     },
@@ -2810,6 +3320,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/nz.svg"
+        },
+        "map": {
+          "file": "maps/nz.webp"
         }
       }
     },
@@ -2827,6 +3340,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/om.svg"
+        },
+        "map": {
+          "file": "maps/om.webp"
         }
       }
     },
@@ -2844,6 +3360,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/pa.svg"
+        },
+        "map": {
+          "file": "maps/pa.webp"
         }
       }
     },
@@ -2861,6 +3380,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/pe.svg"
+        },
+        "map": {
+          "file": "maps/pe.webp"
         }
       }
     },
@@ -2876,6 +3398,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/pf.svg"
+        },
+        "map": {
+          "file": "maps/pf.webp"
         }
       }
     },
@@ -2893,6 +3418,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/pg.svg"
+        },
+        "map": {
+          "file": "maps/pg.webp"
         }
       }
     },
@@ -2910,6 +3438,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/ph.svg"
+        },
+        "map": {
+          "file": "maps/ph.webp"
         }
       }
     },
@@ -2927,6 +3458,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/pk.svg"
+        },
+        "map": {
+          "file": "maps/pk.webp"
         }
       }
     },
@@ -2944,6 +3478,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/pl.svg"
+        },
+        "map": {
+          "file": "maps/pl.webp"
         }
       }
     },
@@ -2956,7 +3493,10 @@
       "fields": {
         "name": "Saint Pierre and Miquelon",
         "capital": "Saint-Pierre",
-        "region": "Americas"
+        "region": "Americas",
+        "map": {
+          "file": "maps/pm.webp"
+        }
       }
     },
     {
@@ -2971,6 +3511,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/pn.svg"
+        },
+        "map": {
+          "file": "maps/pn.webp"
         }
       }
     },
@@ -2986,6 +3529,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/pr.svg"
+        },
+        "map": {
+          "file": "maps/pr.webp"
         }
       }
     },
@@ -3001,6 +3547,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/ps.svg"
+        },
+        "map": {
+          "file": "maps/ps.webp"
         }
       }
     },
@@ -3018,6 +3567,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/pt.svg"
+        },
+        "map": {
+          "file": "maps/pt.webp"
         }
       }
     },
@@ -3035,6 +3587,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/pw.svg"
+        },
+        "map": {
+          "file": "maps/pw.webp"
         }
       }
     },
@@ -3052,6 +3607,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/py.svg"
+        },
+        "map": {
+          "file": "maps/py.webp"
         }
       }
     },
@@ -3069,6 +3627,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/qa.svg"
+        },
+        "map": {
+          "file": "maps/qa.webp"
         }
       }
     },
@@ -3081,7 +3642,10 @@
       "fields": {
         "name": "Réunion",
         "capital": "Saint-Denis",
-        "region": "Africa"
+        "region": "Africa",
+        "map": {
+          "file": "maps/re.webp"
+        }
       }
     },
     {
@@ -3098,6 +3662,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/ro.svg"
+        },
+        "map": {
+          "file": "maps/ro.webp"
         }
       }
     },
@@ -3115,6 +3682,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/rs.svg"
+        },
+        "map": {
+          "file": "maps/rs.webp"
         }
       }
     },
@@ -3132,6 +3702,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/ru.svg"
+        },
+        "map": {
+          "file": "maps/ru.webp"
         }
       }
     },
@@ -3149,6 +3722,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/rw.svg"
+        },
+        "map": {
+          "file": "maps/rw.webp"
         }
       }
     },
@@ -3166,6 +3742,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/sa.svg"
+        },
+        "map": {
+          "file": "maps/sa.webp"
         }
       }
     },
@@ -3183,6 +3762,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/sb.svg"
+        },
+        "map": {
+          "file": "maps/sb.webp"
         }
       }
     },
@@ -3200,6 +3782,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/sc.svg"
+        },
+        "map": {
+          "file": "maps/sc.webp"
         }
       }
     },
@@ -3217,6 +3802,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/sd.svg"
+        },
+        "map": {
+          "file": "maps/sd.webp"
         }
       }
     },
@@ -3234,6 +3822,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/se.svg"
+        },
+        "map": {
+          "file": "maps/se.webp"
         }
       }
     },
@@ -3251,6 +3842,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/sg.svg"
+        },
+        "map": {
+          "file": "maps/sg.webp"
         }
       }
     },
@@ -3263,7 +3857,10 @@
       "fields": {
         "name": "Saint Helena, Ascension and Tristan da Cunha",
         "capital": "Jamestown",
-        "region": "Africa"
+        "region": "Africa",
+        "map": {
+          "file": "maps/sh.webp"
+        }
       }
     },
     {
@@ -3280,6 +3877,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/si.svg"
+        },
+        "map": {
+          "file": "maps/si.webp"
         }
       }
     },
@@ -3292,7 +3892,10 @@
       "fields": {
         "name": "Svalbard and Jan Mayen",
         "capital": "Longyearbyen",
-        "region": "Europe"
+        "region": "Europe",
+        "map": {
+          "file": "maps/sj.webp"
+        }
       }
     },
     {
@@ -3309,6 +3912,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/sk.svg"
+        },
+        "map": {
+          "file": "maps/sk.webp"
         }
       }
     },
@@ -3326,6 +3932,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/sl.svg"
+        },
+        "map": {
+          "file": "maps/sl.webp"
         }
       }
     },
@@ -3343,6 +3952,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/sm.svg"
+        },
+        "map": {
+          "file": "maps/sm.webp"
         }
       }
     },
@@ -3360,6 +3972,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/sn.svg"
+        },
+        "map": {
+          "file": "maps/sn.webp"
         }
       }
     },
@@ -3377,6 +3992,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/so.svg"
+        },
+        "map": {
+          "file": "maps/so.webp"
         }
       }
     },
@@ -3394,6 +4012,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/sr.svg"
+        },
+        "map": {
+          "file": "maps/sr.webp"
         }
       }
     },
@@ -3411,6 +4032,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/ss.svg"
+        },
+        "map": {
+          "file": "maps/ss.webp"
         }
       }
     },
@@ -3428,6 +4052,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/st.svg"
+        },
+        "map": {
+          "file": "maps/st.webp"
         }
       }
     },
@@ -3445,6 +4072,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/sv.svg"
+        },
+        "map": {
+          "file": "maps/sv.webp"
         }
       }
     },
@@ -3460,6 +4090,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/sx.svg"
+        },
+        "map": {
+          "file": "maps/sx.webp"
         }
       }
     },
@@ -3477,6 +4110,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/sy.svg"
+        },
+        "map": {
+          "file": "maps/sy.webp"
         }
       }
     },
@@ -3494,6 +4130,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/sz.svg"
+        },
+        "map": {
+          "file": "maps/sz.webp"
         }
       }
     },
@@ -3509,6 +4148,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/tc.svg"
+        },
+        "map": {
+          "file": "maps/tc.webp"
         }
       }
     },
@@ -3526,6 +4168,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/td.svg"
+        },
+        "map": {
+          "file": "maps/td.webp"
         }
       }
     },
@@ -3541,6 +4186,9 @@
         "region": "Antarctic",
         "flag": {
           "file": "flags/tf.svg"
+        },
+        "map": {
+          "file": "maps/tf.webp"
         }
       }
     },
@@ -3558,6 +4206,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/tg.svg"
+        },
+        "map": {
+          "file": "maps/tg.webp"
         }
       }
     },
@@ -3575,6 +4226,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/th.svg"
+        },
+        "map": {
+          "file": "maps/th.webp"
         }
       }
     },
@@ -3592,6 +4246,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/tj.svg"
+        },
+        "map": {
+          "file": "maps/tj.webp"
         }
       }
     },
@@ -3607,6 +4264,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/tk.svg"
+        },
+        "map": {
+          "file": "maps/tk.webp"
         }
       }
     },
@@ -3624,6 +4284,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/tl.svg"
+        },
+        "map": {
+          "file": "maps/tl.webp"
         }
       }
     },
@@ -3641,6 +4304,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/tm.svg"
+        },
+        "map": {
+          "file": "maps/tm.webp"
         }
       }
     },
@@ -3658,6 +4324,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/tn.svg"
+        },
+        "map": {
+          "file": "maps/tn.webp"
         }
       }
     },
@@ -3675,6 +4344,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/to.svg"
+        },
+        "map": {
+          "file": "maps/to.webp"
         }
       }
     },
@@ -3692,6 +4364,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/tr.svg"
+        },
+        "map": {
+          "file": "maps/tr.webp"
         }
       }
     },
@@ -3709,6 +4384,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/tt.svg"
+        },
+        "map": {
+          "file": "maps/tt.webp"
         }
       }
     },
@@ -3726,6 +4404,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/tv.svg"
+        },
+        "map": {
+          "file": "maps/tv.webp"
         }
       }
     },
@@ -3741,6 +4422,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/tw.svg"
+        },
+        "map": {
+          "file": "maps/tw.webp"
         }
       }
     },
@@ -3758,6 +4442,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/tz.svg"
+        },
+        "map": {
+          "file": "maps/tz.webp"
         }
       }
     },
@@ -3775,6 +4462,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/ua.svg"
+        },
+        "map": {
+          "file": "maps/ua.webp"
         }
       }
     },
@@ -3792,6 +4482,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/ug.svg"
+        },
+        "map": {
+          "file": "maps/ug.webp"
         }
       }
     },
@@ -3809,6 +4502,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/us.svg"
+        },
+        "map": {
+          "file": "maps/us.webp"
         }
       }
     },
@@ -3826,6 +4522,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/uy.svg"
+        },
+        "map": {
+          "file": "maps/uy.webp"
         }
       }
     },
@@ -3843,6 +4542,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/uz.svg"
+        },
+        "map": {
+          "file": "maps/uz.webp"
         }
       }
     },
@@ -3859,6 +4561,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/va.svg"
+        },
+        "map": {
+          "file": "maps/va.webp"
         }
       }
     },
@@ -3876,6 +4581,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/vc.svg"
+        },
+        "map": {
+          "file": "maps/vc.webp"
         }
       }
     },
@@ -3893,6 +4601,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/ve.svg"
+        },
+        "map": {
+          "file": "maps/ve.webp"
         }
       }
     },
@@ -3908,6 +4619,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/vg.svg"
+        },
+        "map": {
+          "file": "maps/vg.webp"
         }
       }
     },
@@ -3923,6 +4637,9 @@
         "region": "Americas",
         "flag": {
           "file": "flags/vi.svg"
+        },
+        "map": {
+          "file": "maps/vi.webp"
         }
       }
     },
@@ -3940,6 +4657,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/vn.svg"
+        },
+        "map": {
+          "file": "maps/vn.webp"
         }
       }
     },
@@ -3957,6 +4677,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/vu.svg"
+        },
+        "map": {
+          "file": "maps/vu.webp"
         }
       }
     },
@@ -3969,7 +4692,10 @@
       "fields": {
         "name": "Wallis and Futuna",
         "capital": "Mata-Utu",
-        "region": "Oceania"
+        "region": "Oceania",
+        "map": {
+          "file": "maps/wf.webp"
+        }
       }
     },
     {
@@ -3986,6 +4712,9 @@
         "region": "Oceania",
         "flag": {
           "file": "flags/ws.svg"
+        },
+        "map": {
+          "file": "maps/ws.webp"
         }
       }
     },
@@ -4001,6 +4730,9 @@
         "region": "Europe",
         "flag": {
           "file": "flags/xk.svg"
+        },
+        "map": {
+          "file": "maps/xk.webp"
         }
       }
     },
@@ -4018,6 +4750,9 @@
         "region": "Asia",
         "flag": {
           "file": "flags/ye.svg"
+        },
+        "map": {
+          "file": "maps/ye.webp"
         }
       }
     },
@@ -4047,6 +4782,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/za.svg"
+        },
+        "map": {
+          "file": "maps/za.webp"
         }
       }
     },
@@ -4064,6 +4802,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/zm.svg"
+        },
+        "map": {
+          "file": "maps/zm.webp"
         }
       }
     },
@@ -4081,6 +4822,9 @@
         "region": "Africa",
         "flag": {
           "file": "flags/zw.svg"
+        },
+        "map": {
+          "file": "maps/zw.webp"
         }
       }
     }
@@ -4126,6 +4870,29 @@
       ],
       "question": "Which country has this capital: {{capital}}?",
       "ask": "name",
+      "options": 4,
+      "distractors": "region"
+    },
+    {
+      "id": "map-to-name",
+      "tags": [
+        "map"
+      ],
+      "question": "Which country does this map show?",
+      "show": "map",
+      "alt": "Map",
+      "ask": "name",
+      "options": 4,
+      "distractors": "region"
+    },
+    {
+      "id": "name-to-map",
+      "tags": [
+        "map"
+      ],
+      "question": "Which map shows this country: {{name}}?",
+      "alt": "Map",
+      "ask": "map",
       "options": 4,
       "distractors": "region"
     }

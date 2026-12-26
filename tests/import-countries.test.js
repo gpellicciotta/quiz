@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
-import { cp, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { existsSync, renameSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { checkBank, listBanks, loadBank } from '../src/banks.js';
 import { generateQuiz } from '../src/generate.js';
 import {
-    BANK_NAME, buildSources, importBank, mapCountry, mapItemTranslation, sharedFlags, TEMPLATES,
+    BANK_NAME, buildSources, importBank, MAP_LIMIT, MAP_WIDTH, mapCountry, mapItemTranslation, replaceDirectory, sharedFlags, shrinkMap, TEMPLATES,
 } from '../scripts/import-countries.js';
 
 const run = promisify(execFile);
@@ -111,6 +111,14 @@ describe('mapCountry', () => {
         expect(mapCountry(BELGIUM, { flag: false }).fields).not.toHaveProperty('flag');
     });
 
+    it('adds the map field when a shrunk map exists, and leaves it out otherwise', () => {
+        expect(mapCountry(BELGIUM, { map: true }).fields).toEqual({
+            name: 'Belgium', capital: 'Brussels', region: 'Europe', flag: { file: 'flags/be.svg' }, map: { file: 'maps/be.webp' },
+        });
+        expect(mapCountry(BELGIUM).fields).not.toHaveProperty('map');
+        expect(mapCountry(BELGIUM, { map: false }).fields).not.toHaveProperty('map');
+    });
+
     it('rejects a country without a two-letter code or an English Wikipedia link', () => {
         expect(() => mapCountry({ ...BELGIUM, cca2: 'BEL' })).toThrow(/BEL/);
         expect(() => mapCountry({ ...BELGIUM, wikipedia: {} })).toThrow(/Belgium.*Wikipedia/);
@@ -167,17 +175,56 @@ describe('sharedFlags', () => {
 });
 
 describe('TEMPLATES', () => {
-    it('asks for the country by flag, the flag by country, the capital by country, and the country by capital', () => {
-        expect(TEMPLATES.map((template) => template.id)).toEqual(['flag-to-name', 'name-to-flag', 'name-to-capital', 'capital-to-name']);
+    it('asks for the country by flag, capital, and map, and for the flag, capital, and map by country', () => {
+        expect(TEMPLATES.map((template) => template.id)).toEqual(['flag-to-name', 'name-to-flag', 'name-to-capital', 'capital-to-name', 'map-to-name', 'name-to-map']);
         for (const template of TEMPLATES) {
             expect(template).toMatchObject({ options: 4, distractors: 'region' });
         }
+    });
+
+    it('shows the map and asks the name, or names the country and asks the map', () => {
+        const byId = Object.fromEntries(TEMPLATES.map((template) => [template.id, template]));
+        expect(byId['map-to-name']).toMatchObject({ tags: ['map'], show: 'map', ask: 'name' });
+        expect(byId['name-to-map']).toMatchObject({ tags: ['map'], ask: 'map' });
+        expect(byId['name-to-map'].question).toContain('{{name}}');
+    });
+});
+
+describe('shrinkMap', () => {
+    const svg = (encoding) => `<?xml version="1.0" encoding="${encoding}"?>\n`
+        + '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="#336733"/></svg>\n';
+
+    function webpWidth(buffer) {
+        // A lossy WebP stores the width in 14 bits at byte 26 of its VP8 chunk.
+        return buffer.readUInt16LE(26) & 0x3fff;
+    }
+
+    it('renders an SVG map as a WebP image of the fixed width within the size limit', async () => {
+        const image = await shrinkMap(Buffer.from(svg('UTF-8')), 'be.svg');
+        expect(image.subarray(0, 4).toString('latin1')).toBe('RIFF');
+        expect(image.subarray(8, 12).toString('latin1')).toBe('WEBP');
+        expect(webpWidth(image)).toBe(MAP_WIDTH);
+        expect(image.length).toBeLessThanOrEqual(MAP_LIMIT);
+    });
+
+    it('renders an SVG map saved as UTF-16 with a byte order mark', async () => {
+        const utf16 = Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(svg('utf-16'), 'utf16le')]);
+        expect(webpWidth(await shrinkMap(utf16, 'dk.svg'))).toBe(MAP_WIDTH);
+    });
+
+    it('gives the same bytes for the same map, so that a rerun changes nothing', async () => {
+        const map = Buffer.from(svg('UTF-8'));
+        expect(await shrinkMap(map, 'be.svg')).toEqual(await shrinkMap(map, 'be.svg'));
+    });
+
+    it('rejects a file that is no SVG image and names it', async () => {
+        await expect(shrinkMap(Buffer.from('not an image'), 'xx.svg')).rejects.toThrow(/xx\.svg/);
     });
 });
 
 describe('buildSources', () => {
     it('records the commit, the date, both licenses, the unchecked facts, and the left-out flags', () => {
-        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map([['gf', 'fr'], ['xx', null]]) });
+        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map([['gf', 'fr'], ['xx', null]]), unmapped: new Map() });
         expect(text).toContain('commit `abc123`.');
         expect(text).toContain(`- Imported on ${DATE}.`);
         expect(text).toContain('https://github.com/lipis/flag-icons');
@@ -191,8 +238,80 @@ describe('buildSources', () => {
     });
 
     it('says so when the source is not a Git checkout or has uncommitted changes', () => {
-        expect(buildSources({ commit: null, dirty: false, date: DATE, shared: new Map() })).toMatch(/not a Git checkout/);
-        expect(buildSources({ commit: 'abc123', dirty: true, date: DATE, shared: new Map() })).toMatch(/uncommitted changes/);
+        expect(buildSources({ commit: null, dirty: false, date: DATE, shared: new Map(), unmapped: new Map() })).toMatch(/not a Git checkout/);
+        expect(buildSources({ commit: 'abc123', dirty: true, date: DATE, shared: new Map(), unmapped: new Map() })).toMatch(/uncommitted changes/);
+    });
+
+    it('records the origin and the license of the maps, a fetched Commons link, and the items without a map', () => {
+        const unmapped = new Map([['de', 'missing'], ['yt', 'not a map']]);
+        const text = buildSources({ commit: 'abc123', dirty: false, date: DATE, shared: new Map(), unmapped });
+        expect(text).toContain('## Maps');
+        expect(text).toContain('Wikimedia Commons');
+        expect(text).toContain('https://commons.wikimedia.org/wiki/Commons:Licensing');
+        expect(text).toContain('Creative Commons Attribution-Share Alike 3.0 Unported');
+        expect(text).toContain(`${MAP_WIDTH} pixels wide`);
+        expect(text).toMatch(/`de` has no map file in the source project\./);
+        expect(text).toMatch(/`yt`.*not a map/);
+        expect(text).not.toMatch(/:\n\n- /);
+    });
+});
+
+describe('replaceDirectory', () => {
+    let directory;
+    let staged;
+    let target;
+
+    beforeEach(async () => {
+        directory = await mkdtemp(path.join(tmpdir(), 'quiz-replace-directory-'));
+        staged = path.join(directory, 'staged');
+        target = path.join(directory, 'target');
+        await mkdir(staged);
+        await mkdir(target);
+        await writeFile(path.join(staged, 'new.txt'), 'new');
+        await writeFile(path.join(target, 'old.txt'), 'old');
+    });
+
+    afterEach(async () => {
+        await rm(directory, { recursive: true, force: true });
+    });
+
+    const refused = () => Object.assign(new Error('operation not permitted'), { code: 'EPERM' });
+
+    it('moves the staged folder into place and removes the old one', async () => {
+        await replaceDirectory(staged, target);
+        expect(await readdir(target)).toEqual(['new.txt']);
+        expect(await readdir(directory)).toEqual(['target']);
+    });
+
+    it('retries a rename that Windows refuses for a moment', async () => {
+        let refusals = 2;
+        const rename = (from, to) => {
+            if (from === staged && refusals > 0) {
+                refusals -= 1;
+                throw refused();
+            }
+            renameSync(from, to);
+        };
+        await replaceDirectory(staged, target, { rename, wait: 1 });
+        expect(refusals).toBe(0);
+        expect(await readdir(target)).toEqual(['new.txt']);
+    });
+
+    it('keeps the old folder when the staged folder cannot be moved into place', async () => {
+        const rename = (from, to) => {
+            if (from === staged) {
+                throw refused();
+            }
+            renameSync(from, to);
+        };
+        await expect(replaceDirectory(staged, target, { rename, wait: 1 })).rejects.toThrow(/operation not permitted/);
+        expect(await readdir(target)).toEqual(['old.txt']);
+    });
+
+    it('moves the staged folder into place when there is no old folder', async () => {
+        await rm(target, { recursive: true });
+        await replaceDirectory(staged, target);
+        expect(await readdir(target)).toEqual(['new.txt']);
     });
 });
 
@@ -223,17 +342,41 @@ describe('importBank', () => {
 
     it('imports the fixture source into a bank that passes the check', async () => {
         const result = await importBank({ source, data, date: DATE });
-        expect(result.counts).toEqual({ items: 11, flags: 9, translations: 2, templates: 4 });
+        expect(result.counts).toEqual({ items: 11, flags: 9, maps: 4, translations: 2, templates: 6 });
         expect(checkBank(data, BANK_NAME)).toEqual([]);
         const [bank] = listBanks(data);
         expect(bank).toMatchObject({ name: BANK_NAME, language: 'en', items: 11, error: null });
         expect(bank.translations.sort()).toEqual(['it', 'nl']);
-        expect(Object.keys(bank.templates)).toEqual(['flag-to-name', 'name-to-flag', 'name-to-capital', 'capital-to-name']);
+        expect(Object.keys(bank.templates)).toEqual(['flag-to-name', 'name-to-flag', 'name-to-capital', 'capital-to-name', 'map-to-name', 'name-to-map']);
         const files = Object.keys(await snapshot(path.join(data, BANK_NAME)));
         expect(files).toContain('media/flags/fr.svg');
         expect(files).not.toContain('media/flags/gf.svg');
         expect(files).not.toContain('media/flags/bv.svg');
         expect(files).toContain('SOURCES.md');
+    });
+
+    it('imports the four maps of the fixture source as shrunk maps that only their items name', async () => {
+        await importBank({ source, data, date: DATE });
+        expect(checkBank(data, BANK_NAME)).toEqual([]);
+        const files = Object.keys(await snapshot(path.join(data, BANK_NAME)));
+        expect(files.filter((file) => file.startsWith('media/maps/'))).toEqual(['media/maps/be.webp', 'media/maps/de.webp', 'media/maps/fr.webp', 'media/maps/nl.webp']);
+        const map = await readFile(path.join(data, BANK_NAME, 'media', 'maps', 'be.webp'));
+        expect(map.subarray(8, 12).toString('latin1')).toBe('WEBP');
+        expect(map.length).toBeLessThanOrEqual(MAP_LIMIT);
+        const bank = loadBank(data, BANK_NAME);
+        const withMap = bank.items.filter((item) => item.fields.map !== undefined).map((item) => item.id);
+        expect(withMap).toEqual(['be', 'de', 'fr', 'nl']);
+        const sources = await readFile(path.join(data, BANK_NAME, 'SOURCES.md'), 'utf8');
+        expect(sources).toMatch(/`no` has no map file in the source project\./);
+    });
+
+    it('generates a map-to-name quiz that shows the map without naming the country in its file name', async () => {
+        await importBank({ source, data, date: DATE });
+        const bank = loadBank(data, BANK_NAME);
+        const quiz = generateQuiz(bank, { seed: 3, templates: ['map-to-name'], length: 'all', language: 'nl' });
+        expect(quiz.markdown).toContain('Welk land toont deze kaart?');
+        expect(quiz.markdown).toMatch(/!\[Kaart\]\([^)]+\.webp\)/);
+        expect(quiz.markdown).not.toMatch(/\b(be|de|fr|nl)\.webp/);
     });
 
     it('leaves every file unchanged on a second run over the same source', async () => {
@@ -296,6 +439,7 @@ describe('the import script', () => {
         const { stdout } = await run(process.execPath, [script, '--source', fixtureSource, '--data', data, '--dry-run']);
         expect(stdout).toMatch(/11 countries/);
         expect(stdout).toMatch(/9 flags/);
+        expect(stdout).toMatch(/4 maps/);
         expect(existsSync(data)).toBe(false);
     });
 

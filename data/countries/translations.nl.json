@@ -1256,6 +1256,14 @@
     },
     "capital-to-name": {
       "question": "Welk land heeft deze hoofdstad: {{capital}}?"
+    },
+    "map-to-name": {
+      "question": "Welk land toont deze kaart?",
+      "alt": "Kaart"
+    },
+    "name-to-map": {
+      "question": "Welke kaart toont dit land: {{name}}?",
+      "alt": "Kaart"
     }
   }
 }

@@ -63,3 +63,21 @@ These items keep their name and capital but have no flag:
 - `sj` shows the flag of `no`.
 - `wf` shows the flag of `fr`.
 - `yt` shows the flag of `fr`.
+
+## Maps
+`media/maps/` holds the SVG locator maps of `img/maps/` in the source project, shrunk to WebP images.
+Each image is 600 pixels wide, rendered by [sharp](https://sharp.pixelplumbing.com/) at quality 80.
+The maps come from [Wikimedia Commons](https://commons.wikimedia.org/), as used on Wikipedia.
+The source project records no author or license per map file.
+[Commons accepts](https://commons.wikimedia.org/wiki/Commons:Licensing) only free licenses and the public domain.
+The maps checked on Commons are under Creative Commons Attribution-Share Alike 3.0 Unported:
+- [Belgium (orthographic projection).svg](https://commons.wikimedia.org/wiki/File:Belgium_(orthographic_projection).svg).
+- [Azerbaijan (orthographic projection).svg](https://commons.wikimedia.org/wiki/File:Azerbaijan_(orthographic_projection).svg), also under the GFDL.
+- [Liechtenstein in Europe.svg](https://commons.wikimedia.org/wiki/File:Liechtenstein_in_Europe.svg).
+
+The other maps were not checked one by one.
+A shrunk image of a share-alike map keeps the license of its map.
+
+## Left-Out Maps
+These items have no map:
+- `yt` has a map file that shows a coat of arms, not a map.
