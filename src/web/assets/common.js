@@ -142,21 +142,32 @@ export function offlineBanner() {
  * @param {string | null} [options.selected] letter to highlight as the player's pick
  * @param {(letter: string) => void} [options.onPick] makes the boxes buttons
  * @param {boolean} [options.showDetails] show the extra text and who picked each answer
+ * @param {() => void} [options.onImageLoad] called when an answer image has loaded
  */
-export function answerGrid(slide, { selected = null, onPick = null, showDetails = false } = {}) {
+export function answerGrid(slide, { selected = null, onPick = null, showDetails = false, onImageLoad = null } = {}) {
     const revealed = slide.phase === 'closed';
     const boxes = slide.answers.map((answer) => {
         const classes = ['answer-box'];
+        if (answer.image) {
+            classes.push('has-image');
+        }
         if (revealed) {
             classes.push('revealed', answer.letter === slide.correct ? 'correct' : 'incorrect');
         }
         if (answer.letter === selected) {
             classes.push('selected');
         }
+        // An image with an empty alt text is decorative, so the letter badge names the answer.
         const content = [
             el('span', { class: `answer-option answer-${answer.letter.toLowerCase()}` }, answer.letter),
+            answer.image && el('img', {
+                class: 'answer-image',
+                src: answer.image.url,
+                alt: answer.image.alt ?? '',
+                onload: onImageLoad,
+            }),
             el('span', { class: 'answer-body' },
-                el('span', { class: 'answer-text' }, answer.text),
+                answer.text && el('span', { class: 'answer-text' }, answer.text),
                 showDetails && revealed && answer.extra && el('span', { class: 'answer-extra' }, answer.extra),
                 showDetails && revealed && answer.picks.length > 0 && el('span', { class: 'answer-picks' },
                     answer.picks.map((name) => el('span', { class: 'pick' }, name))),

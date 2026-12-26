@@ -70,7 +70,7 @@ function questionSlide(state) {
         el('div', { class: container },
             el('div', { class: 'question-text' }, slide.text),
             slide.image && el('div', { class: 'question-image' }, el('img', { src: slide.image.url, alt: slide.image.alt, onload: fitQuestion })),
-            answerGrid(slide, { showDetails: true }),
+            answerGrid(slide, { showDetails: true, onImageLoad: fitQuestion }),
         ),
         el('p', { class: `stage-note phase-${slide.phase}` }, phaseNote(state)),
     ];

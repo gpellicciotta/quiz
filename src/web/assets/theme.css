@@ -79,6 +79,35 @@
     transform: translateY(-2px);
 }
 
+/* Image answers: the picture keeps its aspect ratio above the optional text; each screen sets its height. */
+.answer-box.has-image {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    padding-inline: 1.25rem;
+    text-align: center;
+}
+
+.answer-image {
+    display: block;
+    max-width: 100%;
+    height: 6rem;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.answer-box.has-image .answer-body {
+    align-items: center;
+}
+
+.answer-box.has-image .answer-picks {
+    justify-content: center;
+}
+
+.answer-body:empty {
+    display: none;
+}
+
 /* Per-letter border coloring using :has() when available */
 .answer-box:has(.answer-option.answer-a) { border-color: #2563eb; background: rgba(37,99,235,0.04); }
 .answer-box:has(.answer-option.answer-b) { border-color: #16a34a; background: rgba(22,163,74,0.04); }
@@ -161,6 +190,12 @@
 .answer-box.incorrect.revealed .answer-option {
     background-color: #888;
     color: #eee;
+}
+
+/* Pictures of incorrect answers fade, so the correct picture stands out. */
+.answer-box.incorrect.revealed .answer-image {
+    opacity: 0.45;
+    filter: grayscale(0.7);
 }
 
 /* Christmas atmosphere: night sky and falling snow */

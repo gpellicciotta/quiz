@@ -285,6 +285,14 @@ body.offline .offline-banner {
     font-size: 1.15rem;
 }
 
+.page .answer-box.has-image {
+    padding-right: 1.7rem;
+}
+
+.page .answer-image {
+    height: 6rem;
+}
+
 .page .answer-box:hover {
     transform: none;
     box-shadow: none;
@@ -476,6 +484,24 @@ html.presenter {
 
 .stage .question-container:not(.no-image) .answer-grid:has(> .answer-box:nth-child(5)) {
     grid-auto-rows: minmax(7rem, auto);
+}
+
+/* Answer pictures fill the row height, and leave a line for the answer text when there is one. */
+.stage .answer-image {
+    height: 7rem;
+}
+
+.stage .has-image:has(.answer-text) .answer-image {
+    height: 5rem;
+}
+
+/* The lower rows of five or six answers next to a picture. */
+.stage .question-container:not(.no-image) .answer-grid:has(> .answer-box:nth-child(5)) .answer-image {
+    height: 5rem;
+}
+
+.stage .question-container:not(.no-image) .answer-grid:has(> .answer-box:nth-child(5)) .has-image:has(.answer-text) .answer-image {
+    height: 3.5rem;
 }
 
 .answer-extra {

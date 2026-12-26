@@ -305,6 +305,63 @@ describe('views', () => {
         expect(JSON.stringify(views)).not.toMatch(/"token"|t1|t2/);
     });
 
+    describe('with image answers', () => {
+        const picture = (name) => ({ url: `/media/${name}.svg`, alt: `Sign ${name}` });
+        const imageQuestion = {
+            kind: 'question',
+            title: 'Signs',
+            text: 'Which sign means stop?',
+            image: null,
+            points: 1,
+            correct: 'B',
+            extra: null,
+            answers: [
+                { letter: 'A', text: '', image: picture('yield'), extra: null },
+                { letter: 'B', text: 'Stop', image: picture('stop'), extra: null },
+                { letter: 'C', text: '', image: { url: '/media/c.svg', alt: '' }, extra: null },
+                { letter: 'D', text: 'No sign', extra: null },
+            ],
+        };
+        const imageSlides = [imageQuestion];
+        const expectedImages = [picture('yield'), picture('stop'), { url: '/media/c.svg', alt: '' }, undefined];
+
+        function answersOf(view) {
+            return view.slide.answers.map((answer) => answer.image);
+        }
+
+        it('pass each answer image on to the presenter and the player in every phase', () => {
+            advance(game, imageSlides, 'start');
+            for (const phase of ['show', 'open', 'closed']) {
+                expect(presenterView(game, imageSlides).slide.phase).toBe(phase);
+                expect(answersOf(presenterView(game, imageSlides)), phase).toEqual(expectedImages);
+                expect(answersOf(playerView(game, imageSlides, ann.id)), phase).toEqual(expectedImages);
+                expect(presenterView(game, imageSlides).slide.answers[0].text).toBe('');
+                if (phase !== 'closed') {
+                    advance(game, imageSlides);
+                }
+            }
+        });
+
+        it('give the moderator neither the answers nor their images', () => {
+            advance(game, imageSlides, 'start');
+            advance(game, imageSlides, 'open');
+            const json = JSON.stringify(moderatorView(game, imageSlides));
+            expect(json).not.toContain('/media/');
+            expect(json).not.toMatch(/correct|answers"/);
+        });
+
+        it('add no image key to the answers of a text-only question', () => {
+            advanceTimes(game, 3);
+            for (let step = 0; step < 3; step++) {
+                const views = [presenterView(game, slides), playerView(game, slides, ann.id)];
+                for (const view of views) {
+                    expect(view.slide.answers.every((answer) => !('image' in answer)), view.slide.phase).toBe(true);
+                }
+                advance(game, slides);
+            }
+        });
+    });
+
     it('give the moderator the answer count and the final ranking to players', () => {
         advanceTimes(game, 4);
         submitAnswer(game, slides, ann.token, 'C');

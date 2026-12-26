@@ -131,6 +131,9 @@ Response: `200 OK` with `text/event-stream`.
 - `image`: `{ "url", "alt" }`, or `null`; `url` is `/media/{{file}}` for a local image, else the remote address.
 - `phase`: `show`, `open`, or `closed`.
 - `answers`: two to six objects with `letter` and `text`, lettered from `A` on.
+- An answer can add `image`, `{ "url", "alt" }`, shown next to or instead of its text.
+  - An answer with an image may have an empty `text`; a text-only answer has no `image` key.
+  - `url` follows the same rules as the question `image`.
 - `correct`: the correct letter, present only in the `closed` phase and never for the moderator.
 
 ### Presenter View

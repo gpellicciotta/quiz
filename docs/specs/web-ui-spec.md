@@ -56,6 +56,10 @@ registration open       per slide:                            final ranking
 
 ### Answer Grid
 - Two to six boxes, each with a round colored letter badge and the answer text.
+- An answer image fills the box above the answer text, keeping its aspect ratio.
+  - The image alt text names the answer; an empty alt text leaves the letter badge as its name.
+  - On the presenter, the image leaves a line for the text when the answer has text.
+  - After closing, the images of the incorrect answers fade to gray.
 - A phone shows the boxes in one column, at any count.
 - The presenter shows up to four boxes in two columns.
 - Without a picture, the presenter shows five or six boxes in three columns.

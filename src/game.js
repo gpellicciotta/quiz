@@ -198,8 +198,13 @@ function openQuestion(game, slide) {
         image: slide.image,
         points: slide.points,
         phase: game.questionPhase,
-        answers: slide.answers.map(({ letter, text }) => ({ letter, text })),
+        answers: slide.answers.map(openAnswer),
     };
+}
+
+// An answer may show an image next to or instead of its text; text-only answers get no image key.
+function openAnswer({ letter, text, image }) {
+    return image ? { letter, text, image } : { letter, text };
 }
 
 function presenterSlide(game, slide) {
