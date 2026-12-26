@@ -69,3 +69,10 @@ Add a `map` field to the country items and templates that ask for a country by i
   Updated README.md, devops.md, the architecture spec, and CHANGELOG.md; filed T0014 for the same unsafe swap in the traffic rules import.
   - Comparison scripts and contact sheets saved in compare/.
 
+- [2026-12-26] **[Verify]**
+  Recorded task outcomes; counted size exceeds the 4-file, 150-line estimate but stays below the typical line.
+  - Files touched: 6.
+  - Lines touched: 373.
+  - Reopenings: 0.
+  - Undeclared: package.json, docs/specs/architecture-spec.md.
+
