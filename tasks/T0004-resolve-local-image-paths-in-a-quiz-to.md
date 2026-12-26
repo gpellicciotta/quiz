@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 545.6, input: 122, output: 29610, cache_read: 5444676, cache_write: 112153}
+  worker: {turns: 2, duration_s: 585.0, input: 138, output: 32071, cache_read: 6405576, cache_write: 121562}
 work_duration: 554.6
 ---
 # T0004: Resolve local image paths in a quiz to its media folder and check them at startup
