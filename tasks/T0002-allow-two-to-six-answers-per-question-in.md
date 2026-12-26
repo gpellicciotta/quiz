@@ -21,7 +21,7 @@ The parser names the question at fault when a question has fewer than two or mor
 Both existing quizzes keep parsing to the same slides.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical specification and the code it names.
+- [x] **[Read]**      Read the technical specification and the code it names.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Implement the change until the new tests pass.
