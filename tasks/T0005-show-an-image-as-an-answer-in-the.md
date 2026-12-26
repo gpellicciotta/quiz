@@ -1,11 +1,11 @@
 ---
 id: T0005
-owner: ~
-needs: [T0001]
-branch: —
-worktree: —
-status: ready
-started_at: —
+owner: "@claude"
+needs: []
+branch: task/T0005-show-an-image-as-an-answer-in-the
+worktree: .plan/work/T0005-show-an-image-as-an-answer-in-the
+status: active
+started_at: "2026-12-26T15:00:29Z"
 ended_at: —
 review: agent
 preview: none
