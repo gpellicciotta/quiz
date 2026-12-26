@@ -39,3 +39,6 @@ The correct and extra markers work on image answers as they do on text answers.
   - Presenter closed: [before](T0006-allow-an-image-as-an-answer-in-the/visual/before-presenter-closed.png), [after](T0006-allow-an-image-as-an-answer-in-the/visual/after-presenter-closed.png).
   - Player open: [before](T0006-allow-an-image-as-an-answer-in-the/visual/before-player-open.png), [after](T0006-allow-an-image-as-an-answer-in-the/visual/after-player-open.png).
 
+- [2026-12-26] **[Doc]**
+  Documented image answers in quiz-format.md, the architecture spec, and CHANGELOG.md; touched undeclared tests/cli.slow.test.js and architecture-spec.md, still below the typical line.
+
