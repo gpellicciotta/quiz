@@ -102,6 +102,37 @@ python scripts/devops.py import-bank belgian-traffic-rules
 - A rerun from the same clean commit changes no file, so `git status` shows what the source changed.
 - Review the diff, run `quiz banks check belgian-traffic-rules`, and commit the bank.
 
+### Generating a Quiz from a Bank
+Draw a quiz from a bank into [quizzes/](../quizzes/); preview the draw first, then write it:
+
+```bash
+python scripts/devops.py generate belgian-traffic-rules --tags recognize,situation --seed 2026 --dry-run
+python scripts/devops.py generate belgian-traffic-rules --tags recognize,situation --seed 2026 --name verkeer
+quiz serve verkeer
+```
+
+- `--name {{quiz}}` names the quiz; the default is the bank name.
+- `--tags {{tags}}` takes the questions that carry any of the comma-separated tags; the default is all questions.
+- `--length {{number}}` sets the number of questions, by default 20; `all` takes every qualifying question.
+- `--language {{code}}` picks a language of the bank; the default is the bank language.
+- `--seed {{number}}` repeats a draw and its answer order; without it, the action picks a seed and prints it.
+- `--points {{number}}` sets the points of each question, by default 1.
+- `--force` replaces an existing quiz and its media folder; without it, the action refuses to overwrite.
+- `--dry-run` reports the quiz, the question ids, and the files, and writes nothing.
+- `--format json` prints one JSON document; `--quizzes {{path}}` writes to another folder.
+- Invalid options and an unknown bank exit with code 2; an invalid bank or a failed write exits with code 1.
+
+The action runs [generate-quiz.js](../scripts/generate-quiz.js) and writes an ordinary quiz file:
+- The title is the bank title, and a first info slide names the bank, the tags, and the seed.
+- The front matter sets `language` when the questions use an interface language.
+- Each question heading is `Vraag`, `Domanda`, or `Question` with a number, after the question language.
+- The answers are shuffled, and the correct answer carries the source and the explanation of the bank.
+- Each media file is copied as `q{{nn}}.{{ext}}` or `q{{nn}}-{{letter}}.{{ext}}`, so no name reveals an answer.
+- The generator parses every question back and stops when the quiz format would change its text.
+- Generated quizzes are not ignored by Git.
+  - Commit a generated quiz to keep it for a quiz evening, so a saved game resumes against the same file.
+  - Delete a draw that you do not keep; the bank and the seed can write it again.
+
 ---
 
 ## Task Coordination Protocol

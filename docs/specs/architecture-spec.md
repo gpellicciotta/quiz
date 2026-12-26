@@ -80,6 +80,12 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - [import-traffic-rules.js](../../scripts/import-traffic-rules.js) generates the `belgian-traffic-rules` bank from verkeersregels-quiz.
   - The `import-bank` action of [devops.py](../../scripts/devops.py) runs it; pure functions map the source data.
   - Git stores the files below `data/*/media/` as binary, byte for byte, so their recorded hashes stay valid.
+- [generate.js](../../src/generate.js) draws a quiz from a bank and writes it as quiz markdown, as pure functions.
+  - A seeded generator picks the questions and shuffles their answers, so a seed repeats a draw.
+  - It parses each written question back and refuses bank text that the quiz format would change.
+  - It names each media copy `q{{nn}}` or `q{{nn}}-{{letter}}`, so no file name reveals an answer.
+- [generate-quiz.js](../../scripts/generate-quiz.js) reads the options, loads the bank, and writes the quiz and its media folder.
+  - The `generate` action of [devops.py](../../scripts/devops.py) runs it; the server plays the result as an ordinary quiz.
 
 ### Game Rules
 - [game.js](../../src/game.js) holds all rules as pure functions on one plain game object.
@@ -175,6 +181,7 @@ Moderator            Server                      Presenter and players
   - The folder is flat; the server serves only lowercase file names with an image extension.
   - [quizzes.js](../../src/quizzes.js) derives the folder from the quiz file path; [cli.js](../../src/cli.js) names it at startup.
 - Question banks: one folder per bank in `data/`, read-only and under version control.
+- Generated quizzes: ordinary quiz files and media folders in [quizzes/](../../quizzes/), written by the `generate` action.
 - Game state: one JSON file per quiz, by default `work/games/{{quiz}}.json`, outside version control.
 - Browser storage: the player token under `quiz-player-token` and the PIN under `quiz-moderator-pin`.
 - Logs: the console, and optionally the file that `--log-file` names.

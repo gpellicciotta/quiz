@@ -75,6 +75,15 @@ It comes from [verkeersregels-quiz](https://github.com/gpellicciotta/verkeersreg
 Its [SOURCES.md](data/belgian-traffic-rules/SOURCES.md) states the origin and license of every file.
 [devops.md](docs/devops.md#importing-a-question-bank) explains how to import it again.
 
+Draw a quiz from a bank, then serve it like any other quiz:
+
+```bash
+python scripts/devops.py generate belgian-traffic-rules --name verkeer --tags recognize --seed 2026
+quiz serve verkeer
+```
+
+[devops.md](docs/devops.md#generating-a-quiz-from-a-bank) lists the options, such as the length, the language, and the seed.
+
 ---
 
 ## Development

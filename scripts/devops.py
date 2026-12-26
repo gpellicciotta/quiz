@@ -7,6 +7,8 @@ Usage:
   python scripts/devops.py lint | format | test [--slow] | check
   python scripts/devops.py serve QUIZ [--port PORT] [--new-game]
   python scripts/devops.py import-bank BANK [--source PATH] [--dry-run]
+  python scripts/devops.py generate BANK [--name NAME] [--tags TAGS] [--length N] [--language CODE]
+      [--seed N] [--points N] [--force] [--dry-run] [--format text|json] [--quizzes PATH]
   python scripts/devops.py release [--dry-run] [--skip-checks] [--yes]
   python scripts/devops.py help [--verbose] | version
 """
@@ -20,6 +22,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 VENV_DIR = REPO_ROOT / ".venv"
 IMPORT_SCRIPTS = {"belgian-traffic-rules": "import-traffic-rules.js"}
+GENERATE_SCRIPT = "generate-quiz.js"
 VENV_PYTHON = VENV_DIR / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
 
 if __name__ == "__main__" and VENV_PYTHON.is_file() and Path(sys.prefix).resolve() != VENV_DIR.resolve():
@@ -77,6 +80,49 @@ def build_cli(root: Path = REPO_ROOT) -> DevopsCli:
         options = ["--source", str(Path(args.source).resolve())] + (["--dry-run"] if args.dry_run else [])
         return project.runner([resolve_executable("node") or "node", str(script), *options], project.root, logger)
 
+    def generate(args, logger) -> int:
+        """Draw a quiz from a question bank; the script prints its own results, so its output passes through as is."""
+        options = [
+            item
+            for flag, value in (
+                ("--name", args.name),
+                ("--tags", args.tags),
+                ("--length", args.length),
+                ("--language", args.language),
+                ("--seed", args.seed),
+                ("--points", args.points),
+                ("--format", args.format),
+                ("--quizzes", args.quizzes),
+            )
+            if value is not None
+            for item in (flag, value)
+        ]
+        options += ["--force"] * args.force + ["--dry-run"] * args.dry_run
+        node = resolve_executable("node") or "node"
+        return subprocess.run(
+            [node, str(root / "scripts" / GENERATE_SCRIPT), args.bank, *options], cwd=root, check=False
+        ).returncode
+
+    cli.add_action(
+        "generate",
+        "draw a quiz file and its media from a question bank",
+        generate,
+        configure_parser=lambda parser: (
+            parser.add_argument("bank", help="the question bank to draw from, a name from quiz banks list"),
+            parser.add_argument("--name", help="the quiz name (default: the bank name)"),
+            parser.add_argument(
+                "--tags", help="comma-separated tags; a question qualifies with any of them (default: all)"
+            ),
+            parser.add_argument("--length", help='the number of questions, or "all" (default: 20)'),
+            parser.add_argument("--language", help="the language of the questions (default: the bank language)"),
+            parser.add_argument("--seed", help="a whole number that repeats a draw (default: random, and printed)"),
+            parser.add_argument("--points", help="the points of each question (default: 1)"),
+            parser.add_argument("--force", action="store_true", help="replace an existing quiz and its media folder"),
+            parser.add_argument("--dry-run", action="store_true", help="report the draw and write nothing"),
+            parser.add_argument("--format", choices=["text", "json"], help="the output format (default: text)"),
+            parser.add_argument("--quizzes", help="the quizzes folder (default: quizzes)"),
+        ),
+    )
     cli.add_action(
         "import-bank",
         "import a question bank from its source project",

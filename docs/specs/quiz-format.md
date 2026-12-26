@@ -106,6 +106,16 @@ C. Neither of these
 - Give the files neutral names, such as `flag-a.svg`, not `flag-belgium.svg`.
 - Keep the alt text neutral too, such as `Flag A`, so that neither reveals the correct answer.
 
+### Generated Quizzes
+The `generate` devops action writes quiz files from a question bank, as [devops.md](../devops.md#generating-a-quiz-from-a-bank) describes.
+
+- A heading starts at the first character of a line, so the generator indents question text that starts with `#`.
+- The parser trims that space, so the text stays the same.
+- The generator writes `(` and `)` in a source URL as `%28` and `%29`, because `(Correct: ...)` ends at the first `)`.
+- It writes each question, answer, and explanation on one line, with runs of whitespace as one space.
+- It replaces `[` and `]` in alt text with `(` and `)`, because the alt text ends at the first `]`.
+- Text that the format cannot hold unchanged, such as `(Correct)` inside an answer, stops the generator.
+
 ### Example
 A question with three answers and its own points:
 

@@ -118,3 +118,4 @@ data/{{bank}}/
 - `quiz banks check [{{bank}}]` checks one bank, or every bank, and prints every problem with the bank name.
   - It exits with code 1 when any checked bank has a problem, and with code 2 for an unknown bank.
 - Both commands print one JSON document with `--format json`.
+- `python scripts/devops.py generate {{bank}}` draws a quiz file from a bank, as [devops.md](../devops.md#generating-a-quiz-from-a-bank) describes.

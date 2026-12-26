@@ -13,6 +13,7 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 - Run fast tests: `python scripts/devops.py test`.
 - Run slow tests: `python scripts/devops.py test --slow`.
 - Start the server: `python scripts/devops.py serve {{quiz}}`, with a name from `node src/cli.js list`.
+- Draw a quiz from a bank: `python scripts/devops.py generate {{bank}} --name {{quiz}} --seed {{number}}`.
 - Run all checks before completing a task:
   ```bash
   python scripts/devops.py check
@@ -27,6 +28,7 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 - [cli.js](src/cli.js): the `quiz` command line, with the `serve`, `list`, and `banks` subcommands.
 - [quizzes.js](src/quizzes.js) and [questions.js](src/questions.js): the quiz catalog and the markdown parser.
 - [banks.js](src/banks.js): the question bank loader, which lists, checks, and loads banks.
+- [generate.js](src/generate.js): the seeded draw of a quiz from a bank; [generate-quiz.js](scripts/generate-quiz.js) writes it.
 - [game.js](src/game.js): the game rules and the views per role, as pure functions on plain data.
 - [server.js](src/server.js): the HTTP server, the server-sent events, and the saved game state.
 - [docs/specs/](docs/specs/): the [architecture](docs/specs/architecture-spec.md), [web UI](docs/specs/web-ui-spec.md), and [REST API](docs/specs/rest-api-spec.md) specifications.
