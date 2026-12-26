@@ -45,3 +45,8 @@ A seed makes a draw repeatable.
   Added src/generate.js, scripts/generate-quiz.js, and the devops generate action; every written question is parsed back against the bank text.
   - devops.py check: exit 0, 215 fast and 26 slow tests.
 
+- [2026-12-26] **[Visual]**
+  Played a generated 20-question traffic quiz through closed questions; screenshots and logs are in validation-proof.md.
+  - Before and after logs match; browser problems: none.
+  - Links: validation-proof.md#screenshots and visual/.
+
