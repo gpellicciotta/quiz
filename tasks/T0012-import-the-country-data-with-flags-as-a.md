@@ -56,3 +56,6 @@ Generated quizzes are exempt from the rule that every source link was fetched an
   - Command: npx vitest run tests/import-countries.test.js.
   - Exit code 1; output in validation-proof.md.
 
+- [2026-12-26] **[Implement]**
+  Added scripts/import-countries.js and the countries bank to the devops import-bank action; the 24 new tests pass.
+
