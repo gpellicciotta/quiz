@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1801.3, input: 2, output: 8}
 ---
 # T0011: Add items and templates to the bank format and generate questions from them
 
