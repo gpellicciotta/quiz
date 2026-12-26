@@ -1,0 +1,32 @@
+Command: C:\Dev-Projects\2026-kerstquiz\.plan\work\T0005-show-an-image-as-an-answer-in-the\.venv\Scripts\lint-markdown.EXE check --offline
+Process ID: 12792
+All 11 markdown files passed linting.
+Command: C:\Dev-Projects\2026-kerstquiz\.plan\work\T0005-show-an-image-as-an-answer-in-the\.venv\Scripts\python.exe -m ruff check scripts
+Process ID: 9752
+All checks passed!
+Command: C:\Dev-Projects\2026-kerstquiz\.plan\work\T0005-show-an-image-as-an-answer-in-the\.venv\Scripts\python.exe -m ruff format --check scripts
+Process ID: 30536
+2 files already formatted
+Command: "C:\Program Files\nodejs\npm.CMD" run lint
+Process ID: 15560
+> quiz@2.0.0-pre lint
+> eslint .
+Command: "C:\Program Files\nodejs\npm.CMD" test
+Process ID: 28748
+> quiz@2.0.0-pre test
+> vitest run
+ RUN  v5.1.2 C:/Dev-Projects/2026-kerstquiz/.plan/work/T0005-show-an-image-as-an-answer-in-the
+ Test Files  6 passed (6)
+      Tests  110 passed (110)
+   Start at  16:08:24
+   Duration  1.54s (tests 58%, transform 19%, import 18%, worker 4%)
+Command: "C:\Program Files\nodejs\npm.CMD" run test:slow
+Process ID: 27900
+> quiz@2.0.0-pre test:slow
+> vitest run --config vitest.slow.config.js
+ RUN  v5.1.2 C:/Dev-Projects/2026-kerstquiz/.plan/work/T0005-show-an-image-as-an-answer-in-the
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  16:08:27
+   Duration  3.80s (tests 99%, import 1%)
+No build step: the server runs from src/.

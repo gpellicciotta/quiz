@@ -1,0 +1,51 @@
+
+ RUN  v5.1.2 C:/Dev-Projects/2026-kerstquiz/.plan/work/T0005-show-an-image-as-an-answer-in-the
+
+ ❯ tests/game.test.js (27 tests | 1 failed) 37ms
+   ❯ views (9)
+     ❯ with image answers (3)
+       × pass each answer image on to the presenter and the player in every phase 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/game.test.js > views > with image answers > pass each answer image on to the presenter and the player in every phase
+AssertionError: show: expected [ undefined, undefined, …(2) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+  [
+-   {
+-     "alt": "Sign yield",
+-     "url": "/media/yield.svg",
+-   },
+-   {
+-     "alt": "Sign stop",
+-     "url": "/media/stop.svg",
+-   },
+-   {
+-     "alt": "",
+-     "url": "/media/c.svg",
+-   },
++   undefined,
++   undefined,
++   undefined,
+    undefined,
+  ]
+
+ ❯ tests/game.test.js:336:76
+    334|             for (const phase of ['show', 'open', 'closed']) {
+    335|                 expect(presenterView(game, imageSlides).slide.phase).t…
+    336|                 expect(answersOf(presenterView(game, imageSlides)), ph…
+       |                                                                            ^
+    337|                 expect(answersOf(playerView(game, imageSlides, ann.id)…
+    338|                 expect(presenterView(game, imageSlides).slide.answers[…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 passed (27)
+   Start at  16:01:16
+   Duration  291ms (tests 42%, import 32%, transform 19%, worker 7%)
+

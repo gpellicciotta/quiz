@@ -1,0 +1,50 @@
+Server on port 50597; GET /presenter -> 200
+presenter-2-image-open: {"boxes":2,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S|"}
+player-2-image-open: {"boxes":2,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S|"}
+presenter-2-image-closed: {"boxes":2,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":3,"names":"A L| / B S|"}
+player-2-image-closed: {"boxes":2,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S|"}
+presenter-3-image-open: {"boxes":3,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C|"}
+player-3-image-open: {"boxes":3,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C|"}
+presenter-3-image-closed: {"boxes":3,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":3,"names":"A L| / B S| / C A|"}
+player-3-image-closed: {"boxes":3,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C|"}
+presenter-4-image-open: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E|"}
+player-4-image-open: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E|"}
+presenter-4-image-closed: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":3,"names":"A L| / B S| / C| / D E|"}
+player-4-image-closed: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E|"}
+presenter-5-image-open: {"boxes":5,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E| / E|"}
+player-5-image-open: {"boxes":5,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E| / E|"}
+presenter-5-image-closed: {"boxes":5,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":3,"names":"A L| / B S| / C| / D E| / E A|"}
+player-5-image-closed: {"boxes":5,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E| / E|"}
+presenter-6-image-open: {"boxes":6,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E| / E| / F A|"}
+player-6-image-open: {"boxes":6,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E| / E| / F A|"}
+presenter-6-image-closed: {"boxes":6,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":3,"names":"A L| / B S| / C| / D E| / E| / F A|"}
+player-6-image-closed: {"boxes":6,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E| / E| / F A|"}
+presenter-2-image-photo-open: {"boxes":2,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S|"}
+player-2-image-photo-open: {"boxes":2,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S|"}
+presenter-2-image-photo-closed: {"boxes":2,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":3,"names":"A L| / B S|"}
+player-2-image-photo-closed: {"boxes":2,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S|"}
+presenter-3-image-photo-open: {"boxes":3,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C|"}
+player-3-image-photo-open: {"boxes":3,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C|"}
+presenter-3-image-photo-closed: {"boxes":3,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":3,"names":"A L| / B S| / C A|"}
+player-3-image-photo-closed: {"boxes":3,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C|"}
+presenter-4-image-photo-open: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E|"}
+player-4-image-photo-open: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E|"}
+presenter-4-image-photo-closed: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":3,"names":"A L| / B S| / C| / D E|"}
+player-4-image-photo-closed: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E|"}
+presenter-5-image-photo-open: {"boxes":5,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E| / E|"}
+player-5-image-photo-open: {"boxes":5,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E| / E|"}
+presenter-5-image-photo-closed: {"boxes":5,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":3,"names":"A L| / B S| / C| / D E| / E A|"}
+player-5-image-photo-closed: {"boxes":5,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E| / E|"}
+presenter-6-image-photo-open: {"boxes":6,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E| / E| / F A|"}
+player-6-image-photo-open: {"boxes":6,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E| / E| / F A|"}
+presenter-6-image-photo-closed: {"boxes":6,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":3,"names":"A L| / B S| / C| / D E| / E| / F A|"}
+player-6-image-photo-closed: {"boxes":6,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A| / B S| / C| / D E| / E| / F A|"}
+presenter-4-text-open: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A R| / B S| / C K| / D E|"}
+player-4-text-open: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A R| / B S| / C K| / D E|"}
+presenter-4-text-closed: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":3,"names":"A R| / B S| / C K| / D E|"}
+player-4-text-closed: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A R| / B S| / C K| / D E|"}
+presenter-4-text-photo-open: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A R| / B S| / C K| / D E|"}
+player-4-text-photo-open: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A R| / B S| / C K| / D E|"}
+presenter-4-text-photo-closed: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":false,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":3,"names":"A R| / B S| / C K| / D E|"}
+player-4-text-photo-closed: {"boxes":4,"images":0,"minImagePx":null,"zoom":1,"pageScrollsY":true,"pageScrollsX":false,"clippedBoxes":0,"contentOffScreen":false,"picksShown":0,"names":"A R| / B S| / C K| / D E|"}
+Browser problems: none
