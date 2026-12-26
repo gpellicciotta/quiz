@@ -11,10 +11,10 @@ review: agent
 preview: none
 protocol: standard
 ---
-# T0010: Add the quiz generate command that draws a quiz file and its media from a question bank
+# T0010: Add the devops generate action that draws a quiz file and its media from a question bank.
 
 ## Goals
-Add the `quiz generate` command, which draws a quiz from a question bank.
+Add the devops action `generate`, which draws a quiz from a question bank.
 It picks questions by tag and at random, and writes an ordinary quiz markdown file with its media folder.
 `quiz serve` then plays that file like any other quiz.
 The media files get neutral names, so a file name never reveals an answer to a phone.
