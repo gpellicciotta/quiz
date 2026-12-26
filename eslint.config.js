@@ -3,7 +3,7 @@ import stylistic from '@stylistic/eslint-plugin';
 import globals from 'globals';
 
 export default [
-    { ignores: ['node_modules/**', '.venv/**', '.plan/**', 'work/**', 'dist/**'] },
+    { ignores: ['node_modules/**', '.venv/**', '.github/**', '.plan/**', 'work/**', 'dist/**'] },
     js.configs.recommended,
     {
         plugins: { '@stylistic': stylistic },
