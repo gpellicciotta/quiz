@@ -53,3 +53,6 @@ A seed makes a draw repeatable.
   - Before and after logs match; browser problems: none.
   - Links: validation-proof.md#screenshots and visual/.
 
+- [2026-12-26] **[Decided]**
+  Generated quizzes stay under version control, recorded in docs/devops.md; .gitignore stays unchanged.
+
