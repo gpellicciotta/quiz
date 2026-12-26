@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 411.2, input: 108, output: 24892, cache_read: 4773231, cache_write: 113559}
 work_duration: 394.5
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T15:19:44Z"
 ---
 # T0006: Allow an image as an answer in the quiz format
 
@@ -66,4 +69,7 @@ The correct and extra markers work on image answers as they do on text answers.
 
 - [2026-12-26] **[Implement]**
   Parsed one image per answer with its markers and text, and checked local answer images exist, naming the question and letter.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
