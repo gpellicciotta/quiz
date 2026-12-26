@@ -6,6 +6,7 @@ Install the tools first with scripts/bootstrap-dev-environment.py, as docs/devop
 Usage:
   python scripts/devops.py lint | format | test [--slow] | check
   python scripts/devops.py serve QUIZ [--port PORT] [--new-game]
+  python scripts/devops.py import-bank BANK [--source PATH] [--dry-run]
   python scripts/devops.py release [--dry-run] [--skip-checks] [--yes]
   python scripts/devops.py help [--verbose] | version
 """
@@ -18,6 +19,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 VENV_DIR = REPO_ROOT / ".venv"
+IMPORT_SCRIPTS = {"belgian-traffic-rules": "import-traffic-rules.js"}
 VENV_PYTHON = VENV_DIR / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
 
 if __name__ == "__main__" and VENV_PYTHON.is_file() and Path(sys.prefix).resolve() != VENV_DIR.resolve():
@@ -68,6 +70,27 @@ def build_cli(root: Path = REPO_ROOT) -> DevopsCli:
         options = ["--port", str(args.port)] + (["--new-game"] if args.new_game else [])
         return 0 if project._npm("start", "--", args.quiz, *options) else 1
 
+    def import_bank(args, logger) -> int:
+        """Import a question bank from its source project, replacing its folder in data/."""
+        project.logger = logger
+        script = root / "scripts" / IMPORT_SCRIPTS[args.bank]
+        options = ["--source", str(Path(args.source).resolve())] + (["--dry-run"] if args.dry_run else [])
+        return project.runner([resolve_executable("node") or "node", str(script), *options], project.root, logger)
+
+    cli.add_action(
+        "import-bank",
+        "import a question bank from its source project",
+        import_bank,
+        configure_parser=lambda parser: (
+            parser.add_argument("bank", choices=sorted(IMPORT_SCRIPTS), help="the bank to import"),
+            parser.add_argument(
+                "--source",
+                default=str(root.parent / "verkeersregels-quiz"),
+                help="the source project checkout (default: ../verkeersregels-quiz)",
+            ),
+            parser.add_argument("--dry-run", action="store_true", help="report the planned files and write nothing"),
+        ),
+    )
     cli.add_action(
         "serve",
         "serve one quiz on the home network",

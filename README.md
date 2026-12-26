@@ -70,6 +70,11 @@ Check it with `quiz list`, which reports every quiz that does not parse.
 Question banks in `data/` follow the [question bank format](docs/specs/question-bank-format.md).
 List them with `quiz banks list`, and check them with `quiz banks check`, which prints every problem.
 
+The `belgian-traffic-rules` bank holds 353 questions on the Belgian traffic rules, in Dutch with four translations.
+It comes from [verkeersregels-quiz](https://github.com/gpellicciotta/verkeersregels-quiz), with 197 traffic signs and 55 photos.
+Its [SOURCES.md](data/belgian-traffic-rules/SOURCES.md) states the origin and license of every file.
+[devops.md](docs/devops.md#importing-a-question-bank) explains how to import it again.
+
 ---
 
 ## Development

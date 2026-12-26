@@ -1,0 +1,87 @@
+{
+  "questions": [
+    {
+      "id": "rec-a1a",
+      "type": "recognize",
+      "category": "gevaar",
+      "question": "Wat betekent dit verkeersbord?",
+      "sign": "assets/signs/A1a.svg",
+      "options": [
+        "Gevaarlijke bocht naar links",
+        "Gevaarlijke bocht naar rechts",
+        "Rijbaanversmalling",
+        "Tweerichtingsverkeer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dit gevaarsbord waarschuwt voor een gevaarlijke bocht naar links.",
+      "source": "https://www.wegcode.be/nl/regelgeving/1975120109~hra8v386pu#art-66",
+      "signTitle": "Gevaarlijke bocht naar links",
+      "signExplanation": "Dit gevaarsbord waarschuwt voor een gevaarlijke bocht naar links."
+    },
+    {
+      "id": "iden-b19",
+      "type": "identify",
+      "category": "voorrang",
+      "question": "Welk bord hoort bij deze situatie: een smalle doorgang waar jij voorrang moet verlenen aan bestuurders die uit de tegenovergestelde richting komen?",
+      "options": [
+        "assets/signs/B19.svg",
+        "assets/signs/B1.svg",
+        "assets/signs/B17.svg",
+        "assets/signs/B9.svg"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bord B19 duidt een smalle doorgang aan waarbij jij voorrang moet verlenen aan het tegemoetkomend verkeer.",
+      "source": "https://www.wegcode.be/nl/regelgeving/1975120109~hra8v386pu#art-67"
+    },
+    {
+      "id": "rule-snelheid-bebouwd",
+      "type": "rule",
+      "category": "snelheid",
+      "question": "Wat is de algemene maximumsnelheid binnen de bebouwde kom in Vlaanderen, tenzij anders aangegeven?",
+      "options": [
+        "50 km/u",
+        "30 km/u",
+        "70 km/u",
+        "90 km/u"
+      ],
+      "correctIndex": 0,
+      "explanation": "In Vlaanderen en Wallonië geldt binnen de bebouwde kom standaard 50 km/u (art. 11.1). In het Brussels Hoofdstedelijk Gewest geldt daarentegen standaard 30 km/u.",
+      "source": "https://www.wegcode.be/nl/regelgeving/1975120109~hra8v386pu#art-11",
+      "since": 1992
+    },
+    {
+      "id": "rule-rotonde",
+      "type": "rule",
+      "category": "voorrang",
+      "question": "Wie heeft voorrang op een rotonde die is aangeduid met bord D5?",
+      "sign": "assets/signs/D5.svg",
+      "options": [
+        "Het verkeer dat de rotonde wil oprijden",
+        "Altijd het verkeer van rechts",
+        "Het grootste voertuig",
+        "Het verkeer dat al op de rotonde rijdt"
+      ],
+      "correctIndex": 3,
+      "explanation": "Op een rotonde aangeduid met bord D5 heeft het verkeer dat er al op rijdt voorrang op wie wil toetreden (art. 12.3.1).",
+      "source": "https://www.verkeerszaken.be/blog/artikel/a/432/De-regels-voor-rotondes-en-rondpunten#3gpgi",
+      "since": 1997,
+      "signTitle": "Verplicht rondgaand verkeer (rotonde)",
+      "signExplanation": "Bord D5 duidt een rotonde aan waar het verkeer verplicht in de aangegeven richting moet rijden. Bestuurders die zich op de rotonde bevinden hebben voorrang op naderend verkeer dat wil toetreden (art. 12.3.1 en art. 68.3 van de Wegcode)."
+    },
+    {
+      "id": "sit-01-b5-stop",
+      "type": "situation",
+      "category": "voorrang",
+      "question": "Je fietst naar school en komt aan dit kruispunt met een STOP-bord. Moet je hier stoppen?",
+      "image": "assets/situations/sit-01-b5-stop.jpg",
+      "options": [
+        "Nee, als fietser hoef ik alleen een beetje te vertragen.",
+        "Ja, ik moet verplicht volledig stoppen en voorrang verlenen aan het verkeer van links en rechts.",
+        "Nee, een STOP-bord geldt enkel voor gemotoriseerde voertuigen."
+      ],
+      "correctIndex": 1,
+      "explanation": "Een STOP-bord (B5) verplicht iedere bestuurder (ook fietsers) om volledig te stoppen aan de stopstreep en voorrang te verlenen aan bestuurders op de dwarsweg.",
+      "source": "https://www.wegcode.be/nl/regelgeving/1975120109~hra8v386pu#art-67"
+    }
+  ]
+}

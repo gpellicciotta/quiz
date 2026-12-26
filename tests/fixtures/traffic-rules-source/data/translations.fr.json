@@ -1,0 +1,55 @@
+{
+  "rec-a1a": {
+    "question": "Que signifie ce panneau de signalisation ?",
+    "options": [
+      "Virage à gauche dangereux",
+      "Virage à droite dangereux",
+      "Rétrécissement des voies",
+      "Circulation bidirectionnelle"
+    ],
+    "explanation": "Ce panneau de danger avertit d'un virage à gauche dangereux.",
+    "signTitle": "Virage à gauche dangereux",
+    "signExplanation": "Ce panneau de danger avertit d'un virage à gauche dangereux."
+  },
+  "iden-b19": {
+    "question": "Quel panneau correspond à cette situation : un passage étroit où il faut donner la priorité aux conducteurs venant en sens inverse ?",
+    "options": [
+      "assets/signs/B19.svg",
+      "assets/signs/B1.svg",
+      "assets/signs/B17.svg",
+      "assets/signs/B9.svg"
+    ],
+    "explanation": "Le panneau B19 indique un passage étroit où vous devez donner la priorité à la circulation venant en sens inverse."
+  },
+  "rule-snelheid-bebouwd": {
+    "question": "Quelle est la vitesse maximale générale en agglomération en Flandre, sauf indication contraire ?",
+    "options": [
+      "50 km/h",
+      "30km/h",
+      "70 km/h",
+      "90 km/h"
+    ],
+    "explanation": "En Flandre et en Wallonie, la limite de vitesse standard en agglomération est de 50 km/h (art. 11.1). En Région de Bruxelles-Capitale, en revanche, la vitesse standard est de 30 km/h."
+  },
+  "rule-rotonde": {
+    "question": "Qui est prioritaire aux ronds-points indiqués par le panneau D5 ?",
+    "options": [
+      "Le trafic qui veut entrer dans le rond-point",
+      "Toujours circuler à droite",
+      "Le plus gros véhicule",
+      "La circulation déjà sur le rond-point"
+    ],
+    "explanation": "A un rond-point indiqué par le panneau D5, la circulation déjà présente est prioritaire sur ceux qui souhaitent s'y inscrire (art. 12.3.1).",
+    "signTitle": "Circulation obligatoire (rond-point)",
+    "signExplanation": "Le panneau D5 indique un rond-point où la circulation doit se faire dans le sens indiqué. Les automobilistes présents sur le rond-point ont la priorité sur les véhicules qui s'approchent et qui souhaitent y entrer (art. 12.3.1 et art. 68.3 du Code de la route)."
+  },
+  "sit-01-b5-stop": {
+    "question": "Vous vous rendez à l'école à vélo et arrivez à cette intersection avec un panneau STOP. Faut-il s'arrêter ici ?",
+    "options": [
+      "Non, en tant que cycliste, je dois juste ralentir un peu.",
+      "Oui, je dois m'arrêter complètement et donner la priorité à la circulation venant de gauche et de droite.",
+      "Non, un panneau STOP s'applique uniquement aux véhicules motorisés."
+    ],
+    "explanation": "Un panneau STOP (B5) oblige tout conducteur (y compris les cyclistes) à s'arrêter complètement à la ligne d'arrêt et à donner la priorité aux conducteurs se trouvant au carrefour."
+  }
+}

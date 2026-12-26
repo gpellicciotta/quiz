@@ -1,0 +1,3479 @@
+{
+  "questions": {
+    "rec-a1a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Gefährliche Linkskurve",
+        "Gefährliche Rechtskurve",
+        "Spurverengung",
+        "Gegenverkehr"
+      ],
+      "explanation": "Dieses Gefahrenschild warnt vor einer gefährlichen Linkskurve."
+    },
+    "rec-a1b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Doppelte Biegung",
+        "Gefährliche Rechtskurve",
+        "Rutschige Fahrbahn",
+        "Gefährliche Linkskurve"
+      ],
+      "explanation": "Dieses Gefahrenschild warnt vor einer gefährlichen Rechtskurve."
+    },
+    "rec-a7a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Arbeiten unterwegs",
+        "Rutschige Straße",
+        "Spurverengung",
+        "Gegenverkehr"
+      ],
+      "explanation": "Dieses Schild warnt davor, dass die Straße vor Ihnen schmaler wird."
+    },
+    "rec-a21": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Überfahrtspflicht für Radfahrer",
+        "Schulumfeld mit vielen Kindern",
+        "Fußgängerzone",
+        "Warnung vor einem Fußgängerüberweg"
+      ],
+      "explanation": "Dieses Gefahrenschild kündigt einen Fußgängerübergang im Voraus an."
+    },
+    "rec-a25": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Warnung vor einer Kreuzung für Radfahrer",
+        "Obligatorischer Radweg",
+        "Fahrradzone",
+        "Warnung vor einem Fußgängerüberweg"
+      ],
+      "explanation": "Dieses Schild warnt vor einer Stelle, an der Radfahrer die Straße überqueren."
+    },
+    "rec-a23": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Fußgängerüberweg",
+        "Ort, an den viele Kinder kommen, zum Beispiel eine Schule",
+        "Bebautes Gebiet",
+        "Play Street"
+      ],
+      "explanation": "Dieses Schild warnt vor einem Ort, an dem sich eine große Anzahl von Kindern aufhalten kann, beispielsweise einer Schule."
+    },
+    "rec-a31": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ampel",
+        "Datei",
+        "Straßenarbeiten",
+        "Steinschlag"
+      ],
+      "explanation": "Dieses Schild warnt vor Arbeiten auf oder entlang der Fahrbahn."
+    },
+    "rec-a41": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Bahnübergang ohne Schranken",
+        "Straßenbahngleise",
+        "Bewegliche Brücke",
+        "Bahnübergang mit Schranken"
+      ],
+      "explanation": "Dieses Schild warnt vor einem mit Schranken ausgestatteten Bahnübergang."
+    },
+    "rec-a1c": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Gefährliche Kurve: Doppelkurve oder Folge von mehr als zwei Kurven, die erste nach links",
+        "Gefährliche Kurve: Doppelkurve oder Folge von mehr als zwei Kurven, die erste nach rechts",
+        "Gefährliche Abfahrt mit scharfer Haarnadelkurve",
+        "Fahrbahnverengung auf der linken Seite mit kurviger Fahrbahn"
+      ],
+      "explanation": "Das Verkehrszeichen A1c warnt vor einer Doppelkurve oder einer Folge von mehr als zwei Kurven, von denen die erste nach links abbiegt (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a1d": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Gefährliche Kurve: Linkskurve mit Gegenverkehr",
+        "Gefährliche Kurve: Doppelkurve oder Folge von mehr als zwei Kurven, die erste nach rechts",
+        "Gefährliche Kurve: Doppelkurve oder Folge von mehr als zwei Kurven, die erste nach links",
+        "Pflicht, an der nächsten Kreuzung rechts abzubiegen"
+      ],
+      "explanation": "Das Verkehrszeichen A1d warnt vor einer Doppelkurve oder einer Folge von mehr als zwei Kurven, von denen die erste nach rechts abbiegt (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a3": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Steiler Hang (steigend)",
+        "Queraushöhlung oder Eselsrücken",
+        "Gefährlicher Abstieg",
+        "Straßenoberfläche in schlechtem Zustand"
+      ],
+      "explanation": "Das Verkehrszeichen A3 warnt vor einer gefährlichen Abfahrt auf der Straße (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a5": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Gefährlicher Abstieg",
+        "Erhöhtes Design in der Straßenoberfläche",
+        "Bewegliche Brücke",
+        "Steiler Hang"
+      ],
+      "explanation": "Verkehrszeichen A5 warnt vor steilem Gefälle (ansteigender Straßenabschnitt) (Art. 66 KB 1. Dezember 1975)."
+    },
+    "rec-a7b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Spurverengung auf der linken Seite",
+        "Spurverengung auf der rechten Seite",
+        "Obligatorischer Reißverschluss von links",
+        "Verbot für Fahrzeuge, die breiter als angegeben sind"
+      ],
+      "explanation": "Verkehrszeichen A7b warnt vor einer Verengung der Fahrbahn auf der linken Seite (Art. 66 KB 1. Dezember 1975)."
+    },
+    "rec-a7c": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Spurverengung auf der linken Seite",
+        "Spurverengung auf der rechten Seite",
+        "Engste Passage mit Vorrang für den Gegenverkehr",
+        "Ende eines Seitenstreifens"
+      ],
+      "explanation": "Verkehrszeichen A7c warnt vor einer Verengung der Fahrbahn auf der rechten Seite (Art. 66 KB 1. Dezember 1975)."
+    },
+    "rec-a9": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ausweg an einem Kai oder Ufer",
+        "Bahnübergang mit Schranken",
+        "Bewegliche Brücke",
+        "Feste Brücke mit begrenzter Durchfahrtshöhe"
+      ],
+      "explanation": "Das Verkehrszeichen A9 warnt vor der Annäherung an eine bewegliche Brücke (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a11": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Bewegliche Brücke",
+        "Fähre oder Fähre",
+        "Rutschige Straße entlang von Wasserläufen",
+        "Ausweg auf einen Kai oder eine Bank"
+      ],
+      "explanation": "Das Verkehrszeichen A11 weist darauf hin, dass die Straße an einem Kai oder einer Bank ohne Barriere oder Brüstung endet (Art. 66 Königlicher Erlass vom 1. Dezember 1975)."
+    },
+    "rec-a13": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Queraushöhlung oder Eselsrücken",
+        "Erhöhtes Design (Geschwindigkeitsschwelle)",
+        "Straßenarbeiten",
+        "Rutschige Straße bei Niederschlag"
+      ],
+      "explanation": "Das Verkehrszeichen A13 warnt vor einer Kreuzung, einem Eselsrücken oder einer unebenen Fahrbahn (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a14": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Queraushöhlung oder Eselsrücken",
+        "Erhöhte(s) Gerät(e)",
+        "Zone mit einer Geschwindigkeitsbegrenzung von 30 km/h",
+        "Fußgängerüberweg mit Bahnsteig"
+      ],
+      "explanation": "Das Verkehrszeichen A14 warnt vor einer oder mehreren erhöhten Vorrichtungen, beispielsweise einer Bremsschwelle oder einem Plateau (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a15": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Spritzende Steinschläge",
+        "Seitenwind",
+        "Rutschige Straße",
+        "Durchfahrt landwirtschaftlicher Fahrzeuge"
+      ],
+      "explanation": "Das Verkehrszeichen A15 warnt vor rutschiger Fahrbahn oder erhöhter Rutschgefahr (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a17": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Steinschlag von Felswänden",
+        "Arbeiten unterwegs",
+        "Rutschige Straße durch Schlamm",
+        "Kieselprojektion"
+      ],
+      "explanation": "Das Verkehrszeichen A17 warnt vor der Gefahr durch herumfliegende lose Kieselsteine ​​oder Schotter (Kieselwurf) (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a19": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Steinschlag",
+        "Kieselprojektion",
+        "Unebene Straßenoberfläche",
+        "Arbeiten an einer Böschung"
+      ],
+      "explanation": "Das Verkehrszeichen A19 warnt vor der Gefahr durch herabfallende Steine ​​oder Steine ​​auf der Fahrbahn (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a27": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Viehdurchgang",
+        "Passage des Großwilds",
+        "Naturschutzgebiet mit Reitern",
+        "Tierheim oder Hundepark"
+      ],
+      "explanation": "Das Verkehrszeichen A27 warnt vor dem möglichen Durchgang von Großwild auf der Fahrbahn (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a29": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Passage des Großwilds",
+        "Landwirtschaftliche Zone nur für Traktoren",
+        "Viehdurchgang",
+        "Mistverarbeitung auf öffentlichen Straßen"
+      ],
+      "explanation": "Das Verkehrszeichen A29 warnt vor dem möglichen Überqueren oder der Anwesenheit von Vieh auf öffentlichen Straßen (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a33": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Kreuzung, an der der Vorrang von rechts gilt",
+        "Gefährlicher Bahnübergang",
+        "Kreuzung mit blinkenden Lichtern",
+        "Ampel"
+      ],
+      "explanation": "Das Verkehrszeichen A33 kündigt die Annäherung an eine Kreuzung oder Kreuzung mit Ampel an (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a35": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Flugzeug kreuzt in geringer Höhe",
+        "Gefahr plötzlich auftretender starker Seitenwinde",
+        "Zugang zu einem Flughafenbereich",
+        "Luftdruckunterschiede an Tunnelmündungen"
+      ],
+      "explanation": "Das Verkehrszeichen A35 warnt vor kreuzenden Flugzeugen in geringer Höhe oder vor plötzlicher Lärmbelästigung (Art. 66 KB 1. Dezember 1975)."
+    },
+    "rec-a37": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Flugzeug kreuzt in geringer Höhe",
+        "Seitenwind",
+        "Küstenzone mit Sturmwarnung",
+        "Erhöhtes Aquaplaningrisiko"
+      ],
+      "explanation": "Das Verkehrszeichen A37 warnt vor einem Straßenabschnitt, der häufig plötzlichen, starken Seitenwinden ausgesetzt ist (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a39": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorgeschriebene Fahrtrichtung geradeaus oder abbiegen",
+        "Spurverengung mit Vorrang für den Gegenverkehr",
+        "Der Verkehr ist nach einem Einbahnstraßenabschnitt in zwei Richtungen erlaubt",
+        "Trennen Sie die Fahrspuren bei Gegenverkehr"
+      ],
+      "explanation": "Das Verkehrszeichen A39 weist darauf hin, dass der Einbahnverkehr eingestellt wird und der Verkehr in beide Richtungen wieder erlaubt ist (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a43": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Bahnübergang mit Schranken",
+        "Straßenbahnschienen, die die Fahrbahn kreuzen",
+        "Historische Dampfzugverbindung",
+        "Bahnübergang ohne Schranken"
+      ],
+      "explanation": "Das Verkehrszeichen A43 warnt vor einem Bahnübergang ohne Schranken (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a45": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Eingleisiger Bahnübergang",
+        "Bahnübergang für zwei oder mehr Gleise",
+        "Kreuzung, an der der Vorrang von rechts gilt",
+        "Bahnübergang mit automatischen Halbschranken"
+      ],
+      "explanation": "Das Verkehrszeichen A45 (einzelnes Andreaskreuz) weist auf die unmittelbare Nähe eines eingleisigen Bahnübergangs hin (Art. 66 Königlicher Erlass vom 1. Dezember 1975)."
+    },
+    "rec-a47": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Eingleisiger Bahnübergang",
+        "Bahnübergang für zwei oder mehr Gleise",
+        "Kreuzung zweier Straßenbahnlinien",
+        "Zutritt für Bahnpersonal verboten"
+      ],
+      "explanation": "Das Verkehrszeichen A47 (doppeltes Andreaskreuz) weist auf die unmittelbare Nähe eines Bahnübergangs mit zwei oder mehr Gleisen hin (Art. 66 Königlicher Erlass vom 1. Dezember 1975)."
+    },
+    "rec-a49": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Bahnübergang ohne Schranken",
+        "Pflichtradweg mit Bahnüberquerung",
+        "Kreuzung einer öffentlichen Straße durch ein oder mehrere in die Fahrbahn eingebaute Gleise",
+        "Ende einer Straßenbahnspur"
+      ],
+      "explanation": "Das Verkehrszeichen A49 warnt vor der Kreuzung einer öffentlichen Straße durch Gleise im Straßenbelag (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-a50": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Straßenarbeiten mit verzögertem Verkehr",
+        "Gefährlicher Abstieg bei stehendem Verkehr",
+        "Mautstelle oder Grenzübergang",
+        "Datei"
+      ],
+      "explanation": "Das Verkehrszeichen A50 warnt vor der Gefahr von Staus oder Staus (Art. 66 KB 1. Dezember 1975)."
+    },
+    "rec-a51": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zwangsstopp wegen unbekannter Gefahr",
+        "Straßenarbeiten im Gange",
+        "Sackgasse mit Hindernissen",
+        "Gefahr, die nicht durch ein spezielles Symbol gekennzeichnet ist"
+      ],
+      "explanation": "Das Verkehrszeichen A51 warnt vor einer Gefahr, die nicht durch ein bestimmtes Symbol gekennzeichnet ist; Ein Bodenschild gibt die Art der Gefahr an (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "rec-b1": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Priorität geben",
+        "Vorfahrtsstraße",
+        "Stoppschild",
+        "Ende der Vorfahrtsstraße"
+      ],
+      "explanation": "Dieses umgekehrte Dreieck bedeutet, dass Sie dem kreuzenden Verkehr Vorrang einräumen müssen."
+    },
+    "rec-b5": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Geben Sie nach, ohne anzuhalten",
+        "Anhalten und nachgeben",
+        "Vorfahrtsstraße",
+        "Kreuzung mit Vorrang von rechts"
+      ],
+      "explanation": "An diesem achteckigen Schild müssen Sie vollständig anhalten und dem anderen Verkehr Vorfahrt gewähren."
+    },
+    "rec-b9": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Kreuzung mit Vorrang von rechts",
+        "Ende einer Vorfahrtsstraße",
+        "Vorfahrtsstraße",
+        "Enge Passage mit Vorrang"
+      ],
+      "explanation": "Dieses rautenförmige Schild zeigt an, dass Sie auf einer Vorfahrtsstraße fahren."
+    },
+    "rec-b17": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorfahrtsstraße",
+        "Priorität geben",
+        "Kreisverkehr",
+        "Kreuzung, an der der Vorrang von rechts gilt"
+      ],
+      "explanation": "Dieses Schild erinnert daran, dass an dieser Kreuzung die normale Vorfahrtsregel gilt."
+    },
+    "rec-c1": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Das Fahren in diese Richtung ist verboten",
+        "Zufahrt in beide Richtungen verboten",
+        "Überholen ist verboten",
+        "Abbiegen ist verboten"
+      ],
+      "explanation": "Dieses Schild mit dem weißen Balken verbietet das Fahren in diese Richtung, beispielsweise gegen Einbahnverkehr."
+    },
+    "rec-c3": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Das Fahren in diese Richtung ist verboten",
+        "Keine Einfahrt in beide Richtungen für Fahrer",
+        "Für Fußgänger verboten",
+        "Sackgasse"
+      ],
+      "explanation": "Dieses komplett rote Schild sperrt die Straße für alle Autofahrer, in beide Richtungen."
+    },
+    "rec-c35": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Abbiegen ist verboten",
+        "Stillstand ist verboten",
+        "Überholen ist verboten",
+        "Kraftfahrzeuge verboten"
+      ],
+      "explanation": "Dieses Schild verbietet das Überholen von Fahrzeugen mit mehr als zwei Rädern auf der linken Seite."
+    },
+    "rec-c43-70": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Geschwindigkeitsbegrenzung 90 km/h",
+        "Ende der Geschwindigkeitsbegrenzung",
+        "Empfohlene Geschwindigkeit 70 km/h",
+        "Geschwindigkeitsbegrenzung 70 km/h"
+      ],
+      "explanation": "Die Zahl auf diesem runden Schild gibt die Höchstgeschwindigkeit an, die von hier bis zur nächsten Kreuzung gilt."
+    },
+    "rec-d1a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorgeschriebene Fahrtrichtung: geradeaus",
+        "Obligatorischer Radweg",
+        "Zwingender Verkehr",
+        "Freie Wahl der Fahrtrichtung"
+      ],
+      "explanation": "Dieses blaue runde Schild fordert Sie auf, der Pfeilrichtung geradeaus zu folgen."
+    },
+    "rec-d5": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorgeschriebene Fahrtrichtung geradeaus",
+        "Zwingender Kreisverkehr (Kreisverkehr)",
+        "Kreuzung mit Vorrang von rechts",
+        "Verkehrsplatz"
+      ],
+      "explanation": "Dieses Schild kündigt einen Kreisverkehr an, in den Sie in die angegebene Richtung fahren müssen."
+    },
+    "rec-d7": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Obligatorischer Fußweg",
+        "Fahrräder erlaubt, aber nicht erforderlich",
+        "Obligatorischer Radweg",
+        "Ende des Radweges"
+      ],
+      "explanation": "Radfahrer und Fahrer von zweirädrigen Kleinkrafträdern der Klasse A müssen diesen Radweg benutzen."
+    },
+    "rec-e1": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Parken erlaubt",
+        "Parken und Stillstand sind verboten",
+        "Begrenzte Parkzeit",
+        "Das Parken ist verboten"
+      ],
+      "explanation": "Dieses Schild verbietet das Parken, kurze Stopps sind jedoch erlaubt."
+    },
+    "rec-f45": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Sackgasse",
+        "Straßenumleitung",
+        "Ende der Arbeit",
+        "Verengung der Straße"
+      ],
+      "explanation": "Dieses Schild zeigt an, dass die Straße nicht weiter führt."
+    },
+    "rec-f5": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende einer Autobahn",
+        "Beginn einer Autobahn",
+        "Beginn einer Autobahn",
+        "Verkehrsplatz"
+      ],
+      "explanation": "Ab diesem Schild gelten besondere Verkehrsregeln für Autobahnen."
+    },
+    "iden-b19": {
+      "question": "Welches Schild entspricht dieser Situation: eine enge Passage, in der Sie Fahrern aus der Gegenrichtung Vorrang geben müssen?",
+      "options": [
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen"
+      ],
+      "explanation": "Das Schild B19 weist auf eine enge Passage hin, in der Sie dem Gegenverkehr Vorrang geben müssen."
+    },
+    "iden-c31": {
+      "question": "Welches Schild verbietet das Linksabbiegen an der nächsten Kreuzung?",
+      "options": [
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen"
+      ],
+      "explanation": "Das Schild C31a verbietet das Linksabbiegen an der nächsten Kreuzung in Pfeilrichtung (Art. 68.3)."
+    },
+    "iden-c33": {
+      "question": "Welches Schild verbietet Ihnen das Wenden vor der nächsten Kreuzung?",
+      "options": [
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen"
+      ],
+      "explanation": "Schild C33 verbietet eine Kehrtwende bis zur nächsten Kreuzung."
+    },
+    "iden-e9a": {
+      "question": "Welches Schild weist auf einen für Menschen mit Behinderungen reservierten Parkplatz hin?",
+      "options": [
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen"
+      ],
+      "explanation": "Das Schild E9a mit dem Rollstuhlsymbol markiert einen reservierten Parkplatz für Menschen mit Behinderung."
+    },
+    "iden-f1b": {
+      "question": "Welches Schild weist auf den Beginn einer bebauten Fläche hin?",
+      "options": [
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen"
+      ],
+      "explanation": "Das Schild F1b markiert den Beginn einer Ortschaft, in der die Regelgeschwindigkeit von 50 km/h beginnt."
+    },
+    "iden-f19": {
+      "question": "Welches Schild weist auf eine Einbahnstraße hin?",
+      "options": [
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen"
+      ],
+      "explanation": "Das Schild F19 weist darauf hin, dass Sie auf einer öffentlichen Straße mit Einbahnverkehr fahren."
+    },
+    "iden-f49": {
+      "question": "Welches Schild weist auf die genaue Lage eines Fußgängerüberwegs hin (also nicht auf die Vorwarnung)?",
+      "options": [
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen"
+      ],
+      "explanation": "Das Schild F49 weist auf den Übergang selbst hin, während das Gefahrenschild A21 im Voraus davor warnt."
+    },
+    "iden-f103": {
+      "question": "Welches Schild weist auf den Beginn einer Fußgängerzone hin?",
+      "options": [
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen"
+      ],
+      "explanation": "Das Schild F103 markiert den Beginn einer Fußgängerzone."
+    },
+    "iden-d10": {
+      "question": "Welches Zeichen weist auf einen Weg hin, den Fußgänger und Radfahrer gemeinsam benutzen müssen (ohne Mopeds der Klasse A)?",
+      "options": [
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen"
+      ],
+      "explanation": "Das Schild D10 ist Fußgängern und Radfahrern gemeinsam vorbehalten (Art. 69.3); Das Schild D9 erlaubt auch Fahrern von zweirädrigen Kleinkrafträdern der Klasse A."
+    },
+    "rule-snelheid-bebouwd": {
+      "question": "Wie hoch ist die allgemeine Höchstgeschwindigkeit innerhalb geschlossener Ortschaften in Flandern, sofern nicht anders angegeben?",
+      "options": [
+        "50 km/h",
+        "30 km/h",
+        "70 km/h",
+        "90 km/h"
+      ],
+      "explanation": "In Flandern und Wallonien beträgt die Standardgeschwindigkeitsbegrenzung innerhalb geschlossener Ortschaften 50 km/h (Art. 11.1). In der Region Brüssel-Hauptstadt hingegen beträgt die Regelgeschwindigkeit 30 km/h."
+    },
+    "rule-snelheid-buiten-vl": {
+      "question": "Wie hoch ist die standardmäßige Höchstgeschwindigkeit außerhalb geschlossener Ortschaften auf flämischen Straßen seit der Geschwindigkeitsreform, sofern nicht anders angegeben?",
+      "options": [
+        "50 km/h",
+        "70 km/h",
+        "90 km/h",
+        "120 km/h"
+      ],
+      "explanation": "In Flandern und Brüssel beträgt die Standardgeschwindigkeitsbegrenzung außerhalb geschlossener Ortschaften 70 km/h (Art. 11.2). Nur in der Wallonischen Region beträgt die Norm noch 90 km/h."
+    },
+    "rule-snelheid-autosnelweg": {
+      "question": "Wie hoch ist die Geschwindigkeitsbegrenzung auf Autobahnen in Belgien?",
+      "options": [
+        "100 km/h",
+        "110 km/h",
+        "120 km/h",
+        "130 km/h"
+      ],
+      "explanation": "Gemäß Artikel 11.2.1°a gilt auf belgischen Autobahnen eine Höchstgeschwindigkeit von 120 km/h, es sei denn, ein Verkehrsschild schreibt eine andere Geschwindigkeit vor."
+    },
+    "rule-snelheid-min-autosnelweg": {
+      "question": "Welche Mindestgeschwindigkeit gilt generell auf einer Autobahn, sofern die Umstände dies zulassen?",
+      "options": [
+        "50 km/h",
+        "60 km/h",
+        "80 km/h",
+        "70 km/h"
+      ],
+      "explanation": "Gemäß Artikel 21.2 gilt auf Autobahnen eine Mindestgeschwindigkeit von 70 km/h, es sei denn, Umstände wie Staus verhindern dies."
+    },
+    "rule-alcohol-algemeen": {
+      "question": "Wie hoch ist die gesetzliche Alkoholgrenze für einen regulären Fahrer in Belgien?",
+      "options": [
+        "0,5 Promille",
+        "0,0 Promille",
+        "0,2 Promille",
+        "0,8 Promille"
+      ],
+      "explanation": "Für normale Fahrer beträgt die gesetzliche Promillegrenze 0,5 Promille im Blut (0,22 mg/l ausgeatmete Luft, § 34 StVO)."
+    },
+    "rule-alcohol-beroep": {
+      "question": "Welche strengere Alkoholgrenze gilt in Belgien für Berufskraftfahrer wie Bus-, Taxi- und LKW-Fahrer?",
+      "options": [
+        "0,0 Promille",
+        "0,2 Promille",
+        "0,5 Promille",
+        "0,35 Promille"
+      ],
+      "explanation": "Berufskraftfahrer müssen gemäß § 34 der Straßenverkehrsordnung 0,2 Promille (0,09 mg/l ausgeatmete Luft) einhalten."
+    },
+    "rule-gordel-algemeen": {
+      "question": "Muss man auf dem Rücksitz eines Autos einen Sicherheitsgurt anlegen?",
+      "options": [
+        "Nein, nur vorne ist Pflicht",
+        "Nur außerhalb geschlossener Ortschaften obligatorisch",
+        "Ja, auf jedem Sitzplatz, der mit einem Gurt ausgestattet ist",
+        "Nur für Kinder obligatorisch"
+      ],
+      "explanation": "Gemäß Artikel 35.1.1 sind Sicherheitsgurte vorne und hinten auf jedem Sitzplatz vorgeschrieben, der mit einem Sicherheitsgurt ausgestattet ist."
+    },
+    "rule-kinderzitje": {
+      "question": "Bis zu welcher Körpergröße muss ein Kind ein zugelassenes Kinderrückhaltesystem im Auto verwenden?",
+      "options": [
+        "1,20 m",
+        "1,50 m",
+        "Bis zum Alter von 12 Jahren, unabhängig von der Körpergröße",
+        "1,35 m"
+      ],
+      "explanation": "Gemäß Artikel 35.1.1 müssen Kinder unter 18 Jahren und kleiner als 1,35 m in einem für sie geeigneten Kinderrückhaltesystem befördert werden."
+    },
+    "rule-gsm": {
+      "question": "Dürfen Sie als Fahrer Ihr Mobiltelefon in der Hand halten, wenn Sie an einer roten Ampel stehen?",
+      "options": [
+        "Nein, das Festhalten ist nur bei stehendem oder geparktem Fahrzeug erlaubt",
+        "Ja, weil das Auto steht",
+        "Ja, solange Sie nicht anrufen",
+        "Nein, aber nur auf Autobahnen"
+      ],
+      "explanation": "Das Warten an einer roten Ampel gilt nicht als Stillstand oder Parken (Art. 2.22 und 2.23). Artikel 8.4 verbietet das Halten oder Manipulieren mobiler Geräte mit Bildschirm während der Fahrt; Der Motor muss gesetzlich nicht abgestellt werden."
+    },
+    "rule-voorrang-rechts": {
+      "question": "Wer hat an einer Kreuzung, an der der Vorrang nicht ausdrücklich geregelt ist, Vorrang?",
+      "options": [
+        "Verkehr von links",
+        "Verkehr von rechts",
+        "Das größte Fahrzeug",
+        "Wer zuerst ankommt"
+      ],
+      "explanation": "Ohne Angaben gilt die Vorfahrtsregel gemäß Artikel 12.3.1 der Straßenverkehrsordnung."
+    },
+    "rule-voorrang-rechts-gestopt": {
+      "question": "Verlieren Sie den Vorrang von rechts, wenn Sie an der Kreuzung kurz anhalten, bevor Sie weiterfahren?",
+      "options": [
+        "Ja, wer anhält, verliert den Vorrang",
+        "Nur wenn eine Stop-Order gilt",
+        "Nein, auch ein angehaltener Fahrer von rechts behält Vorrang",
+        "Nur außerhalb geschlossener Ortschaften"
+      ],
+      "explanation": "Nach ständiger Rechtsprechung in Artikel 12.3.1 behält ein Fahrer von rechts den Vorrang, auch wenn er zunächst vor der Kreuzung anhält."
+    },
+    "rule-rotonde": {
+      "question": "Wer hat an einem durch das Schild D5 gekennzeichneten Kreisverkehr Vorrang?",
+      "options": [
+        "Der Verkehr, der in den Kreisverkehr einfahren möchte",
+        "Immer Verkehr von rechts",
+        "Das größte Fahrzeug",
+        "Der Verkehr ist bereits im Kreisverkehr"
+      ],
+      "explanation": "An einem durch das Schild D5 gekennzeichneten Kreisverkehr hat der bereits darauf befindliche Verkehr Vorrang vor denjenigen, die einfahren möchten (Art. 12.3.1)."
+    },
+    "rule-prioritair": {
+      "question": "Was sollten Sie tun, wenn sich ein vorrangiges Fahrzeug mit Blaulicht und Sirene nähert?",
+      "options": [
+        "Machen Sie sofort Platz und geben Sie nach",
+        "Setzen Sie einfach Ihren Weg fort",
+        "Gehen Sie nur an einer Kreuzung zur Seite",
+        "Beschleunigen Sie, um die Kreuzung zu passieren"
+      ],
+      "explanation": "Sobald die Hupe eines vorfahrtsberechtigten Fahrzeugs ertönt, muss jeder Verkehrsteilnehmer sofort Vorfahrt gewähren (Art. 38)."
+    },
+    "rule-fietser-inhalen": {
+      "question": "Welchen seitlichen Mindestabstand sollten Sie beim Überholen eines Radfahrers außerhalb geschlossener Ortschaften einhalten?",
+      "options": [
+        "1 Meter",
+        "1,5 Meter",
+        "0,5 Meter",
+        "2 Meter"
+      ],
+      "explanation": "Gemäß Artikel 40ter ist außerhalb geschlossener Ortschaften ein seitlicher Abstand von mindestens 1,5 Metern vorgeschrieben; innerhalb bebauter Gebiete beträgt dieser 1 Meter."
+    },
+    "rule-zebra": {
+      "question": "Was sollten Sie tun, wenn ein Fußgänger einen Zebrastreifen überquert?",
+      "options": [
+        "Habe Vorrang, denn du bist im Auto",
+        "Fahren Sie schnell vorbei, bevor Sie die Straße erreichen",
+        "Vorfahrt geben und bei Bedarf anhalten",
+        "Vorrang nur außerhalb geschlossener Ortschaften gewähren"
+      ],
+      "explanation": "Gemäß Artikel 40.4.2 muss ein Fahrer Fußgängern, die an einer Kreuzung überqueren, Vorfahrt gewähren und gegebenenfalls anhalten."
+    },
+    "rule-fietser-aan-hand": {
+      "question": "Wie wird ein Radfahrer behandelt, der mit seinem Fahrrad in der Hand einen Zebrastreifen überquert?",
+      "options": [
+        "Als Radfahrer also ohne Priorität",
+        "Er darf keinen Zebrastreifen überqueren",
+        "Nur als Fußgänger, wenn er auch einen Fahrradhelm trägt",
+        "Als Fußgänger also mit Vorrang"
+      ],
+      "explanation": "Wer sein Fahrrad in der Hand trägt, wird wie ein Fußgänger behandelt (Art. 2.46) und hat auf dem Zebrastreifen Vorrang (Art. 40.4.2)."
+    },
+    "rule-verzekering": {
+      "question": "Was ist für jedes Kraftfahrzeug, das auf öffentlichen Straßen in Belgien fährt, gesetzlich vorgeschrieben?",
+      "options": [
+        "Haftpflichtversicherung (BA/WAM)",
+        "Nur eine gültige Inspektion",
+        "Nur Vollkaskoversicherung",
+        "Eine Versicherungspflicht besteht nicht, wenn Sie über Ihre Krankenversicherung ordnungsgemäß versichert sind"
+      ],
+      "explanation": "Das WAM-Gesetz (Art. 2) verpflichtet jedes Kraftfahrzeug, das auf öffentlichen Straßen fährt, zum Abschluss einer Haftpflichtversicherung."
+    },
+    "rule-reddingsstrook": {
+      "question": "Was ist zu tun, wenn der Verkehr auf einer Autobahn mit mindestens zwei Fahrspuren in jede Richtung zum Stillstand kommt oder im Schritttempo bewegt wird?",
+      "options": [
+        "Fahren Sie auf dem Standstreifen",
+        "Erstellen Sie eine Rettungsgasse zwischen der linken und anderen Fahrspuren",
+        "Bleiben Sie einfach auf Ihrer Spur",
+        "Bilden Sie eine Rettungsgasse, aber nur, wenn Sie ein blinkendes Licht sehen"
+      ],
+      "explanation": "Gemäß Artikel 9.8 und 2.70 müssen Fahrer bei Staus auf Straßen mit mindestens zwei Fahrspuren in jede Richtung stets eine Rettungsgasse bilden."
+    },
+    "rule-mistlichten": {
+      "question": "Wann müssen die Nebelschlussleuchten eines Autos eingeschaltet sein?",
+      "options": [
+        "Immer Regen, sogar leichter Regen",
+        "Immer nachts",
+        "Bei Nebel oder Schneefall mit einer Sichtweite von weniger als 100 m oder bei starkem Regen",
+        "Nur auf Autobahnen"
+      ],
+      "explanation": "Gemäß Artikel 30.1.2° sind Nebelschlussleuchten bei Nebel oder Schneefall, der die Sicht auf weniger als 100 m einschränkt, sowie bei starkem Regen Pflicht. Unter allen anderen Umständen ist die Nutzung untersagt."
+    },
+    "rule-rijbewijs-begeleider": {
+      "question": "Ab welchem ​​Alter kann man in Belgien einen vorläufigen Führerschein B mit Begleitperson erhalten?",
+      "options": [
+        "16 Jahre alt",
+        "18 Jahre alt",
+        "19 Jahre alt",
+        "17 Jahre alt"
+      ],
+      "explanation": "Mit einer Aufsichtsperson können Sie ab dem 17. Lebensjahr (nach der Theorieprüfung) einen vorläufigen Führerschein B erwerben; ohne Aufsicht erst ab 18 Jahren, nach 20 Stunden praktischem Unterricht (Königlicher Erlass vom 10. Juli 2006, Art. 2-4)."
+    },
+    "rule-begeleider-ervaring": {
+      "question": "Wie viele Jahre muss ein Vorgesetzter seinen Führerschein mindestens besitzen, um als Vorgesetzter mit einem vorläufigen Führerschein B tätig zu sein?",
+      "options": [
+        "8 Jahre",
+        "3 Jahre",
+        "5 Jahre",
+        "10 Jahre"
+      ],
+      "explanation": "Ein Vorgesetzter muss zum Zeitpunkt der Ausbildung seit mindestens 8 Jahren im Besitz eines gültigen Führerscheins B sein (Königlicher Erlass vom 10. Juli 2006, Art. 3, § 2, b)."
+    },
+    "rule-overweg": {
+      "question": "Was sollten Sie tun, wenn Sie sich einem Bahnübergang nähern und die roten Lichter zu blinken beginnen?",
+      "options": [
+        "Überqueren Sie die Straße so schnell wie möglich, bevor die Absperrungen sinken",
+        "Halten Sie an und warten Sie, bis die Lichter aufhören zu blinken",
+        "Nur langsamer machen, nicht anhalten",
+        "Halten Sie erst an, wenn Sie sehen, dass sich die Barrieren senken"
+      ],
+      "explanation": "Sobald die roten Lichter blinken, ist es gemäß Artikel 20.3, 2° verboten, den Bahnübergang zu befahren, auch wenn die Schranken noch geöffnet sind."
+    },
+    "rule-zone30": {
+      "question": "Welche Geschwindigkeitsbegrenzung gilt in einer Zone 30?",
+      "options": [
+        "20 km/h",
+        "40 km/h",
+        "30 km/h",
+        "50 km/h"
+      ],
+      "explanation": "In einer Zone 30 darf gemäß Artikel 22quater und 65.5 nicht schneller als 30 km/h gefahren werden."
+    },
+    "rule-estep-helm-2026": {
+      "question": "Ab welcher Baugeschwindigkeit besteht eine Helmpflicht auf einem motorisierten Antriebsgerät (z. B. einem E-Scooter)?",
+      "options": [
+        "Über 20 km/h",
+        "Über 15 km/h",
+        "Über 25 km/h",
+        "Auf einem E-Scooter besteht nie Helmpflicht"
+      ],
+      "explanation": "Gemäß Artikel 36 der Straßenverkehrsordnung (eingeführt durch den Königlichen Erlass vom 27. August 2026, in Kraft getreten am 1. September 2026) besteht für motorisierte Antriebsgeräte mit einer Baugeschwindigkeit von mehr als 20 km/h eine Helmpflicht."
+    },
+    "rule-vierwieler-helm-2024": {
+      "question": "Muss der Fahrer eines landwirtschaftlichen Fahrzeugs, das gesetzlich als „Vierrad mit Motor“ gilt, einen Schutzhelm tragen?",
+      "options": [
+        "Ja, immer, unabhängig von Baugeschwindigkeit oder Lenkungsart",
+        "Nein, wenn die Baugeschwindigkeit 40 km/h nicht überschreitet und das Fahrzeug keinen motorradähnlichen Lenker hat",
+        "Nur wenn kein Sicherheitsgurt vorhanden ist",
+        "Nur außerhalb geschlossener Ortschaften obligatorisch"
+      ],
+      "explanation": "Artikel 36 Absatz 1 schließt landwirtschaftliche Fahrzeuge, die als Vierräder mit Motor gelten, von der Helmpflicht aus, sofern ihre Baugeschwindigkeit 40 km/h nicht überschreitet und sie nicht über eine Lenkstange wie ein Motorrad verfügen (Königlicher Erlass vom 2. Oktober 2023). Für Quads mit Motorradlenker besteht weiterhin Helmpflicht."
+    },
+    "rule-middenrijbaan-2022": {
+      "question": "Wo soll man auf einer Straße fahren, die eine Mittelspur hat (zwei parallele imaginäre Kanten mit jeweils zwei kurzen weißen Streifen)?",
+      "options": [
+        "Sie fahren auf der mittleren Mittelspur und weichen auf die Seitenspur aus, um den Gegenverkehr zu kreuzen oder zu überholen",
+        "Sie müssen immer auf der rechten Seitenspur fahren und dürfen niemals auf die Mittelspur wechseln",
+        "Die Mittelspur ist ausschließlich Bussen und Vorzugsfahrzeugen vorbehalten",
+        "Sie dürfen nur die Mittelspur zum Linksabbiegen nutzen"
+      ],
+      "explanation": "Eine Mittelfahrbahn (Art. 2.71) dient als Fahrbahn für Kraftfahrzeuge; Die Fahrer befolgen diese (Art. 9.1.1) und dürfen nur zum Überqueren (Art. 15.3) oder Überholen (Art. 16.5) auf die Seitenspur ausweichen (Art. 2.72)."
+    },
+    "rule-estep-leeftijd-2022": {
+      "question": "Ab welchem ​​Mindestalter dürfen Sie in Belgien ein motorisiertes Antriebsgerät (z. B. einen E-Scooter) auf öffentlichen Straßen fahren?",
+      "options": [
+        "Ab 12 Jahren",
+        "Ab 14 Jahren",
+        "Ab 16 Jahren (außer in Wohngebieten, Spielstraßen oder Fußgängerzonen)",
+        "Ab 18 Jahren"
+      ],
+      "explanation": "Artikel 8.2, 7° legt das Mindestalter für das Führen eines motorisierten Fahrzeugs auf 16 Jahre fest, außer in Wohngebieten, auf Höfen, auf Spielstraßen oder in Fußgängerzonen."
+    },
+    "rule-estep-passagier-2022": {
+      "question": "Dürfen zwei Personen auf einem Elektroroller auf öffentlichen Straßen fahren?",
+      "options": [
+        "Ja, wenn beide Helme tragen",
+        "Ja, sofern das Gesamtgewicht unter 120 kg bleibt",
+        "Nein, es ist ausdrücklich verboten, Passagiere mit einer Treibladungsmaschine zu befördern",
+        "Nur wenn der Passagier ein Kind unter 7 Jahren ist"
+      ],
+      "explanation": "Artikel 44.2 verbietet ausdrücklich die Beförderung von Passagieren mit Treibstoffflugzeugen, mit Ausnahme von Flugzeugen, die speziell für die Passagierbeförderung gebaut wurden."
+    },
+    "rule-speed-pedelec-d9-2022": {
+      "question": "Ist es einem Speed-Pedelec-Fahrer gestattet, einen Teil der öffentlichen Straße zu benutzen, der durch das Zeichen D9 (Fußgänger, Radfahrer und Mopeds der Klasse A) gekennzeichnet ist?",
+      "options": [
+        "Nein, Speed-Pedelecs sind auf einem D9-Weg niemals erlaubt",
+        "Ja, S-Pedelecs dürfen den Weg D9 befahren, es sei denn, ein Schild verbietet dies",
+        "Nur wenn sie nicht schneller als 15 km/h fahren",
+        "Nur außerhalb geschlossener Ortschaften"
+      ],
+      "explanation": "Durch den Königlichen Erlass vom 30. Juli 2022 (in Kraft getreten am 1. Oktober 2022, Art. 9.1.2° und 69.3) wurde die Erlaubnis für Fahrer von Speed-Pedelecs auf dem D9-Weg wiederhergestellt, es sei denn, ein Schild verweigert ihnen den Zugang."
+    },
+    "rule-velomobiel-2022": {
+      "question": "Welche zusätzliche Sichtanforderung gilt für ein Velomobil (geschlossenes Liegefahrrad) mit einer Höhe von weniger als 1 Meter?",
+      "options": [
+        "Ein orangefarbenes Blinklicht auf dem Dach",
+        "Ein gelber oder orangefarbener reflektierender Streifen an den Seiten",
+        "Obligatorische gelbe Seitenblinker",
+        "Eine fluoreszierende Karosseriebeschichtung rund um das gesamte Fahrzeug"
+      ],
+      "explanation": "Gemäß Artikel 82.1.2, 6° müssen Velomobile immer mit einem gelben oder orangefarbenen Reflektorstreifen an den Seiten ausgestattet sein."
+    },
+    "rule-fietsstraat-f111-2021": {
+      "question": "Inwieweit gelten die besonderen Verkehrsregeln einer Radfahrzone (gekennzeichnet durch das Schild F111)?",
+      "options": [
+        "Bis zur nächsten Kreuzung, sofern das Schild nicht wiederholt wird",
+        "Bis zum Verkehrszeichen F113, das das Ende der Fahrradzone anzeigt; Eine Fahrradzone kann mehrere Straßen umfassen",
+        "Immer über eine feste Distanz von 250 Metern",
+        "Nur auf den ersten 50 Metern"
+      ],
+      "explanation": "Seit dem Königlichen Erlass vom 12. März 2023 wird eine „Fahrradstraße“ als „Fahrradzone“ bezeichnet (Art. 2.61): Sie kann mehrere öffentliche Straßen umfassen und verläuft bis zum Verkehrszeichen F113, nicht automatisch bis zur nächsten Kreuzung."
+    },
+    "rule-brussel-stad30-2021": {
+      "question": "Wie hoch ist die allgemeine Höchstgeschwindigkeit innerhalb geschlossener Ortschaften in der Region Brüssel-Hauptstadt seit 2021, sofern nicht anders angegeben?",
+      "options": [
+        "50 km/h",
+        "40 km/h",
+        "30 km/h",
+        "20 km/h"
+      ],
+      "explanation": "Seit dem 1. Januar 2021 gilt in der Region Brüssel-Hauptstadt die Regelgeschwindigkeitsbegrenzung von 30 km/h innerhalb geschlossener Ortschaften („Stadt 30“) (Beschluss der Regierung Brüssel-Hauptstadt vom 22. September 2021, Art. 11.2)."
+    },
+    "rec-b19": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Enge Passage, in der man dem Gegenverkehr Vorrang geben muss",
+        "Enge Passage, in der der Gegenverkehr Ihnen Vorfahrt gewähren muss",
+        "Ende einer Vorfahrtsstraße",
+        "Obligatorisch geradeaus"
+      ],
+      "explanation": "Schild B19 besagt, dass in einer engen Passage Fahrern aus der Gegenrichtung Vorrang zu geben ist (Art. 67.3)."
+    },
+    "rec-b3": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ankündigung des Zeichens B1 (Vorrang geben) im angegebenen Abstand",
+        "Ankündigung des Zeichens B5 (Anhalten und Vorfahrt) im angegebenen Abstand",
+        "Geben Sie allen Fahrern an der Kreuzung Vorrang",
+        "Kreuzung, an der der Vorrang von rechts gilt"
+      ],
+      "explanation": "Schild B3 kündigt Schild B1 (mit Vorrang) im angegebenen ungefähren Abstand an (Art. 67 KB 1. Dezember 1975)."
+    },
+    "rec-b7": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ankündigung des Zeichens B1 (Vorrang geben) im angegebenen Abstand",
+        "Ankündigung des Zeichens B5 (Anhalten und Vorfahrt) im angegebenen Abstand",
+        "Es ist zwingend erforderlich, am Schild anzuhalten und Vorfahrt zu gewähren",
+        "Gefährliche Schwelle in der angegebenen Entfernung"
+      ],
+      "explanation": "Das Zeichen B7 kündigt das Zeichen B5 (Anhalten und Vorfahrt) in der ungefähren angegebenen Entfernung an (Art. 67 KB vom 1. Dezember 1975)."
+    },
+    "rec-b11": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer Vorfahrtsstraße",
+        "Ankündigung des Endes der Vorfahrtsstraße in einiger Entfernung",
+        "Ende der Vorfahrtsstraße",
+        "Kreuzung mit Vorrang von rechts"
+      ],
+      "explanation": "Das Zeichen B11 zeigt das Ende einer Vorfahrtsstraße an (Art. 67 KB vom 1. Dezember 1975)."
+    },
+    "rec-b13": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende der Vorfahrtsstraße ab diesem Schild",
+        "Beginn einer Vorfahrtsstraße in der angegebenen Entfernung",
+        "Vorrang an der nächsten Kreuzung",
+        "Ankündigung des Endes der Vorfahrtsstraße in der angegebenen Entfernung"
+      ],
+      "explanation": "Das Schild B13 kündigt das Ende der Vorfahrtsstraße (Schild B11) in der ungefähren angegebenen Entfernung an (Art. 67 KB vom 1. Dezember 1975)."
+    },
+    "rec-b15": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorrang an der nächsten Kreuzung",
+        "Beginn einer Vorfahrtsstraße",
+        "Kreuzung, an der der Vorrang von rechts gilt",
+        "Enge Passage mit Vorrang vor dem Gegenverkehr"
+      ],
+      "explanation": "Das Schild B15 weist darauf hin, dass Fahrer an der nächsten Kreuzung Vorrang haben (Art. 67 KB vom 1. Dezember 1975)."
+    },
+    "rec-b21": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Enge Passage, in der man dem Gegenverkehr Vorrang geben muss",
+        "Enge Passage mit Vorrang vor dem Gegenverkehr",
+        "Einbahnverkehr in der angegebenen Fahrtrichtung",
+        "Sackgasse"
+      ],
+      "explanation": "Das Schild B21 weist auf eine enge Passage hin, in der Sie Vorrang vor entgegenkommenden Fahrern haben (Art. 67 KB vom 1. Dezember 1975)."
+    },
+    "rec-b22": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Pflichtradweg mit Rechtskurve",
+        "Radfahrer und Speed-Pedelecs dürfen an roten Ampeln mit Vorrang geradeaus fahren",
+        "Radfahrer und Speed-Pedelecs dürfen an roten Ampeln rechts abbiegen, sofern sie Vorfahrt gewähren",
+        "Radfahrern ist es verboten, an einer roten Ampel rechts abzubiegen"
+      ],
+      "explanation": "Das Schild B22 erlaubt Radfahrern und Fahrern von Speed-Pedelecs das Rechtsabbiegen an roten oder orange-gelben Ampeln, sofern sie Vorfahrt gewähren (Art. 67 KB vom 1. Dezember 1975)."
+    },
+    "rec-b23": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Radfahrer und Speed-Pedelecs dürfen an roten Ampeln rechts abbiegen, sofern sie Vorrang haben",
+        "Pflichtradweg geradeaus",
+        "Reservierte Spur für Radfahrer und Speed-Pedelecs",
+        "Radfahrer und Speed-Pedelecs dürfen an roten Ampeln geradeaus fahren, sofern diese Vorfahrt gewähren"
+      ],
+      "explanation": "Das Zeichen B23 erlaubt Radfahrern und Fahrern von Speed-Pedelecs das Geradeausfahren an roten oder orange-gelben Ampeln, sofern diese Vorfahrt gewähren (Art. 67 KB 1. Dezember 1975)."
+    },
+    "rec-c31a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "An der nächsten Kreuzung ist das Linksabbiegen obligatorisch",
+        "Das Linksabbiegen an der nächsten Kreuzung ist verboten",
+        "Einbahnverkehr nach links",
+        "Sackgasse links"
+      ],
+      "explanation": "Das Schild C31a verbietet das Linksabbiegen an der nächsten Kreuzung in Pfeilrichtung (Art. 68.3)."
+    },
+    "rec-c33": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Rechtsabbiegeverbot",
+        "Abbiegepflicht auf der Straße",
+        "Kehrtwendeverbot",
+        "Scharfe Kurve nach links"
+      ],
+      "explanation": "Das Schild C33 verbietet Autofahrern das Wenden (U-Turn) bis zur nächsten Kreuzung (Art. 68.3)."
+    },
+    "rec-c39": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Überholverbot für alle Kraftfahrzeuge",
+        "Zufahrt für LKW verboten",
+        "Pflichtspur für LKW",
+        "Überholverbot für Lkw mit einem zulässigen Gesamtgewicht von mehr als 3,5 Tonnen"
+      ],
+      "explanation": "Das Zeichen C39 verbietet Lkw mit einer zulässigen Gesamtmasse von mehr als 3,5 Tonnen das Überholen eines Gespanns oder eines Kraftfahrzeugs mit mehr als zwei Rädern (Art. 68.3)."
+    },
+    "rec-c5": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zufahrt verboten für Fahrer von Kraftfahrzeugen mit mehr als zwei Rädern und Motorrädern mit Beiwagen",
+        "Die Zufahrt ist für alle Kraftfahrzeuge, einschließlich zweirädriger Motorräder ohne Beiwagen, verboten",
+        "Pflichtspur für Fahrgemeinschaften und Taxis",
+        "Zugangsverbot für Fahrer von Fahrzeugen, die für den Gütertransport bestimmt sind"
+      ],
+      "explanation": "Das Zeichen C5 verbietet die Zufahrt für Fahrer von Kraftfahrzeugen mit mehr als zwei Rädern und Motorrädern mit Beiwagen (Art. 68 KB vom 1. Dezember 1975). Hier dürfen zweirädrige Motorräder ohne Beiwagen fahren."
+    },
+    "rec-c6": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zufahrt für alle vierrädrigen landwirtschaftlichen Fahrzeuge und Traktoren verboten",
+        "Zufahrt verboten für Fahrer von vierrädrigen Kraftfahrzeugen, die für unbefestigtes Gelände gebaut sind (Quads)",
+        "Pflichtstrecke für Quads und Geländefahrzeuge",
+        "Vierrädrige Mopeds sind verboten"
+      ],
+      "explanation": "Das Zeichen C6 verbietet den Zugang für Fahrer von vierrädrigen Motorfahrzeugen mit offener Karosserie, motorradähnlichem Lenker und Sattel, die für unbefestigtes Gelände, wie z. B. Quads, bestimmt sind (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c7": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Kein Zutritt für Mopeds und Speed-Pedelecs",
+        "Pflichtparkstreifen für zweirädrige Kraftfahrzeuge",
+        "Zufahrt für Motorradfahrer verboten",
+        "Überholverbot für alle Motorradfahrer"
+      ],
+      "explanation": "Schild C7 verbietet Motorradfahrern die Zufahrt (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c9": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Der Zutritt für Fahrräder und S-Pedelecs ist verboten",
+        "Pflichtradweg für Mopeds der Klasse B",
+        "Zufahrt für alle motorisierten Zweiräder über 50 ccm verboten",
+        "Zufahrt für Mopedfahrer verboten"
+      ],
+      "explanation": "Das Schild C9 verbietet die Zufahrt für Mopedfahrer (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c11": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zufahrt für Fahrradfahrer verboten",
+        "Pflichtradweg für Radfahrer und Speed-Pedelecs",
+        "Zugang für Fußgänger und Mobilitätshilfen verboten",
+        "Ende des obligatorischen Radweges"
+      ],
+      "explanation": "Schild C11 verbietet Fahrradfahrern den Zutritt (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c13": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zutritt für Reiter und Reittiere verboten",
+        "Zugang für angespannte Fahrer verboten",
+        "Pflichtroute für Pferde und Planwagen",
+        "Zufahrt für landwirtschaftliche Fahrzeuge verboten"
+      ],
+      "explanation": "Das Zeichen C13 verbietet die Zufahrt für Fahrer von Fahrzeugen, die überlastet sind (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c15": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zugang für angespannte Fahrer verboten",
+        "Pflichtweg für Reiter (Reitweg)",
+        "Kein Zutritt für Fahrer",
+        "Warnung vor dem Überqueren von Rindern oder Pferden"
+      ],
+      "explanation": "Schild C15 verbietet Reitern den Zutritt (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c17": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Kein Zutritt für Fußgänger mit Kinderwagen",
+        "Obligatorischer Be- und Entladeplatz für Bollerwagen",
+        "Kein Zugang für Schubkarren auf dem Gehweg",
+        "Zufahrt für Karrenfahrer verboten"
+      ],
+      "explanation": "Schild C17 verbietet den Zutritt für Handkarrenfahrer (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c19": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Fußgängerzugang verboten",
+        "Pflichtweg für Fußgänger (Fußgängerweg)",
+        "Fußgängerüberweg",
+        "Ende der Fußgängerzone"
+      ],
+      "explanation": "Das Schild C19 verbietet den Fußgängerzugang (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c21": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Die Zufahrt ist für Fahrzeuge mit einer zulässigen Höchstmasse (MTM) über der angegebenen Masse verboten",
+        "Der Zutritt ist für Fahrer von Fahrzeugen verboten, deren beladene Masse die angegebene Masse überschreitet",
+        "Vorgeschriebene maximale Achslast pro Achse für LKW",
+        "Empfohlenes Höchstgewicht für LKW und Busse"
+      ],
+      "explanation": "Das Zeichen C21 verbietet die Zufahrt für Fahrer von Fahrzeugen, deren tatsächliche Gesamtmasse (MBTA) höher ist als die angegebene Masse (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c22": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zugang für den öffentlichen Linienverkehr verboten",
+        "Parkverbot für Busse und Reisebusse",
+        "Zufahrt für Busfahrer verboten",
+        "Reservierte Spur für Busse und Reisebusse"
+      ],
+      "explanation": "Das Schild C22 verbietet den Zutritt für Busfahrer (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c23": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zufahrt für alle Kraftfahrzeuge mit Anhänger verboten",
+        "Überholverbot für LKW über 3,5 Tonnen",
+        "Pflichtspur für den Güterverkehr",
+        "Der Zugang ist für Fahrer von Kraftfahrzeugen und Schleppern, die für die Güterbeförderung konzipiert und gebaut sind, verboten"
+      ],
+      "explanation": "Das Zeichen C23 verbietet den Zugang für Fahrer von Kraftfahrzeugen und Schleppern, die für die Güterbeförderung konzipiert und gebaut sind (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c24a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zugangsverbot für Fahrer von Fahrzeugen, die gefährliche Güter transportieren",
+        "Vorgeschriebene Fahrtrichtung für Fahrzeuge, die gefährliche Güter transportieren",
+        "Zufahrt für Fahrzeuge mit brennbaren oder explosiven Stoffen verboten",
+        "Verbot des Ladens oder Entladens gefährlicher Güter innerhalb geschlossener Ortschaften"
+      ],
+      "explanation": "Das Zeichen C24a verbietet den Fahrern von Fahrzeugen, die gefährliche Güter transportieren, den Zutritt (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c24b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Die Zufahrt ist allen Fahrzeugen mit einer Flüssiggas- oder Erdgasanlage untersagt",
+        "Kein Zutritt für Fahrer von Fahrzeugen, die gefährliche brennbare oder explosive Stoffe transportieren",
+        "Einfahrtsverbot für Fahrzeuge, die wassergefährdende Stoffe transportieren",
+        "Verbot von offenem Feuer und Rauchen in der Nähe von Tankstellen"
+      ],
+      "explanation": "Das Schild C24b verbietet den Zugang für Fahrer von Fahrzeugen, die gefährliche brennbare oder explosive Stoffe transportieren (Art. 68 Königlicher Erlass vom 1. Dezember 1975)."
+    },
+    "rec-c24c": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zufahrt für Fahrzeuge, die brennbare Gase transportieren, verboten",
+        "Verbot der Einleitung von Flüssigkeiten oder Abfällen in Oberflächengewässer",
+        "Kein Zutritt für Fahrer von Fahrzeugen, die gefährliche Schadstoffe transportieren",
+        "Warnung vor einem Wasserentnahmegebiet mit erhöhter Überschwemmungsgefahr"
+      ],
+      "explanation": "Das Schild C24c verbietet den Fahrern von Fahrzeugen, die gefährliche Schadstoffe transportieren, den Zutritt (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c25": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Keine Zufahrt für Gelenkbusse und LKW mit Anhänger",
+        "Empfohlener Mindestabstand zu vorausfahrenden Fahrzeugen für lange Fahrzeuge",
+        "Verpflichtender Folgeabstand von mindestens der angegebenen Distanz in Metern",
+        "Zufahrt verboten für Fahrer von Fahrzeugen oder Anhängern, deren Länge einschließlich Ladung die angegebene Länge überschreitet"
+      ],
+      "explanation": "Das Schild C25 verbietet den Zutritt für Fahrer von Fahrzeugen oder Anhängern, deren Länge einschließlich Ladung größer ist als auf dem Schild angegeben (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c27": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zufahrt verboten für Fahrer von Fahrzeugen, deren Breite einschließlich Ladung größer als die angegebene ist",
+        "Warnung vor einer Spurverengung auf beiden Straßenseiten",
+        "Empfohlene Mindestdurchfahrtsbreite für landwirtschaftliche Fahrzeuge",
+        "Das Überholen auf einer Spur, die schmaler als die angegebene Spur ist, ist verboten"
+      ],
+      "explanation": "Das Zeichen C27 verbietet die Einfahrt für Fahrer von Fahrzeugen, deren Breite einschließlich Ladung das angegebene Maß übersteigt (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c29": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Warnung vor einem Viadukt oder Tunnel mit begrenzter Durchfahrtshöhe",
+        "Zufahrt verboten für Fahrer von Fahrzeugen, deren Höhe einschließlich Ladung die angegebene Höhe überschreitet",
+        "Empfohlene Durchfahrtshöhe für Reisebusse und Doppeldecker",
+        "Vorgeschriebene Mindesthöhe für Nutzfahrzeuge unter der Struktur"
+      ],
+      "explanation": "Das Zeichen C29 verbietet den Zutritt für Fahrer von Fahrzeugen, deren Höhe einschließlich Ladung die angegebene Höhe übersteigt (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c31b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorgeschriebene Fahrtrichtung, an der nächsten Kreuzung rechts abbiegen",
+        "Einbahnstraße ohne Zufahrt von rechts",
+        "Abbiegeverbot an der nächsten Kreuzung in die durch den Pfeil (rechts) angezeigte Richtung",
+        "Sackgasse bei der nächsten Ausfahrt rechts"
+      ],
+      "explanation": "Das Schild C31b verbietet an der nächsten Kreuzung das Abbiegen in die durch den Pfeil angezeigte Richtung, hier rechts abbiegen (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c37": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer Zone mit Überholverbot für alle Kraftfahrzeuge",
+        "Ende des Überholverbots nur für LKW über 3,5 Tonnen",
+        "Überholverbot für Fahrzeuge mit mehr als zwei Rädern von rechts",
+        "Ende des Überholverbots für ein Team oder ein Fahrzeug mit mehr als zwei Rädern auf der linken Seite"
+      ],
+      "explanation": "Das Zeichen C37 zeigt das Ende des durch das Zeichen C35 verhängten Überholverbots an (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c41": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende des Linksüberholverbots für Lkw mit einem zulässigen Gesamtgewicht von mehr als 3,5 Tonnen",
+        "Ende des allgemeinen Überholverbots für Pkw und Motorräder",
+        "Beginn eines Überholverbots für LKW bei Regenwetter",
+        "Pflichtspur für LKW mit einem zulässigen Gesamtgewicht über 3,5 Tonnen"
+      ],
+      "explanation": "Das Zeichen C41 weist auf das Ende des Überholverbots für Fahrer von Fahrzeugen zur Güterbeförderung mit einem zulässigen Gesamtgewicht von mehr als 3,5 Tonnen hin (Ende des Zeichens C39, Art. 68 KB, 1. Dezember 1975)."
+    },
+    "rec-c43": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Empfohlene Geschwindigkeit bis zur nächsten Kreuzung",
+        "Fahrverbot mit höherer als der angegebenen Geschwindigkeit bis zur nächsten Kreuzung",
+        "Auf diesem Straßenabschnitt ist eine Mindestgeschwindigkeit vorgeschrieben",
+        "Beginn einer zonalen Geschwindigkeitsbegrenzung, die erst an einem Zonenendeschild endet"
+      ],
+      "explanation": "Das Schild C43 verbietet das Fahren mit höherer Geschwindigkeit als angegeben vom Schild bis zur nächsten Kreuzung, sofern nicht anders angegeben (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c45": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende aller örtlichen Fahrverbote",
+        "Ende der empfohlenen Geschwindigkeitsbegrenzung auf dem betreffenden Straßenabschnitt",
+        "Ende der Geschwindigkeitsbegrenzung durch das Verkehrszeichen C43",
+        "Ende der Mindestgeschwindigkeit auf dieser öffentlichen Straße"
+      ],
+      "explanation": "Das Zeichen C45 zeigt das Ende der zuvor durch das Zeichen C43 verhängten Geschwindigkeitsbeschränkung an (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c46": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende aller Park- und Halteverbote auf dieser Straße",
+        "Ende der Autobahn oder Schnellstraße",
+        "Ende der Vorfahrtsstraße an der nächsten Kreuzung",
+        "Ende aller örtlichen Fahrverbote"
+      ],
+      "explanation": "Das Zeichen C46 weist auf das Ende aller örtlichen Verbote hin, die bisher für fahrende Fahrzeuge gelten, wie Geschwindigkeitsbegrenzungen und Überholverbote (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-c47": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende der Autobahnmautzone",
+        "Obligatorische Brückenwaage und Achslastkontrolle für LKW",
+        "Grenzübergang, an dem nur LKWs anhalten müssen",
+        "Mautstelle: Vorbeifahrverbot ohne Anhalten"
+      ],
+      "explanation": "Das Schild C47 (Mautstelle oder Steuer) verhängt ein Vorbeifahrverbot ohne Anhalten (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "rec-d9": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Obligatorischer Radweg, auf dem Fußgänger verboten sind",
+        "Fußgängerzone, in der Fahrräder nicht erlaubt sind",
+        "Kreuzung für Radfahrer und Fußgänger",
+        "Teil der öffentlichen Straße, der Fußgängern, Radfahrern und Mopeds der Klasse A vorbehalten ist"
+      ],
+      "explanation": "Das Schild D9 weist auf einen Teil der öffentlichen Straße hin, der für den Verkehr von Fußgängern, Radfahrern und zweirädrigen Mopeds der Klasse A reserviert ist (Art. 69.3)."
+    },
+    "rec-d10": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Radweg ausschließlich für Rennräder",
+        "Teil der öffentlichen Straße, der Fußgängern und Radfahrern vorbehalten ist (ohne Mopeds)",
+        "Beginn eines Wohngebiets",
+        "Vorgeschriebener Fußweg, auf dem Radfahrer nicht fahren dürfen"
+      ],
+      "explanation": "Schild D10 weist auf einen für Fußgänger und Radfahrer reservierten Weg hin; Im Gegensatz zum Schild D9 dürfen hier keine Mopeds der Klasse A fahren (Art. 69.3)."
+    },
+    "rec-d1b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorgeschriebene Fahrtrichtung: links",
+        "Vorgeschriebene Fahrtrichtung: geradeaus fahren",
+        "Verpflichtung, das Hindernis links zu überwinden",
+        "Linksabbiegeverbot"
+      ],
+      "explanation": "Dieses Gebotszeichen (D1) verpflichtet Sie, der Fahrtrichtung des Pfeils zu folgen, hier links (Art. 69.3 der Straßenverkehrsordnung)."
+    },
+    "rec-d1c": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Verpflichtung, das Hindernis rechts zu überwinden",
+        "Verpflichtung, das Hindernis links zu überwinden",
+        "Vorgeschriebene Fahrtrichtung: An der Kreuzung links abbiegen",
+        "Einbahnverkehr nach links"
+      ],
+      "explanation": "Das Zeichen D1c schreibt vor, dass das Hindernis auf der durch den Pfeil angezeigten Seite, hier links, überwunden werden muss (Art. 69 KB vom 1. Dezember 1975)."
+    },
+    "rec-d1d": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Verpflichtung, das Hindernis links zu überwinden",
+        "Vorgeschriebene Fahrtrichtung: An der Kreuzung rechts abbiegen",
+        "Verpflichtung, das Hindernis rechts zu überwinden",
+        "Gefährliche Rechtskurve"
+      ],
+      "explanation": "Das Zeichen D1d verpflichtet dazu, das Hindernis auf der durch den Pfeil angezeigten Seite, hier rechts, zu überwinden (Art. 69 Königlicher Erlass vom 1. Dezember 1975)."
+    },
+    "rec-d1e": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorgeschriebene Fahrtrichtung: geradeaus fahren",
+        "Verpflichtung, das Hindernis links zu überwinden",
+        "Sackgasse auf der linken Seite",
+        "Vorgeschriebene Fahrtrichtung: links"
+      ],
+      "explanation": "Dieses Gebotszeichen (D1, alternative Version) verpflichtet Sie, der Fahrtrichtung des Pfeils zu folgen, hier links (Art. 69.3 der Straßenverkehrsordnung)."
+    },
+    "rec-d3": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Verpflichtung, einer der durch die Pfeile angezeigten Anweisungen zu folgen",
+        "Vorgeschriebene Fahrtrichtung: nur geradeaus",
+        "Kreuzung, an der der Vorrang von rechts gilt",
+        "Verbot des Geradeausfahrens oder Rechtsabbiegens"
+      ],
+      "explanation": "Das Zeichen D3 verpflichtet die Fahrer, einer der durch die Pfeile angezeigten Richtungen zu folgen, entweder geradeaus oder rechts (Art. 69 Königlicher Erlass vom 1. Dezember 1975)."
+    },
+    "rec-d4": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zufahrtsverbot für Fahrzeuge, die gefährliche Güter transportieren",
+        "Vorgeschriebene Fahrtrichtung für Fahrzeuge, die gefährliche Güter transportieren",
+        "Empfohlene Route für LKWs mit einem zulässigen Gesamtgewicht von mehr als 3,5 Tonnen",
+        "Vorgeschriebene Fahrtrichtung für alle Nutzfahrzeuge"
+      ],
+      "explanation": "Das Zeichen D4 schreibt eine zwingende Fahrtrichtung für Fahrzeuge vor, die gefährliche Güter transportieren (Art. 69 KB vom 1. Dezember 1975)."
+    },
+    "rec-d11": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Obligatorischer Radweg, auf dem Fußgänger zu Fuß gehen dürfen",
+        "Fußgängerzone, in der Radfahrer im Schritttempo fahren dürfen",
+        "Pflichtweg für Fußgänger (Fußgängerweg)",
+        "Fußgängerüberweg"
+      ],
+      "explanation": "Schild D11 schreibt einen obligatorischen Weg für Fußgänger vor; Dieser Weg ist ausschließlich Fußgängern vorbehalten (Art. 69 KB vom 1. Dezember 1975)."
+    },
+    "rec-d13": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zufahrtsverbot für Fahrer und angespannte Fahrzeuge",
+        "Warnung vor Überquerung von Großwild oder Vieh",
+        "Teil der öffentlichen Straße, der für landwirtschaftliche Fahrzeuge reserviert ist",
+        "Pflichtweg für Reiter (Reitweg)"
+      ],
+      "explanation": "Schild D13 schreibt eine obligatorische Route für Fahrer vor; Dieser Weg ist ausschließlich Reittieren vorbehalten (Art. 69 KB vom 1. Dezember 1975)."
+    },
+    "rec-e3": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Nur Parken verboten",
+        "Reservierter Parkplatz",
+        "Stillstand und Parken verboten",
+        "Ende einer Parkzone"
+      ],
+      "explanation": "Zeichen E3 bedeutet, dass sowohl das Stehen als auch das Parken auf der Seite der öffentlichen Straße, auf der sich das Zeichen befindet, verboten ist (Art. 70.2.1)."
+    },
+    "rec-e5": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Parkverbot vom 1. bis 15. des Monats",
+        "Parkverbot vom 16. bis zum Monatsende",
+        "Stillstand und Parkverbot in den ersten zwei Wochen",
+        "Reservierter Parkplatz für ein Fahrzeug"
+      ],
+      "explanation": "Das Schild E5 verhängt ein Parkverbot am Straßenrand, an dem es sich befindet, vom 1. bis zum 15. des Monats (Art. 70.2.1)."
+    },
+    "rec-e7": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Parkverbot vom 1. bis 15. des Monats",
+        "Parkverbot vom 16. bis zum Monatsende",
+        "An Feiertagen und Wochenenden ist das Parken verboten",
+        "Alternativparken mit einer maximalen Parkdauer von 2 Stunden"
+      ],
+      "explanation": "Das Zeichen E7 verhängt ein Parkverbot am Straßenrand, an dem es sich befindet, vom 16. bis zum Ende des Monats (Art. 70.2.1)."
+    },
+    "rec-e9a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Parkplatz für Krankenwagen",
+        "Parkverbot für Behinderte",
+        "Überfahrt für Rollstuhlfahrer",
+        "Parkplatz für Menschen mit Behinderungen reserviert"
+      ],
+      "explanation": "Das Schild E9a mit Rollstuhlsymbol weist darauf hin, dass das Parken ausschließlich für Fahrzeuge reserviert ist, die von Menschen mit Behinderungen mit einem speziellen Parkausweis (Art. 70.2.1) genutzt werden."
+    },
+    "rec-e9b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Parkplätze nur für LKWs und Busse",
+        "Parkpflicht auf dem Hochstreifen",
+        "Parken nur für Motorräder, Pkw, Dual-Use-Pkw und Kleinbusse",
+        "Parkplatz für Fahrgemeinschaftsfahrzeuge reserviert"
+      ],
+      "explanation": "Das Zeichen E9b weist darauf hin, dass das Parken ausschließlich Motorrädern, Personenkraftwagen, Mehrzweckfahrzeugen und Kleinbussen vorbehalten ist (Art. 70.2.1)."
+    },
+    "rec-e9c": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Parkverbot für Fahrzeuge schwerer als 3,5 Tonnen",
+        "Platz zum Be- und Entladen von Waren",
+        "Parkpflicht für LKWs auf der Standspur",
+        "Parkplätze nur für leichte LKWs und LKWs"
+      ],
+      "explanation": "Das Zeichen E9c weist darauf hin, dass das Parken ausschließlich leichten Lastkraftwagen und Lastkraftwagen vorbehalten ist (Art. 70.2.1)."
+    },
+    "rec-e9d": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Parkplätze nur für Reisebusse",
+        "Haltestelle für Stadtbusse des öffentlichen Nahverkehrs",
+        "Parkplatz für den Schultransport reserviert",
+        "Verbot für Busse, die Fahrgästen das Ein- und Aussteigen ermöglichen"
+      ],
+      "explanation": "Das Zeichen E9d weist auf einen ausschließlich für Reisebusse reservierten Parkplatz hin (Art. 70.2.1)."
+    },
+    "rec-e9e": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Parkpflicht auf der Straße",
+        "Parkpflicht am Straßenrand oder auf dem Gehweg",
+        "Parkpflicht, teilweise am Straßenrand oder auf dem Gehweg",
+        "Das Parken auf dem Gehweg ist verboten"
+      ],
+      "explanation": "Das Zeichen E9e verpflichtet den Fahrer, das Fahrzeug vollständig am Straßenrand oder auf dem Gehweg abzustellen (Art. 70.2.1)."
+    },
+    "rec-e9f": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Obligatorisches Parken ausschließlich am Straßenrand oder auf dem Gehweg",
+        "Parkpflicht auf der Straße parallel zum Bordstein",
+        "Parkpflicht, teilweise am Straßenrand oder auf dem Gehweg",
+        "Parkstreifen nur für zweirädrige Kraftfahrzeuge"
+      ],
+      "explanation": "Das Schild E9f schreibt die Pflicht vor, teilweise am Straßenrand oder auf dem Gehweg und teilweise auf der Fahrbahn zu parken (Art. 70.2.1)."
+    },
+    "rec-e9g": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Parkpflicht am Straßenrand oder auf dem Gehweg",
+        "Parkpflicht, teils auf dem Gehweg, teils auf der Straße",
+        "Ende einer Parkzone auf der Fahrbahn",
+        "Parkpflicht auf der Straße"
+      ],
+      "explanation": "Das Schild E9g verpflichtet Autofahrer zum Parken auf der Fahrbahn und verbietet das Parken am Straßenrand oder Gehweg (Art. 70.2.1)."
+    },
+    "rec-e9h": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Parkplatz nur für Wohnmobile",
+        "Zulässiger Campingplatz und Stellplatz für Wohnwagen",
+        "Parkverbot für Fahrzeuge mit Anhänger oder Wohnwagen",
+        "Parkplatz für leichte LKWs reserviert"
+      ],
+      "explanation": "Das Schild E9h weist auf einen ausschließlich für Wohnmobile (Wohnmobile/Wohnmobile) reservierten Stellplatz hin (Art. 70.2.1)."
+    },
+    "rec-e9i": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Obligatorischer Rad- und Mopedweg",
+        "Parkplatz nur für Motorräder",
+        "Parkplatz für alle Zweiräder inklusive Fahrräder",
+        "Das Parken für Motorräder und Mopeds ist verboten"
+      ],
+      "explanation": "Das Schild E9i weist darauf hin, dass das Parken ausschließlich für Motorräder reserviert ist (Art. 70.2.1)."
+    },
+    "rec-e9j": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Obligatorischer kombinierter Rad- und Autoweg",
+        "Parkplatz mit ständigem Vorrang für Radfahrer",
+        "Abwechselndes Parken mit reservierter Parkzeit pro Fahrzeugkategorie",
+        "Parkzone, in der nur Elektrofahrräder und Elektroautos erlaubt sind"
+      ],
+      "explanation": "Das Zeichen E9j weist darauf hin, dass das Parken zu bestimmten Zeiten bestimmten Fahrzeugkategorien vorbehalten ist (Art. 70.2.1)."
+    },
+    "rec-e11": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer Zone mit gebührenpflichtigem Parken für die gesamte Gemeinde",
+        "Allgemeines Parkverbot innerhalb geschlossener Ortschaften",
+        "Ende des Wechselparkens in geschlossenen Ortschaften",
+        "Halbmonatliches Parken im gesamten bebauten Gebiet"
+      ],
+      "explanation": "Das Schild E11 weist darauf hin, dass im gesamten bebauten Gebiet halbjährlich ein Parkwechsel stattfinden muss (Art. 70.3)."
+    },
+    "rec-f1b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer bebauten Gegend",
+        "Beginn eines Wohngebiets",
+        "Ende einer bebauten Gegend",
+        "Beginn einer Autobahn"
+      ],
+      "explanation": "Das Zeichen F1b weist auf den Beginn einer Ortschaft (Art. 71.2) hin, in der in Flandern eine Geschwindigkeitsbegrenzung von 50 km/h gilt."
+    },
+    "rec-f3b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer bebauten Gegend",
+        "Ende einer bebauten Gegend",
+        "Zufahrt für jeglichen Verkehr verboten",
+        "Ende einer Autobahn"
+      ],
+      "explanation": "Das Zeichen F3b kennzeichnet das Ende einer bebauten Fläche (Art. 71.2)."
+    },
+    "rec-f19": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Obligatorisch geradeaus",
+        "Vorfahrtsstraße",
+        "Weg mit Einbahnverkehr",
+        "Sackgasse"
+      ],
+      "explanation": "Das Schild F19 weist darauf hin, dass Sie auf einer öffentlichen Straße mit Einbahnverkehr fahren (Art. 71.2)."
+    },
+    "rec-f49": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Warnung vor einem Fußgängerüberweg",
+        "Beginn einer Fußgängerzone",
+        "Obligatorischer Fußweg",
+        "Lage eines Fußgängerüberwegs"
+      ],
+      "explanation": "Das Wegweiserzeichen F49 zeigt die genaue Lage eines Fußgängerüberwegs an (Art. 71.2)."
+    },
+    "rec-f1a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer bebauten Gegend",
+        "Beginn einer Zone 30",
+        "Beginn eines Wohngebiets oder Hofes",
+        "Ende einer bebauten Gegend"
+      ],
+      "explanation": "Das Verkehrszeichen F1a weist auf den Beginn einer Ortschaft hin (Art. 71.2 der Straßenverkehrsordnung). In Flandern beträgt die übliche Höchstgeschwindigkeit 50 km/h, in Brüssel 30 km/h."
+    },
+    "rec-f3a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer bebauten Gegend",
+        "Ende einer bebauten Gegend",
+        "Ende einer Zone 30",
+        "Ende eines Wohngebiets"
+      ],
+      "explanation": "Das Verkehrszeichen F3a weist auf das Ende einer Ortschaft hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f4a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Geschwindigkeitsbegrenzung von 30 km/h, die nur für die nächste Kreuzung gilt",
+        "Empfohlene Geschwindigkeit 30 km/h",
+        "Beginn einer Zone mit einer Geschwindigkeitsbegrenzung von 30 km pro Stunde",
+        "Beginn eines Wohngebiets mit einer Höchstgeschwindigkeit von 20 km pro Stunde"
+      ],
+      "explanation": "Das Zeichen F4a weist auf den Beginn einer Zone mit einer Geschwindigkeitsbegrenzung von 30 km/h hin (Art. 71.2 der Straßenverkehrsordnung). Diese Grenze gilt für die gesamte Zone bis zum Zeichen F4b."
+    },
+    "rec-f4b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende aller Geschwindigkeitsbegrenzungen auf dieser öffentlichen Straße",
+        "Ende eines Wohngebiets oder Grundstücks",
+        "Ende einer bebauten Gegend",
+        "Ende einer Zone mit einer Geschwindigkeitsbegrenzung von 30 km pro Stunde"
+      ],
+      "explanation": "Das Zeichen F4b zeigt das Ende einer Zone mit einer Geschwindigkeitsbegrenzung von 30 km/h an (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f7": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende einer Autobahn",
+        "Beginn einer Autobahn",
+        "Ende einer Autobahn",
+        "Ende aller Prioritäten"
+      ],
+      "explanation": "Das Verkehrszeichen F7 weist auf das Ende einer Autobahn hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f8": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Tiefgarage",
+        "Tunnel mit einer Länge von mehr als 500 Metern",
+        "Panne in einem Tunnel",
+        "Überdachter Viadukt oder Durchgang"
+      ],
+      "explanation": "Das Hinweiszeichen F8 weist auf einen Tunnel mit einer Länge von mehr als 500 Metern hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f9": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer Autobahn",
+        "Straße für Kraftfahrzeuge und Mopeds reserviert",
+        "Beginn einer Autobahn",
+        "Pflichtstraße für Personenkraftwagen"
+      ],
+      "explanation": "Das Verkehrszeichen F9 weist auf den Beginn einer Autobahn hin (Art. 71.2 der Straßenverkehrsordnung), für die die besonderen Vorschriften für Autobahnen gelten."
+    },
+    "rec-f11": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende einer Autobahn",
+        "Ende einer Autobahn",
+        "Keine Einfahrt für Kraftfahrzeuge",
+        "Ende einer Zone mit erhöhter Geschwindigkeit"
+      ],
+      "explanation": "Das Verkehrszeichen F11 weist auf das Ende einer Autobahn hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f12a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer Spielstraße",
+        "Beginn eines Wohngebiets oder eines Hofes",
+        "Beginn einer schulischen Umgebung",
+        "Beginn einer Fußgängerzone"
+      ],
+      "explanation": "Das Zeichen F12a weist auf den Beginn eines Wohngebiets oder Hofes hin (Art. 71.2 der Straßenverkehrsordnung). Die Geschwindigkeitsbegrenzung beträgt 20 km/h und Fußgänger dürfen die gesamte Straßenbreite nutzen."
+    },
+    "rec-f12b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende einer Spielstraße",
+        "Ende einer Zone 30",
+        "Ende eines Wohngebiets oder eines Grundstücks",
+        "Beginn einer bebauten Gegend"
+      ],
+      "explanation": "Das Zeichen F12b kennzeichnet das Ende eines Wohngebiets oder eines Grundstücks (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f13": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorgeschriebene Fahrtrichtung an der nächsten Kreuzung",
+        "Empfehlung, auf einer Einbahnstraße links zu überholen",
+        "Hinweis auf eine Kreuzung zweier Autobahnen",
+        "Verkehrszeichen, das Pfeile auf der Fahrbahn ankündigt und die Wahl einer Fahrspur vorschreibt"
+      ],
+      "explanation": "Das Zeichen F13 kündigt Pfeile auf der Fahrbahnoberfläche an und schreibt die Wahl einer Fahrspur entsprechend der gewünschten Fahrtrichtung vor (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f14": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Aufenthaltsbereich für Radfahrer und Fahrer zweirädriger Mopeds",
+        "Vorgeschriebener Radweg vor der Ampel",
+        "Parkplatz für Fahrräder und Mopeds reserviert",
+        "Kreuzung für Radfahrer und Fußgänger"
+      ],
+      "explanation": "Das Zeichen F14 weist auf einen Aufstellbereich (Art. 71.2 der Straßenverkehrsordnung) hin, an dem sich Radfahrer und zweirädrige Kleinkrafträder der Klasse A vor der Ampel aufstellen dürfen."
+    },
+    "rec-f15": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Reduzierung der Anzahl der Fahrspuren auf der Fahrbahn",
+        "Verkehrszeichen, das die Richtungswahl vorschreibt",
+        "Wegweiser zu einem Touristenziel",
+        "Hinweis auf einen Standstreifen entlang einer Autobahn"
+      ],
+      "explanation": "Das Zeichen F15 ist ein Verkehrszeichen, das durch Pfeile über der Fahrbahn die Richtungswahl pro Fahrspur vorschreibt (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f17": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Angabe der Fahrspuren einer Fahrbahn mit einer für Busse reservierten Fahrspur",
+        "Busbahnhof oder Bushaltestelle",
+        "Parkverbot für alle Fahrzeuge außer Busse",
+        "Befahrbarer Spezialbelag für Straßenbahnen und Busse"
+      ],
+      "explanation": "Das Richtungszeichen F17 zeigt die Anordnung der Fahrspuren mit einer Fahrspur, die für Fahrzeuge des öffentlichen Linienverkehrs reserviert ist (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f18": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende einer Busspur",
+        "Bezeichnung einer besonderen befahrbaren Fläche, die dem öffentlichen Verkehr vorbehalten ist",
+        "Kreuzung für Straßenbahnen und Busse",
+        "Parkstreifen für Busse und Reisebusse"
+      ],
+      "explanation": "Das Zeichen F18 weist auf eine spezielle Straßenoberfläche hin, die den Fahrzeugen des öffentlichen Linienverkehrs vorbehalten ist (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f21": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Das Überholen rechts oder links ist erlaubt",
+        "Es ist zwingend erforderlich, geradeaus zu fahren oder rechts abzubiegen",
+        "Aufteilung zweier Autobahnen",
+        "Vorgeschriebene Fahrtrichtung rechts"
+      ],
+      "explanation": "Das Wegweiserzeichen F21 weist darauf hin, dass Autofahrer ein Hindernis oder eine Verkehrsinsel sowohl links als auch rechts passieren dürfen (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f23a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Nummer einer Autobahn",
+        "Nummer einer normalen Straße",
+        "Nummer einer internationalen Straße",
+        "Nummer einer Umgehungsstraße um einen Ballungsraum"
+      ],
+      "explanation": "Das Zeichen F23a gibt die Identifikationsnummer einer normalen Straße an, beispielsweise einer National- oder Regionalstraße (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f23b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Nummer einer Regionalstraße",
+        "Nummer eines Ausgangs",
+        "Nummer einer Autobahn",
+        "Entfernung in Kilometern bis zur nächsten Kreuzung"
+      ],
+      "explanation": "Das Zeichen F23b gibt die Verwaltungsnummer einer Autobahn an (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f23c": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Nummer einer regulären Regionalstraße",
+        "Nummer einer Ringstraße",
+        "Nummer einer Umweltzone",
+        "Nummer einer internationalen Straße"
+      ],
+      "explanation": "Das Zeichen F23c gibt die Nummer einer internationalen Straße (europäische E-Route) an (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f23d": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Nummer eines Kreisverkehrs",
+        "Nummer eines Autobahnparkplatzes",
+        "Nummer einer internationalen Transitroute",
+        "Nummer eines Ringes"
+      ],
+      "explanation": "Das Zeichen F23d gibt die Streckennummer einer Umgehungsstraße (Ring) um einen Ballungsraum oder eine Stadt an (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f25": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Wegweiser",
+        "Wegweiser an der Kreuzung",
+        "Routenbestätigungsschild nach einer Kreuzung",
+        "Ankündigung einer Touristenattraktion"
+      ],
+      "explanation": "Das Schild F25 ist ein Wegweiser, der die Wegbeschreibung und die zu befolgenden Ziele vor der Kreuzung ankündigt (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f27": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende einer Autobahn",
+        "Wegweiser",
+        "Wegweiser nur für starken Güterverkehr",
+        "Vorderes Schild, das auf eine Sackgasse hinweist"
+      ],
+      "explanation": "Das Zeichen F27 ist, genau wie F25, ein Wegweiser (Art. 71.2). Das Autobahnroutenpiktogramm kann optional auf F25, F27, F29, F31, F39 und F41 angezeigt werden, ist aber kein fester Bestandteil von F27 selbst."
+    },
+    "rec-f29": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Wegweiser, der einen Kreisverkehr ankündigt",
+        "Ankündigung einer Mautstraße",
+        "Wegweiser, der die Richtung zum Ziel angibt",
+        "Routenbestätigungsschild entlang einer Autobahn"
+      ],
+      "explanation": "Das Zeichen F29 ist ein Wegweiser, der an der Ausfahrt die Richtung zu einem Ziel angibt, ggf. mit Entfernungsangabe (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f31": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer Schnellverkehrszone",
+        "Wegweiser zu einer Nebenstraße",
+        "Vorgeschriebene Fahrtrichtung für Pkw",
+        "Wegweiser, der eine Route auf einer Autobahn anzeigt"
+      ],
+      "explanation": "Das Zeichen F31 ist ein Wegweiser, der darauf hinweist, dass der angegebene Weg zum Ziel auf einer Autobahn verläuft (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f33a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Fernbeschilderung für ein öffentliches oder industrielles Zentrum",
+        "Wegweiser zu einer Freizeitwanderroute",
+        "Hinweis auf einen Parkplatz für LKW",
+        "Ankündigung einer Zollgrenzstelle"
+      ],
+      "explanation": "Das Zeichen F33a ist ein Wegweiser in einiger Entfernung zu bestimmten Zielen wie einem Hafen, einer Universität oder einem Industriegebiet (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f33b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Angabe eines Trinkwasserschutzgebietes",
+        "Entfernter Wegweiser zu einem Tal oder Wasserlauf mit touristischem Charakter",
+        "Warnung vor der Gefahr einer Überschwemmung der Fahrbahn",
+        "Wegweiser zu einem Yachthafen oder Steg"
+      ],
+      "explanation": "Das Zeichen F33b ist ein abgelegener touristischer Wegweiser, der zu einem Tal oder Wasserlauf mit touristischem Charakter führt (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f33c": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ausschreibung eines Naturschutzgebietes mit Zutrittsverbot",
+        "Wegweiser zu einem öffentlichen Friedhof",
+        "Fernwegweiser zu einer Touristenattraktion oder einem Erholungsgebiet",
+        "Wegweiser zu einer städtischen Polizeistation"
+      ],
+      "explanation": "Das Zeichen F33c weist aus der Ferne den Weg zu Denkmälern, Freizeitparks, Sportzentren oder Touristenattraktionen (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f34a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Obligatorische Route für Rettungsdienste",
+        "Parken in der Nähe öffentlicher Gebäude verboten",
+        "Wegweiser für Radfahrer und Reiter",
+        "Beschilderungsschild in der Nähe einer öffentlichen Einrichtung oder Dienstleistung von allgemeinem Interesse"
+      ],
+      "explanation": "Das in der Nähe befindliche Schild F34a weist den Weg zu öffentlichen Einrichtungen und Institutionen von allgemeinem Interesse (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f34b1": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zwingende Umleitung für LKW außerhalb geschlossener Ortschaften",
+        "Warnung vor einer Kreuzung für Radfahrer und Reiter",
+        "Kein Zugang für Radfahrer, Reiter und Fußgänger",
+        "Wegweiser: empfohlene Route für bestimmte Kategorien von Verkehrsteilnehmern, wie Radfahrer, Reiter oder Fußgänger"
+      ],
+      "explanation": "Das Zeichen F34b.1 ist ein Wegweiser, der die empfohlene Route für bestimmte Kategorien von Verkehrsteilnehmern anzeigt, ergänzt durch das Symbol des Zeichens C11, C15 oder C19 und möglicherweise die Entfernung in km (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f34b2": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Wegweiser: empfohlene Route für bestimmte Kategorien von Verkehrsteilnehmern, wie Radfahrer, Reiter oder Fußgänger",
+        "Beschilderungsschild in der Nähe einer öffentlichen Einrichtung von allgemeinem Interesse",
+        "Vorgeschriebene Fahrtrichtung für Fahrzeuge, die gefährliche Güter transportieren",
+        "Touristischer Wegweiser zu einem Denkmal oder Freizeitpark"
+      ],
+      "explanation": "Das Zeichen F34b.2 ist die vereinfachte Version von F34b.1: Die Angabe des Ziels und des Pfeils sind optional, die Bedeutung bleibt jedoch die gleiche empfohlene Route für die angegebene Kategorie von Verkehrsteilnehmern (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f34c1": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Touristischer Wegweiser zu einem Denkmal, einer Attraktion oder einem Freizeitpark",
+        "Entfernter Wegweiser zu einem Tal oder Wasserlauf mit touristischem Charakter",
+        "Wegweiser: empfohlene Route zu einem Touristenziel für bestimmte Kategorien von Verkehrsteilnehmern",
+        "Kein Zugang für Radfahrer, Reiter und Fußgänger zu touristischen Gebieten"
+      ],
+      "explanation": "Das Zeichen F34c.1 zeigt die empfohlene Route zu einem Touristenziel für bestimmte Kategorien von Verkehrsteilnehmern, ergänzt durch das Symbol des Zeichens C11, C15 oder C19 (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f34c2": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Obligatorische Umleitung zu einem Touristenzentrum",
+        "Wegweiser: empfohlene Route zu einem Touristenziel für bestimmte Kategorien von Verkehrsteilnehmern",
+        "Warnung vor einer Kreuzung für Radfahrer",
+        "Ankündigung eines Parkplatzes in der Nähe einer Touristenattraktion"
+      ],
+      "explanation": "Das Schild F34c.2 ist die vereinfachte Version von F34c.1: Das Ziel und der Pfeil sind optional, das Schild zeigt jedoch weiterhin die empfohlene Route zu einem Touristenziel für die festgelegte Kategorie von Verkehrsteilnehmern (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f35": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Wegweiser zu einem Industriegebiet oder LKW-Parkplatz",
+        "Hinweis auf ein waldbrandgefährdetes Gebiet",
+        "Ankündigung einer Jugendherberge oder eines Campingplatzes",
+        "Touristischer Wegweiser zu einem Denkmal, einer Attraktion oder einem Freizeitpark"
+      ],
+      "explanation": "Das Zeichen F35 ist ein touristischer Wegweiser zu einer Sehenswürdigkeit, einem Denkmal, einem Sportzentrum oder einem Freizeitpark (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f37": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Hinweis auf einen öffentlichen Rastplatz entlang einer Autobahn",
+        "Stellplatz ausschließlich für Wohnmobile und Wohnwagen",
+        "Wegbeschreibung zu einem Pflegeheim",
+        "Touristischer Wegweiser zur Unterkunft, zum Campingplatz oder zur Jugendherberge"
+      ],
+      "explanation": "Das Schild F37 zeigt in Richtung touristischer Unterkünfte, wie Hotels, Campingplätze oder Jugendherbergen (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f39": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Wegweiser, der eine Umleitung ankündigt",
+        "Wegweiser, der auf das Ende der Arbeiten hinweist",
+        "Ankündigung einer Sackgasse wegen Arbeiten",
+        "Obligatorische Fahrspuraufteilung während Straßenbauarbeiten"
+      ],
+      "explanation": "Das Zeichen F39 ist ein Wegweiser, der Autofahrer vor einer Abweichung von der normalen Route warnt (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f41": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Wegweiser zu einer alternativen Autobahn",
+        "Wegweiser, der auf eine Umleitungsstraße hinweist",
+        "Anzeige einer temporären Parkzone",
+        "Geradeausfahrt bei Straßenbauarbeiten zwingend erforderlich"
+      ],
+      "explanation": "Das Zeichen F41 ist ein Wegweiser, der die Richtung der Umleitungsstraße angibt, der bei einer Umleitung zu folgen ist (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f43": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer Ortschaft mit einer Geschwindigkeitsbegrenzung von 50 km/h",
+        "Beginn eines Hofes oder einer Wohnzone",
+        "Ortstafel ohne Geschwindigkeitsbegrenzung einer Ortschaft",
+        "Angabe einer Provinzgrenze"
+      ],
+      "explanation": "Das Zeichen F43 ist ein Ortsschild, das lediglich den Namen eines Ortes angibt; es sieht keine Geschwindigkeitsbegrenzung in geschlossenen Ortschaften vor (Artikel 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f45b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Sackgasse für alle Verkehrsteilnehmer",
+        "Straße ausschließlich für Radfahrer und Fußgänger reserviert",
+        "Einbahnverkehr mit Ausnahme für Radfahrer",
+        "Sackgasse, außer für Fußgänger und Radfahrer"
+      ],
+      "explanation": "Das Schild F45b weist auf eine Sackgasse hin, die für Radfahrer und Fußgänger weiterhin zugänglich ist (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f47": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer Baustelle mit reduzierter Geschwindigkeit",
+        "Ende einer Umleitungsstraße",
+        "Ende der Arbeit",
+        "Ende aller Prioritätsbestimmungen"
+      ],
+      "explanation": "Das Verkehrszeichen F47 weist auf das Ende der Arbeiten auf der öffentlichen Straße hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f50": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn eines obligatorischen Radweges",
+        "Warnung vor einer Kreuzung für Radfahrer",
+        "Kreuzung für Radfahrer und Fahrer von zweirädrigen Mopeds",
+        "Straße für Radfahrer und zweirädrige Mopeds reserviert"
+      ],
+      "explanation": "Das Schild F50 zeigt die genaue Lage einer Kreuzung für Radfahrer und Fahrer von zweirädrigen Mopeds an (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f50bis": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Obligatorischer Radweg auf beiden Straßenseiten",
+        "Rechtsabbiegeverbot für Radfahrer",
+        "Vorrang von rechts gilt auch für alle Radfahrer",
+        "Schild, das Radfahrer und zweirädrige Mopedfahrer, die derselben Straße folgen, darauf hinweist, dass Autofahrer die Richtung ändern"
+      ],
+      "explanation": "Das Schild F50bis weist Fahrer, die die Richtung ändern, auf Radfahrer und Zweirad-Mopedfahrer hin, die weiterhin derselben öffentlichen Straße geradeaus folgen (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f51": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Unterirdischer oder oberirdischer Fußgängerüberweg",
+        "Fußgängerüberweg auf der Fahrbahnoberfläche",
+        "Beginn einer für alle Fahrzeuge verbotenen Fußgängerzone",
+        "Vorgeschriebener Fußweg, der nur für Fußgänger bestimmt ist"
+      ],
+      "explanation": "Das Zeichen F51 weist auf einen unterirdischen oder oberirdischen Fußgängerüberweg hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f52": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Zufluchtsort für liegengebliebene liegengebliebene Fahrzeuge auf der Autobahn",
+        "Ankündigung eines Notausgangs in Tunneln",
+        "Beginn eines unterirdischen Verkehrstunnels für Kraftfahrzeuge",
+        "Serviceausgang, der ausschließlich für Straßenbehörden und Rettungsdienste bestimmt ist"
+      ],
+      "explanation": "Das Zeichen F52 kündigt eine Notausfahrt in Tunneln an (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f52bis": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Richtung und Entfernung zur nächsten Notrufzentrale oder Notrufstation",
+        "Obligatorische Ausweichroute für Autofahrer bei Staus im Tunnel",
+        "Fluchtweg zum nächstgelegenen Notausgang in Tunneln mit Angabe von Richtung und Entfernung",
+        "Fußgängertunnel zur nächsten U-Bahn oder zum nächsten Bahnhof"
+      ],
+      "explanation": "Das Zeichen F52bis zeigt einen Fluchtweg zum nächstgelegenen Notausgang in Tunneln mit Richtungs- und Entfernungsangabe (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f53": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Notfallstation für Erste Hilfe bei Unfällen",
+        "Apotheke mit ständiger Nacht- und Wochenendbereitschaft",
+        "Reparaturstelle für liegengebliebene Kraftfahrzeuge",
+        "Pflegeeinrichtung"
+      ],
+      "explanation": "Das Schild F53 weist auf eine Pflegeeinrichtung hin, in der Ruhe geboten ist und die Fahrer besondere Vorsicht walten lassen müssen (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f55": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Hilfsstation",
+        "Pflegeeinrichtung oder Krankenhaus mit Notaufnahme",
+        "Feuerwache mit Bereitschaftsdienst",
+        "Apotheke oder medizinisches Labor entlang der Straße"
+      ],
+      "explanation": "Das Zeichen F55 weist auf eine Notrufstation hin, an der bei Unfällen Erste Hilfe geleistet werden kann (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f56": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Standort für Feuerwehrfahrzeuge bei Einsätzen",
+        "Feuerlöscher",
+        "Notrufnummer nur zur Brandmeldung",
+        "Wasserentnahmestelle für die Feuerwehr entlang der Fahrbahn"
+      ],
+      "explanation": "Das Schild F56 weist auf das Vorhandensein eines Feuerlöschers hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f57": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Gefahr von Überschwemmungen oder plötzlichem Spritzwasser",
+        "Hafen oder ungesicherter Kai ohne Barrieren",
+        "Wasserlauf",
+        "Trinkwassergewinnungsgebiet mit Verbot gefährlicher Transporte"
+      ],
+      "explanation": "Das Zeichen F57 weist auf einen Wasserlauf hin, beispielsweise einen Fluss, einen Kanal oder einen Bach (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f59": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Parkzone mit Parkscheibenpflicht",
+        "Parkplätze ausschließlich für Menschen mit Behinderungen",
+        "Fahrgemeinschaftsparkplätze nur für registrierte Mitfahrgemeinschaften",
+        "Ankündigung eines Parkplatzes"
+      ],
+      "explanation": "Das Schild F59 weist auf einen Parkplatz hin, auf dem Autofahrer ihre Fahrzeuge abstellen können (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f60": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ankündigung eines überdachten Parkplatzes",
+        "Ankündigung eines Freigeländes für Nutzfahrzeuge",
+        "Parkzone ausschließlich für Anwohner mit Genehmigung",
+        "Überdachter Fahrradschuppen an einer Haltestelle des öffentlichen Nahverkehrs"
+      ],
+      "explanation": "Das Schild F60 weist auf einen überdachten Parkplatz (Parkhaus) hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f61": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Notruftelefon, das ausschließlich an die Rettungsdienste angeschlossen ist",
+        "Telefon",
+        "Radiosender mit Verkehrsinformationen",
+        "Polizeistation entlang der Autobahn"
+      ],
+      "explanation": "Das Zeichen F61 weist auf eine öffentliche Telefonzelle hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f62": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Öffentliche Telefonzelle für allgemeine Anrufe",
+        "Hilfsstation für medizinische Notfallversorgung",
+        "Notrufnummer",
+        "Polizeistation mit ständiger Präsenz"
+      ],
+      "explanation": "Das Zeichen F62 weist auf eine Notrufsäule (Sprechstelle) für Notfälle und Pannen hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f63": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Pannendienst und mechanische Reparaturwerkstatt",
+        "Autowaschanlage und Servicestation für Kraftfahrzeuge",
+        "Ladestation ausschließlich für Elektrofahrräder",
+        "Tankstelle"
+      ],
+      "explanation": "Das Schild F63 weist auf eine Tankstelle für Kraftstoffe oder Energie hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f65": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Hotel oder Motel",
+        "Jugendherberge für Gruppen und Jugendliche",
+        "Campingplatz für Zelte und Wohnwagen",
+        "Feriendorf oder Bungalowpark"
+      ],
+      "explanation": "Das Schild F65 weist auf ein Hotel oder Motel hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f67": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Getränke oder Café ohne warme Mahlzeiten",
+        "Restaurant",
+        "Picknickplatz entlang der Autobahn",
+        "Bäckerei oder Lebensmittelgeschäft"
+      ],
+      "explanation": "Das Schild F67 weist auf ein Restaurant entlang oder in der Nähe der Straße hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f69": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Restaurant mit warmen Speisen",
+        "Trinkwasserverteilung entlang einer touristischen Radroute",
+        "Getränke",
+        "Rastplatz mit Sanitäranlagen"
+      ],
+      "explanation": "Das Schild F69 weist auf eine Gaststätte oder ein Café hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f71": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Caravan-Stellplatz ausschließlich für Wohnwagen und Wohnmobile",
+        "Naturschutzgebiet mit erlaubter Biwakzone",
+        "Jugendherberge oder Lagerhaus für Jugendgruppen",
+        "Campingplatz"
+      ],
+      "explanation": "Das Schild F71 weist auf einen Campingplatz für Zelte hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f73": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Wohnwagenstellplatz",
+        "Campingplatz, der ausschließlich für Zelte bestimmt ist",
+        "Parkplatz für LKWs mit Anhänger",
+        "Temporärer Standort für Messegeländebetreiber"
+      ],
+      "explanation": "Das Schild F73 weist auf einen Stellplatz für Wohnwagen und Wohnwagen hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f75": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Hotel oder Motel mit Übernachtung",
+        "Jugendherberge",
+        "Ferienunterkünfte für Familien",
+        "Campingplatz mit möblierten Zelten"
+      ],
+      "explanation": "Das Schild F75 weist auf eine Jugendherberge hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f77": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Polizeistation für Touristen und Besucher",
+        "Öffentlicher Internetpoint und Telegrafenbüro",
+        "Verein zur Ausländerförderung, Treffpunkt für touristische Informationen",
+        "Informationsschalter für öffentliche Verkehrsmittel und Bahntickets"
+      ],
+      "explanation": "Das Zeichen F77 weist auf einen Verein zur Förderung des Auslandsverkehrs oder einen Treffpunkt für Touristeninformationen hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f79": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Aufgrund von Straßenarbeiten ist das Abfahren der Schilder obligatorisch",
+        "Straßenschild, das auf eine Autobahnkreuzung hinweist",
+        "Überholverbot für alle Fahrer auf der linken Spur",
+        "Vorabschild, das die Reduzierung der Fahrspuren ankündigt"
+      ],
+      "explanation": "Das Schild F79 kündigt als Wegweiser die Reduzierung der Fahrspuren an (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f81": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorabschild, das eine Umleitung ankündigt",
+        "An der nächsten Kreuzung ist die Fahrtrichtung rechts vorgeschrieben",
+        "Vorderes Schild, das die Überquerung des Mittelstreifens ankündigt",
+        "Ende des Einbahnverkehrs auf der Fahrbahn"
+      ],
+      "explanation": "Das Zeichen F81 kündigt als Wegweiser ein Verlassen der Fahrspur an (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f83": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Gefährliche Linkskurve auf der Autobahn",
+        "Vorderes Schild, das die Überquerung des Mittelstreifens ankündigt",
+        "Abbiegeverbot auf öffentlichen Straßen",
+        "Anschluss an eine andere Autobahn über eine Schleife"
+      ],
+      "explanation": "Das Zeichen F83 kündigt als Wegweiser die Überquerung des Mittelstreifens an (Art. 71.2 StVO)."
+    },
+    "rec-f85": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Abbiegeverbot auf einer Einbahnstraße",
+        "Geben Sie dem Gegenverkehr auf einer engen Passage Vorrang",
+        "Der Verkehr ist auf einem Einbahnabschnitt der Fahrbahn in beide Richtungen zulässig",
+        "Ende aller Prioritätsregeln an der nächsten Kreuzung"
+      ],
+      "explanation": "Das Zeichen F85 weist darauf hin, dass der Verkehr in beide Richtungen auf einem Teil der Fahrbahn mit Einbahnverkehr gestattet ist (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f87": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Starker Anstieg mit Angabe der Steigung",
+        "Gefahr durch Steinschlag und Kiesspritzer auf der Fahrbahn",
+        "Beginn einer Zone mit einer Geschwindigkeitsbegrenzung von 50 km/h",
+        "Erhöhte(s) Gerät(e)"
+      ],
+      "explanation": "Das Zeichen F87 weist auf eine erhöhte Vorrichtung oder mehrere erhöhte Vorrichtungen hin, beispielsweise eine Bremsschwelle oder ein Verkehrsplateau (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f89": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorabschild, das auf eine Gefahr oder eine Verkehrsregel hinweist, die nur für eine oder mehrere Fahrspuren gilt",
+        "Verkehrszeichen, das eine allgemeine Gefahr für die gesamte Fahrbahn an dieser Stelle darstellt",
+        "Ankündigung einer allgemeinen Geschwindigkeitsbegrenzung für alle Fahrzeuge",
+        "Vorabschild, das eine Ausfahrt mit getrennten Fahrspuren ankündigt"
+      ],
+      "explanation": "Das Schild F89 kündigt als Wegweiser eine Gefahr oder eine Verkehrsregel an, die nur für eine oder mehrere ausgewiesene Fahrspuren gilt (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f91": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorabschild, das die Reduzierung der Fahrspuren ankündigt",
+        "Verkehrszeichen, das auf eine Gefahr hinweist oder eine Verkehrsregel vorschreibt, die nur für eine oder mehrere Fahrspuren gilt",
+        "Verpflichtung für alle Fahrer, nur die rechte Spur zu benutzen",
+        "Hinweis auf eine bevorstehende Autobahnkreuzung"
+      ],
+      "explanation": "Das Zeichen F91 weist auf eine Gefahr vor Ort hin oder erlässt eine Verkehrsregel, die nur für eine oder mehrere ausgewiesene Fahrspuren gilt (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f93": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Pflicht, das Autoradio beim Einfahren in einen Tunnel auszuschalten",
+        "Anzeige einer automatischen Teilbreitensteuerung über elektromagnetische Wellen",
+        "Verkehrsschild, das auf einen Radiosender hinweist, der Verkehrsinformationen bereitstellt",
+        "Notfallfrequenz für die direkte Kommunikation mit der Verkehrspolizei"
+      ],
+      "explanation": "Das Zeichen F93 weist auf einen Radiosender hin, der regelmäßig Verkehrsinformationen ausstrahlt (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f95": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Flughafen für Reifenwechsel oder kleinere Pannen entlang der Autobahn",
+        "Parkstreifen für Schwerlastfahrzeuge in der Nacht",
+        "Verengung der Fahrspur mit obligatorischem Reißverschluss",
+        "Nothaltespur"
+      ],
+      "explanation": "Das Zeichen F95 weist auf eine Nothaltespur zum sicheren Anhalten von lenklosen Fahrzeugen oder Fahrzeugen mit defekten Bremsen hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f97": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Straßenschild, das auf eine Verengung der Fahrspur hinweist",
+        "Ankündigung einer Aufteilung in zwei verschiedene Fahrspuren",
+        "Vorabschild, das auf eine Umleitung auf eine andere Autobahn hinweist",
+        "Verkehrsschild, das eine Überquerung des Mittelstreifens ankündigt"
+      ],
+      "explanation": "Das Zeichen F97 weist auf eine Verengung der Fahrbahn hin, die das Ausmaß einer Vollspur hat (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f98": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Parkstreifen für kurzfristiges Anhalten oder Ausruhen entlang der Autobahn",
+        "Flughafen",
+        "Fahrgemeinschaftsparkplatz mit Umstiegsmöglichkeit auf öffentliche Verkehrsmittel",
+        "Be- und Entladebereich für Lieferungen an Unternehmen entlang der Autobahn"
+      ],
+      "explanation": "Das Zeichen F98 weist auf eine Schutzhütte, einen sicheren Ausweichplatz entlang von Autobahnen oder in Tunneln hin, der nur im Pannen- oder Notfallfall genutzt werden darf (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f99a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Obligatorischer Radweg, auf dem Fußgänger und Reiter strengstens verboten sind",
+        "Beginn eines Wohngebiets mit gemischtem Verkehr und einer Höchstgeschwindigkeit von 20 km/h",
+        "Beginn der Straße oder des Teils der öffentlichen Straße, der für den Verkehr von Fußgängern, Radfahrern, Reitern und Fahrern von Speed-Pedelecs reserviert ist",
+        "Fußgängerzone, in der Radfahrer nur im Schritttempo fahren dürfen"
+      ],
+      "explanation": "Das Zeichen F99a weist auf den Beginn einer Straße hin, die Fußgängern, Radfahrern, Reitern und Speed-Pedelecs vorbehalten ist (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f99b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Vorgeschriebener Rad- und Fußweg, getrennt durch eine durchgehende weiße Linie auf der Fahrbahn",
+        "Beginn einer Spielstraße, auf der der motorisierte Verkehr zu bestimmten Zeiten verboten ist",
+        "Ende einer Zone, die Fußgängern und Radfahrern vorbehalten ist",
+        "Beginn der Straße, die Fußgängern, Radfahrern, Fahrern und Fahrern von Speed-Pedelecs vorbehalten ist, mit Angabe des für die verschiedenen Kategorien vorgesehenen Straßenabschnitts"
+      ],
+      "explanation": "Das Zeichen F99b weist auf den Beginn einer reservierten Straße hin und gibt die Abschnitte an, die für die verschiedenen Kategorien von Verkehrsteilnehmern bestimmt sind (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f99c": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Anfang der Straße, die für den Verkehr von landwirtschaftlichen Fahrzeugen, Fußgängern, Radfahrern, Reitern und Speed-Pedelec-Fahrern reserviert ist",
+        "Fahrverbot für landwirtschaftliche Fahrzeuge und Traktoren auf Landstraßen",
+        "Obligatorische Route für außergewöhnlich schwere landwirtschaftliche Transporte",
+        "Landwirtschaftliche Zone, in der nur der lokale Verkehr mit Kraftfahrzeugen erlaubt ist"
+      ],
+      "explanation": "Das Zeichen F99c weist auf den Beginn einer Straße hin, die für landwirtschaftliche Fahrzeuge, Fußgänger, Radfahrer, Reiter und schnelle Pedelecs reserviert ist (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f101a": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende eines Pflichtradwegs entlang einer normalen Regionalstraße",
+        "Ende der Straße oder eines Teils der öffentlichen Straße, der für den Verkehr von Fußgängern, Radfahrern, Reitern und Fahrern von Speed-Pedelecs reserviert ist",
+        "Beginn einer Zone mit absolutem Vorrang für Radfahrer auf der Fahrbahn",
+        "Ende eines Wohngebiets oder Gebiets mit gemischtem Verkehr"
+      ],
+      "explanation": "Das Zeichen F101a kennzeichnet das Ende der Straße, die Fußgängern, Radfahrern, Fahrern und Fahrern von Speed-Pedelecs vorbehalten ist (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f101b": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn eines separaten Rad- und Reitweges entlang einer öffentlichen Straße",
+        "Ab sofort ist es für Radfahrer und Reiter Pflicht, auf der Straße zu fahren",
+        "Ende der Straße, die Fußgängern, Radfahrern, Fahrern und Fahrern von Speed-Pedelecs vorbehalten ist, mit Angabe des für die verschiedenen Kategorien vorgesehenen Straßenabschnitts",
+        "Ende einer Fußgängerzone im Stadtzentrum"
+      ],
+      "explanation": "Das Zeichen F101b kennzeichnet das Ende der reservierten Straße mit getrennten Abschnitten für verschiedene Kategorien von Verkehrsteilnehmern (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f101c": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Fahrverbot für landwirtschaftliche Traktoren und Erntemaschinen auf öffentlichen Straßen",
+        "Beginn einer ausschließlich für Traktoren reservierten landwirtschaftlichen Straße",
+        "Ortsende an einer ländlichen Verbindungsstraße",
+        "Ende der Straße, die für den Verkehr von landwirtschaftlichen Fahrzeugen, Fußgängern, Radfahrern, Reitern und Speed-Pedelec-Fahrern reserviert ist"
+      ],
+      "explanation": "Das Schild F101c kennzeichnet das Ende der Straße, die für landwirtschaftliche Fahrzeuge, Fußgänger, Radfahrer, Reiter und Speed-Pedelecs reserviert ist (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f103": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende einer Fußgängerzone",
+        "Übergang für Schulkinder",
+        "Beginn einer Fußgängerzone",
+        "Beginn einer Spielstraße"
+      ],
+      "explanation": "Das Zeichen F103 weist auf den Beginn einer Fußgängerzone hin (Art. 71.2)."
+    },
+    "rec-f105": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende einer Fußgängerzone",
+        "Beginn einer Fußgängerzone",
+        "Ende eines Wohngebiets oder Grundstücks",
+        "Pflicht für Fußgänger, den Gehweg zu verlassen"
+      ],
+      "explanation": "Das Zeichen F105 weist auf das Ende einer Fußgängerzone hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f111": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende einer Fahrradzone oder Fahrradstraße",
+        "Beginn einer Fahrradzone",
+        "Pflichtradweg, der als Radschnellweg ausgewiesen ist",
+        "Verbot aller motorisierten Fahrzeuge auf dieser Straße"
+      ],
+      "explanation": "Das Zeichen F111 weist auf den Beginn einer Radfahrzone (Radstraße) hin, in der Kraftfahrzeuge Radfahrer nicht überholen dürfen und eine Höchstgeschwindigkeit von 30 km/h gefahren werden darf (Artikel 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f113": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn einer Radfahrzone, in der Radfahrer die gesamte Fahrspurbreite nutzen dürfen",
+        "Radfahrern ist die Weiterfahrt auf dieser öffentlichen Straße untersagt",
+        "Ende einer Fahrradzone",
+        "Ende einer Zone 30 in einem Wohngebiet"
+      ],
+      "explanation": "Das Schild F113 zeigt das Ende einer Radfahrzone (Radstraße) an (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f117": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende einer Umweltzone mit freier Zufahrt für alle Fahrzeuge",
+        "Beginn einer lärmfreien Zone rund um einen ruhigen Bereich",
+        "Obligatorische Fahrtroute für reine Elektrofahrzeuge und Plug-in-Hybride",
+        "Beginn einer Umweltzone"
+      ],
+      "explanation": "Das Zeichen F117 weist auf den Beginn einer Umweltzone (LEZ) hin, in der eine selektive Zulassungsregelung für Kraftfahrzeuge auf der Grundlage ihrer Emissionen gilt (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f118": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Ende einer Umweltzone",
+        "Beginn einer Umweltzone mit selektiven Zugangsbedingungen",
+        "Ende einer Umweltzone, in der nur LKWs kontrolliert werden",
+        "Umweltschädliche Dieselfahrzeuge sind von diesem Schild aus verboten"
+      ],
+      "explanation": "Das Zeichen F118 zeigt das Ende einer Umweltzone (LEZ) an (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f119": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Warnung vor tief fliegenden Flugzeugen oder plötzlichem Fluglärm",
+        "Beginn eines Flughafengeländes",
+        "Richtung zum Passagierterminal des nächstgelegenen Flughafens",
+        "Ende des Flughafengeländes"
+      ],
+      "explanation": "Das Schild F119 weist auf den Beginn eines Flughafengeländes hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "rec-f120": {
+      "question": "Was bedeutet dieses Verkehrszeichen?",
+      "options": [
+        "Beginn eines Flughafengeländes mit besonderen Polizeivorschriften",
+        "Warnung vor plötzlichem Lärm durch startende Flugzeuge",
+        "Ende eines Flughafengeländes",
+        "Stand- und Parkverbot auf Zufahrtsstraßen zum Flughafen"
+      ],
+      "explanation": "Das Zeichen F120 weist auf das Ende eines Flughafengeländes hin (Art. 71.2 der Straßenverkehrsordnung)."
+    },
+    "iden-c39": {
+      "question": "Welches Zeichen weist auf ein Überholverbot für Lkw mit einer zulässigen Gesamtmasse von mehr als 3,5 Tonnen hin?",
+      "options": [
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen"
+      ],
+      "explanation": "Das Schild C39 verbietet Lkws mit einem zulässigen Gesamtgewicht über 3,5 Tonnen das Überholen von mehrspurigen Fahrzeugen."
+    },
+    "iden-e3": {
+      "question": "Welches Schild verbietet sowohl Stehenbleiben als auch Parken?",
+      "options": [
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen"
+      ],
+      "explanation": "Das Schild E3 (blaues Schild mit rotem Kreuz) verbietet sowohl das Stehen als auch das Parken."
+    },
+    "iden-f3b": {
+      "question": "Welches Schild zeigt das Ende einer bebauten Fläche an?",
+      "options": [
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen",
+        "Verkehrszeichen"
+      ],
+      "explanation": "Das Zeichen F3b zeigt die Silhouette der bebauten Fläche mit einer diagonalen roten Linie und markiert das Ende der bebauten Fläche."
+    },
+    "rule-estep-trottoir-2022": {
+      "question": "Darf man mit einem motorisierten E-Scooter auf dem Gehweg fahren?",
+      "options": [
+        "Nein, E-Scooter unterliegen den Regeln für Radfahrer und sollten niemals auf dem Gehweg gefahren werden (es sei denn, Sie führen sie an der Hand)",
+        "Ja, solange Sie nicht schneller als 6 km/h fahren",
+        "Ja, aber nur, wenn kein Radweg vorhanden ist",
+        "Ja, aber nur innerhalb geschlossener Ortschaften"
+      ],
+      "explanation": "Seit dem 1. Juli 2022 (Gesetz vom 15. Mai 2022, Art. 3, das Art. 7bis ändert) werden Fahrer von motorisierten Antriebsgeräten den Radfahrern gleichgestellt. Sie dürfen unabhängig von ihrer Geschwindigkeit nicht mehr auf dem Gehweg fahren."
+    },
+    "rule-estep-snelheid-2022": {
+      "question": "Was ist die maximale Baugeschwindigkeit eines motorisierten Antriebsgeräts (z. B. eines E-Scooters), um auf öffentlichen Straßen fahren zu dürfen?",
+      "options": [
+        "18 km/h",
+        "25 km/h",
+        "30 km/h",
+        "45 km/h"
+      ],
+      "explanation": "Gemäß Artikel 2.15.2 der Straßenverkehrsordnung beträgt die bauartbedingte Höchstgeschwindigkeit einer motorisierten Antriebseinrichtung maximal 25 km/h."
+    },
+    "rule-estep-parkeren-2022": {
+      "question": "Wo können Sie Ihren Elektro-Sharing-Scooter nach der Fahrt abstellen?",
+      "options": [
+        "Zufällig auf dem Bürgersteig, solange es flach auf dem Boden liegt",
+        "Mitten auf dem Radweg",
+        "Außerhalb der Straße und Parkstreifen, ohne andere Verkehrsteilnehmer zu behindern oder zu gefährden",
+        "Nur auf gebührenpflichtigen Parkplätzen"
+      ],
+      "explanation": "Artikel 23.3 verlangt, dass Antriebsgeräte wie E-Scooter außerhalb der Fahrbahn und Parkspuren positioniert werden, ohne andere Verkehrsteilnehmer zu behindern oder zu gefährden. Spezifische Drop-Zones sind eine kommunale Regelung, keine Bundesstraßenverkehrsordnung."
+    },
+    "rule-gsm-houder-2022": {
+      "question": "Unter welchen Bedingungen darf ein Fahrer während der Fahrt ein Smartphone zur Navigation nutzen?",
+      "options": [
+        "Solange sich das Gerät auf dem Schoß des Fahrers befindet",
+        "Wenn der Fahrer das Gerät mit einer Hand hält",
+        "Solange der Lautsprecher auf maximale Lautstärke eingestellt ist",
+        "Nur wenn das Gerät in einer dafür vorgesehenen Halterung am Fahrzeug befestigt ist"
+      ],
+      "explanation": "Artikel 8.4 der Straßenverkehrsordnung verbietet die Nutzung, das Halten oder die Manipulation eines mobilen Geräts mit Bildschirm, es sei denn, es ist in einer geeigneten Halterung am Fahrzeug befestigt."
+    },
+    "rule-speed-pedelec-rijbewijs-2022": {
+      "question": "Welchen Mindestführerschein benötigen Sie, um ein S-Pedelec auf öffentlichen Straßen zu fahren?",
+      "options": [
+        "Mindestens ein Führerschein der Klasse AM (Moped) oder der Klasse B (Auto)",
+        "Es ist kein Führerschein erforderlich",
+        "Obligatorischer Motorradführerschein der Kategorie A",
+        "Nur eine spezielle Fahrradbescheinigung der Gemeinde"
+      ],
+      "explanation": "Ein schnelles Pedelec wird als Kleinkraftrad der Klasse P eingestuft. Der Fahrer muss mindestens 16 Jahre alt sein und mindestens einen AM-Führerschein oder einen PKW-Führerschein B besitzen."
+    },
+    "rule-speed-pedelec-snelheid-2022": {
+      "question": "Bis zu welcher Höchstgeschwindigkeit darf die Tretunterstützung eines S-Pedelecs legal aktiv bleiben?",
+      "options": [
+        "25 km/h",
+        "45 km/h",
+        "35 km/h",
+        "50 km/h"
+      ],
+      "explanation": "Gemäß Artikel 2.17 der Straßenverkehrsordnung bietet ein schnelles Pedelec eine Tretunterstützung bis maximal 45 km/h. Oberhalb dieser Geschwindigkeit muss der Hilfsmotor automatisch abschalten."
+    },
+    "rule-velomobiel-hoogte-2022": {
+      "question": "Wo soll bei einem Velomobil der vorgeschriebene Reflektorstreifen angebracht werden?",
+      "options": [
+        "An den Seiten",
+        "Nur vorne",
+        "Nur hinten",
+        "Auf dem Dach"
+      ],
+      "explanation": "Artikel 82.1.2, 6° schreibt vor, dass Velomobile an ihren Seiten einen gelben oder orangefarbenen Reflexstreifen haben müssen."
+    },
+    "rule-reddingsstrook-vorming-2022": {
+      "question": "Wie sollen Autofahrer im Staufall auf einer Straße mit drei Fahrspuren in die gleiche Richtung eine Rettungsgasse bilden?",
+      "options": [
+        "Alle Fahrzeuge müssen sofort auf die Standspur ausweichen",
+        "Fahrzeuge auf der Mittelspur müssen anhalten und den Motor abstellen",
+        "Die beiden rechten Fahrspuren weichen nach links und die linke Fahrspur nach rechts ab",
+        "Die Spur ganz links weicht so weit wie möglich nach links ab, die anderen beiden Spuren weichen so weit wie möglich nach rechts ab"
+      ],
+      "explanation": "Gemäß Artikel 9.8 und 2.70 müssen Fahrer auf der äußersten linken Fahrspur so weit wie möglich nach links und Fahrer auf den anderen Fahrspuren nach rechts ausweichen, damit zwischen ihnen freie Durchfahrt besteht."
+    },
+    "rule-ritsen-locatie": {
+      "question": "Wo sollte man bei einer Spurreduzierung (Zipping) in den verlangsamten Verkehr einfädeln?",
+      "options": [
+        "Kurz vor der Verengung der Fahrspur",
+        "Mindestens 500 Meter vor der Verengung",
+        "Sobald Sie die erste Ankündigungstafel für Straßenbauarbeiten sehen",
+        "Auf der Standspur, um schneller voranzukommen"
+      ],
+      "explanation": "Gemäß Artikel 12bis müssen Autofahrer bei sehr langsamem Verkehr bis kurz vor der Verengung weiterfahren und dürfen erst dort einfädeln."
+    },
+    "rule-ritsen-voorrang": {
+      "question": "Wie funktioniert die Priorität mit der obligatorischen Zippung an der Verengungsstelle?",
+      "options": [
+        "Fahrer auf der Hauptspur haben immer Vorrang und müssen niemanden dazwischen lassen",
+        "Fahrer auf der freien Spur müssen abwechselnd einem einfädelnden Fahrer Vorfahrt gewähren",
+        "Wer am schnellsten beschleunigt, hat Vorrang",
+        "Nur LKWs müssen PKWs Vorfahrt gewähren"
+      ],
+      "explanation": "Artikel 12bis sieht vor, dass Fahrer, die sich an der Verengungsstelle auf der freien Spur befinden, abwechselnd einem zusammenfahrenden Fahrzeug Vorfahrt gewähren müssen."
+    },
+    "rule-fietsstraat-inhalen": {
+      "question": "Kann ein Auto einen Radfahrer auf einer Fahrradstraße überholen?",
+      "options": [
+        "Ja, wenn zwischen ihnen mindestens 1 Meter Abstand ist",
+        "Ja, wenn der Radfahrer langsamer als 15 km/h fährt",
+        "Nein, Kraftfahrzeuge dürfen Radfahrer auf einer Fahrradstraße niemals überholen",
+        "Nur wenn der Radfahrer ausdrücklich eine Handbewegung macht"
+      ],
+      "explanation": "Auf einer Fahrradstraße (Art. 22 Novies) ist es Kraftfahrzeugen jederzeit verboten, Radfahrer zu überholen."
+    },
+    "rule-fietsstraat-snelheid": {
+      "question": "Was ist die absolute Höchstgeschwindigkeit für den gesamten Verkehr auf einer Fahrradstraße?",
+      "options": [
+        "15 km/h",
+        "20 km/h",
+        "25 km/h",
+        "30 km/h"
+      ],
+      "explanation": "Gemäß Artikel 22novies darf die Geschwindigkeit auf einer Fahrradstraße weder für Autos noch für Radfahrer 30 km/h überschreiten."
+    },
+    "rule-fietser-b22": {
+      "question": "Was erlaubt dieses Erlaubniszeichen (B22) für Radfahrer und Fahrer von Speed-Pedelecs an einer roten Ampel?",
+      "options": [
+        "Radfahrer dürfen an roten Ampeln rechts abbiegen, sofern sie dem anderen Verkehr und Fußgängern Vorrang geben",
+        "Radfahrer müssen anhalten, bis die Ampel grün wird",
+        "Radfahrer haben beim Abbiegen automatisch den absoluten Vorrang vor dem kreuzenden Verkehr",
+        "Alle motorisierten Fahrzeuge dürfen auch bei Rot rechts abbiegen"
+      ],
+      "explanation": "Das Verkehrszeichen B22 erlaubt Radfahrern und Speed-Pedelecs das Weiterfahren und Rechtsabbiegen an roten oder orange-gelben Ampeln, sofern diese Vorfahrt gewähren (Art. 67.3)."
+    },
+    "rule-fietser-b23": {
+      "question": "Was bedeutet dieses Erlaubniszeichen (B23) für Radfahrer und Fahrer von Speed-Pedelecs an einer roten Ampel?",
+      "options": [
+        "Radfahrer müssen warten, bis es grün wird, bevor sie geradeaus weiterfahren können",
+        "Radfahrer dürfen über eine rote Ampel geradeaus fahren, sofern sie dem anderen Verkehr und Fußgängern Vorfahrt gewähren",
+        "Radfahrer dürfen ohne anzuhalten nach links abbiegen",
+        "Das rote Licht ist defekt und deaktiviert"
+      ],
+      "explanation": "Das Zeichen B23 erlaubt Radfahrern und Fahrern von Speed-Pedelecs das Geradeausfahren an einer roten oder orange-gelben Ampel, sofern sie Vorfahrt gewähren (Art. 67.3)."
+    },
+    "rule-voorrang-aardeweg": {
+      "question": "Hat ein Fahrer, der von rechts auf einer unbefestigten Straße kommt, Vorrang vor einem Fahrer, der auf einer öffentlichen Straße mit Fahrbahn fährt?",
+      "options": [
+        "Ja, es gilt immer und überall Vorrang von rechts",
+        "Nur wenn der Fahrer mit einem landwirtschaftlichen Fahrzeug auf der unbefestigten Straße fährt",
+        "Nein, wer von einer unbefestigten Straße oder einem Weg auf eine öffentliche Straße mit Fahrbahn kommt, muss Vorfahrt gewähren",
+        "Nur wenn die Straße schmaler als 3 Meter ist"
+      ],
+      "explanation": "Gemäß Artikel 12.3.1, b) muss jeder Fahrer Vorfahrt gewähren, wenn er von einer unbefestigten Straße oder einem Weg auf eine öffentliche Straße mit Fahrbahn fährt."
+    },
+    "rule-voorrang-uitrit": {
+      "question": "Wer hat Vorrang, wenn ein Fahrer eine Garage, einen Parkplatz oder ein Privatgrundstück verlässt und auf eine öffentliche Straße fährt?",
+      "options": [
+        "Der Fahrer kommt von rechts aus der Garage",
+        "Der Fahrer, der die Garage verlässt, sofern er die Hupe betätigt",
+        "Fußgänger müssen warten, Fahrzeuge haben jedoch Vorrang",
+        "Verkehrsteilnehmer auf öffentlichen Straßen; Der aussteigende Fahrer führt ein Manöver durch und muss jedem den Vortritt lassen"
+      ],
+      "explanation": "Das Befahren einer öffentlichen Straße von einem Grundstück oder Parkplatz aus ist gemäß Artikel 12.4 ein Manöver, bei dem allen anderen Verkehrsteilnehmern Vorrang zu geben ist."
+    },
+    "rule-voorrang-afslaan-tegenligger": {
+      "question": "An einer ähnlichen Kreuzung biegen Sie links ab. Muss man einem entgegenkommenden Auto, das geradeaus fahren möchte, Vorrang geben?",
+      "options": [
+        "Ja, wer links abbiegt, muss dem geradeaus oder rechts abbiegenden Gegenverkehr Vorrang geben",
+        "Nein, denn wer links abbiegt, hat von rechts Vorrang vor dem entgegenkommenden Fahrzeug",
+        "Nur wenn das entgegenkommende Fahrzeug bereits an der Kreuzung angehalten hat",
+        "Nur innerhalb geschlossener Ortschaften"
+      ],
+      "explanation": "Gemäß Artikel 19.3.3° muss der nach links abbiegende Fahrer dem Gegenverkehr auf der Fahrbahn, die er verlassen möchte, Vorrang geben."
+    },
+    "rule-voorrang-tram-algemeen": {
+      "question": "Gilt der allgemeine Vorfahrtsvorrang für eine Straßenbahn an einer Kreuzung ohne Verkehrszeichen oder Ampeln?",
+      "options": [
+        "Ja, eine Straßenbahn muss Autos von rechts immer Vorrang einräumen",
+        "Nein, eine Straßenbahn hat Vorrang vor allen anderen Verkehrsteilnehmern, sowohl von links als auch von rechts",
+        "Nur wenn die Straßenbahn von links kommt",
+        "Nur wenn die Straßenbahn Fahrgäste an Bord hat"
+      ],
+      "explanation": "Gemäß Artikel 12.1 und 12.3.1 haben Schienenfahrzeuge (Straßenbahnen) immer Vorrang vor anderen Verkehrsteilnehmern, sofern nicht durch Ampeln oder autorisierte Personen etwas anderes geregelt ist."
+    },
+    "rule-voorrang-tram-voetganger": {
+      "question": "Sollte eine Straßenbahn an einem Zebrastreifen ohne Ampel für einen Fußgängerüberweg anhalten?",
+      "options": [
+        "Ja, Fußgänger haben auf einem Zebrastreifen immer absoluten Vorrang vor allen Fahrzeugen, auch Straßenbahnen",
+        "Nur wenn der Fußgänger ein Kind oder eine ältere Person ist",
+        "Nein, die Straßenbahn behält Vorfahrt und muss nicht anhalten, wenn Fußgänger überqueren",
+        "Nur nachts, wenn in der Straßenbahn Licht an ist"
+      ],
+      "explanation": "Gemäß Artikel 12.1 muss jeder Verkehrsteilnehmer, einschließlich eines querenden Fußgängers, Schienenfahrzeugen wie der Straßenbahn Vorrang einräumen."
+    },
+    "rule-bus-bebouwde-kom": {
+      "question": "Was ist zu tun, wenn ein Linienbus seine Haltestelle in einem Ortsgebiet mit Blaulicht verlassen möchte?",
+      "options": [
+        "Hupen Sie und fahren Sie schnell vorbei, bevor der Bus abfährt",
+        "Überholen Sie immer auf der linken Seite",
+        "Behalten Sie einfach Ihre Geschwindigkeit; Der Bus muss warten",
+        "Fahren Sie langsamer und halten Sie bei Bedarf an, um dem Bus Vorrang beim Verlassen der Haltestelle zu geben"
+      ],
+      "explanation": "Innerhalb geschlossener Ortschaften müssen Sie gemäß Artikel 39 langsamer fahren und gegebenenfalls anhalten, um einem Bus, der seinen Fahrtrichtungsanzeiger einschaltet, die Möglichkeit zu geben, seine Haltestelle zu verlassen."
+    },
+    "rule-bus-buiten-bebouwde-kom": {
+      "question": "Müssen Sie für einen Linienbus, der von einer Haltestelle mit Fahrtrichtungsanzeiger wegfahren möchte, außerhalb der Ortschaft anhalten?",
+      "options": [
+        "Nein, die Vorrangpflicht für fahrende Busse gilt nur innerhalb geschlossener Ortschaften",
+        "Ja, diese Regel gilt überall auf öffentlichen Straßen",
+        "Ja, aber nur auf Straßen mit einer Geschwindigkeitsbegrenzung von 70 km/h",
+        "Nur wenn der Busfahrer mit der Hand winkt"
+      ],
+      "explanation": "Artikel 39 verpflichtet Fahrer, einem wegfahrenden Bus nur innerhalb geschlossener Ortschaften Vorfahrt zu gewähren. Außerhalb geschlossener Ortschaften muss der Busfahrer Vorfahrt gewähren, bevor er auf die Straße fährt."
+    },
+    "rule-manoeuvre-achteruitrijden": {
+      "question": "Wer hat Vorrang, wenn Sie rückwärts aus einer Straße oder Parklücke herausfahren?",
+      "options": [
+        "Du, wenn du schon mit dem halben Auto unterwegs bist",
+        "Alle anderen Verkehrsteilnehmer; Das Rückwärtsfahren ist ein Manöver, bei dem Sie jedem Vorrang geben müssen",
+        "Sie haben Vorrang vor Radfahrern und Fußgängern",
+        "Es gilt weiterhin der Vorrang des Rechts"
+      ],
+      "explanation": "Rückwärtsfahren ist ein Manöver gemäß Artikel 12.4. Der Fahrer, der ein Manöver durchführt, muss allen anderen Verkehrsteilnehmern Vorrang einräumen."
+    },
+    "rule-manoeuvre-rijstrookwissel": {
+      "question": "Welche Regeln gelten beim Spurwechsel auf einer mehrspurigen Straße (außer bei einer Reißverschlusssituation)?",
+      "options": [
+        "Sobald Sie den Blinker betätigen, müssen Fahrer hinter Ihnen auf der Fahrspur vor Ihnen bremsen",
+        "Sie dürfen nur umsteigen, wenn sich im Umkreis von 500 Metern kein anderes Fahrzeug in Sichtweite befindet",
+        "Sie führen ein Manöver durch und müssen den Fahrern auf der Fahrspur Vorfahrt gewähren",
+        "Fahrer auf der linken Spur haben immer Vorrang vor Fahrern auf der rechten Spur"
+      ],
+      "explanation": "Der Spurwechsel ist ein Manöver (Art. 12.4). Sie müssen Ihren Blinker rechtzeitig einschalten und dem Verkehr auf der Zielspur Vorrang einräumen."
+    },
+    "rule-oversteekplaats-fietser": {
+      "question": "Hat ein Radfahrer an einem Fahrradübergang (gekennzeichnet durch weiße Blöcke) automatisch Vorrang vor entgegenkommenden Autos auf der Straße?",
+      "options": [
+        "Ja, genau wie Fußgänger auf einem Zebrastreifen haben Radfahrer, die die Straße überqueren, immer Vorrang",
+        "Nur wenn der Radfahrer von rechts kommt",
+        "Nur wenn der Radfahrer schneller als 20 km/h fährt",
+        "Nein, Radfahrer müssen an einer Kreuzung dem entgegenkommenden Verkehr auf der Fahrbahn Vorfahrt gewähren (es sei denn, die Ampel steht auf Grün)."
+      ],
+      "explanation": "Gemäß Artikel 40ter haben Radfahrer an einem kreuzenden Fahrradübergang keinen Vorrang. Sie dürfen die Kreuzung nur mit Vorsicht und unter Berücksichtigung des herannahenden Verkehrs betreten."
+    },
+    "rule-fietser-op-zebrapad": {
+      "question": "Hat ein Radfahrer, der einen Zebrastreifen überquert, die gleiche Priorität wie ein Fußgänger?",
+      "options": [
+        "Nein, nur wer absteigt und mit dem Fahrrad in der Hand geht, gilt als Fußgänger und hat Vorrang",
+        "Ja, jeder Radfahrer auf einem Zebrastreifen hat Vorrang",
+        "Ja, sofern er nicht schneller als 10 km/h fährt",
+        "Nur wenn kein Radweg in der Nähe ist"
+      ],
+      "explanation": "Ein Radfahrer, der an einem Zebrastreifen auf seinem Fahrrad sitzen bleibt, hat keinen Fußgängervorrang (Art. 40.4.2°). Erst wenn er aussteigt und zu Fuß geht, hat er als Fußgänger Vorrang."
+    },
+    "rule-parkeren-zebrapad-afstand": {
+      "question": "Ab welchem ​​Mindestabstand vor einem Fußgängerüberweg ist das Anhalten und Parken auf der Straße verboten?",
+      "options": [
+        "Mindestens 10 Meter",
+        "Mindestens 5 Meter",
+        "Mindestens 3 Meter",
+        "Mindestens 15 Meter"
+      ],
+      "explanation": "Artikel 24.4° verbietet das Stehen und Parken an der Kreuzung und auf der Fahrbahn in einem Abstand von 5 Metern vor der Kreuzung."
+    },
+    "rule-parkeren-bushalte-afstand": {
+      "question": "In welchem ​​Abstand auf beiden Seiten eines Bushaltestellenschilds ist das Parken verboten, wenn keine Straßenmarkierungen vorhanden sind?",
+      "options": [
+        "5 Meter auf beiden Seiten",
+        "10 Meter auf beiden Seiten",
+        "15 Meter auf beiden Seiten der Tafel",
+        "25 Meter auf beiden Seiten"
+      ],
+      "explanation": "Gemäß Artikel 25.1.2° ist das Parken in einem Abstand von weniger als 15 Metern auf beiden Seiten des Schildes, das auf eine Bus- oder Straßenbahnhaltestelle hinweist, verboten."
+    },
+    "rule-stilstaan-vs-parkeren": {
+      "question": "Was ist laut Straßenverkehrsordnung der eigentliche Unterschied zwischen Stillstand und Parken?",
+      "options": [
+        "Stillstand bedeutet, dass der Motor läuft; Wenn der Motor ausgeschaltet ist, wird immer geparkt",
+        "Stillstand darf unabhängig von der Aktivität maximal 15 Minuten dauern",
+        "Es gibt keinen rechtlichen Unterschied zwischen Stillstand und Parken",
+        "Stillstand ist nur die Zeit, die benötigt wird, um Menschen das Ein- und Aussteigen oder das Be- und Entladen von Gütern zu ermöglichen; Alles andere ist Parken"
+      ],
+      "explanation": "Gemäß den Artikeln 2.22 und 2.23 ist der Stillstand auf die Zeit beschränkt, die zum Ein- und Aussteigen von Personen oder zum Be- und Entladen von Gütern erforderlich ist. Jeder weitere Stillstand gilt rechtlich als Parken."
+    },
+    "rule-parkeren-kruispunt-afstand": {
+      "question": "In welcher Entfernung von einer Kreuzung ist das Parken eines Fahrzeugs auf der Straße verboten?",
+      "options": [
+        "Weniger als 5 Meter von der Verlängerung der Außenkante der Querfahrbahn entfernt",
+        "Weniger als 2 Meter von der Kreuzung entfernt",
+        "Weniger als 10 Meter von der Kreuzung entfernt",
+        "Das Parken an einer Kreuzung ist nur dann verboten, wenn dort ein gelbes Kreuz steht"
+      ],
+      "explanation": "Artikel 24, 7° verbietet das Stehen oder Parken in weniger als 5 Metern Entfernung von der Verlängerung der nächstgelegenen Kante der Querfahrbahn einer Kreuzung."
+    },
+    "rule-parkeren-brandkraan": {
+      "question": "In welchem ​​Mindestabstand vor oder hinter einem anderen stehenden oder geparkten Fahrzeug darf nicht geparkt werden?",
+      "options": [
+        "Weniger als 30 Zentimeter",
+        "Weniger als 1 Meter",
+        "Weniger als 3 Meter",
+        "Es gibt keinen Mindestabstand, solange man nicht zusammenstößt"
+      ],
+      "explanation": "Artikel 25.1, 1° verbietet das Parken weniger als 1 Meter vor oder hinter einem anderen stehenden oder geparkten Fahrzeug und überall dort, wo die Ein- oder Ausfahrt eines anderen Fahrzeugs behindert würde."
+    },
+    "rule-verlichting-tunnels": {
+      "question": "Welche Lichter müssen eingeschaltet sein, wenn man tagsüber einen beleuchteten Tunnel betritt?",
+      "options": [
+        "Die vier Fahrtrichtungsanzeiger",
+        "Nur das Standlicht reicht aus",
+        "Das Abblendlicht (oder Fernlicht) muss eingeschaltet sein, auch in einem beleuchteten Tunnel",
+        "Keine Beleuchtung, wenn der Tunnel beleuchtet ist"
+      ],
+      "explanation": "Ein Tunnel bietet selbst tagsüber selten mehr als 200 Meter freie Sicht; Daher gilt die allgemeine Verpflichtung des Artikels 30.1 zur Nutzung des Abblendlichts (bzw. Fernlichts). In der Straßenverkehrsordnung werden Tunnel nicht gesondert erwähnt, aber dieses Sichtbarkeitskriterium gilt in der Praxis fast immer."
+    },
+    "rule-verlichting-duisternis": {
+      "question": "Ab wann muss die Sicht tagsüber durch Nebel, Schnee oder Regen eingeschränkt sein, zumindest muss das Abblendlicht eingeschaltet sein?",
+      "options": [
+        "Sichtbarkeit aus weniger als 500 Metern",
+        "Sichtbarkeit aus weniger als 300 Metern",
+        "Nur wenn Sie weniger als 50 Meter entfernt sehen können",
+        "Sobald die Sicht auf weniger als etwa 200 Meter sinkt"
+      ],
+      "explanation": "Artikel 30.1 erfordert die Verwendung von Abblendlicht (oder Fernlicht) zwischen Dämmerung und Morgengrauen sowie tagsüber, wenn die Sichtweite weniger als etwa 200 Meter beträgt."
+    },
+    "rule-grootlicht-tegenligger": {
+      "question": "Was sollten Sie mit Ihrem Fernlicht tun, wenn sich ein entgegenkommendes Auto nähert?",
+      "options": [
+        "Schalten Sie sofort auf Abblendlicht um, sobald das entgegenkommende Fahrzeug geblendet werden kann",
+        "Lassen Sie das Fernlicht eingeschaltet, wenn die Straße unbeleuchtet ist",
+        "Das Fernlicht kurz blinken lassen und eingeschaltet lassen",
+        "Nur auf Standlicht umschalten"
+      ],
+      "explanation": "Gemäß Artikel 31.1 muss das Fernlicht ausgeschaltet und durch Abblendlicht ersetzt werden, sobald sich ein entgegenkommendes Fahrzeug nähert, um eine Blendung zu vermeiden."
+    },
+    "rule-inhalen-kruispunt": {
+      "question": "Darf man an einer Kreuzung, an der Vorrang von rechts gilt, ein anderes Auto auf der linken Seite überholen?",
+      "options": [
+        "Ja, solange Sie nicht schneller als 50 km/h fahren",
+        "Nein, das Überholen einer Fahrzeuggruppe oder eines Autos auf der linken Seite ist an einer Kreuzung mit Vorrang von rechts verboten",
+        "Ja, aber nur, wenn die Kreuzung deutlich sichtbar ist",
+        "Nur wenn Sie Ihre Hupe benutzen"
+      ],
+      "explanation": "Artikel 17.2, 2°a verbietet das Überholen eines Teams oder eines Kraftfahrzeugs mit mehr als zwei Rädern auf der linken Seite an Kreuzungen, an denen von rechts Vorrang gilt."
+    },
+    "rule-inhalen-oversteekplaats": {
+      "question": "Darf man ein Fahrzeug überholen, das an einem Zebrastreifen ohne Ampel langsamer wird oder anhält?",
+      "options": [
+        "Ja, vorausgesetzt, Sie weichen nach links aus",
+        "Ja, wenn Sie keine Fußgänger sehen",
+        "Nein, es ist strengstens verboten, ein Fahrzeug zu überholen, das sich einer Kreuzung nähert oder vor dieser anhält",
+        "Nur wenn Sie im Schritttempo vorbeifahren"
+      ],
+      "explanation": "Artikel 17.2, 5° verbietet das Überholen eines Fahrers, der vor einem Fußgänger- oder Radfahrerübergang anhält oder sich diesem nähert."
+    },
+    "rule-snelheid-woonerf": {
+      "question": "Welche Höchstgeschwindigkeit gilt innerhalb eines Wohngebiets oder eines Grundstücks?",
+      "options": [
+        "30 km/h",
+        "10 km/h",
+        "15 km/h",
+        "20 km/h"
+      ],
+      "explanation": "Gemäß Artikel 22bis, 3° darf die Geschwindigkeit in einem Hof ​​oder Wohngebiet für alle Fahrer 20 km/h nicht überschreiten."
+    },
+    "rule-woonerf-voetganger": {
+      "question": "Welche Sonderregel gilt für Fußgänger und spielende Kinder in einem Garten oder Wohngebiet?",
+      "options": [
+        "Sie dürfen die gesamte Breite der öffentlichen Straße nutzen und dort spielen, ohne den Verkehr unnötig zu behindern",
+        "Sie müssen auf dem Bürgersteig bleiben",
+        "Kinder dürfen nur unter Aufsicht eines Erwachsenen auf der Straße spielen",
+        "Fußgänger müssen herannahenden Autos stets Vorfahrt gewähren"
+      ],
+      "explanation": "Gemäß Artikel 22bis.1° dürfen Fußgänger die gesamte Breite der öffentlichen Straße nutzen und das Spielen ist gestattet. Autofahrer dürfen sie nicht gefährden."
+    },
+    "rule-slepen-snelheid": {
+      "question": "Wie hoch ist die Höchstgeschwindigkeit, wenn ein Auto ein anderes defektes Fahrzeug mit einem Seil oder einer Abschleppstange abschleppt?",
+      "options": [
+        "40 km/h",
+        "25 km/h",
+        "30 km/h",
+        "50 km/h"
+      ],
+      "explanation": "Gemäß Artikel 49.1 darf die Geschwindigkeit eines abgeschleppten Fahrzeugs beim vorübergehenden Abschleppen mit einem Seil oder einer Stange niemals 25 km/h überschreiten."
+    },
+    "rule-alcohol-alarmfase": {
+      "question": "Welche Sofortmaßnahme verordnet die Polizei bei einem Atemalkoholtest mit dem Ergebnis „Alarm“ (zwischen 0,5 und 0,8 Promille)?",
+      "options": [
+        "Ein sofortiges Fahrverbot von 1 Stunde",
+        "Nur eine schriftliche Verwarnung ohne Fahrverbot",
+        "Ein vorübergehendes Fahrverbot von 3 Stunden mit Entzug des Führerscheins",
+        "Ein dauerhafter Entzug des Führerscheins durch das Gericht"
+      ],
+      "explanation": "Bei einem Atemalkoholtest in der Alarmphase (zwischen 0,22 mg/l und 0,35 mg/l Ausatemluft bzw. 0,5 und 0,8 Promille) gilt ein sofortiges vorübergehendes Fahrverbot von 3 Stunden (StVZO Art. 60)."
+    },
+    "rule-alcohol-positief-3uur": {
+      "question": "Wie lange gilt das von der Polizei verhängte vorübergehende Fahrverbot bei einem „positiven“ Ergebnis ab 0,8 Promille Alkohol im Blut?",
+      "options": [
+        "Mindestens 2 Stunden",
+        "Mindestens 4 Stunden",
+        "Mindestens 12 Stunden",
+        "Mindestens 6 Stunden"
+      ],
+      "explanation": "Ab 0,35 mg/l ausgeatmeter Alveolarluft (0,8 Promille im Blut) verhängt die Polizei ein sofortiges Fahrverbot von mindestens 6 Stunden (StVZO Art. 60)."
+    },
+    "rule-autosnelweg-omkeren": {
+      "question": "Dürfen Sie auf einer Autobahn wenden oder rückwärts fahren, wenn Sie die Ausfahrt verpasst haben?",
+      "options": [
+        "Nein, Abbiegen, Rückwärtsfahren und Überfahren des Mittelstreifens sind auf der Autobahn strengstens verboten",
+        "Ja, wenn Sie auf der Rettungsspur bleiben und vier Blinker einschalten",
+        "Ja, solange Sie nicht schneller als 10 km/h rückwärts fahren",
+        "Nur wenn die Polizei den Verkehr regelt"
+      ],
+      "explanation": "Gemäß Artikel 21.4 ist es auf Autobahnen absolut verboten, abzubiegen, rückwärts zu fahren oder den Mittelstreifen zu benutzen."
+    },
+    "rule-autosnelweg-pechstrook": {
+      "question": "Wann darf man mit einem Fahrzeug den Rettungsstreifen auf einer Autobahn nutzen?",
+      "options": [
+        "Um einen Anruf zu tätigen oder sich auszuruhen",
+        "Nur im Pannen- oder akuten Notfall oder wenn ein dynamisches Verkehrszeichen dies ausdrücklich zulässt",
+        "Um an einem Stau rechts vorbei zur nächsten Ausfahrt zu fahren",
+        "Wenn die anderen Fahrspuren überfüllt sind"
+      ],
+      "explanation": "Gemäß den Artikeln 9.7 und 21.4 ist der Standstreifen/Notstreifen ausschließlich für Fahrzeuge bestimmt, die aufgrund einer Panne oder eines Notfalls anhalten müssen, oder als Spur für die Hauptverkehrszeit, wenn dies angegeben ist."
+    },
+    "rule-autosnelweg-inhalen-rechts": {
+      "question": "Wann darf man auf der Autobahn ein anderes Auto rechts überholen?",
+      "options": [
+        "Wenn auf der linken Spur mit einer Geschwindigkeit von weniger als 100 km/h gefahren wird",
+        "Wenn Sie es eilig haben und der Fahrer auf der linken Seite nicht nach rechts wechseln möchte",
+        "Wenn der Verkehr in Parallelstaus mündet und sich Ihre Spur schneller bewegt als die Spur zu Ihrer Linken",
+        "Das Überholen auf der rechten Seite ist unter allen erdenklichen Umständen strengstens verboten"
+      ],
+      "explanation": "Gemäß Artikel 16.2 gilt das Überholen von Fahrzeugen im Parallelstau nicht als Überholen. Bei normal fließendem Verkehr ist das Überholen auf der rechten Seite grundsätzlich verboten."
+    },
+    "rule-rotonde-pinker": {
+      "question": "Wann sollten Sie an einem Kreisverkehr den rechten Blinker einschalten?",
+      "options": [
+        "Kurz bevor Sie in den Kreisverkehr einfahren",
+        "Ständig, solange Sie im Kreisverkehr weiterfahren",
+        "Nur wenn neben Ihnen ein Radfahrer fährt",
+        "Wenn Sie den Kreisverkehr verlassen, tun Sie dies rechtzeitig vor der von Ihnen gewählten Ausfahrt"
+      ],
+      "explanation": "Sie müssen beim Einfahren in einen Kreisverkehr nicht blinzeln. Gemäß Artikel 19.2, 1° sind Sie verpflichtet, den rechten Blinker zu benutzen, sobald Sie den Kreisverkehr verlassen."
+    },
+    "rule-rotonde-voorsorteren": {
+      "question": "Welche Spur wählen Sie in einem mehrspurigen Kreisverkehr am liebsten, wenn Sie die erste Ausfahrt nehmen möchten?",
+      "options": [
+        "Die innere Spur ganz links",
+        "Die mittlere Spur",
+        "Das macht rechtlich keinen Unterschied",
+        "Die Spur ganz rechts"
+      ],
+      "explanation": "Gemäß der allgemeinen Regel (Art. 9.1.1) müssen Sie so nah wie möglich am rechten Fahrbahnrand fahren. Wer den Kreisverkehr schnell verlässt (erste Ausfahrt), wählt die rechte Spur."
+    },
+    "rule-schoolbus-gevaarslichten": {
+      "question": "Was ist zu tun, wenn ein Schulbus steht und seine vier Fahrtrichtungsanzeiger (Warnblinkanlage) und das Schild „Beförderung von Kindern“ eingeschaltet sind?",
+      "options": [
+        "Betätigen Sie die Hupe, um Kinder zu warnen, die die Straße überqueren",
+        "Fahren Sie einfach weiter; Das Warnsignal gilt nur für die Busfahrgäste selbst",
+        "Sofort umkehren und eine andere Route wählen",
+        "Reduzieren Sie Ihre Geschwindigkeit deutlich und halten Sie gegebenenfalls an, um die Sicherheit von Kindern zu gewährleisten"
+      ],
+      "explanation": "Artikel 39bis sieht vor, dass Fahrer ihre Geschwindigkeit erheblich reduzieren und gegebenenfalls anhalten müssen, wenn ein Schulbus steht und die Warnblinkanlage eingeschaltet ist."
+    },
+    "rule-fietser-naast-elkaar": {
+      "question": "Dürfen zwei Radfahrer außerhalb geschlossener Ortschaften nebeneinander auf der Straße fahren?",
+      "options": [
+        "Nein, außerhalb geschlossener Ortschaften müssen Radfahrer immer hintereinander fahren",
+        "Ja, Radfahrer dürfen immer und überall mit maximal vier Personen nebeneinander fahren",
+        "Nur wenn die Straße breiter als 7 Meter ist",
+        "Ja, aber sie müssen hintereinander fahren, sobald sich ein Fahrzeug von hinten nähert"
+      ],
+      "explanation": "Gemäß Artikel 43.1 dürfen Radfahrer zu zweit nebeneinander fahren, außerhalb geschlossener Ortschaften müssen sie jedoch hintereinander fahren, wenn sich ein von hinten näherndes Fahrzeug nähert."
+    },
+    "sit-01-b5-stop": {
+      "question": "Sie radeln zur Schule und kommen an dieser Kreuzung mit einem STOP-Schild an. Sollten Sie hier aufhören?",
+      "options": [
+        "Nein, als Radfahrer muss ich einfach etwas langsamer fahren.",
+        "Ja, ich muss vollständig anhalten und dem Verkehr von links und rechts Vorrang geben.",
+        "Nein, ein STOP-Schild gilt nur für motorisierte Fahrzeuge."
+      ],
+      "explanation": "Ein STOP-Schild (B5) verpflichtet jeden Autofahrer (auch Radfahrer), an der Haltelinie vollständig anzuhalten und den Autofahrern auf der Kreuzung Vorrang zu geben."
+    },
+    "sit-02-b17-voorrang-rechts": {
+      "question": "Sie erreichen diese Kreuzung mit dem Verkehrszeichen B17. Was sollten Sie tun?",
+      "options": [
+        "Ich mache einen Pflichtstopp und gebe den Fahrern von links und rechts Vorrang.",
+        "Ich kann einfach weiterfahren, da mir das Schild B17 Vorrang gibt.",
+        "Ich fahre langsamer und gebe den Fahrern, die von rechts kommen, Vorrang."
+      ],
+      "explanation": "Das Verkehrszeichen B17 weist darauf hin, dass Sie sich einer Kreuzung nähern, an der der allgemeine Vorfahrtsvorrang gilt (Art. 12.3.1)."
+    },
+    "sit-03-b1-haaientanden": {
+      "question": "Sie kommen mit dem Fahrrad an dieser Kreuzung mit Schild B1 und Haifischzähnen an. Was sollten Sie tun?",
+      "options": [
+        "Ich fahre langsamer und gebe den Fahrern auf der Kreuzung (von links und rechts) Vorrang.",
+        "Ich bin immer verpflichtet, mit einem Fuß auf dem Boden anzuhalten, auch wenn kein Verkehr auf mich zukommt.",
+        "Ich kann ruhig fahren, denn Haifischzähne gelten nur für Autofahrer."
+      ],
+      "explanation": "Das Verkehrszeichen B1 (umgekehrtes Dreieck) und die Haifischzähne verpflichten Sie, den Autofahrern auf der Kreuzung Vorrang einzuräumen. Sie sollten nur dann aufhören, wenn es nötig ist."
+    },
+    "sit-04-b22-rechtsaf-rood": {
+      "question": "Die Ampel ist rot, aber am Mast steht das Schild B22 (gelbes Fahrrad mit Pfeil). Darf man rechts abbiegen?",
+      "options": [
+        "Ja, aber nur, wenn überhaupt kein Fußgängerüberweg vorhanden ist.",
+        "Ja, Sie dürfen an der roten Ampel rechts abbiegen, sofern Sie anderen Verkehrsteilnehmern Vorrang geben.",
+        "Nein, an einer roten Ampel muss man immer warten, bis sie grün wird."
+      ],
+      "explanation": "Das Verkehrszeichen B22 erlaubt Radfahrern das vorsichtige Rechtsabbiegen bei roter oder orange-gelber Ampel, sofern sie anderen Verkehrsteilnehmern Vorrang geben."
+    },
+    "sit-05-f49-zebrapad-fietser": {
+      "question": "Ein Fußgänger überquert den Zebrastreifen und ein Radfahrer nähert sich. Wer sollte Vorrang haben?",
+      "options": [
+        "Der Fußgänger muss für den Radfahrer anhalten.",
+        "Der Radfahrer darf nur Vorfahrt gewähren, wenn der Fußgänger bereits die Hälfte des Zebrastreifens passiert hat.",
+        "Der Radfahrer muss dem querenden Fußgänger Vorfahrt gewähren."
+      ],
+      "explanation": "Autofahrer (einschließlich Radfahrer) müssen Fußgängern Vorrang einräumen, die sich an einer Kreuzung befinden oder kurz davor sind, diese zu betreten (Art. 40.4.1)."
+    },
+    "sit-06-b19-smalle-doorgang": {
+      "question": "Sie nähern sich dieser engen Passage mit dem Verkehrszeichen B19. Wer darf zuerst durchfahren?",
+      "options": [
+        "Der Fahrer aus der Gegenrichtung darf zuerst durchfahren.",
+        "Sie können zuerst durchfahren, da Radfahrer an einer Engstelle immer Vorrang haben.",
+        "Der größte oder schnellste Fahrer darf zuerst durchfahren."
+      ],
+      "explanation": "Das Schild B19 verbietet das Einfahren in die Durchfahrt, wenn die Durchfahrt nicht möglich ist, ohne dass der Gegenverkehr anhalten muss. Das entgegenkommende Fahrzeug hat das Schild B21 und fährt zuerst."
+    },
+    "sit-07-kruispunt-drie-fietsers": {
+      "question": "Drei Radfahrer kommen gleichzeitig an dieser entsprechenden Kreuzung an. Wer darf zuerst durchfahren?",
+      "options": [
+        "Radfahrer 2, weil er geradeaus fährt.",
+        "Radfahrer 1, da er von rechts Vorfahrt hat und keinen Verkehr von rechts hat.",
+        "Radfahrer 3, weil er am nächsten an der Straßenmitte fährt."
+      ],
+      "explanation": "Ohne Vorrangzeichen gilt der Vorrang von rechts. Radfahrer 3 muss Radfahrer 2 Vorfahrt gewähren, dieser muss Radfahrer 1 Vorfahrt gewähren. Radfahrer 1 hat keinen Verkehr von rechts und fährt zuerst."
+    },
+    "sit-08-licht-boven-bord": {
+      "question": "Die Ampel ist grün, aber am Mast ist auch ein STOP-Schild angebracht. Was sollten Sie tun?",
+      "options": [
+        "Halten Sie zunächst am STOP-Schild an und fahren Sie dann weiter, wenn es noch grün ist.",
+        "Anhalten und dem Querverkehr von rechts Vorfahrt gewähren.",
+        "Fahren Sie ohne anzuhalten fort, da funktionierende Ampeln Vorrang vor Verkehrszeichen haben."
+      ],
+      "explanation": "Gemäß Artikel 6.3 der Straßenverkehrsordnung gelten die Vorrangzeichen auf derselben Straße nicht mehr, sobald die Ampeln in Betrieb sind."
+    },
+    "sit-09-fietszone-f111": {
+      "question": "Sie fahren auf dieser Fahrradstraße (Fahrradzone, Schild F111). Welche Regelung gilt hier für Autofahrer?",
+      "options": [
+        "Kraftfahrzeuge dürfen Radfahrer nicht überholen und die Höchstgeschwindigkeit beträgt 30 km/h.",
+        "Kraftfahrzeuge dürfen Radfahrer jederzeit überholen, sofern sie einen Mindestabstand von 1 Meter zur Seite einhalten.",
+        "Kraftfahrzeuge dürfen in einer Radfahrzone überhaupt nicht fahren."
+      ],
+      "explanation": "In einer Fahrradzone (Schild F111) dürfen Kraftfahrzeuge Radfahrer nicht überholen und es gilt überall eine Höchstgeschwindigkeit von 30 km/h (Art. 22 Novies)."
+    },
+    "sit-10-politieagent-halt": {
+      "question": "Der Polizist steht quer mit ausgestreckten Armen an der Kreuzung. Was bedeutet diese Anordnung?",
+      "options": [
+        "Fahren Sie fort, wenn Sie rechts abbiegen möchten.",
+        "Halten Sie für alle Verkehrsteilnehmer an, die sich dem Beamten von vorne oder hinten nähern.",
+        "Anhalten nur für motorisierte Fahrzeuge, nicht für Radfahrer oder Fußgänger."
+      ],
+      "explanation": "Die horizontal ausgestreckten Arme einer berechtigten Person bedeuten „Anhalten“ für alle Verkehrsteilnehmer, die sich aus Richtungen nähern, die die Brust oder den Rücken des Beamten kreuzen (Art. 4.1)."
+    },
+    "sit-11-plaats-geen-fietspad": {
+      "question": "Auf dieser Straße gibt es keinen Radweg, sondern nur einen Fußweg. Wohin soll man als Radfahrer (ab 10 Jahren) fahren?",
+      "options": [
+        "Direkt an der Straße.",
+        "Auf dem Gehweg, solange keine Fußgänger unterwegs sind.",
+        "Links auf der Straße gegen den Verkehr, um näherkommende Autos zu sehen."
+      ],
+      "explanation": "Wenn kein Radweg vorhanden ist, müssen Radfahrer (ab 10 Jahren) auf der rechten Straßenseite fahren. Der Fußweg ist Fußgängern vorbehalten (Art. 9.1.2)."
+    },
+    "sit-12-step-trottoir": {
+      "question": "Sie fahren mit einem nicht motorisierten Roller auf öffentlichen Straßen. Wohin soll man fahren?",
+      "options": [
+        "Immer Pflicht auf der Straße zwischen den Autos.",
+        "Das hängt von Ihrer Geschwindigkeit ab: Im Schritttempo befolgen Sie die Regeln für Fußgänger, schneller die für Radfahrer.",
+        "Immer auf dem Radweg, unabhängig von der Geschwindigkeit."
+      ],
+      "explanation": "Benutzer von nicht motorisierten Antriebsgeräten beachten die Regeln für Fußgänger, sofern sie sich nicht schneller als Schrittgeschwindigkeit fortbewegen. Fahren sie schneller, gelten die Regeln für Velofahrer (Art. 7bis)."
+    },
+    "sit-13-bebouwde-kom-naast-elkaar": {
+      "question": "Zwei Radfahrer fahren nebeneinander in einem bebauten Gebiet und hinter ihnen nähert sich ein Auto. Was sollten Radfahrer tun?",
+      "options": [
+        "Sie müssen sofort nacheinander fahren.",
+        "Sie müssen anhalten und am Straßenrand stehen.",
+        "Sie dürfen weiterhin nebeneinander fahren, solange eine Kreuzung mit dem Gegenverkehr möglich bleibt."
+      ],
+      "explanation": "Innerhalb geschlossener Ortschaften dürfen Radfahrer zu zweit nebeneinander fahren. Sie dürfen nur dann hintereinander fahren, wenn das Überqueren mit einem entgegenkommenden Fahrzeug sonst nicht möglich ist (Art. 43.2)."
+    },
+    "sit-14-fietspad-d7-enkelrichting": {
+      "question": "Dürfen Sie auf diesem mit dem Schild D7 gekennzeichneten Radweg in die entgegengesetzte Richtung radeln?",
+      "options": [
+        "Nein, ein Radweg darf nur in der Fahrtrichtung befahren werden, in der das D7-Schild sichtbar ist.",
+        "Ja, auf einem Radweg kann man immer in beide Richtungen radeln.",
+        "Ja, aber nur, wenn Sie in einem Umkreis von 500 Metern wohnen."
+      ],
+      "explanation": "Ein mit dem Schild D7 gekennzeichneter Radweg darf nur in der Richtung befahren werden, in der das Schild sichtbar ist, es sei denn, ein Unterschild oder eine Straßenmarkierung weist darauf hin, dass es sich um einen zweispurigen Radweg handelt (Art. 9.1.2.1°)."
+    },
+    "sit-15-kind-voetpad": {
+      "question": "Bis zu welchem ​​Alter dürfen Kinder mit dem Fahrrad auf dem Gehweg fahren?",
+      "options": [
+        "Bis zu 6 Jahre.",
+        "Bis zu 10 Jahre, sofern sie Fußgänger nicht gefährden.",
+        "Kinder dürfen niemals auf dem Gehweg Rad fahren."
+      ],
+      "explanation": "Kinder unter 10 Jahren dürfen mit dem Fahrrad auf dem Gehweg oder an erhöhten Straßenrändern fahren, sofern sie andere Verkehrsteilnehmer nicht gefährden (Art. 9.1.2.3°, im Jahr 2022 von 9 auf 10 Jahre angehoben)."
+    },
+    "sit-16-voetganger-links-rijbaan": {
+      "question": "Es gibt keinen Geh-, Straßen- oder Radweg. Auf welcher Seite sollen Fußgänger die Fahrbahn betreten?",
+      "options": [
+        "Rechts, in Fahrtrichtung des motorisierten Verkehrs.",
+        "Fußgänger sollten niemals auf der Fahrbahn gehen, wenn kein Gehweg vorhanden ist.",
+        "Auf der linken Straßenseite, damit sie den entgegenkommenden Verkehr deutlich erkennen können."
+      ],
+      "explanation": "Wenn Fußgänger die Straße benutzen müssen, weil es keinen Gehweg, keinen barrierefreien Seitenstreifen oder keinen Radweg gibt, müssen sie im Verhältnis zu ihrer Gehrichtung links von der Straße gehen (Art. 42.2.1°)."
+    },
+    "sit-17-b9-voorrangsweg": {
+      "question": "Sie fahren auf dieser Straße mit dem Verkehrszeichen B9 (orange/gelbe Raute). Welche Prioritätsregel gilt hier?",
+      "options": [
+        "Fahrer aus Nebenstraßen müssen Ihnen Vorrang geben; Sie fahren auf einer Vorfahrtsstraße.",
+        "An jeder Kreuzung gilt weiterhin Rechtsvorrang.",
+        "Dieses Schild zeigt nur das Ende der bebauten Fläche an."
+      ],
+      "explanation": "Das Verkehrszeichen B9 weist darauf hin, dass Sie auf einer Vorfahrtsstraße fahren. Von Nebenstraßen kommende Fahrer müssen den Fahrern auf der Hauptstraße Vorfahrt gewähren (Art. 67.3)."
+    },
+    "sit-18-b21-voorrang-tegenliggers": {
+      "question": "Sie nähern sich dieser engen Passage mit dem Verkehrszeichen B21 (blaues Quadrat mit weißem und rotem Pfeil). Wer darf zuerst durchfahren?",
+      "options": [
+        "Das entgegenkommende Fahrzeug kann immer zuerst durchfahren.",
+        "Sie können zuerst durchfahren; Gegenverkehr muss Vorfahrt gewähren.",
+        "Das größte Auto fährt immer zuerst."
+      ],
+      "explanation": "Das Verkehrszeichen B21 weist darauf hin, dass Autofahrer in einer Engstelle Vorrang vor entgegenkommenden Autofahrern haben (Art. 67.4)."
+    },
+    "sit-19-f19-beperkt-eenrichting": {
+      "question": "Sie radeln zu dieser Straße mit dem Schild F19 und dem unteren Schild M2 (Fahrrad mit Pfeilen). Was bedeutet das?",
+      "options": [
+        "Radfahrer können diese Einbahnstraße in beide Richtungen befahren (begrenzter Einbahnverkehr).",
+        "Radfahrer dürfen hier nur zwischen 9 und 17 Uhr fahren.",
+        "Radfahrer müssen absteigen und zu Fuß weitergehen."
+      ],
+      "explanation": "Das Schild F19 mit dem Unterzeichen M2 weist auf eine Straße mit eingeschränktem Einbahnverkehr (SUL) hin: Der motorisierte Verkehr darf nur in eine Richtung fahren, Radfahrer jedoch in beide Richtungen (Art. 65.2 & Art. 71)."
+    },
+    "sit-20-f4a-zone-30": {
+      "question": "Sie fahren am Verkehrszeichen F4a (Zone 30) vorbei. Welche Geschwindigkeitsbegrenzung gilt ab hier?",
+      "options": [
+        "Die Höchstgeschwindigkeit beträgt 50 km/h, außer auf Schulstraßen.",
+        "Die Höchstgeschwindigkeit beträgt in der gesamten Zone bis zum Zonenendeschild 30 km/h.",
+        "Die Geschwindigkeitsbegrenzung gilt nur während der Schulzeit."
+      ],
+      "explanation": "Das Verkehrszeichen F4a zeigt den Beginn einer Zone an, in der die Geschwindigkeit überall auf maximal 30 km/h begrenzt ist, bis das Zeichen F4b das Ende der Zone anzeigt (Art. 71 & Art. 22quater)."
+    },
+    "sit-21-rotonde-voorrang": {
+      "question": "Sie nähern sich diesem Kreisverkehr, der durch die Schilder D5 und B1 mit Haifischzähnen gekennzeichnet ist. Wer hat Vorrang?",
+      "options": [
+        "Autofahrer, die bereits im Kreisverkehr fahren, haben Vorrang vor dem Gegenverkehr.",
+        "Als fahrender Fahrer haben Sie im Kreisverkehr von rechts Vorrang.",
+        "Wer am schnellsten fährt, hat immer Vorrang."
+      ],
+      "explanation": "Beim Einfahren in einen Kreisverkehr (Schild D5 in Kombination mit B1 und Haifischzähnen) müssen Sie allen Fahrern, die bereits im Kreisverkehr fahren, Vorrang gewähren (Art. 12.3.1 und Art. 67.2)."
+    },
+    "sit-22-overweg-slagbomen": {
+      "question": "Die roten Lichter blinken und die Schranken am Bahnübergang fallen. Was sollten Sie tun?",
+      "options": [
+        "Überqueren Sie zügig, solange die Schranke nicht vollständig geschlossen ist.",
+        "Halten Sie sofort an der Haltelinie oder Ampel an und warten Sie, bis die Lichter ausgehen und die Schranken vollständig geöffnet sind.",
+        "Betätigen Sie die Hupe, um den Lokführer darauf aufmerksam zu machen, dass Sie vorbeifahren möchten."
+      ],
+      "explanation": "Sobald die roten Ampeln blinken oder sich die Schranken in Bewegung setzen, ist das Befahren des Bahnübergangs verboten. Fahrer sind zum Anhalten verpflichtet (Art. 20.3, 2°)."
+    },
+    "sit-23-voorsorteren-pijlen": {
+      "question": "Sie fahren auf der Spur, deren Pfeil nach links zeigt. Darf man an der Kreuzung geradeaus fahren?",
+      "options": [
+        "Ja, wenn in diesem Moment kein anderer Verkehr neben Ihnen fährt.",
+        "Ja, solange Sie den rechten Blinker einschalten.",
+        "Nein, Vorsortierungspfeile auf der Straßenoberfläche erfordern, dass Sie der angegebenen Richtung folgen."
+      ],
+      "explanation": "Auf der Fahrbahn angebrachte Vorsortierungspfeile verpflichten die Fahrer, der durch die Pfeile angezeigten Richtung zu folgen (Art. 77.1)."
+    },
+    "sit-24-fietssuggestiestrook": {
+      "question": "Sie fahren mit dem Auto auf diesem rot-ockerfarbenen Radweg (ohne Verkehrszeichen D7 oder weiße gestrichelte Linie). Kannst du das fahren?",
+      "options": [
+        "Ja, ein Fahrradweg ist ein integraler Bestandteil der Fahrbahn; Autos dürfen darauf fahren, Radfahrer jedoch nicht gefährden oder behindern.",
+        "Nein, ein Fahrradweg ist ausschließlich Radfahrern vorbehalten und für Autos verboten.",
+        "Nur wenn Sie schneller als 50 km/h fahren."
+      ],
+      "explanation": "Ein Fahrradweg ist kein echter Radweg und hat nicht den rechtlichen Status eines reservierten Abschnitts: Er ist Teil der Fahrbahn, auf der Autos fahren dürfen, ohne Radfahrer zu behindern (Art. 2.62 und Art. 9.1.2)."
+    },
+    "sit-25-erf-woonerf-f12a": {
+      "question": "Sie betreten eine Straße mit dem Verkehrszeichen F12a (Hof/Wohngebiet). Welche Regel gilt hier für Fußgänger und Geschwindigkeit?",
+      "options": [
+        "Die Geschwindigkeitsbegrenzung beträgt 30 km/h und Fußgänger müssen auf dem Gehweg bleiben.",
+        "Die Höchstgeschwindigkeit beträgt 20 km/h und Fußgänger dürfen die öffentliche Straße in voller Breite nutzen und befahren.",
+        "Kraftfahrzeuge sind hier jederzeit verboten."
+      ],
+      "explanation": "Innerhalb eines Hofes oder Wohngebiets (Schild F12a) gilt eine Höchstgeschwindigkeit von 20 km/h und Fußgänger dürfen die gesamte Breite der öffentlichen Straße nutzen (Art. 22bis)."
+    },
+    "sit-26-prioritair-voertuig": {
+      "question": "Hinter Ihnen nähert sich ein Krankenwagen mit blauen Blinklichtern und eingeschaltetem Spezialtongerät (Sirene). Was sollten Sie tun?",
+      "options": [
+        "Behalten Sie einfach Ihre Geschwindigkeit; Das Fahrzeug überholt Sie automatisch.",
+        "Bremsen Sie sofort stark ab und halten Sie mitten auf der Straße an.",
+        "Machen Sie sofort den Durchgang frei, verlangsamen Sie die Fahrt und halten Sie ggf. an oder weichen Sie aus, um Vorfahrt zu gewähren."
+      ],
+      "explanation": "Sobald ein vorrangiges Fahrzeug sein blaues Blinklicht und die Sirene betätigt, muss jeder Verkehrsteilnehmer die Durchfahrt sofort räumen und Vorfahrt gewähren (Art. 38)."
+    },
+    "sit-27-doorlopende-witte-streep": {
+      "question": "Sie fahren hinter diesem langsamen Traktor auf einer Straße mit einer durchgehenden weißen Linie. Kann man den Traktor beim Überqueren der Linie überholen?",
+      "options": [
+        "Nein, es ist strengstens verboten, eine durchgezogene weiße Linie zu überfahren oder zu überqueren, nicht einmal das Überholen eines langsamen Fahrzeugs.",
+        "Ja, Sie können landwirtschaftliche Fahrzeuge und Traktoren jederzeit auf einer durchgehenden Linie überholen.",
+        "Ja, solange Sie nicht schneller als 30 km/h fahren."
+      ],
+      "explanation": "Eine durchgehende weiße Linie darf unter keinen Umständen überschritten werden (Art. 72.2). Das Überholen durch Überfahren der durchgezogenen Linie ist auch mit einer langsamen Zugmaschine verboten."
+    },
+    "sit-28-parkeren-trottoir-verbod": {
+      "question": "Dürfen Sie Ihr Auto mit zwei Rädern wie auf diesem Foto auf dem Gehweg parken, wenn kein Verkehrszeichen E9b vorhanden ist?",
+      "options": [
+        "Ja, solange mindestens 1 Meter Platz für Fußgänger vorhanden ist.",
+        "Nein, das Parken auf dem Gehweg ist verboten, es sei denn, ein bestimmtes Verkehrszeichen (z. B. E9b) erlaubt dies ausdrücklich.",
+        "Ja, aber nur nachts und am Wochenende."
+      ],
+      "explanation": "Das Stehenbleiben und Parken auf dem Gehweg ist gemäß Artikel 24.1° verboten, es sei denn, das Zeichen E9b erlaubt dies ausdrücklich (Artikel 23.1 und Artikel 70)."
+    },
+    "sit-29-busstrook-f17": {
+      "question": "Du fährst einen normalen Pkw. Dürfen Sie auf diesem speziellen Straßenbett oder auf dieser Busspur fahren (Schild F17 und Markierung „BUS“)?",
+      "options": [
+        "Ja, wenn gerade kein Bus in Sicht ist.",
+        "Ja, um eine Reihe von Autos auf der rechten Seite zu überholen.",
+        "Nein, normale Autos dürfen nur in unmittelbarer Nähe einer Kreuzung fahren, um die Richtung zu ändern."
+      ],
+      "explanation": "Eine Busspur oder ein besonderer Straßenbelag (Schild F17) ist für den öffentlichen Verkehr reserviert. Andere Fahrer dürfen nur die letzten Meter bis zum Abbiegen an einer Kreuzung zurücklegen (Art. 72.5)."
+    },
+    "sit-30-blindengeleidehond-oversteken": {
+      "question": "Eine Person mit einem Blindenstock oder einem Blindenhund möchte überqueren. Was sollten Sie als herannahender Autofahrer tun?",
+      "options": [
+        "Geben Sie Vorfahrt und geben Sie unter allen Umständen nach und halten Sie an, damit die Person sicher überqueren kann.",
+        "Hupen Sie kurz, um uns mitzuteilen, dass Sie vorbeikommen.",
+        "Halten Sie nur an, wenn sich die Person bereits mitten auf der Straße befindet."
+      ],
+      "explanation": "Für blinde Personen mit Blindenstock oder Personen mit Blindenhund, die sich auf der Fahrbahn befinden, muss der Fahrer in jedem Fall Vorfahrt gewähren und anhalten (Art. 40.2)."
+    },
+    "sit-31-rechtsaf-fietser-voorrang": {
+      "question": "Sie möchten an dieser Kreuzung mit dem Auto rechts abbiegen, während ein Radfahrer geradeaus auf dem Radweg weiterfährt. Wer hat Vorrang?",
+      "options": [
+        "Das Auto, weil das Rechtsabbiegen eine kürzere Kurve ist.",
+        "Der Radfahrer, der auf derselben Straße geradeaus weiterfährt, hat Vorrang vor dem abbiegenden Auto.",
+        "Wer zuerst die Kreuzung erreicht, hat Vorrang."
+      ],
+      "explanation": "Ein Fahrer, der die Richtung ändert (nach rechts abbiegt), muss anderen Verkehrsteilnehmern (z. B. Radfahrern), die auf derselben öffentlichen Straße weiter geradeaus fahren, Vorrang geben (Art. 19.3.2°)."
+    },
+    "sit-32-knipperlicht-beweegbare-brug": {
+      "question": "Sie nähern sich dieser beweglichen Brücke, auf der zwei rote Lichter abwechselnd blinken. Was bedeutet dieses Signal?",
+      "options": [
+        "Die Brücke ist für die Schifffahrt geöffnet; Es ist verboten, am Stoppsignal vorbeizufahren.",
+        "Sie können weiterfahren, wenn Sie kein Boot sehen.",
+        "Das Signal gilt nur für LKWs, die schwerer als 3,5 Tonnen sind."
+      ],
+      "explanation": "Zwei abwechselnd blinkende rote Lichter an einer beweglichen Brücke bedeuten „Verbot des Überfahrens der Haltelinie oder Ampel“ (Art. 64.1)."
+    },
+    "sit-33-geel-knipperlicht-kruispunt": {
+      "question": "Die Ampeln an dieser Kreuzung blinken orange-gelb und es gibt keine Vorfahrtsschilder. Welche Prioritätsregel gilt?",
+      "options": [
+        "Fahrer auf der breitesten Straße haben immer automatisch Vorrang.",
+        "Für die Kreuzung gilt der allgemeine Vorfahrtsvorrang.",
+        "Jeder muss für 5 Sekunden vollständig zum Stillstand kommen."
+      ],
+      "explanation": "Wenn Ampeln orange-gelb blinken und keine Vorfahrtsschilder vorhanden sind, gelten die normalen Vorfahrtsregeln, nämlich die Vorfahrt von rechts (Art. 6.3 & Art. 12.3.1)."
+    },
+    "sit-34-fietsopstelvak-f107": {
+      "question": "Wo sollen Autofahrer an einer roten Ampel mit Fahrradabstellplatz (OFOS, Schild F107) auf der Fahrbahn anhalten?",
+      "options": [
+        "Mitten im grünen Fahrradparkplatz.",
+        "An der zweiten Haltestelle direkt vor der Ampel.",
+        "Vor der ersten Haltelinie, sodass der Aufstellungsbereich für Radfahrer und Zweiräder völlig frei bleibt."
+      ],
+      "explanation": "Autofahrer müssen vor der ersten Haltelinie anhalten. Der Platz zwischen den beiden Haltelinien (Fahrradabstellplatz, Schild F107) ist für Radfahrer und Zweiradfahrer reserviert (Art. 77.8)."
+    },
+    "sit-35-schoolstraat-c3": {
+      "question": "Was bedeutet das Schild C3 mit dem Schild „Schoolstraat“ am Anfang dieser Straße zu den angegebenen Zeiten?",
+      "options": [
+        "Die Straße ist zu Schulbeginn und -ende für alle Kraftfahrzeuge gesperrt.",
+        "Autos dürfen dort nur fahren, wenn sie ihre vier Warnblinklichter einschalten.",
+        "Eltern, die ihre Kinder mit dem Auto zur Schule bringen, dürfen immer durchfahren."
+      ],
+      "explanation": "In einer Schulstraße (Art. 2.68 und Art. 22decies) ist die öffentliche Straße zu bestimmten Zeiten für Kraftfahrzeuge gesperrt. Nur Fußgänger, Radfahrer und Rettungskräfte dürfen durch."
+    },
+    "sit-36-spitsstrook-matrixbord": {
+      "question": "Auf der Matrixtafel über dem Rettungsstreifen/Staustreifen leuchtet ein nach unten zeigender grüner Pfeil auf. Darf man auf dieser Spur fahren?",
+      "options": [
+        "Nein, der Standstreifen darf niemals zum Fahren genutzt werden.",
+        "Ja, der grüne Pfeil zeigt an, dass die Spur zur Hauptverkehrszeit als zusätzliche Spur geöffnet ist.",
+        "Nur wenn Sie eine Geschwindigkeit von mindestens 130 km/h einhalten."
+      ],
+      "explanation": "Wenn die dynamische Spursignalisierung einen grünen Pfeil über der Spur zur Hauptverkehrszeit anzeigt, kann diese als vollwertige Spur genutzt werden (Art. 9.7 und Art. 65.4)."
+    },
+    "sit-37-tram-halte-uitstappen": {
+      "question": "Eine Straßenbahn hält auf der Fahrbahn an einer Haltestelle ohne erhöhten Bahnsteig und Fahrgäste steigen aus. Was sollten Sie als Folgefahrer tun?",
+      "options": [
+        "Fahren Sie schnell links um die Straßenbahn herum.",
+        "Ertönen Sie die Hupe, damit die Reisenden zur Seite gehen.",
+        "Halten Sie an der Ein- und Ausfahrt an, damit Reisende sicher die Fahrbahn oder den Gehweg erreichen können."
+      ],
+      "explanation": "Wenn eine Straßenbahn ohne erhöhte Plattform hält, müssen die Fahrer auf der Ein- und Ausstiegsseite anhalten, um den Fahrgästen ein sicheres Überqueren zu ermöglichen (Art. 40.1)."
+    },
+    "sit-38-bevoegd-persoon-arm-omhoog": {
+      "question": "Ein Polizist steht mit erhobenem Arm an der Kreuzung. Was bedeutet diese Anordnung?",
+      "options": [
+        "Anhalten für alle Verkehrsteilnehmer aus allen Richtungen, außer denen, die sich bereits an der Kreuzung befinden.",
+        "Anhalten nur für Radfahrer und Fußgänger.",
+        "Der Verkehr darf schneller fließen."
+      ],
+      "explanation": "Ein senkrecht erhobener Arm einer berechtigten Person bedeutet „Aufmerksamkeit und Anhalten“ für alle Verkehrsteilnehmer aus allen Richtungen, mit Ausnahme derjenigen, die sich bereits an der Kreuzung befinden (Art. 4.1)."
+    },
+    "sit-39-afstand-inhalen-fietser": {
+      "question": "Welchen seitlichen Mindestabstand muss ein Auto beim Überholen eines Radfahrers außerhalb geschlossener Ortschaften einhalten?",
+      "options": [
+        "Mindestens 0,5 Meter.",
+        "Mindestens 1,5 Meter.",
+        "Mindestens 1 Meter."
+      ],
+      "explanation": "Außerhalb geschlossener Ortschaften muss ein Fahrer beim Überholen eines Radfahrers oder Fußgängers einen seitlichen Abstand von mindestens 1,5 Metern einhalten (innerhalb geschlossener Ortschaften beträgt dieser mindestens 1 Meter, Art. 40ter)."
+    },
+    "sit-40-reddingsstrook-file": {
+      "question": "Es gibt einen Stau auf einer zweispurigen Autobahn. Wie sollen Autofahrer eine Rettungsgasse bilden?",
+      "options": [
+        "Alle Fahrzeuge müssen auf den Rettungsstreifen fahren.",
+        "Jeder bleibt einfach in der Mitte seiner Spur.",
+        "Fahrzeuge auf der linken Spur weichen so weit wie möglich nach links aus, Fahrzeuge auf der rechten Spur so weit wie möglich nach rechts."
+      ],
+      "explanation": "Bei Staus müssen Fahrzeuge auf der linken Spur ganz links und diejenigen auf der rechten Spur ganz rechts fahren, um in der Mitte eine freie Rettungsspur für die Rettungskräfte zu lassen (Art. 2.70 & Art. 9.8)."
+    },
+    "sit-41-c31b-rechtsaf-verboden-fietsers": {
+      "question": "Sie nähern sich dieser Kreuzung in Antwerpen mit dem Schild C31b und einem unteren Schild „EXCEPT“ mit einem Fahrradsymbol. Darf man hier mit dem Auto rechts abbiegen?",
+      "options": [
+        "Nein, hier darf niemand rechts abbiegen, auch nicht Radfahrer.",
+        "Ja, das Verbot gilt nur nachts.",
+        "Nein, das Verbot gilt für Autos, Radfahrer sind jedoch ausgenommen und dürfen rechts abbiegen."
+      ],
+      "explanation": "Das Schild C31b verbietet das Rechtsabbiegen an der Kreuzung (Art. 68 KB vom 1. Dezember 1975). Das „EXCEPT“-Schild mit Fahrradsymbol schränkt dieses Verbot auf den motorisierten Verkehr ein; Radfahrer dürfen rechts abbiegen."
+    },
+    "sit-42-e9a-gehandicaptenparkeerplaats": {
+      "question": "Sie sehen dieses Parkschild auf einem Parkplatz. Wer darf hier parken?",
+      "options": [
+        "Nur Fahrzeuge mit gültigem europäischem Behindertenparkausweis.",
+        "Alle, solange die Parkscheibe genutzt wird.",
+        "Nur Taxis und Lieferfahrzeuge."
+      ],
+      "explanation": "Das Schild E9a mit Rollstuhlsymbol weist auf einen ausschließlich für Fahrzeuge von Menschen mit Behinderungen reservierten Parkplatz und einen gültigen Parkausweis (Art. 70.2.1) hin."
+    },
+    "sit-43-hoogte-gewicht-brug-bus-uitzondering": {
+      "question": "Sie nähern sich dieser Brücke mit Schildern für eine Höhenbeschränkung von 3,80 m und einer Gewichtsbeschränkung von 10 Tonnen, mit dem unteren Schild „Excepte bus et autocars“. Darf ein 14-Tonnen-Linienbus hier kreuzen?",
+      "options": [
+        "Ja, denn das Schild schließt Busse und Reisebusse ausdrücklich von der Gewichtsbeschränkung aus.",
+        "Nur wenn der Bus weniger als 3,80 m hoch ist, das Gewicht bleibt jedoch verboten.",
+        "Nein, das Gewichtsverbot gilt ausnahmslos für alle Fahrzeuge."
+      ],
+      "explanation": "Die Schilder C29 (Höhe) und C21 (Masse) verbieten den Zutritt oberhalb der angegebenen Werte (Art. 68), aber das untere Schild „Excepte bus et autocars“ schließt Linienbusse und Reisebusse ausdrücklich von beiden Verbotsschildern aus."
+    },
+    "sit-44-f103-voetgangerszone-laden-lossen": {
+      "question": "Sie fahren mit einem Lieferwagen zu dieser Straße mit dem Schild F103 und dem unteren Schild „Außer Be- und Entladen von 18:30 bis 11:30 Uhr“. Dürfen Sie um 9 Uhr hierherfahren, um zu liefern?",
+      "options": [
+        "Nein, eine Fußgängerzone ist für Fahrzeuge jederzeit gesperrt.",
+        "Ja, da 9 Uhr morgens in den Zeitraum fällt, in dem das Be- und Entladen erlaubt ist.",
+        "Ja, aber nur, wenn Sie ein Fahrrad anstelle eines Transporters benutzen."
+      ],
+      "explanation": "Das Zeichen F103 weist auf den Beginn einer Fußgängerzone hin, in der Fahrzeuge grundsätzlich nicht fahren dürfen (Art. 71.2). Das untere Schild erlaubt das Be- und Entladen zwischen 18:30 und 11:30 Uhr, sodass 9:00 Uhr unter diese Ausnahme fällt."
+    },
+    "sit-45-c1-eenrichting-fietsers-bromfietsers": {
+      "question": "Diese Straße in Antwerpen hat das Schild C1 mit einem unteren Schild „AUSSER“ für Radfahrer und Mopeds der Klasse A. Darf man hier mit einem Moped der Klasse A entgegen der Fahrtrichtung des übrigen Verkehrs fahren?",
+      "options": [
+        "Nein, das Schild C1 verbietet dies ausnahmslos allen Fahrern.",
+        "Nur wenn Sie vom Moped absteigen und es an der Hand führen.",
+        "Ja, das Schild schließt Radfahrer und Mopeds der Klasse A ausdrücklich vom Verbot aus."
+      ],
+      "explanation": "Schild C1 verbietet grundsätzlich jedem, in diese Richtung zu fahren. Ein Schild mit einem Fahrrad- und Mopedsymbol kann Radfahrer und Mopeds der Klasse A von diesem Verbot ausnehmen, beispielsweise auf einer Straße mit eingeschränktem Einbahnverkehr (Art. 65.2)."
+    },
+    "sit-46-c3-verboden-toegang-beide-richtingen": {
+      "question": "Am Eingang zum Markt in Maaseik sehen Sie dieses komplett rote Schild. Können Sie mit dem Auto hierher fahren?",
+      "options": [
+        "Nein, das Schild C3 sperrt die Straße für alle Autofahrer in beide Richtungen.",
+        "Ja, solange Sie im Schritttempo fahren.",
+        "Ja, aber nur zum Parken."
+      ],
+      "explanation": "Das vollständig rote Schild C3 verbietet jedem Fahrer die Zufahrt in beide Richtungen (Art. 68 KB vom 1. Dezember 1975); Nur Fußgänger und alle ausdrücklich ausgeschlossenen Kategorien sind weiterhin erlaubt."
+    },
+    "sit-47-c31a-links-afslaan-verboden": {
+      "question": "Sie möchten an dieser Kreuzung links abbiegen, sehen aber dieses Schild an der Fassade hängen. Ist das erlaubt?",
+      "options": [
+        "Ja, das Verbot gilt nur für LKWs.",
+        "Nein, das Schild C31a verbietet das Abbiegen in Pfeilrichtung an der Kreuzung, hier links.",
+        "Ja, das Linksabbiegen ist immer erlaubt, wenn kein Verkehr entgegenkommt."
+      ],
+      "explanation": "Das Schild C31a verbietet Autofahrern das Abbiegen an der nächsten Kreuzung in die durch den Pfeil angezeigte Richtung, hier nach links (Art. 68 KB vom 1. Dezember 1975)."
+    },
+    "sit-48-a45-overweg-enkel-spoor-zonder-slagbomen": {
+      "question": "Sie nähern sich diesem Bahnübergang entlang der Maas. Es gibt keine Absperrungen, nur ein Andreaskreuz. Worauf sollten Sie achten?",
+      "options": [
+        "Ohne Schranken besteht keine Gefahr, man kann einfach durchfahren.",
+        "Sie müssen selbst beurteilen, ob ein Zug kommt und anhalten, sobald er sich nähert oder die Lichter blinken.",
+        "Hier müssen Sie immer ganz anhalten, auch wenn offensichtlich kein Zug in Sicht ist."
+      ],
+      "explanation": "Das Schild A45 weist auf einen eingleisigen Bahnübergang hin (Art. 66). Ohne Schranken ist Vorsicht geboten: Halten Sie an, sobald sich ein Zug nähert oder die Blaulichter aufleuchten, und überqueren Sie das Gelände erst, wenn es sicher ist (Art. 20.3)."
+    },
+    "sit-49-d10-voetgangers-fietserspad": {
+      "question": "Sie radeln entlang der Maas in Lüttich auf diesem Weg mit dem Schild D10. Darf hier auch ein Klasse-A-Moped fahren?",
+      "options": [
+        "Ja, das Schild D10 erlaubt Fußgängern, Radfahrern und Mopeds der Klasse A.",
+        "Ja, aber nur Mopeds der Klasse A, keine normalen Radfahrer.",
+        "Nein, im Gegensatz zum Schild D9 dürfen Mopeds der Klasse A nicht auf einem D10-Weg fahren."
+      ],
+      "explanation": "Schild D10 weist auf einen für Fußgänger und Radfahrer reservierten Weg hin; Im Gegensatz zum Schild D9 dürfen hier keine Mopeds der Klasse A fahren (Art. 69.3)."
+    },
+    "sit-50-a23-schoolomgeving-zone30": {
+      "question": "Hier fahren Sie an einem Schulgelände mit einem Warnschild für Kinder und einem Tempo-30-Zonenschild vorbei. Was bedeutet das für Ihre Geschwindigkeit?",
+      "options": [
+        "Sie dürfen hier in der gesamten Zone und nicht nur am Schild maximal 30 km/h fahren.",
+        "Nur an der Tafel selbst gilt eine Geschwindigkeitsbegrenzung von 30 km/h, danach darf wieder schneller gefahren werden.",
+        "Die Geschwindigkeitsbegrenzung gilt nur während der Schulzeit."
+      ],
+      "explanation": "Das Warnschild weist auf einen Ort hin, an dem sich möglicherweise viele Kinder aufhalten (Art. 66); Das Zonenzeichen F4a schreibt für die gesamte Zone eine Höchstgeschwindigkeit von 30 km/h vor, bis das Zeichen F4b diese Grenze wieder aufhebt (Art. 71 & Art. 22quater)."
+    },
+    "sit-51-a31-matrixbord-wegenwerken-file": {
+      "question": "Auf der Autobahn sehen Sie dieses elektronische Matrixschild: „Arbeiten in Gent-Seehafen, Stau von Oostakker“. Was machst du damit?",
+      "options": [
+        "Sie ignorieren das Zeichen, da elektronische Zeichen nicht verbindlich sind.",
+        "Sie rechnen mit Verzögerungen, reduzieren rechtzeitig Ihre Geschwindigkeit und berücksichtigen Staus weiter unten auf der Straße.",
+        "Sie müssen sofort auf der Straße anhalten, bis sich der Stau aufgelöst hat."
+      ],
+      "explanation": "Ein Wechselverkehrsschild warnt ebenso wie ein festes A31-Schild vor Arbeiten und Gefahren auf der Straße (Art. 66); Autofahrer müssen ihre Geschwindigkeit rechtzeitig anpassen und mit angekündigten Verkehrsbehinderungen rechnen."
+    },
+    "sit-52-a5-steile-helling-kemmelberg": {
+      "question": "Sie radeln oder fahren auf die Kemmelbergstraat und sehen dieses Schild. Wovor wird gewarnt?",
+      "options": [
+        "Für einen steilen Hang (ansteigender Straßenabschnitt).",
+        "Vor einer gefährlichen Linkskurve.",
+        "Für unebene Straßenoberflächen."
+      ],
+      "explanation": "Das Verkehrszeichen A5 warnt vor einem steilen Abhang, wie hier am Anstieg des Kemmelbergs im Heuvelland (Art. 66 KB, 1. Dezember 1975)."
+    },
+    "sit-53-a13-oneffen-wegdek-vooraankondiging": {
+      "question": "Sie sehen dieses Schild mit der Aufschrift „150 m“ entlang einer Landstraße. Was erwartet Sie in 150 Metern Entfernung?",
+      "options": [
+        "Eine quer verlaufende Senke, ein Eselsrücken oder eine andere unebene Straßenoberfläche.",
+        "Ein Pflichtstopp mit Vorrang von rechts.",
+        "Das Ende der öffentlichen Straße."
+      ],
+      "explanation": "Das Verkehrszeichen A13 warnt vor einer Kreuzung, einem Eselsrücken oder einer unebenen Fahrbahn; Das untere Schild „150 m“ gibt die Entfernung zu dieser Gefahr an (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "sit-54-a39-einde-eenrichtingsverkeer": {
+      "question": "Sie fahren nachts auf einer Straße und sehen diese beiden Dreiecke mit einem Abwärtspfeil und einem Aufwärtspfeil. Was bedeuten sie?",
+      "options": [
+        "Dass du gezwungen bist, umzukehren.",
+        "Der Einbahnverkehr endet und der Verkehr ist wieder in beide Richtungen erlaubt.",
+        "Dass dem Gegenverkehr in einer engen Passage Vorrang eingeräumt wird."
+      ],
+      "explanation": "Das Verkehrszeichen A39 weist darauf hin, dass der Einbahnverkehr endet und der Verkehr in beide Richtungen wieder erlaubt ist; Achten Sie daher erneut auf den Gegenverkehr (Art. 66 KB vom 1. Dezember 1975)."
+    },
+    "sit-55-d3-verplichte-rijrichting-pijl": {
+      "question": "An dieser Kreuzung sehen Sie ein blaues rundes Schild mit einem Pfeil, der geradeaus und nach links zeigt. Welchen Anweisungen können Sie folgen?",
+      "options": [
+        "Einfach geradeaus.",
+        "Nur links.",
+        "Geradeaus oder links, Sie entscheiden, welche der beiden angegebenen Richtungen Sie wählen."
+      ],
+      "explanation": "Schild D3 verpflichtet den Autofahrer, einer der durch die Pfeile angezeigten Richtungen zu folgen, hier geradeaus oder links; Sie können zwischen den angegebenen Richtungen wählen, aber nicht rechts abbiegen (Art. 69 KB vom 1. Dezember 1975)."
+    },
+    "rule-gevarendriehoek-afstand": {
+      "question": "In welchem Abstand musst du bei einer Panne auf der Autobahn ein Warndreieck aufstellen?",
+      "options": [
+        "Mindestens 50 Meter hinter deinem Fahrzeug",
+        "Mindestens 30 Meter vor deinem Fahrzeug",
+        "Direkt neben deinem Fahrzeug, innerhalb von 5 Metern",
+        "Mindestens 100 Meter vor deinem Fahrzeug"
+      ],
+      "explanation": "Bei einer Panne oder einem Unfall stellst du das Warndreieck in Richtung des herannahenden Verkehrs auf: auf einer normalen Straße mindestens 30 Meter, auf einer Autobahn mindestens 100 Meter vor deinem Fahrzeug."
+    },
+    "rule-veiligheidsvest": {
+      "question": "Wann muss der Fahrer eines Autos eine reflektierende Sicherheitsweste tragen?",
+      "options": [
+        "Nur nachts, unabhängig von der Situation",
+        "Eine Sicherheitsweste ist in Belgien nie verpflichtend, nur empfohlen",
+        "Bei einer Panne oder einem Unfall, sobald er aus dem Fahrzeug aussteigt",
+        "Nur wenn Passagiere mitfahren"
+      ],
+      "explanation": "Bei einer Panne oder einem Unfall muss der Fahrer eine retroreflektierende Sicherheitsweste tragen, sobald er das Fahrzeug verlässt; für Passagiere ist dies nicht verpflichtend, aber empfehlenswert."
+    },
+    "rule-volgafstand": {
+      "question": "Was ist die Faustregel für einen sicheren Abstand auf Straßen, auf denen mehr als 50 km/h erlaubt sind?",
+      "options": [
+        "Mindestens 1 Wagenlänge, unabhängig von der Geschwindigkeit",
+        "Mindestens 2 Sekunden Zeitabstand zum vorausfahrenden Fahrzeug",
+        "Es gibt keine allgemeine Faustregel, nur ein Verbot des dichten Auffahrens",
+        "Immer mindestens 5 Sekunden Zeitabstand"
+      ],
+      "explanation": "Auf Straßen mit einer zulässigen Geschwindigkeit über 50 km/h gilt die 'Zwei-Sekunden-Regel' als Faustregel für einen sicheren Abstand; bei nasser Fahrbahn sind besser 3 Sekunden einzuhalten."
+    },
+    "rule-aanhangwagen-code96": {
+      "question": "Mit dem Führerschein B und Code 96 darfst du einen Anhänger mit einer zulässigen Gesamtmasse über 750 kg ziehen. Bis zu welchem maximalen Gesamtgewicht (Zugfahrzeug + Anhänger)?",
+      "options": [
+        "4.250 kg",
+        "3.500 kg",
+        "7.500 kg",
+        "6.000 kg"
+      ],
+      "explanation": "Mit dem Führerschein B allein ist ein Anhänger bis 750 kg zulässiger Gesamtmasse erlaubt; mit Code 96 darf der Anhänger schwerer sein, solange das kombinierte Gewicht von Zugfahrzeug und Anhänger 4.250 kg nicht übersteigt."
+    },
+    "rule-autokeuring-nieuwe-wagen": {
+      "question": "Nach wie vielen Jahren muss ein neu gekaufter Personenwagen zum ersten Mal zur technischen Untersuchung?",
+      "options": [
+        "1 Jahr",
+        "2 Jahre",
+        "6 Jahre",
+        "4 Jahre"
+      ],
+      "explanation": "Ein neuer Personenwagen muss erst 4 Jahre nach dem Kauf zum ersten Mal zur technischen Untersuchung vorgeführt werden."
+    },
+    "rule-rijbewijs-am-praktijk": {
+      "question": "Ab welchem Alter darf man die praktische Prüfung für den Führerschein AM ablegen, der für ein Moped bis 45 km/h erforderlich ist?",
+      "options": [
+        "15 Jahre",
+        "18 Jahre",
+        "16 Jahre",
+        "17 Jahre"
+      ],
+      "explanation": "Die theoretische Prüfung für den Führerschein AM darf ab 15 Jahren und 9 Monaten abgelegt werden, die praktische Prüfung jedoch erst ab 16 Jahren."
+    },
+    "rule-drugs-nultolerantie": {
+      "question": "Welche gesetzliche Regel gilt in Belgien für das Fahren unter dem Einfluss illegaler Drogen?",
+      "options": [
+        "Nur für Berufskraftfahrer strafbar",
+        "Nulltoleranz: jede Spur einer illegalen Droge in einem positiven Speicheltest ist strafbar",
+        "Erlaubt, solange man nicht eindeutig fahruntüchtig ist",
+        "Nur bei einem zweiten Verstoß innerhalb eines Jahres strafbar"
+      ],
+      "explanation": "Belgien wendet eine Nulltoleranzpolitik für Drogen im Straßenverkehr an: sobald ein Speicheltest eine Spur einer illegalen Droge zeigt, ist dies strafbar, unabhängig von der Menge."
+    },
+    "rule-vluchtmisdrijf": {
+      "question": "Was musst du gesetzlich tun, wenn du in einen Verkehrsunfall verwickelt bist?",
+      "options": [
+        "Nur bleiben, wenn es Verletzte gibt, sonst darfst du weiterfahren",
+        "Du darfst weiterfahren, sobald du deine Daten auf einem Zettel hinterlässt",
+        "Nur bleiben, wenn du selbst schuld bist",
+        "Am Unfallort bleiben, damit die notwendigen Feststellungen getroffen werden können"
+      ],
+      "explanation": "Jeder, der in einen Unfall verwickelt ist, muss am Unfallort bleiben, damit die Feststellungen getroffen werden können; sich zu entfernen, um dies zu vermeiden, ist Fahrerflucht (Art. 33 §1 des Straßenverkehrsgesetzes vom 16. März 1968)."
+    },
+    "rule-lading-uitstekend": {
+      "question": "Wie weit darf Ladung höchstens hinten über dein Fahrzeug hinausragen, ohne dass eine zusätzliche Kennzeichnung vorgeschrieben ist?",
+      "options": [
+        "1 Meter",
+        "50 Zentimeter",
+        "3 Meter",
+        "2 Meter"
+      ],
+      "explanation": "Ladung darf hinten höchstens 1 Meter ohne besondere Kennzeichnung überstehen; bei langen, unteilbaren Stücken sind bis zu 3 Meter erlaubt, dann ist jedoch eine rot-weiße Warntafel vorgeschrieben."
+    },
+    "rule-motorhelm": {
+      "question": "Wer muss auf einem Motorrad über 50 cm3 verpflichtend einen Sturzhelm tragen?",
+      "options": [
+        "Nur der Fahrer",
+        "Sowohl der Fahrer als auch der Beifahrer",
+        "Nur der Beifahrer",
+        "Niemand, ein Fahrradhelm genügt für beide"
+      ],
+      "explanation": "Sowohl der Fahrer als auch der Beifahrer eines Motorrads über 50 cm3 müssen einen zugelassenen Sturzhelm mit CE-Kennzeichnung tragen."
+    }
+  }
+}

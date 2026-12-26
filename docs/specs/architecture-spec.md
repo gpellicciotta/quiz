@@ -77,6 +77,9 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - [banks.js](../../src/banks.js) lists, checks, and loads banks, per the [question bank format](question-bank-format.md).
 - A bank holds one `bank.json`, its translation files, a `media/` folder, and `SOURCES.md`.
 - `quiz banks list` and `quiz banks check` report on the banks; no route uses them yet.
+- [import-traffic-rules.js](../../scripts/import-traffic-rules.js) generates the `belgian-traffic-rules` bank from verkeersregels-quiz.
+  - The `import-bank` action of [devops.py](../../scripts/devops.py) runs it; pure functions map the source data.
+  - Git stores the files below `data/*/media/` as binary, byte for byte, so their recorded hashes stay valid.
 
 ### Game Rules
 - [game.js](../../src/game.js) holds all rules as pure functions on one plain game object.

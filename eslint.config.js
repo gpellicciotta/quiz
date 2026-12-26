@@ -21,7 +21,7 @@ export default [
         languageOptions: { globals: globals.browser },
     },
     {
-        files: ['src/*.js', 'tests/**/*.js', '*.config.js'],
+        files: ['src/*.js', 'scripts/*.js', 'tests/**/*.js', '*.config.js'],
         languageOptions: { globals: globals.node },
     },
 ];

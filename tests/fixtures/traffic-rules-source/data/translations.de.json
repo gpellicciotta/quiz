@@ -1,0 +1,55 @@
+{
+  "rec-a1a": {
+    "question": "Was bedeutet dieses Verkehrszeichen?",
+    "options": [
+      "Gefährliche Linkskurve",
+      "Gefährliche Rechtskurve",
+      "Spurverengung",
+      "Gegenverkehr"
+    ],
+    "explanation": "Dieses Gefahrenschild warnt vor einer gefährlichen Linkskurve.",
+    "signTitle": "Gefährliche Linkskurve",
+    "signExplanation": "Dieses Gefahrenschild warnt vor einer gefährlichen Linkskurve."
+  },
+  "iden-b19": {
+    "question": "Welches Schild entspricht dieser Situation: eine enge Passage, in der Sie Fahrern aus der Gegenrichtung Vorrang geben müssen?",
+    "options": [
+      "assets/signs/B19.svg",
+      "assets/signs/B1.svg",
+      "assets/signs/B17.svg",
+      "assets/signs/B9.svg"
+    ],
+    "explanation": "Das Schild B19 weist auf eine enge Passage hin, in der Sie dem Gegenverkehr Vorrang geben müssen."
+  },
+  "rule-snelheid-bebouwd": {
+    "question": "Wie hoch ist die allgemeine Höchstgeschwindigkeit innerhalb geschlossener Ortschaften in Flandern, sofern nicht anders angegeben?",
+    "options": [
+      "50 km/h",
+      "30 km/h",
+      "70 km/h",
+      "90 km/h"
+    ],
+    "explanation": "In Flandern und Wallonien beträgt die Standardgeschwindigkeitsbegrenzung innerhalb geschlossener Ortschaften 50 km/h (Art. 11.1). In der Region Brüssel-Hauptstadt hingegen beträgt die Regelgeschwindigkeit 30 km/h."
+  },
+  "rule-rotonde": {
+    "question": "Wer hat an einem durch das Schild D5 gekennzeichneten Kreisverkehr Vorrang?",
+    "options": [
+      "Der Verkehr, der in den Kreisverkehr einfahren möchte",
+      "Immer Verkehr von rechts",
+      "Das größte Fahrzeug",
+      "Der Verkehr ist bereits im Kreisverkehr"
+    ],
+    "explanation": "An einem durch das Schild D5 gekennzeichneten Kreisverkehr hat der bereits darauf befindliche Verkehr Vorrang vor denjenigen, die einfahren möchten (Art. 12.3.1).",
+    "signTitle": "Zwingender Kreisverkehr (Kreisverkehr)",
+    "signExplanation": "Schild D5 weist auf einen Kreisverkehr hin, in dem der Verkehr in die angegebene Richtung fahren muss. Autofahrer im Kreisverkehr haben Vorrang vor dem herannahenden Verkehr, der einfahren möchte (Art. 12.3.1 und Art. 68.3 der Straßenverkehrsordnung)."
+  },
+  "sit-01-b5-stop": {
+    "question": "Sie radeln zur Schule und kommen an dieser Kreuzung mit einem STOP-Schild an. Sollten Sie hier aufhören?",
+    "options": [
+      "Nein, als Radfahrer muss ich einfach etwas langsamer fahren.",
+      "Ja, ich muss vollständig anhalten und dem Verkehr von links und rechts Vorrang geben.",
+      "Nein, ein STOP-Schild gilt nur für motorisierte Fahrzeuge."
+    ],
+    "explanation": "Ein STOP-Schild (B5) verpflichtet jeden Autofahrer (auch Radfahrer), an der Haltelinie vollständig anzuhalten und den Autofahrern auf der Kreuzung Vorrang zu geben."
+  }
+}

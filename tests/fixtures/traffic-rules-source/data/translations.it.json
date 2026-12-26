@@ -1,0 +1,55 @@
+{
+  "rec-a1a": {
+    "question": "Cosa significa questo segnale stradale?",
+    "options": [
+      "Svolta a sinistra pericolosa",
+      "Svolta a destra pericolosa",
+      "Restringimento della corsia",
+      "Traffico a doppio senso di marcia"
+    ],
+    "explanation": "Questo segnale di pericolo avverte di una svolta pericolosa a sinistra.",
+    "signTitle": "Svolta a sinistra pericolosa",
+    "signExplanation": "Questo segnale di pericolo avverte di una svolta pericolosa a sinistra."
+  },
+  "iden-b19": {
+    "question": "Quale segnale corrisponde a questa situazione: un passaggio stretto dove bisogna dare la precedenza ai conducenti che provengono dalla direzione opposta?",
+    "options": [
+      "assets/signs/B19.svg",
+      "assets/signs/B1.svg",
+      "assets/signs/B17.svg",
+      "assets/signs/B9.svg"
+    ],
+    "explanation": "Il segnale B19 indica un passaggio stretto dove è necessario dare la precedenza al traffico in arrivo."
+  },
+  "rule-snelheid-bebouwd": {
+    "question": "Qual è la velocità massima generale all'interno dei centri abitati delle Fiandre, se non diversamente indicato?",
+    "options": [
+      "50 km/ora",
+      "30 km/h",
+      "70 chilometri all'ora",
+      "90 km/h"
+    ],
+    "explanation": "Nelle Fiandre e in Vallonia il limite di velocità standard all'interno dei centri abitati è di 50 km/h (art. 11.1). Nella Regione di Bruxelles Capitale, invece, la velocità standard è di 30 km/h."
+  },
+  "rule-rotonde": {
+    "question": "Chi ha la precedenza in una rotatoria indicata dal segnale D5?",
+    "options": [
+      "Il traffico che vuole entrare nella rotatoria",
+      "Circolazione sempre da destra",
+      "Il veicolo più grande",
+      "Il traffico è già sulla rotatoria"
+    ],
+    "explanation": "In corrispondenza di una rotatoria indicata dal cartello D5, il traffico già presente ha la precedenza su chi vuole immettersi (art. 12.3.1).",
+    "signTitle": "Circolazione obbligatoria (rotatoria)",
+    "signExplanation": "Il cartello D5 indica una rotatoria dove il traffico deve proseguire nella direzione indicata. Gli automobilisti che transitano sulla rotatoria hanno la precedenza rispetto al traffico in avvicinamento che vuole immettersi (art. 12.3.1 e art. 68.3 del Codice della Strada)."
+  },
+  "sit-01-b5-stop": {
+    "question": "Vai a scuola in bicicletta e arrivi a questo incrocio con un segnale di STOP. Dovresti fermarti qui?",
+    "options": [
+      "No, come ciclista devo solo rallentare un po'.",
+      "Sì, devo fermarmi completamente e dare la precedenza al traffico da sinistra e da destra.",
+      "No, il segnale di STOP vale solo per i veicoli a motore."
+    ],
+    "explanation": "Un segnale di STOP (B5) obbliga ogni conducente (compresi i ciclisti) a fermarsi completamente sulla linea di stop e a dare la precedenza ai conducenti all'incrocio."
+  }
+}

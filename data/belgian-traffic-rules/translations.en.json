@@ -1,0 +1,3479 @@
+{
+  "questions": {
+    "rec-a1a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Dangerous bend to the left",
+        "Dangerous bend to the right",
+        "Lane narrowing",
+        "Two-way traffic"
+      ],
+      "explanation": "This hazard sign warns of a dangerous bend to the left."
+    },
+    "rec-a1b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Double bend",
+        "Dangerous bend to the right",
+        "Slippery roadway",
+        "Dangerous bend to the left"
+      ],
+      "explanation": "This danger sign warns of a dangerous bend to the right."
+    },
+    "rec-a7a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Working on the road",
+        "Slippery road",
+        "Lane narrowing",
+        "Two-way traffic"
+      ],
+      "explanation": "This sign warns that the road ahead will become narrower."
+    },
+    "rec-a21": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory crossing for cyclists",
+        "School environment with many children",
+        "Pedestrian zone",
+        "Warning for a pedestrian crossing"
+      ],
+      "explanation": "This danger sign announces a crossing for pedestrians in advance."
+    },
+    "rec-a25": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Warning for a crossing for cyclists",
+        "Mandatory cycle path",
+        "Cycling zone",
+        "Warning for a pedestrian crossing"
+      ],
+      "explanation": "This sign warns of a place where cyclists cross the road."
+    },
+    "rec-a23": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Pedestrian crossing",
+        "Place where many children come, for example a school",
+        "Built-up area",
+        "Play Street"
+      ],
+      "explanation": "This sign warns of a place where a large number of children may appear, such as a school."
+    },
+    "rec-a31": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Traffic lights",
+        "File",
+        "Road works",
+        "Vallende stenen"
+      ],
+      "explanation": "This sign warns of work on or along the roadway."
+    },
+    "rec-a41": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Level crossing without barriers",
+        "Tramsporen",
+        "Movable bridge",
+        "Level crossing with barriers"
+      ],
+      "explanation": "This sign warns of a level crossing equipped with barriers."
+    },
+    "rec-a1c": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Dangerous bend: double bend or sequence of more than two bends, the first to the left",
+        "Dangerous bend: double bend or sequence of more than two bends, the first to the right",
+        "Dangerous descent with sharp hairpin bend",
+        "Lane narrowing on the left with a winding lane"
+      ],
+      "explanation": "Traffic sign A1c warns of a double bend or a succession of more than two bends, the first of which turns to the left (art. 66 KB 1 December 1975)."
+    },
+    "rec-a1d": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Dangerous bend: left turn with oncoming traffic",
+        "Dangerous bend: double bend or sequence of more than two bends, the first to the right",
+        "Dangerous bend: double bend or sequence of more than two bends, the first to the left",
+        "Obligation to turn right at the next intersection"
+      ],
+      "explanation": "Traffic sign A1d warns of a double bend or a succession of more than two bends, the first of which turns to the right (art. 66 KB 1 December 1975)."
+    },
+    "rec-a3": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Steep slope (rising)",
+        "Crosswise hollowing or donkey's back",
+        "Dangerous descent",
+        "Road surface in poor condition"
+      ],
+      "explanation": "Traffic sign A3 warns of a dangerous descent on the road (art. 66 KB 1 December 1975)."
+    },
+    "rec-a5": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Dangerous descent",
+        "Raised design in the road surface",
+        "Movable bridge",
+        "Steep slope"
+      ],
+      "explanation": "Traffic sign A5 warns of a steep slope (climbing road section) (art. 66 KB 1 December 1975)."
+    },
+    "rec-a7b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Lane narrowing on the left",
+        "Lane narrowing on the right",
+        "Mandatory zipping from the left",
+        "Prohibition for vehicles wider than indicated"
+      ],
+      "explanation": "Traffic sign A7b warns of a narrowing of the carriageway on the left (art. 66 KB 1 December 1975)."
+    },
+    "rec-a7c": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Lane narrowing on the left",
+        "Lane narrowing on the right",
+        "Narrowest passage with priority for oncoming traffic",
+        "End of a hard shoulder"
+      ],
+      "explanation": "Traffic sign A7c warns of a narrowing of the carriageway on the right (art. 66 KB 1 December 1975)."
+    },
+    "rec-a9": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Way out on a quay or bank",
+        "Level crossing with barriers",
+        "Movable bridge",
+        "Fixed bridge with limited clearance"
+      ],
+      "explanation": "Traffic sign A9 warns of approaching a movable bridge (art. 66 KB 1 December 1975)."
+    },
+    "rec-a11": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Movable bridge",
+        "Ferry or ferry",
+        "Slippery road along watercourses",
+        "Way out on a quay or a bank"
+      ],
+      "explanation": "Traffic sign A11 warns that the road ends at a quay or a bank without a barrier or parapet (art. 66 Royal Decree of 1 December 1975)."
+    },
+    "rec-a13": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Crosswise hollowing or donkey's back",
+        "Elevated design (speed bump)",
+        "Road works",
+        "Slippery road during precipitation"
+      ],
+      "explanation": "Traffic sign A13 warns of a crosscut, a donkey's back or an uneven road surface (art. 66 KB 1 December 1975)."
+    },
+    "rec-a14": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Crosswise hollowing or donkey's back",
+        "Elevated device(s)",
+        "Zone with a speed limit of 30 km/h",
+        "Pedestrian crossing with platform"
+      ],
+      "explanation": "Traffic sign A14 warns of one or more elevated devices, such as a speed bump or plateau (art. 66 KB 1 December 1975)."
+    },
+    "rec-a15": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Splashing stone chips",
+        "Crosswind",
+        "Slippery road",
+        "Passage of agricultural vehicles"
+      ],
+      "explanation": "Traffic sign A15 warns of a slippery roadway or increased risk of slipping (art. 66 KB 1 December 1975)."
+    },
+    "rec-a17": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Falling rocks from rock walls",
+        "Working on the road",
+        "Slippery road through mud",
+        "Pebble projection"
+      ],
+      "explanation": "Traffic sign A17 warns of the danger of flying loose pebbles or crushed stone (pebble projection) (art. 66 KB 1 December 1975)."
+    },
+    "rec-a19": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Vallende stenen",
+        "Pebble projection",
+        "Uneven road surface",
+        "Working on an embankment"
+      ],
+      "explanation": "Traffic sign A19 warns of the danger of falling rocks or stones on the roadway (art. 66 KB 1 December 1975)."
+    },
+    "rec-a27": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Cattle passage",
+        "Passage of big game",
+        "Nature reserve with riders",
+        "Animal shelter or dog park"
+      ],
+      "explanation": "Traffic sign A27 warns of the possible passage of large game on the roadway (art. 66 KB 1 December 1975)."
+    },
+    "rec-a29": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Passage of big game",
+        "Agricultural zone for tractors only",
+        "Cattle passage",
+        "Manure processing on public roads"
+      ],
+      "explanation": "Traffic sign A29 warns of the possible crossing or presence of livestock on public roads (art. 66 KB 1 December 1975)."
+    },
+    "rec-a33": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Intersection where priority from the right applies",
+        "Dangerous level crossing",
+        "Crossing with flashing lights",
+        "Traffic lights"
+      ],
+      "explanation": "Traffic sign A33 announces the approach of an intersection or crossing with traffic lights (art. 66 KB 1 December 1975)."
+    },
+    "rec-a35": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Aircraft crossing at low altitude",
+        "Danger of sudden strong crosswinds",
+        "Access to an airport area",
+        "Air pressure differences at tunnel mouths"
+      ],
+      "explanation": "Traffic sign A35 warns of aircraft crossing at low altitude or sudden noise nuisance (art. 66 KB 1 December 1975)."
+    },
+    "rec-a37": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Aircraft crossing at low altitude",
+        "Crosswind",
+        "Coastal zone with storm warning",
+        "Increased risk of aquaplaning"
+      ],
+      "explanation": "Traffic sign A37 warns of a section of road that is often exposed to sudden, strong crosswinds (art. 66 KB 1 December 1975)."
+    },
+    "rec-a39": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory direction of travel straight ahead or turn",
+        "Lane narrowing with priority for oncoming traffic",
+        "Traffic allowed in two directions after a one-way section of the road",
+        "Separate lanes with oncoming traffic"
+      ],
+      "explanation": "Traffic sign A39 warns that one-way traffic ends and traffic in both directions is allowed again (art. 66 KB 1 December 1975)."
+    },
+    "rec-a43": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Level crossing with barriers",
+        "Tram tracks that cross the roadway",
+        "Historic steam train connection",
+        "Level crossing without barriers"
+      ],
+      "explanation": "Traffic sign A43 warns in advance of a level crossing without barriers (art. 66 KB 1 December 1975)."
+    },
+    "rec-a45": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Single track level crossing",
+        "Level crossing for two or more tracks",
+        "Intersection where priority from the right applies",
+        "Level crossing with automatic half barriers"
+      ],
+      "explanation": "Traffic sign A45 (single St. Andrew's cross) indicates the immediate vicinity of a single-track level crossing (art. 66 Royal Decree of 1 December 1975)."
+    },
+    "rec-a47": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Single track level crossing",
+        "Level crossing for two or more tracks",
+        "Crossing of two tram lines",
+        "Access prohibited for railway personnel"
+      ],
+      "explanation": "Traffic sign A47 (double St. Andrew's cross) indicates the immediate vicinity of a level crossing with two or more tracks (art. 66 Royal Decree of 1 December 1975)."
+    },
+    "rec-a49": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Level crossing without barriers",
+        "Mandatory cycle path with train crossing",
+        "Crossing of a public road by one or more tracks constructed in the roadway",
+        "End of a tram lane"
+      ],
+      "explanation": "Traffic sign A49 warns of the intersection of a public road through tracks in the road surface (art. 66 KB 1 December 1975)."
+    },
+    "rec-a50": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Roadworks with delayed traffic",
+        "Dangerous descent with stationary traffic",
+        "Toll plaza or border crossing",
+        "File"
+      ],
+      "explanation": "Traffic sign A50 warns of the risk of delayed traffic or traffic jams (art. 66 KB 1 December 1975)."
+    },
+    "rec-a51": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory stop for unknown danger",
+        "Road works in progress",
+        "Dead end road with obstacles",
+        "Danger not identified by a special symbol"
+      ],
+      "explanation": "Traffic sign A51 warns of a danger that is not indicated by a specific symbol; a bottom sign states the nature of the danger (art. 66 KB 1 December 1975)."
+    },
+    "rec-b1": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Give priority",
+        "Priority road",
+        "Stop sign",
+        "End of priority road"
+      ],
+      "explanation": "This inverted triangle means that you must give priority to crossing traffic."
+    },
+    "rec-b5": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Give way without stopping",
+        "Stop and give way",
+        "Priority road",
+        "Crossroads with priority from the right"
+      ],
+      "explanation": "At this octagonal sign you must stop completely and give way to other traffic."
+    },
+    "rec-b9": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Crossroads with priority from the right",
+        "End of a priority road",
+        "Priority road",
+        "Narrow passage with priority"
+      ],
+      "explanation": "This diamond-shaped sign indicates that you are driving on a priority road."
+    },
+    "rec-b17": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Priority road",
+        "Give priority",
+        "Roundabout",
+        "Intersection where priority from the right applies"
+      ],
+      "explanation": "This sign reminds that the normal right-of-way rule applies at this intersection."
+    },
+    "rec-c1": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Driving in this direction is prohibited",
+        "Access prohibited in both directions",
+        "Overtaking is prohibited",
+        "Turning is prohibited"
+      ],
+      "explanation": "This sign with the white bar prohibits driving in that direction, for example against one-way traffic."
+    },
+    "rec-c3": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Driving in this direction is prohibited",
+        "No entry in both directions for any driver",
+        "Forbidden for pedestrians",
+        "Dead end street"
+      ],
+      "explanation": "This completely red sign closes the road to all drivers, in both directions."
+    },
+    "rec-c35": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Turning is prohibited",
+        "It is forbidden to stand still",
+        "Overtaking is prohibited",
+        "Motor vehicles prohibited"
+      ],
+      "explanation": "This sign prohibits overtaking vehicles with more than two wheels on the left."
+    },
+    "rec-c43-70": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Snelheidsbeperking van 90 km/h",
+        "End of the speed limit",
+        "Recommended speed of 70 km/h",
+        "Snelheidsbeperking van 70 km/h"
+      ],
+      "explanation": "The number on this round sign is the maximum speed that applies from here to the next intersection."
+    },
+    "rec-d1a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory direction of travel: straight ahead",
+        "Mandatory cycle path",
+        "Mandatory circulating traffic",
+        "Free choice of direction of travel"
+      ],
+      "explanation": "This blue round sign requires you to follow the direction of the arrow, straight ahead."
+    },
+    "rec-d5": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory direction of travel straight ahead",
+        "Mandatory circulating traffic (roundabout)",
+        "Crossroads with priority from the right",
+        "Traffic square"
+      ],
+      "explanation": "This sign announces a roundabout where you must drive in the indicated direction."
+    },
+    "rec-d7": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory footpath",
+        "Bicycles allowed, but not required",
+        "Mandatory cycle path",
+        "End of cycle path"
+      ],
+      "explanation": "Cyclists and drivers of two-wheeled mopeds class A must use this cycle path."
+    },
+    "rec-e1": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Parking allowed",
+        "Parking and standing still are prohibited",
+        "Limited parking time",
+        "Parking is prohibited"
+      ],
+      "explanation": "This sign prohibits parking, but short stops are permitted."
+    },
+    "rec-f45": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Dead end street",
+        "Road diversion",
+        "End of work",
+        "Narrowing of the road"
+      ],
+      "explanation": "This sign shows that the road does not continue further ahead."
+    },
+    "rec-f5": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of a motorway",
+        "Start of a motorway",
+        "Start of a motorway",
+        "Traffic square"
+      ],
+      "explanation": "Specific traffic rules for motorways apply from this sign."
+    },
+    "iden-b19": {
+      "question": "Which sign corresponds to this situation: a narrow passage where you must give priority to drivers coming from the opposite direction?",
+      "options": [
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign"
+      ],
+      "explanation": "Sign B19 indicates a narrow passage where you must give priority to oncoming traffic."
+    },
+    "iden-c31": {
+      "question": "Which sign prohibits turning left at the next intersection?",
+      "options": [
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign"
+      ],
+      "explanation": "Sign C31a prohibits turning left at the next intersection in the direction of the arrow (art. 68.3)."
+    },
+    "iden-c33": {
+      "question": "Which sign prohibits you from turning around before the next intersection?",
+      "options": [
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign"
+      ],
+      "explanation": "Sign C33 prohibits a U-turn until the next intersection."
+    },
+    "iden-e9a": {
+      "question": "Which sign indicates a parking space reserved for people with disabilities?",
+      "options": [
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign"
+      ],
+      "explanation": "Sign E9a with the wheelchair symbol marks a reserved parking space for people with disabilities."
+    },
+    "iden-f1b": {
+      "question": "Which sign indicates the beginning of a built-up area?",
+      "options": [
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign"
+      ],
+      "explanation": "Sign F1b marks the beginning of a built-up area, where the standard limit of 50 km/h starts."
+    },
+    "iden-f19": {
+      "question": "Which sign indicates a one-way street?",
+      "options": [
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign"
+      ],
+      "explanation": "Sign F19 indicates that you are driving on a public road with one-way traffic."
+    },
+    "iden-f49": {
+      "question": "Which sign indicates the exact location of a pedestrian crossing (i.e. not the advance warning)?",
+      "options": [
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign"
+      ],
+      "explanation": "Sign F49 indicates the crossing itself, while danger sign A21 warns about it in advance."
+    },
+    "iden-f103": {
+      "question": "Which sign indicates the start of a pedestrian zone?",
+      "options": [
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign"
+      ],
+      "explanation": "Sign F103 marks the start of a pedestrian zone."
+    },
+    "iden-d10": {
+      "question": "Which sign indicates a path that pedestrians and cyclists must use together (without class A mopeds)?",
+      "options": [
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign"
+      ],
+      "explanation": "Sign D10 is reserved for pedestrians and cyclists together (art. 69.3); sign D9 also allows drivers of two-wheeled mopeds class A."
+    },
+    "rule-snelheid-bebouwd": {
+      "question": "What is the general maximum speed within built-up areas in Flanders, unless otherwise indicated?",
+      "options": [
+        "50 km/h",
+        "30 km/h",
+        "70 km/h",
+        "90 km/h"
+      ],
+      "explanation": "In Flanders and Wallonia, the standard speed limit within built-up areas is 50 km/h (art. 11.1). In the Brussels Capital Region, on the other hand, the standard speed is 30 km/h."
+    },
+    "rule-snelheid-buiten-vl": {
+      "question": "What is the standard maximum speed outside built-up areas on Flemish roads since the speed reform, unless otherwise indicated?",
+      "options": [
+        "50 km/h",
+        "70 km/h",
+        "90 km/h",
+        "120 km/h"
+      ],
+      "explanation": "In Flanders and Brussels, the standard speed limit outside built-up areas is 70 km/h (art. 11.2). Only in the Walloon Region is the standard still 90 km/h."
+    },
+    "rule-snelheid-autosnelweg": {
+      "question": "What is the speed limit on motorways in Belgium?",
+      "options": [
+        "100 km/h",
+        "110 km/h",
+        "120 km/h",
+        "130 km/h"
+      ],
+      "explanation": "According to Article 11.2.1°a, a maximum speed of 120 km/h applies on Belgian motorways, unless a traffic sign imposes a different speed."
+    },
+    "rule-snelheid-min-autosnelweg": {
+      "question": "What minimum speed generally applies on a motorway, if circumstances permit?",
+      "options": [
+        "50 km/h",
+        "60 km/h",
+        "80 km/h",
+        "70 km/h"
+      ],
+      "explanation": "According to Article 21.2, a minimum speed of 70 km/h applies on motorways, except when circumstances such as traffic jams prevent this."
+    },
+    "rule-alcohol-algemeen": {
+      "question": "What is the legal alcohol limit for a regular driver in Belgium?",
+      "options": [
+        "0.5 per mille",
+        "0.0 per mille",
+        "0.2 per mille",
+        "0.8 per mille"
+      ],
+      "explanation": "For regular drivers, the legal alcohol limit is 0.5 per mille in the blood (0.22 mg/l of exhaled air, Article 34 of the Road Traffic Act)."
+    },
+    "rule-alcohol-beroep": {
+      "question": "Which stricter alcohol limit applies in Belgium to professional drivers, such as bus, taxi and truck drivers?",
+      "options": [
+        "0.0 per mille",
+        "0.2 per mille",
+        "0.5 per mille",
+        "0.35 per mille"
+      ],
+      "explanation": "Professional drivers must comply with 0.2 per mille (0.09 mg/l of exhaled air) according to Article 34 of the Road Traffic Act."
+    },
+    "rule-gordel-algemeen": {
+      "question": "Do you have to wear a seat belt in the back seat of a car?",
+      "options": [
+        "No, only in the front is mandatory",
+        "Only mandatory outside built-up areas",
+        "Yes, on every seat equipped with a belt",
+        "Only compulsory for children"
+      ],
+      "explanation": "According to Article 35.1.1, seat belts are mandatory in the front and rear, on every seat that is equipped with a seat belt."
+    },
+    "rule-kinderzitje": {
+      "question": "Up to what height is a child required to use an approved child restraint system in the car?",
+      "options": [
+        "1.20 m",
+        "1.50 m",
+        "Up to the age of 12, regardless of height",
+        "1.35 m"
+      ],
+      "explanation": "According to Article 35.1.1, children under the age of 18 and shorter than 1.35 m must be transported in a child restraint system suitable for them."
+    },
+    "rule-gsm": {
+      "question": "As a driver, are you allowed to hold your mobile phone in your hand while stopped at a red traffic light?",
+      "options": [
+        "No, holding on is only allowed when the vehicle is stationary or parked",
+        "Yes, because the car is stationary",
+        "Yes, as long as you don't call",
+        "No, but only on motorways"
+      ],
+      "explanation": "Waiting at a red light does not count as standing still or parking (art. 2.22 and 2.23). Article 8.4 prohibits holding or manipulating mobile devices with a screen while driving; the engine does not legally have to be switched off."
+    },
+    "rule-voorrang-rechts": {
+      "question": "Who has priority at an intersection where priority is not specifically regulated?",
+      "options": [
+        "Traffic from the left",
+        "Traffic from the right",
+        "The largest vehicle",
+        "Whoever arrives first"
+      ],
+      "explanation": "Without indications, the right-of-way rule applies, as determined in Article 12.3.1 of the Highway Code."
+    },
+    "rule-voorrang-rechts-gestopt": {
+      "question": "Do you lose your priority from the right if you stop briefly at the intersection before continuing?",
+      "options": [
+        "Yes, anyone who stops loses priority",
+        "Only if a stop order applies",
+        "No, a stopped driver from the right also retains priority",
+        "Only outside built-up areas"
+      ],
+      "explanation": "According to settled case law in Article 12.3.1, a driver from the right retains priority, even if he first stops before the intersection."
+    },
+    "rule-rotonde": {
+      "question": "Who has priority at a roundabout indicated by sign D5?",
+      "options": [
+        "The traffic that wants to enter the roundabout",
+        "Always traffic from the right",
+        "The largest vehicle",
+        "The traffic already on the roundabout"
+      ],
+      "explanation": "At a roundabout indicated by sign D5, traffic already on it has priority over those who want to join (art. 12.3.1)."
+    },
+    "rule-prioritair": {
+      "question": "What should you do if a priority vehicle with flashing lights and siren approaches?",
+      "options": [
+        "Immediately make way and give way",
+        "Just continue on your way",
+        "Only move aside when you are at an intersection",
+        "Speed up to clear the intersection"
+      ],
+      "explanation": "As soon as the audible horn of a priority vehicle sounds, every road user must immediately give way and give way (art. 38)."
+    },
+    "rule-fietser-inhalen": {
+      "question": "What minimum lateral distance should you keep when overtaking a cyclist outside built-up areas?",
+      "options": [
+        "1 meter",
+        "1.5 meters",
+        "0.5 meters",
+        "2 meters"
+      ],
+      "explanation": "According to Article 40ter, at least 1.5 meters lateral distance is mandatory outside built-up areas; within built-up areas this is 1 meter."
+    },
+    "rule-zebra": {
+      "question": "What should you do if a pedestrian is crossing at a zebra crossing?",
+      "options": [
+        "Have priority, because you are in the car",
+        "Drive past quickly before reaching the road",
+        "Give way and stop if necessary",
+        "Only grant priority outside built-up areas"
+      ],
+      "explanation": "According to Article 40.4.2, a driver must give way and, if necessary, stop for pedestrians crossing at a crossing."
+    },
+    "rule-fietser-aan-hand": {
+      "question": "How is a cyclist treated who crosses a zebra crossing while holding his bicycle?",
+      "options": [
+        "As a cyclist, so without priority",
+        "He is not allowed to cross at a zebra crossing",
+        "Only as a pedestrian if he also wears a bicycle helmet",
+        "As a pedestrian, so with priority"
+      ],
+      "explanation": "Anyone who carries his bicycle by hand is treated as a pedestrian (art. 2.46) and has priority on the zebra crossing (art. 40.4.2)."
+    },
+    "rule-verzekering": {
+      "question": "What is legally required for every motor vehicle driving on public roads in Belgium?",
+      "options": [
+        "Civil liability insurance (BA/WAM)",
+        "Only a valid inspection",
+        "Only comprehensive insurance",
+        "Insurance is not mandatory if you are properly insured through your health insurance"
+      ],
+      "explanation": "The WAM law (art. 2) obliges every motor vehicle that drives on public roads to have civil liability insurance."
+    },
+    "rule-reddingsstrook": {
+      "question": "What should you do if traffic on a motorway with at least two lanes in each direction comes to a standstill or moves at a walking pace?",
+      "options": [
+        "Drive on the hard shoulder",
+        "Create a rescue lane between the left and other lanes",
+        "Just stay in your lane",
+        "Form a rescue lane, but only if you see a flashing light"
+      ],
+      "explanation": "According to Articles 9.8 and 2.70, drivers must always form a rescue lane during traffic jams on roads with at least two lanes in each direction."
+    },
+    "rule-mistlichten": {
+      "question": "When are the rear fog lights of a car required to be on?",
+      "options": [
+        "Always in the rain, even light rain",
+        "Always at night",
+        "In fog or snowfall with less than 100 m visibility, or in heavy rain",
+        "Only on motorways"
+      ],
+      "explanation": "According to article 30.1.2°, rear fog lights are mandatory in fog or snowfall that limits visibility to less than 100 m, and in heavy rain. Use is prohibited in all other circumstances."
+    },
+    "rule-rijbewijs-begeleider": {
+      "question": "From what age can you obtain a provisional driving license B with companion in Belgium?",
+      "options": [
+        "16 years old",
+        "18 years old",
+        "19 years old",
+        "17 years old"
+      ],
+      "explanation": "With a supervisor you can obtain a provisional driving license B from the age of 17 (after the theory exam); without a supervisor only from the age of 18, after 20 hours of practical lessons (Royal Decree of 10 July 2006, art. 2-4)."
+    },
+    "rule-begeleider-ervaring": {
+      "question": "How many years must a supervisor have had his driving license at least to act as a supervisor with a provisional driving license B?",
+      "options": [
+        "8 years",
+        "3 years",
+        "5 years",
+        "10 years"
+      ],
+      "explanation": "A supervisor must have held a valid driving license B for at least 8 years at the time of the training (Royal Decree of 10 July 2006, art. 3, § 2, b)."
+    },
+    "rule-overweg": {
+      "question": "What should you do when you approach a level crossing and the red lights start flashing?",
+      "options": [
+        "Cross as quickly as possible before the barriers lower",
+        "Stop and wait for the lights to stop flashing",
+        "Just slow down, don't stop",
+        "Only stop when you see the barriers lowering"
+      ],
+      "explanation": "As soon as the red lights flash, it is prohibited according to Article 20.3, 2° to drive onto the level crossing, even if the barriers are still open."
+    },
+    "rule-zone30": {
+      "question": "What speed limit applies in a zone 30?",
+      "options": [
+        "20 km/h",
+        "40 km/h",
+        "30 km/h",
+        "50 km/h"
+      ],
+      "explanation": "In a zone 30, according to Article 22quater and 65.5, you may not drive faster than 30 km/h."
+    },
+    "rule-estep-helm-2026": {
+      "question": "From what construction speed is a crash helmet mandatory on a motorized propulsion device (such as an e-scooter)?",
+      "options": [
+        "Above 20 km/h",
+        "Above 15 km/h",
+        "Above 25 km/h",
+        "A helmet is never mandatory on an e-scooter"
+      ],
+      "explanation": "According to Article 36 of the Highway Code (introduced by the Royal Decree of August 27, 2026, effective September 1, 2026), a crash helmet is mandatory on motorized propulsion equipment with a construction speed of more than 20 km/h."
+    },
+    "rule-vierwieler-helm-2024": {
+      "question": "Must the driver of an agricultural vehicle that is legally considered a \"four-wheeler with motor\" wear a crash helmet?",
+      "options": [
+        "Yes, always, regardless of construction speed or steering type",
+        "No, if the construction speed does not exceed 40 km/h and the vehicle does not have a motorcycle-like handlebar",
+        "Only if there is no seat belt",
+        "Only mandatory outside built-up areas"
+      ],
+      "explanation": "Article 36, first paragraph, excludes agricultural vehicles that qualify as four-wheelers with a motor from the crash helmet requirement, provided that their construction speed does not exceed 40 km/h and they do not have a handlebar like a motorcycle (Royal Decree of 2 October 2023). Quads with motorcycle handlebars remain mandatory to wear helmets."
+    },
+    "rule-middenrijbaan-2022": {
+      "question": "Where should you drive on a road that has a center lane (two parallel imaginary edges of two short white stripes each)?",
+      "options": [
+        "You drive in the central center lane and swerve to the side lane to cross or overtake oncoming traffic",
+        "You must always drive in the right side lane and may never enter the center lane",
+        "The center lane is reserved exclusively for buses and priority vehicles",
+        "You may only use the center lane to turn left"
+      ],
+      "explanation": "A central carriageway (art. 2.71) functions as the carriageway for motor vehicles; drivers follow them (art. 9.1.1) and may only swerve to the side lane (art. 2.72) to cross (art. 15.3) or overtake (art. 16.5)."
+    },
+    "rule-estep-leeftijd-2022": {
+      "question": "From what minimum age are you allowed to drive a motorized propulsion device (such as an e-scooter) on public roads in Belgium?",
+      "options": [
+        "Vanaf 12 jaar",
+        "Vanaf 14 jaar",
+        "From 16 years (except in residential areas, play streets or pedestrian zones)",
+        "Vanaf 18 jaar"
+      ],
+      "explanation": "Article 8.2, 7° sets the minimum age for driving a motorized vehicle at 16 years, except in residential areas, yards, play streets or pedestrian zones."
+    },
+    "rule-estep-passagier-2022": {
+      "question": "Can two people ride on one electric scooter on public roads?",
+      "options": [
+        "Yes, if both wear helmets",
+        "Yes, provided the total weight remains below 120 kg",
+        "No, it is expressly prohibited to transport passengers on a propellant device",
+        "Only if the passenger is a child under 7 years old"
+      ],
+      "explanation": "Article 44.2 expressly prohibits the carriage of passengers on propellant aircraft, except on aircraft specifically built for passenger transport."
+    },
+    "rule-speed-pedelec-d9-2022": {
+      "question": "Is a speed pedelec driver allowed to use a part of the public road indicated by sign D9 (pedestrians, cyclists and mopeds class A)?",
+      "options": [
+        "No, speed pedelecs are never allowed on a D9 path",
+        "Yes, speed pedelecs are allowed to use the D9 path, unless a sign prohibits them from doing so",
+        "Only if they do not drive faster than 15 km/h",
+        "Only outside built-up areas"
+      ],
+      "explanation": "By the Royal Decree of July 30, 2022 (in effect on October 1, 2022, art. 9.1.2° and 69.3), the permission for drivers of speed pedelecs on the D9 path was restored, unless a sign denies them access."
+    },
+    "rule-velomobiel-2022": {
+      "question": "What additional visibility requirement applies to a velomobile (closed recumbent bicycle) with a height of less than 1 meter?",
+      "options": [
+        "An orange flashing light on the roof",
+        "A yellow or orange reflective strip on the sides",
+        "Mandatory yellow side indicators",
+        "A fluorescent body coat around the entire vehicle"
+      ],
+      "explanation": "According to article 82.1.2, 6°, velomobiles must always be equipped with a yellow or orange reflective strip on the sides."
+    },
+    "rule-fietsstraat-f111-2021": {
+      "question": "How far do the specific traffic rules of a cycling zone (indicated by sign F111) apply?",
+      "options": [
+        "Until the next intersection, unless the sign is repeated",
+        "Until the traffic sign F113 that indicates the end of the cycling zone; a cycling zone can include several streets",
+        "Always over a fixed distance of 250 meters",
+        "Only at the first 50 meters"
+      ],
+      "explanation": "Since the Royal Decree of March 12, 2023, a \"cycling street\" has been called a \"cycling zone\" (art. 2.61): it can include several public roads and runs to the traffic sign F113, not automatically to the next intersection."
+    },
+    "rule-brussel-stad30-2021": {
+      "question": "What is the general maximum speed within built-up areas in the Brussels-Capital Region since 2021, unless otherwise indicated?",
+      "options": [
+        "50 km/h",
+        "40 km/h",
+        "30 km/h",
+        "20 km/h"
+      ],
+      "explanation": "Since January 1, 2021, the standard speed limit of 30 km/h within built-up areas ('City 30') applies in the Brussels-Capital Region (Decree of the Brussels-Capital Government of September 22, 2021, art. 11.2)."
+    },
+    "rec-b19": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Narrow passage where you have to give priority to oncoming traffic",
+        "Narrow passage where oncoming traffic must give way to you",
+        "End of a priority road",
+        "Mandatory straight ahead"
+      ],
+      "explanation": "Sign B19 states that in a narrow passage you must give priority to drivers coming from the opposite direction (art. 67.3)."
+    },
+    "rec-b3": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Announcement of sign B1 (give priority) at the indicated distance",
+        "Announcement of sign B5 (stopping and giving way) at the indicated distance",
+        "Give priority to all drivers at the intersection",
+        "Intersection where priority from the right applies"
+      ],
+      "explanation": "Sign B3 announces sign B1 (giving priority) at the approximate distance indicated (art. 67 KB 1 December 1975)."
+    },
+    "rec-b7": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Announcement of sign B1 (give priority) at the indicated distance",
+        "Announcement of sign B5 (stopping and giving way) at the indicated distance",
+        "Mandatory to stop at the sign and give way",
+        "Dangerous threshold at the indicated distance"
+      ],
+      "explanation": "Sign B7 announces sign B5 (stopping and giving way) at the approximate distance indicated (art. 67 KB 1 December 1975)."
+    },
+    "rec-b11": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Beginning of a priority road",
+        "Announcement of the end of the priority road at a distance",
+        "End of the priority road",
+        "Crossroads with priority from the right"
+      ],
+      "explanation": "Sign B11 indicates the end of a priority road (art. 67 KB 1 December 1975)."
+    },
+    "rec-b13": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of the priority road from this sign",
+        "Beginning of a priority road at the indicated distance",
+        "Priority at the next intersection",
+        "Announcement of the end of the priority road at the indicated distance"
+      ],
+      "explanation": "Sign B13 announces the end of the priority road (sign B11) at the approximate distance indicated (art. 67 KB 1 December 1975)."
+    },
+    "rec-b15": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Priority at the next intersection",
+        "Beginning of a priority road",
+        "Intersection where priority from the right applies",
+        "Narrow passage with priority over oncoming traffic"
+      ],
+      "explanation": "Sign B15 indicates that drivers have priority at the next intersection (art. 67 KB 1 December 1975)."
+    },
+    "rec-b21": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Narrow passage where you have to give priority to oncoming traffic",
+        "Narrow passage with priority over oncoming traffic",
+        "One-way traffic in the indicated direction of travel",
+        "Dead end street"
+      ],
+      "explanation": "Sign B21 indicates a narrow passage where you have priority over oncoming drivers (art. 67 KB 1 December 1975)."
+    },
+    "rec-b22": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory cycle path with right turn",
+        "Cyclists and speed pedelecs may drive straight ahead at red lights provided they have priority",
+        "Cyclists and speed pedelecs may turn right at red lights provided they give way",
+        "Cyclists are prohibited from turning right at a red light"
+      ],
+      "explanation": "Sign B22 allows cyclists and drivers of speed pedelecs to turn right at red or orange-yellow lights, provided they give way (art. 67 KB 1 December 1975)."
+    },
+    "rec-b23": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Cyclists and speed pedelecs may turn right at red lights provided they have priority",
+        "Mandatory cycle path straight ahead",
+        "Reserved lane for cyclists and speed pedelecs",
+        "Cyclists and speed pedelecs may drive straight ahead at red lights provided they give way"
+      ],
+      "explanation": "Sign B23 allows cyclists and drivers of speed pedelecs to drive straight ahead at red or orange-yellow lights, provided they give way (art. 67 KB 1 December 1975)."
+    },
+    "rec-c31a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory turning left at the next intersection",
+        "Turning left at the next intersection is prohibited",
+        "One-way traffic to the left",
+        "Dead end on the left"
+      ],
+      "explanation": "Sign C31a prohibits turning left at the next intersection in the direction of the arrow (art. 68.3)."
+    },
+    "rec-c33": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Prohibition on turning right",
+        "Mandatory turning on the road",
+        "U-turn prohibition",
+        "Sharp bend to the left"
+      ],
+      "explanation": "Sign C33 prohibits drivers from turning around (making a U-turn) until the next intersection (art. 68.3)."
+    },
+    "rec-c39": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Overtaking ban for all motor vehicles",
+        "Access prohibited for trucks",
+        "Mandatory lane for trucks",
+        "Overtaking ban for trucks with a GVW of more than 3.5 tons"
+      ],
+      "explanation": "Sign C39 prohibits trucks with a maximum authorized mass of more than 3.5 tonnes from overtaking a team or motor vehicle with more than two wheels (art. 68.3)."
+    },
+    "rec-c5": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access prohibited for drivers of motor vehicles with more than two wheels and motorcycles with sidecars",
+        "Access prohibited for all motor vehicles, including two-wheeled motorcycles without a sidecar",
+        "Mandatory lane reserved for carpoolers and taxis",
+        "Access prohibited for drivers of vehicles intended for freight transport"
+      ],
+      "explanation": "Sign C5 prohibits access for drivers of motor vehicles with more than two wheels and motorcycles with sidecars (art. 68 KB 1 December 1975). Two-wheeled motorcycles without a sidecar are allowed to drive here."
+    },
+    "rec-c6": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access prohibited for all four-wheeled agricultural vehicles and tractors",
+        "Access prohibited for drivers of four-wheeled motor vehicles constructed for unpaved terrain (quads)",
+        "Mandatory route for quads and off-road vehicles",
+        "Four-wheeled mopeds are prohibited"
+      ],
+      "explanation": "Sign C6 prohibits access to drivers of four-wheeled motor vehicles with an open body, motorcycle-like handlebars and saddle, designed for unpaved terrain, such as quads (art. 68 KB 1 December 1975)."
+    },
+    "rec-c7": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "No access for mopeds and speed pedelecs",
+        "Mandatory parking lane for two-wheeled motor vehicles",
+        "Access prohibited for motorcycle drivers",
+        "Overtaking ban for all motorcycle drivers"
+      ],
+      "explanation": "Sign C7 prohibits access for motorcycle drivers (art. 68 KB 1 December 1975)."
+    },
+    "rec-c9": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access for bicycles and speed pedelecs is prohibited",
+        "Mandatory cycle path for class B mopeds",
+        "Access prohibited for all motorized two-wheelers over 50 cc",
+        "Access prohibited for moped drivers"
+      ],
+      "explanation": "Sign C9 prohibits access for moped drivers (art. 68 KB 1 December 1975)."
+    },
+    "rec-c11": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access prohibited for bicycle drivers",
+        "Mandatory cycle path for cyclists and speed pedelecs",
+        "Access prohibited for pedestrians and mobility equipment",
+        "End of the mandatory cycle path"
+      ],
+      "explanation": "Sign C11 prohibits access for bicycle drivers (art. 68 KB 1 December 1975)."
+    },
+    "rec-c13": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Forbidden access for riders and mounted animals",
+        "Access prohibited for drivers of tense",
+        "Mandatory route for horses and covered wagons",
+        "Access prohibited for agricultural vehicles"
+      ],
+      "explanation": "Sign C13 prohibits access for drivers of tense vehicles (art. 68 KB 1 December 1975)."
+    },
+    "rec-c15": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access prohibited for drivers of tense",
+        "Mandatory path for horse riders (bridle path)",
+        "No access for riders",
+        "Warning for crossing cattle or horses"
+      ],
+      "explanation": "Sign C15 prohibits access for horse riders (art. 68 KB 1 December 1975)."
+    },
+    "rec-c17": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "No access for pedestrians with strollers",
+        "Mandatory loading and unloading area for handcarts",
+        "No access for wheelbarrows on the sidewalk",
+        "Access prohibited for pushcart drivers"
+      ],
+      "explanation": "Sign C17 prohibits access for pushcart drivers (art. 68 KB 1 December 1975)."
+    },
+    "rec-c19": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Pedestrian access prohibited",
+        "Mandatory path for pedestrians (pedestrian path)",
+        "Pedestrian crossing",
+        "End of the pedestrian zone"
+      ],
+      "explanation": "Sign C19 prohibits pedestrian access (art. 68 KB 1 December 1975)."
+    },
+    "rec-c21": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access prohibited for vehicles with a maximum permitted mass (MTM) above the indicated mass",
+        "Access prohibited for drivers of vehicles whose loaded mass exceeds the indicated mass",
+        "Mandatory maximum axle load per axle for trucks",
+        "Recommended maximum weight for trucks and buses"
+      ],
+      "explanation": "Sign C21 prohibits access for drivers of vehicles whose actual loaded mass (MBTA) is higher than the indicated mass (art. 68 KB 1 December 1975)."
+    },
+    "rec-c22": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access prohibited for regular public transport services",
+        "Parking ban for buses and coaches",
+        "Access prohibited for coach drivers",
+        "Reserved lane for buses and coaches"
+      ],
+      "explanation": "Sign C22 prohibits access for drivers of coaches (art. 68 KB 1 December 1975)."
+    },
+    "rec-c23": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access prohibited for all motor vehicles with trailers",
+        "Overtaking ban for trucks over 3.5 tons",
+        "Mandatory lane for freight transport",
+        "Access prohibited for drivers of motor vehicles and tows designed and constructed for the carriage of goods"
+      ],
+      "explanation": "Sign C23 prohibits access for drivers of motor vehicles and tows designed and constructed for the carriage of goods (art. 68 KB 1 December 1975)."
+    },
+    "rec-c24a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access prohibited for drivers of vehicles transporting dangerous goods",
+        "Mandatory direction of travel for vehicles transporting dangerous goods",
+        "Access prohibited for vehicles carrying flammable or explosive substances",
+        "Prohibition on loading or unloading dangerous goods within built-up areas"
+      ],
+      "explanation": "Sign C24a prohibits access for drivers of vehicles transporting dangerous goods (art. 68 KB 1 December 1975)."
+    },
+    "rec-c24b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access is prohibited for all vehicles with an LPG or natural gas installation",
+        "No access for drivers of vehicles transporting dangerous flammable or explosive substances",
+        "Entry prohibited for vehicles transporting water pollutants",
+        "Ban on open flames and smoking near gas stations"
+      ],
+      "explanation": "Sign C24b prohibits access for drivers of vehicles transporting dangerous flammable or explosive substances (art. 68 Royal Decree of 1 December 1975)."
+    },
+    "rec-c24c": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access prohibited for vehicles transporting flammable gases",
+        "Prohibition on discharging liquids or waste into surface water",
+        "No entry for drivers of vehicles transporting dangerous pollutants",
+        "Warning for a water extraction area with an increased risk of flooding"
+      ],
+      "explanation": "Sign C24c prohibits access for drivers of vehicles transporting dangerous pollutants (art. 68 KB 1 December 1975)."
+    },
+    "rec-c25": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "No access for articulated buses and trucks with trailers",
+        "Recommended minimum distance from vehicles in front for long vehicles",
+        "Mandatory following distance of at least the indicated distance in meters",
+        "Access prohibited for drivers of vehicles or tows whose length, including load, exceeds the indicated"
+      ],
+      "explanation": "Sign C25 prohibits access for drivers of vehicles or tows whose length, including load, is greater than indicated on the sign (art. 68 KB 1 December 1975)."
+    },
+    "rec-c27": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access prohibited for drivers of vehicles whose width, including load, is greater than the indicated",
+        "Warning of a lane narrowing on both sides of the road",
+        "Recommended minimum passing width for agricultural vehicles",
+        "Overtaking in a lane narrower than the indicated lane is prohibited"
+      ],
+      "explanation": "Sign C27 prohibits access for drivers of vehicles whose width, including load, is greater than the indicated size (art. 68 KB 1 December 1975)."
+    },
+    "rec-c29": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Warning for a viaduct or tunnel with limited clearance",
+        "Access prohibited for drivers of vehicles whose height, including load, exceeds the indicated",
+        "Recommended clearance height for coaches and double-deckers",
+        "Mandatory minimum height for commercial vehicles under the structure"
+      ],
+      "explanation": "Sign C29 prohibits access for drivers of vehicles whose height, including load, is greater than the indicated height (art. 68 KB 1 December 1975)."
+    },
+    "rec-c31b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory driving direction, turn right at the next intersection",
+        "One-way road with no access from the right",
+        "Prohibition at the next intersection to turn in the direction indicated by the arrow (right)",
+        "Dead end street at the next exit on the right"
+      ],
+      "explanation": "Sign C31b prohibits turning in the direction indicated by the arrow at the next intersection, here turn right (art. 68 KB 1 December 1975)."
+    },
+    "rec-c37": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Beginning of a zone with no overtaking for all motor vehicles",
+        "End of the overtaking ban only for trucks over 3.5 tons",
+        "Prohibition on overtaking vehicles with more than two wheels from the right",
+        "End of the ban on overtaking a team or a vehicle with more than two wheels on the left"
+      ],
+      "explanation": "Sign C37 indicates the end of the overtaking ban imposed by sign C35 (art. 68 KB 1 December 1975)."
+    },
+    "rec-c41": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of the ban on overtaking on the left for goods vehicles with a GVW of more than 3.5 tonnes",
+        "End of the general overtaking ban for passenger cars and motorcycles",
+        "Start of an overtaking ban for trucks in rainy weather",
+        "Mandatory lane for trucks with a gross vehicle weight over 3.5 tons"
+      ],
+      "explanation": "Sign C41 indicates the end of the overtaking ban for drivers of vehicles used for freight transport with a gross vehicle weight of more than 3.5 tons (end of sign C39, art. 68 KB 1 December 1975)."
+    },
+    "rec-c43": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Recommended speed until the next intersection",
+        "Prohibition on driving at a speed greater than that indicated until the next intersection",
+        "Mandatory minimum speed on this road section",
+        "Start of a zonal speed limit that only ends at a zone end sign"
+      ],
+      "explanation": "Sign C43 prohibits driving at a greater speed than indicated, from the sign to the next intersection, unless otherwise indicated (art. 68 KB 1 December 1975)."
+    },
+    "rec-c45": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of all local bans on vehicles in motion",
+        "End of the advisory speed limit on the road section in question",
+        "End of the speed limit imposed by traffic sign C43",
+        "End of the minimum speed on this public road"
+      ],
+      "explanation": "Sign C45 indicates the end of the speed restriction previously imposed by sign C43 (art. 68 KB 1 December 1975)."
+    },
+    "rec-c46": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of all parking and stopping bans on this road",
+        "End of the motorway or highway",
+        "End of the priority road at the next intersection",
+        "End of all local prohibitions imposed on vehicles in motion"
+      ],
+      "explanation": "Sign C46 indicates the end of all local prohibitions previously imposed on vehicles in motion, such as speed limits and overtaking bans (art. 68 KB 1 December 1975)."
+    },
+    "rec-c47": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of the motorway toll zone",
+        "Mandatory weighbridge and axle load control for trucks",
+        "Border crossing where only trucks have to stop",
+        "Toll post: prohibition on driving past without stopping"
+      ],
+      "explanation": "Sign C47 (Toll Post or Tax) imposes a ban on driving past without stopping (art. 68 KB 1 December 1975)."
+    },
+    "rec-d9": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory cycle path where pedestrians are prohibited",
+        "Pedestrian zone where bicycles are not allowed",
+        "Crossing for cyclists and pedestrians",
+        "Part of the public road reserved for pedestrians, cyclists and class A mopeds"
+      ],
+      "explanation": "Sign D9 indicates a part of the public road reserved for the movement of pedestrians, cyclists and two-wheeled mopeds class A (art. 69.3)."
+    },
+    "rec-d10": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Cycle path exclusively for racing bicycles",
+        "Part of the public road reserved for pedestrians and cyclists (without mopeds)",
+        "Beginning of a residential area",
+        "Mandatory footpath where cyclists are not allowed to ride"
+      ],
+      "explanation": "Sign D10 indicates a path reserved for pedestrians and cyclists; In contrast to sign D9, class A mopeds are not allowed to drive here (art. 69.3)."
+    },
+    "rec-d1b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory direction of travel: left",
+        "Mandatory direction of travel: drive straight ahead",
+        "Obligation to pass the obstacle on the left",
+        "Prohibition on turning left"
+      ],
+      "explanation": "This mandatory sign (D1) obliges you to follow the direction of travel of the arrow, here on the left (art. 69.3 of the Highway Code)."
+    },
+    "rec-d1c": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Obligation to pass the obstacle on the right",
+        "Obligation to pass the obstacle on the left",
+        "Mandatory direction of travel: turn left at the intersection",
+        "One-way traffic to the left"
+      ],
+      "explanation": "Sign D1c imposes the obligation to pass the obstacle on the side indicated by the arrow, here on the left (art. 69 KB 1 December 1975)."
+    },
+    "rec-d1d": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Obligation to pass the obstacle on the left",
+        "Mandatory direction of travel: turn right at the intersection",
+        "Obligation to pass the obstacle on the right",
+        "Dangerous bend to the right"
+      ],
+      "explanation": "Sign D1d imposes the obligation to pass the obstacle on the side indicated by the arrow, here on the right (art. 69 Royal Decree of 1 December 1975)."
+    },
+    "rec-d1e": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory direction of travel: drive straight ahead",
+        "Obligation to pass the obstacle on the left",
+        "Dead end street on the left",
+        "Mandatory direction of travel: left"
+      ],
+      "explanation": "This mandatory sign (D1, alternative version) obliges you to follow the direction of travel of the arrow, here on the left (art. 69.3 of the Highway Code)."
+    },
+    "rec-d3": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Obligation to follow one of the directions indicated by the arrows",
+        "Mandatory direction of travel: straight ahead only",
+        "Intersection where priority from the right applies",
+        "Prohibition on driving straight ahead or turning right"
+      ],
+      "explanation": "Sign D3 obliges drivers to follow one of the directions indicated by the arrows, either straight ahead or right (art. 69 Royal Decree of 1 December 1975)."
+    },
+    "rec-d4": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access ban for vehicles transporting dangerous goods",
+        "Mandatory direction of travel for vehicles transporting dangerous goods",
+        "Recommended route for trucks with a GVW of more than 3.5 tons",
+        "Mandatory direction of travel for all commercial vehicles"
+      ],
+      "explanation": "Sign D4 imposes a mandatory direction of travel for vehicles transporting dangerous goods (art. 69 KB 1 December 1975)."
+    },
+    "rec-d11": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory cycle path where pedestrians are allowed to walk",
+        "Pedestrian zone where cyclists are allowed to drive at walking pace",
+        "Mandatory path for pedestrians (pedestrian path)",
+        "Pedestrian crossing"
+      ],
+      "explanation": "Sign D11 imposes a mandatory path for pedestrians; this path is exclusively reserved for pedestrians (art. 69 KB of December 1, 1975)."
+    },
+    "rec-d13": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Access ban for riders and tense vehicles",
+        "Warning for crossing large game or livestock",
+        "Part of the public road reserved for agricultural vehicles",
+        "Mandatory path for horse riders (bridle path)"
+      ],
+      "explanation": "Sign D13 imposes a mandatory route for riders; this path is exclusively reserved for ridden animals (art. 69 KB 1 December 1975)."
+    },
+    "rec-e3": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Only parking prohibited",
+        "Reserved parking",
+        "Standing still and parking prohibited",
+        "End of a parking zone"
+      ],
+      "explanation": "Sign E3 means that both standing and parking are prohibited on the side of the public road where the sign is located (art. 70.2.1)."
+    },
+    "rec-e5": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Parking prohibited from the 1st to the 15th of the month",
+        "Parking ban from the 16th to the end of the month",
+        "Standing still and parking prohibited during the first two weeks",
+        "Reserved parking for one vehicle"
+      ],
+      "explanation": "Sign E5 imposes a parking ban on the side of the road where it is located, from the 1st to the 15th of the month (art. 70.2.1)."
+    },
+    "rec-e7": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Parking prohibited from the 1st to the 15th of the month",
+        "Parking ban from the 16th to the end of the month",
+        "Parking is prohibited on public holidays and weekends",
+        "Alternate parking with a maximum parking time of 2 hours"
+      ],
+      "explanation": "Sign E7 imposes a parking ban on the side of the road where it is located, from the 16th to the end of the month (art. 70.2.1)."
+    },
+    "rec-e9a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Ambulance parking",
+        "Parking ban for disabled people",
+        "Crossing for wheelchair users",
+        "Parking reserved for people with disabilities"
+      ],
+      "explanation": "Sign E9a with wheelchair symbol indicates that parking is reserved exclusively for vehicles used by persons with disabilities with a special parking card (art. 70.2.1)."
+    },
+    "rec-e9b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Parking for trucks and buses only",
+        "Mandatory parking on the raised verge",
+        "Parking only for motorcycles, passenger cars, dual-use cars and minibuses",
+        "Parking space reserved for carpool vehicles"
+      ],
+      "explanation": "Sign E9b indicates that parking is reserved exclusively for motorcycles, passenger cars, dual-use cars and minibuses (art. 70.2.1)."
+    },
+    "rec-e9c": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Parking ban for vehicles heavier than 3.5 tons",
+        "Place reserved for loading and unloading of goods",
+        "Mandatory parking of trucks on the emergency lane",
+        "Parking for light trucks and trucks only"
+      ],
+      "explanation": "Sign E9c indicates that parking is exclusively reserved for light trucks and lorries (art. 70.2.1)."
+    },
+    "rec-e9d": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Parking for coaches only",
+        "Stop for public transport city buses",
+        "Parking reserved for school transport",
+        "Ban on buses allowing passengers to board or disembark"
+      ],
+      "explanation": "Sign E9d indicates a parking space reserved exclusively for coaches (art. 70.2.1)."
+    },
+    "rec-e9e": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory parking on the road",
+        "Mandatory parking on the verge or on the sidewalk",
+        "Mandatory parking, partly on the verge or on the sidewalk",
+        "Parking on the sidewalk is prohibited"
+      ],
+      "explanation": "Sign E9e obliges drivers to park the vehicle completely on the verge or on the sidewalk (art. 70.2.1)."
+    },
+    "rec-e9f": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory parking entirely on the verge or sidewalk",
+        "Mandatory parking on the road parallel to the curb",
+        "Mandatory parking, partly on the verge or on the sidewalk",
+        "Parking lane for two-wheeled motor vehicles only"
+      ],
+      "explanation": "Sign E9f imposes the obligation to park partly on the verge or on the sidewalk and partly on the roadway (art. 70.2.1)."
+    },
+    "rec-e9g": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory parking on the verge or on the sidewalk",
+        "Mandatory parking, partly on the sidewalk and partly on the road",
+        "End of a parking zone on the roadway",
+        "Mandatory parking on the road"
+      ],
+      "explanation": "Sign E9g obliges drivers to park on the roadway and prohibits parking on the verge or sidewalk (art. 70.2.1)."
+    },
+    "rec-e9h": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Parking for campers only",
+        "Permitted camping area and caravan parking",
+        "Parking ban for vehicles with a trailer or caravan",
+        "Parking reserved for light trucks"
+      ],
+      "explanation": "Sign E9h indicates a parking space reserved exclusively for campers (campers/mobile homes) (art. 70.2.1)."
+    },
+    "rec-e9i": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory cycle path and moped path",
+        "Parking for motorcycles only",
+        "Parking for all two-wheeled vehicles including bicycles",
+        "Parking for motorcycles and mopeds is prohibited"
+      ],
+      "explanation": "Sign E9i indicates that parking is reserved exclusively for motorcycles (art. 70.2.1)."
+    },
+    "rec-e9j": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory combined cycle path and car lane",
+        "Parking with permanent priority for cyclists",
+        "Alternating parking with reserved parking time per category of vehicles",
+        "Parking zone where only electric bicycles and electric cars are allowed"
+      ],
+      "explanation": "Sign E9j indicates that parking during certain time periods is reserved for specific categories of vehicles (art. 70.2.1)."
+    },
+    "rec-e11": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Start of a zone with paid parking for the entire municipality",
+        "General parking ban within built-up areas",
+        "End of alternating parking in built-up areas",
+        "Semi-monthly parking throughout the built-up area"
+      ],
+      "explanation": "Sign E11 indicates that parking must be alternated every six months throughout the built-up area (art. 70.3)."
+    },
+    "rec-f1b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Beginning of a built-up area",
+        "Beginning of a residential area",
+        "End of a built-up area",
+        "Start of a motorway"
+      ],
+      "explanation": "Sign F1b indicates the beginning of a built-up area (art. 71.2), where a standard speed limit of 50 km/h applies in Flanders."
+    },
+    "rec-f3b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Beginning of a built-up area",
+        "End of a built-up area",
+        "Access prohibited for all traffic",
+        "End of a motorway"
+      ],
+      "explanation": "Sign F3b indicates the end of a built-up area (art. 71.2)."
+    },
+    "rec-f19": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory straight ahead",
+        "Priority road",
+        "Away with one-way traffic",
+        "Dead end street"
+      ],
+      "explanation": "Sign F19 indicates that you are driving on a public road with one-way traffic (art. 71.2)."
+    },
+    "rec-f49": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Warning of a pedestrian crossing ahead",
+        "Start of a pedestrian zone",
+        "Mandatory footpath",
+        "Location of a pedestrian crossing"
+      ],
+      "explanation": "Directional sign F49 indicates the precise location of a pedestrian crossing (art. 71.2)."
+    },
+    "rec-f1a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Beginning of a built-up area",
+        "Start of a zone 30",
+        "Beginning of a residential area or yard",
+        "End of a built-up area"
+      ],
+      "explanation": "Traffic sign F1a indicates the beginning of a built-up area (art. 71.2 of the Highway Code). In Flanders the standard maximum speed is 50 km/h, in Brussels 30 km/h."
+    },
+    "rec-f3a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Beginning of a built-up area",
+        "End of a built-up area",
+        "End of a zone 30",
+        "End of a residential area"
+      ],
+      "explanation": "Traffic sign F3a indicates the end of a built-up area (art. 71.2 of the Highway Code)."
+    },
+    "rec-f4a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Speed limit of 30 km/h that only applies to the next intersection",
+        "Recommended speed of 30 km/h",
+        "Start of a zone with a speed limit of 30 km per hour",
+        "Start of a residential area with a maximum speed of 20 km per hour"
+      ],
+      "explanation": "Sign F4a indicates the start of a zone with a speed limit of 30 km per hour (art. 71.2 of the Highway Code). This limit applies to the entire zone up to sign F4b."
+    },
+    "rec-f4b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of all speed limits on this public road",
+        "End of a residential area or property",
+        "End of a built-up area",
+        "End of a zone with a speed limit of 30 km per hour"
+      ],
+      "explanation": "Sign F4b indicates the end of a zone with a speed limit of 30 km per hour (art. 71.2 of the Highway Code)."
+    },
+    "rec-f7": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of a motorway",
+        "Start of a motorway",
+        "End of a motorway",
+        "End of all precedence"
+      ],
+      "explanation": "Traffic sign F7 indicates the end of a motorway (art. 71.2 of the Highway Code)."
+    },
+    "rec-f8": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Underground parking",
+        "Tunnel with a length of more than 500 meters",
+        "Breakdown in a tunnel",
+        "Covered viaduct or passage"
+      ],
+      "explanation": "Indication sign F8 indicates a tunnel with a length of more than 500 meters (art. 71.2 of the Highway Code)."
+    },
+    "rec-f9": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Start of a motorway",
+        "Road reserved for motor vehicles and mopeds",
+        "Start of a motorway",
+        "Mandatory road for passenger cars"
+      ],
+      "explanation": "Traffic sign F9 indicates the start of a motorway (art. 71.2 of the Highway Code), where the specific rules for motorways apply."
+    },
+    "rec-f11": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of a motorway",
+        "End of a motorway",
+        "No entry for motor vehicles",
+        "End of an increased speed zone"
+      ],
+      "explanation": "Traffic sign F11 indicates the end of a motorway (art. 71.2 of the Highway Code)."
+    },
+    "rec-f12a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Start of a play street",
+        "Start of a residential area or a yard",
+        "Beginning of a school environment",
+        "Start of a pedestrian zone"
+      ],
+      "explanation": "Sign F12a indicates the beginning of a residential area or yard (art. 71.2 of the Highway Code). The speed limit is 20 km/h and pedestrians are allowed to use the entire width of the road."
+    },
+    "rec-f12b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of a play street",
+        "End of a zone 30",
+        "End of a residential area or a property",
+        "Beginning of a built-up area"
+      ],
+      "explanation": "Sign F12b indicates the end of a residential area or a property (art. 71.2 of the Highway Code)."
+    },
+    "rec-f13": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory direction of travel at the next intersection",
+        "Recommendation to overtake on the left on a two-way road",
+        "Indication of a junction of two motorways",
+        "Traffic sign announcing arrows on the roadway and prescribing the choice of a lane"
+      ],
+      "explanation": "Sign F13 announces arrows on the road surface and prescribes the choice of a lane according to the desired direction of travel (art. 71.2 of the Highway Code)."
+    },
+    "rec-f14": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Staging area for cyclists and drivers of two-wheeled mopeds",
+        "Mandatory cycle lane when approaching traffic lights",
+        "Parking space reserved for bicycles and mopeds",
+        "Crossing for cyclists and pedestrians"
+      ],
+      "explanation": "Sign F14 indicates a line-up area (art. 71.2 of the Highway Code), where cyclists and two-wheeled mopeds class A may line up in front of the traffic light."
+    },
+    "rec-f15": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Reduction of the number of lanes on the roadway",
+        "Traffic sign that prescribes the choice of a direction",
+        "Signpost to a tourist destination",
+        "Indication of a hard shoulder along a motorway"
+      ],
+      "explanation": "Sign F15 is a traffic sign that prescribes the choice of a direction per lane by means of arrows above the roadway (art. 71.2 of the Highway Code)."
+    },
+    "rec-f17": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Indication of the lanes of a carriageway with a lane reserved for buses",
+        "Bus station or bus stop",
+        "Parking ban for all vehicles except buses",
+        "Special surface that can be driven over for trams and buses"
+      ],
+      "explanation": "Directional sign F17 shows the layout of lanes with a lane reserved for vehicles of regular public transport services (art. 71.2 of the Highway Code)."
+    },
+    "rec-f18": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of a bus lane",
+        "Designation of a special surface that can be driven over, reserved for public transport",
+        "Crossing for trams and buses",
+        "Parking lane for buses and coaches"
+      ],
+      "explanation": "Sign F18 indicates a special road surface reserved for vehicles of regular public transport services (art. 71.2 of the Highway Code)."
+    },
+    "rec-f21": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Passing on the right or left is allowed",
+        "Mandatory to drive straight ahead or turn right",
+        "Splitsing van twee autosnelwegen",
+        "Mandatory direction of travel to the right"
+      ],
+      "explanation": "Direction sign F21 indicates that drivers may pass an obstacle or traffic island on both the left and right (art. 71.2 of the Highway Code)."
+    },
+    "rec-f23a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Number of a motorway",
+        "Number of a normal road",
+        "Number of an international road",
+        "Number of a ring road around an agglomeration"
+      ],
+      "explanation": "Sign F23a indicates the identification number of a normal road, such as a national or regional road (art. 71.2 of the Highway Code)."
+    },
+    "rec-f23b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Number of a regional road",
+        "Number of an exit",
+        "Number of a motorway",
+        "Distance in kilometers to the next junction"
+      ],
+      "explanation": "Sign F23b indicates the administrative number of a motorway (art. 71.2 of the Highway Code)."
+    },
+    "rec-f23c": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Number of a regular regional road",
+        "Number of a ring road",
+        "Number of an environmental zone",
+        "Number of an international road"
+      ],
+      "explanation": "Sign F23c indicates the number of an international road (European E-route) (art. 71.2 of the Highway Code)."
+    },
+    "rec-f23d": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Number of a roundabout",
+        "Number of a motorway parking lot",
+        "Number of an international transit route",
+        "Number of a ring"
+      ],
+      "explanation": "Sign F23d indicates the route number of a ring road (ring) around a conurbation or city (art. 71.2 of the Highway Code)."
+    },
+    "rec-f25": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Signpost",
+        "Signpost at the intersection itself",
+        "Route confirmation sign after an intersection",
+        "Announcement of a tourist attraction"
+      ],
+      "explanation": "Sign F25 is a signpost that announces the directions and destinations to be followed before the intersection (art. 71.2 of the Highway Code)."
+    },
+    "rec-f27": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of a motorway",
+        "Signpost",
+        "Signpost for heavy freight traffic only",
+        "Front sign indicating a dead end road"
+      ],
+      "explanation": "Sign F27 is, just like F25, a signpost (art. 71.2). The motorway route pictogram may be optionally displayed on F25, F27, F29, F31, F39 and F41, but is not a fixed feature of F27 itself."
+    },
+    "rec-f29": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Signpost announcing a roundabout",
+        "Announcement of a toll road",
+        "Signpost indicating the direction to follow to a destination",
+        "Route confirmation sign along a motorway"
+      ],
+      "explanation": "Sign F29 is a signpost that indicates the direction to a destination at the exit, possibly with distance indication (art. 71.2 of the Highway Code)."
+    },
+    "rec-f31": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Start of a fast traffic zone",
+        "Signpost to a secondary regional road",
+        "Mandatory direction of travel for passenger cars",
+        "Signpost indicating a route on a motorway"
+      ],
+      "explanation": "Sign F31 is a signpost indicating that the indicated route to the destination is on a motorway (art. 71.2 of the Highway Code)."
+    },
+    "rec-f33a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Remote signage sign to a public or industrial center",
+        "Signpost to a recreational walking route",
+        "Indication of a parking area for trucks",
+        "Announcement of a customs border post"
+      ],
+      "explanation": "Sign F33a is a signpost at a distance to specific destinations such as a port, university or industrial park (art. 71.2 of the Highway Code)."
+    },
+    "rec-f33b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Indication of a drinking water protection area",
+        "Remote signpost to a valley or watercourse of a tourist nature",
+        "Warning about the risk of flooding of the roadway",
+        "Signpost to a marina or jetty"
+      ],
+      "explanation": "Sign F33b is a remote tourist signpost leading to a valley or watercourse of a tourist nature (art. 71.2 of the Highway Code)."
+    },
+    "rec-f33c": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Announcement of a protected nature reserve with access ban",
+        "Signpost to a public cemetery",
+        "Remote signpost to a tourist attraction or recreational area",
+        "Signpost to an urban police station"
+      ],
+      "explanation": "Sign F33c points the way from a distance to monuments, recreational parks, sports centers or tourist attractions (art. 71.2 of the Highway Code)."
+    },
+    "rec-f34a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory route for emergency services",
+        "Parking prohibited near public buildings",
+        "Signpost for cyclists and horse riders",
+        "Signage sign in the vicinity of a public establishment or service of general interest"
+      ],
+      "explanation": "Sign F34a nearby points the way to public facilities and institutions of general interest (art. 71.2 of the Highway Code)."
+    },
+    "rec-f34b1": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory diversion for trucks outside built-up areas",
+        "Warning for a crossing for cyclists and horse riders",
+        "No access for cyclists, horse riders and pedestrians",
+        "Signpost: recommended route for certain categories of road users, such as cyclists, horse riders or pedestrians"
+      ],
+      "explanation": "Sign F34b.1 is a signpost that shows the recommended route for certain categories of road users, supplemented with the symbol of sign C11, C15 or C19 and possibly the distance in km (art. 71.2 of the Highway Code)."
+    },
+    "rec-f34b2": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Signpost: recommended route for certain categories of road users, such as cyclists, horse riders or pedestrians",
+        "Signage sign in the vicinity of a public facility of general interest",
+        "Mandatory direction of travel for vehicles transporting dangerous goods",
+        "Tourist signpost to a monument or recreational park"
+      ],
+      "explanation": "Sign F34b.2 is the simplified version of F34b.1: the indication of the destination and the arrow are optional, but the meaning remains the same recommended route for the indicated category of road users (art. 71.2 of the Highway Code)."
+    },
+    "rec-f34c1": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Tourist signpost to a monument, attraction or recreational park",
+        "Remote signpost to a valley or watercourse of a tourist nature",
+        "Signpost: recommended route to a tourist destination for certain categories of road users",
+        "No access for cyclists, horse riders and pedestrians to tourist areas"
+      ],
+      "explanation": "Sign F34c.1 shows the recommended route to a tourist destination for certain categories of road users, supplemented with the symbol of sign C11, C15 or C19 (art. 71.2 of the Highway Code)."
+    },
+    "rec-f34c2": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory diversion to a tourist center",
+        "Signpost: recommended route to a tourist destination for certain categories of road users",
+        "Warning for a crossing for cyclists",
+        "Announcement of a parking lot near a tourist attraction"
+      ],
+      "explanation": "Sign F34c.2 is the simplified version of F34c.1: the destination and the arrow are optional, but the sign still shows the recommended route to a tourist destination for the designated category of road users (art. 71.2 of the Highway Code)."
+    },
+    "rec-f35": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Signpost to an industrial estate or truck park",
+        "Indication of a forest fire hazard area",
+        "Announcement of a youth hostel or camping site",
+        "Tourist signpost to a monument, attraction or recreational park"
+      ],
+      "explanation": "Sign F35 is a tourist signpost to a sight, monument, sports center or recreational park (art. 71.2 of the Highway Code)."
+    },
+    "rec-f37": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Indication of a public rest area along a motorway",
+        "Parking space exclusively for campers and caravans",
+        "Directions to a residential care center",
+        "Tourist signpost to accommodation, campsite or youth hostel"
+      ],
+      "explanation": "Sign F37 points in the direction of tourist accommodation, such as hotels, campsites or youth hostels (art. 71.2 of the Highway Code)."
+    },
+    "rec-f39": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Signpost announcing a detour",
+        "Signpost indicating the end of the works",
+        "Announcement of a dead end street due to works",
+        "Mandatory lane division during road works"
+      ],
+      "explanation": "Sign F39 is a signpost that warns drivers in advance of a detour from the normal route (art. 71.2 of the Highway Code)."
+    },
+    "rec-f41": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Signpost to an alternative motorway",
+        "Signpost indicating a diversion road",
+        "Indication of a temporary parking zone",
+        "Mandatory straight ahead during road works"
+      ],
+      "explanation": "Sign F41 is a signpost that indicates the direction of the diversion road to be followed during a diversion (art. 71.2 of the Highway Code)."
+    },
+    "rec-f43": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Beginning of a built-up area with a speed limit of 50 km/h",
+        "Beginning of a yard or residential zone",
+        "Place name sign without speed limit of a built-up area",
+        "Indication of a provincial border"
+      ],
+      "explanation": "Sign F43 is a place name sign that merely indicates the name of a place; it does not impose a speed limit on a built-up area (Article 71.2 of the Highway Code)."
+    },
+    "rec-f45b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Dead end road for all road users",
+        "Road reserved exclusively for cyclists and pedestrians",
+        "One-way traffic with exception for cyclists",
+        "Dead end street, except for pedestrians and cyclists"
+      ],
+      "explanation": "Sign F45b indicates a dead end road that remains accessible to cyclists and pedestrians (art. 71.2 of the Highway Code)."
+    },
+    "rec-f47": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Start of a construction zone at reduced speed",
+        "End of a diversion road",
+        "End of work",
+        "End of all priority provisions"
+      ],
+      "explanation": "Traffic sign F47 indicates the end of the works on the public road (art. 71.2 of the Highway Code)."
+    },
+    "rec-f50": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Start of a mandatory cycle path",
+        "Warning about a crossing for cyclists ahead",
+        "Crossing for cyclists and drivers of two-wheeled mopeds",
+        "Road reserved for cyclists and two-wheeled mopeds"
+      ],
+      "explanation": "Sign F50 indicates the precise location of a crossing for cyclists and drivers of two-wheeled mopeds (art. 71.2 of the Highway Code)."
+    },
+    "rec-f50bis": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory cycle path along both sides of the road",
+        "Prohibition on turning right for cyclists",
+        "Priority from the right also applies to all cyclists",
+        "Sign pointing out drivers changing directions to cyclists and two-wheeled moped drivers following the same road"
+      ],
+      "explanation": "Sign F50bis points drivers who change direction to cyclists and two-wheeled moped riders who continue to follow the same public road straight ahead (art. 71.2 of the Highway Code)."
+    },
+    "rec-f51": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Underground or above-ground pedestrian crossing",
+        "Pedestrian crossing on the road surface of the roadway",
+        "Beginning of a pedestrian zone prohibited for all vehicles",
+        "Mandatory footpath intended for pedestrians only"
+      ],
+      "explanation": "Sign F51 indicates an underground or above-ground pedestrian crossing (art. 71.2 of the Highway Code)."
+    },
+    "rec-f52": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Refuge for stranded broken-down vehicles on the motorway",
+        "Announcement of an emergency exit in tunnels",
+        "Beginning of an underground traffic tunnel for motor vehicles",
+        "Service exit intended exclusively for road authorities and emergency services"
+      ],
+      "explanation": "Sign F52 announces an emergency exit in tunnels (art. 71.2 of the Highway Code)."
+    },
+    "rec-f52bis": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Direction and distance to the nearest emergency post or emergency station",
+        "Mandatory alternative route for drivers in case of traffic jams in the tunnel",
+        "Escape route to the nearest emergency exit in tunnels with indication of direction and distance",
+        "Pedestrian tunnel to the nearest metro or train station"
+      ],
+      "explanation": "Sign F52bis indicates an escape route to the nearest emergency exit in tunnels with indication of direction and distance (art. 71.2 of the Highway Code)."
+    },
+    "rec-f53": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Emergency station for first aid in case of accidents",
+        "Pharmacy with permanent night and weekend on-call service",
+        "Repair place for broken down motor vehicles",
+        "Nursing facility"
+      ],
+      "explanation": "Sign F53 indicates a nursing facility where silence is required and drivers must be particularly careful (art. 71.2 of the Highway Code)."
+    },
+    "rec-f55": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Aid station",
+        "Nursing facility or hospital with emergency admission",
+        "Fire station with on-call crew",
+        "Pharmacy or medical laboratory along the road"
+      ],
+      "explanation": "Sign F55 indicates an emergency post where first aid in the event of accidents can be obtained (art. 71.2 of the Highway Code)."
+    },
+    "rec-f56": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Location for fire engines during interventions",
+        "Fire extinguisher",
+        "Emergency telephone only for reporting fire",
+        "Water extraction point for the fire brigade along the roadway"
+      ],
+      "explanation": "Sign F56 indicates the presence of a fire extinguisher (art. 71.2 of the Highway Code)."
+    },
+    "rec-f57": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Danger of flooding or sudden splashing water",
+        "Harbor or unsecured quay without barriers",
+        "Watercourse",
+        "Drinking water extraction area with ban on hazardous transport"
+      ],
+      "explanation": "Sign F57 indicates a watercourse, such as a river, canal or stream (art. 71.2 of the Highway Code)."
+    },
+    "rec-f59": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Parking zone with mandatory use of the parking disc",
+        "Parking exclusively for people with disabilities",
+        "Carpool parking only for registered carpoolers",
+        "Announcement of a parking lot"
+      ],
+      "explanation": "Sign F59 announces a parking lot where drivers can park their vehicles (art. 71.2 of the Highway Code)."
+    },
+    "rec-f60": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Announcement of a covered parking",
+        "Announcement of an open-air parking for commercial vehicles",
+        "Parking zone exclusively intended for local residents with a permit",
+        "Covered bicycle shed at a public transport stop"
+      ],
+      "explanation": "Sign F60 announces a covered parking (parking garage) (art. 71.2 of the Highway Code)."
+    },
+    "rec-f61": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Emergency telephone connected exclusively to the emergency services",
+        "Phone",
+        "Radio station with traffic information",
+        "Police station along the motorway"
+      ],
+      "explanation": "Sign F61 indicates a public telephone (art. 71.2 of the Highway Code)."
+    },
+    "rec-f62": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Public telephone booth for general calls",
+        "Aid station for emergency medical care",
+        "Emergency telephone",
+        "Police station with permanent presence"
+      ],
+      "explanation": "Sign F62 indicates an emergency telephone (talking post) for emergencies and breakdowns (art. 71.2 of the Highway Code)."
+    },
+    "rec-f63": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Breakdown service and mechanical repair shop",
+        "Car wash and service station for motor vehicles",
+        "Charging point exclusively for electric bicycles",
+        "Gas station"
+      ],
+      "explanation": "Sign F63 indicates a filling station for motor fuels or energy (art. 71.2 of the Highway Code)."
+    },
+    "rec-f65": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Hotel or motel",
+        "Youth hostel for groups and young people",
+        "Camping area for tents and caravans",
+        "Holiday village or bungalow park"
+      ],
+      "explanation": "Sign F65 indicates a hotel or motel (art. 71.2 of the Highway Code)."
+    },
+    "rec-f67": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Drinks or café without hot meals",
+        "Restaurant",
+        "Picnic area along the motorway",
+        "Bakery or grocery store"
+      ],
+      "explanation": "Sign F67 indicates a restaurant along or near the road (art. 71.2 of the Highway Code)."
+    },
+    "rec-f69": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Restaurant with hot meals",
+        "Drinking water distribution along a tourist cycle route",
+        "Drinks",
+        "Rest area with sanitary facilities"
+      ],
+      "explanation": "Sign F69 indicates a drinking establishment or café (art. 71.2 of the Highway Code)."
+    },
+    "rec-f71": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Caravan site exclusively for caravans and mobile homes",
+        "Nature reserve with permitted bivouac zone",
+        "Youth hostel or camp house for youth groups",
+        "Campsite"
+      ],
+      "explanation": "Sign F71 indicates a camping area for tents (art. 71.2 of the Highway Code)."
+    },
+    "rec-f73": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Caravan site",
+        "Campsite intended exclusively for tents",
+        "Parking area for trucks with trailers",
+        "Temporary location for fairground operators"
+      ],
+      "explanation": "Sign F73 indicates a caravan site for caravans and caravans (art. 71.2 of the Highway Code)."
+    },
+    "rec-f75": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Hotel or motel with overnight accommodation",
+        "Youth hostel",
+        "Holiday accommodation for families",
+        "Campsite with furnished tents"
+      ],
+      "explanation": "Sign F75 indicates a youth hostel (art. 71.2 of the Highway Code)."
+    },
+    "rec-f77": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Police station for tourists and visitors",
+        "Public internet point and telegraphic office",
+        "Association for the Promotion of Foreigners, meeting point for tourist information",
+        "Information desk for public transport and train tickets"
+      ],
+      "explanation": "Sign F77 indicates an association for the promotion of foreign traffic or a meeting point for tourist information (art. 71.2 of the Highway Code)."
+    },
+    "rec-f79": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory zipping from the sign installation due to road works",
+        "Road sign indicating a junction of the motorway",
+        "Overtaking ban for all drivers in the left lane",
+        "Advance sign announcing the reduction in the number of lanes"
+      ],
+      "explanation": "Sign F79 announces as a signpost the reduction in the number of lanes (art. 71.2 of the Highway Code)."
+    },
+    "rec-f81": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Advance sign announcing a diversion",
+        "Mandatory direction of travel to the right at the next intersection",
+        "Front sign announcing a crossing of the central reservation",
+        "End of one-way traffic on the roadway"
+      ],
+      "explanation": "Sign F81 announces a lane departure as a signpost (art. 71.2 of the Highway Code)."
+    },
+    "rec-f83": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Dangerous bend to the left on the highway",
+        "Front sign announcing a crossing of the central reservation",
+        "Prohibition on turning on public roads",
+        "Connection to another motorway via a loop"
+      ],
+      "explanation": "Sign F83 announces a crossing of the central reservation as a signpost (art. 71.2 of the Highway Code)."
+    },
+    "rec-f85": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Prohibition on turning on a one-way road",
+        "Give priority to oncoming traffic on a narrow passage",
+        "Traffic allowed in both directions on a one-way section of the carriageway",
+        "End of all priority rules at the next intersection"
+      ],
+      "explanation": "Sign F85 indicates that traffic in both directions is permitted on a part of the carriageway with one-way traffic (art. 71.2 of the Highway Code)."
+    },
+    "rec-f87": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Strong climb with indication of the slope",
+        "Danger of stone chips and splashing gravel on the roadway",
+        "Start of a zone with a speed limit of 50 km/h",
+        "Elevated device(s)"
+      ],
+      "explanation": "Sign F87 indicates an elevated device or several elevated devices, such as a speed bump or traffic plateau (art. 71.2 of the Highway Code)."
+    },
+    "rec-f89": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Advance sign announcing a danger or a traffic rule that only applies to one or more lanes",
+        "Traffic sign that imposes a general danger to the entire roadway at that location",
+        "Announcement of a general speed limit for all vehicles",
+        "Advance sign announcing an exit with separated lanes"
+      ],
+      "explanation": "Sign F89, as a signpost, announces a danger or traffic rule that only applies to one or more designated lanes (art. 71.2 of the Highway Code)."
+    },
+    "rec-f91": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Advance sign announcing the reduction in the number of lanes",
+        "Traffic sign indicating a danger or prescribing a traffic rule that only applies to one or more lanes",
+        "Obligation for all drivers to use only the right lane",
+        "Indication of a junction of the motorway ahead"
+      ],
+      "explanation": "Sign F91 indicates a danger on site or imposes a traffic rule that only applies to one or more designated lanes (art. 71.2 of the Highway Code)."
+    },
+    "rec-f93": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Obligation to switch off the car radio when entering a tunnel",
+        "Indication of an automatic section control via electromagnetic waves",
+        "Traffic sign indicating a radio station where traffic information is provided",
+        "Emergency frequency for direct communication with the traffic police"
+      ],
+      "explanation": "Sign F93 indicates a radio broadcaster that broadcasts regular traffic information (art. 71.2 of the Highway Code)."
+    },
+    "rec-f95": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Airport for tire changes or minor breakdowns along the motorway",
+        "Parking lane for heavy goods vehicles during the night",
+        "Narrowing of the lane with mandatory zipping",
+        "Emergency stop lane"
+      ],
+      "explanation": "Sign F95 indicates an emergency stop lane to safely stop steeringless vehicles or vehicles with defective brakes (art. 71.2 of the Highway Code)."
+    },
+    "rec-f97": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Road sign indicating a narrowing the size of a lane",
+        "Announcement of a split into two different lanes",
+        "Advance sign indicating a diversion route to another motorway",
+        "Traffic sign announcing a crossing of the central reservation"
+      ],
+      "explanation": "Sign F97 indicates a narrowing of the carriageway that has the extent of a full lane (art. 71.2 of the Highway Code)."
+    },
+    "rec-f98": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Parking lane for short-term stopping or resting along the motorway",
+        "Airport",
+        "Carpool parking with transfer option to public transport",
+        "Loading and unloading area for deliveries to companies along the motorway"
+      ],
+      "explanation": "Sign F98 indicates a refuge, a safe alternative location along motorways or in tunnels that may only be used in the event of breakdown or emergency (art. 71.2 of the Highway Code)."
+    },
+    "rec-f99a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory cycle path where pedestrians and horse riders are strictly prohibited",
+        "Beginning of a residential area with mixed traffic and a maximum speed of 20 km/h",
+        "Start of the road or part of the public road reserved for the movement of pedestrians, cyclists, horse riders and drivers of speed pedelecs",
+        "Pedestrian zone where cyclists are only allowed to ride at walking pace"
+      ],
+      "explanation": "Sign F99a indicates the beginning of a road reserved for pedestrians, cyclists, horse riders and speed pedelecs (art. 71.2 of the Highway Code)."
+    },
+    "rec-f99b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Mandatory cycle path and footpath separated by a continuous white line on the roadway",
+        "Beginning of a play street where motorized traffic is prohibited during certain hours",
+        "End of a zone reserved for pedestrians and cyclists",
+        "Beginning of the road reserved for pedestrians, cyclists, riders and drivers of speed pedelecs with indication of the part of the road intended for the different categories"
+      ],
+      "explanation": "Sign F99b indicates the start of a reserved road indicating the parts intended for the different categories of road users (art. 71.2 of the Highway Code)."
+    },
+    "rec-f99c": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Beginning of the road reserved for the traffic of agricultural vehicles, pedestrians, cyclists, horse riders and speed pedelec drivers",
+        "Ban on agricultural vehicles and tractors on rural roads",
+        "Mandatory route for exceptionally heavy agricultural transport",
+        "Agricultural zone where only local traffic with motor vehicles is allowed"
+      ],
+      "explanation": "Sign F99c indicates the beginning of a road reserved for agricultural vehicles, pedestrians, cyclists, horse riders and speed pedelecs (art. 71.2 of the Highway Code)."
+    },
+    "rec-f101a": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of a mandatory cycle path along a normal regional road",
+        "End of the road or part of the public road reserved for the movement of pedestrians, cyclists, horse riders and speed pedelec drivers",
+        "Start of a zone with absolute priority for cyclists on the roadway",
+        "End of a residential area or area with mixed traffic"
+      ],
+      "explanation": "Sign F101a indicates the end of the road reserved for pedestrians, cyclists, riders and drivers of speed pedelecs (art. 71.2 of the Highway Code)."
+    },
+    "rec-f101b": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Start of a separated cycle path and bridleway along a public road",
+        "Obligation for cyclists and horse riders to ride on the road from now on",
+        "End of the road reserved for pedestrians, cyclists, riders and drivers of speed pedelecs with indication of the part of the road intended for the different categories",
+        "End of a pedestrian zone in a city center"
+      ],
+      "explanation": "Sign F101b indicates the end of the reserved road with separate sections for different categories of road users (art. 71.2 of the Highway Code)."
+    },
+    "rec-f101c": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Ban on public roads for agricultural tractors and harvesters",
+        "Beginning of a reserved agricultural road exclusively for tractors",
+        "End of the built-up area on a rural connecting road",
+        "End of the road reserved for the traffic of agricultural vehicles, pedestrians, cyclists, horse riders and speed pedelec drivers"
+      ],
+      "explanation": "Sign F101c indicates the end of the road reserved for agricultural vehicles, pedestrians, cyclists, horse riders and speed pedelecs (art. 71.2 of the Highway Code)."
+    },
+    "rec-f103": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of a pedestrian zone",
+        "Crossing for school children",
+        "Start of a pedestrian zone",
+        "Start of a play street"
+      ],
+      "explanation": "Sign F103 indicates the start of a pedestrian zone (art. 71.2)."
+    },
+    "rec-f105": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of a pedestrian zone",
+        "Start of a pedestrian zone",
+        "End of a residential area or property",
+        "Obligation for pedestrians to leave the sidewalk"
+      ],
+      "explanation": "Sign F105 indicates the end of a pedestrian zone (art. 71.2 of the Highway Code)."
+    },
+    "rec-f111": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of a bicycle zone or bicycle street",
+        "Start of a cycling zone",
+        "Mandatory cycle path designated as a fast cycle route",
+        "Ban on all motorized vehicles on this road"
+      ],
+      "explanation": "Sign F111 indicates the start of a cycling zone (cycling street) where motor vehicles are not allowed to overtake cyclists and may drive at a maximum speed of 30 km/h (Article 71.2 of the Highway Code)."
+    },
+    "rec-f113": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Start of a cycling zone where cyclists are allowed to use the full lane width",
+        "Cyclists are prohibited from continuing on this public road",
+        "End of a cycling zone",
+        "End of a zone 30 in a residential area"
+      ],
+      "explanation": "Sign F113 indicates the end of a cycling zone (cycling street) (art. 71.2 of the Highway Code)."
+    },
+    "rec-f117": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of a low emission zone with free access for all vehicles",
+        "Start of a noise-free zone around a quiet area",
+        "Mandatory driving route for pure electric vehicles and plug-in hybrids",
+        "Start of a low emission zone"
+      ],
+      "explanation": "Sign F117 indicates the start of a low-emission zone (LEZ) where a selective admission policy applies to motor vehicles based on their emissions (art. 71.2 of the Highway Code)."
+    },
+    "rec-f118": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "End of a low emission zone",
+        "Start of a low emission zone with selective access conditions",
+        "End of an environmental zone in which only trucks are checked",
+        "Polluting diesel vehicles banned from this sign"
+      ],
+      "explanation": "Sign F118 indicates the end of a low emission zone (LEZ) (art. 71.2 of the Highway Code)."
+    },
+    "rec-f119": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Warning for low flying aircraft or sudden aircraft noise",
+        "Start of an airport area",
+        "Direction to the passenger terminal of the nearest airport",
+        "End of the airport area"
+      ],
+      "explanation": "Sign F119 indicates the beginning of an airport area (art. 71.2 of the Highway Code)."
+    },
+    "rec-f120": {
+      "question": "What does this traffic sign mean?",
+      "options": [
+        "Beginning of an airport area with special police regulations",
+        "Warning for sudden noise from aircraft taking off",
+        "End of an airport area",
+        "Prohibition on standing still or parking on access roads to the airport"
+      ],
+      "explanation": "Sign F120 indicates the end of an airport area (art. 71.2 of the Highway Code)."
+    },
+    "iden-c39": {
+      "question": "Which sign indicates an overtaking ban for trucks with a maximum authorized mass of more than 3.5 tons?",
+      "options": [
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign"
+      ],
+      "explanation": "Sign C39 prohibits trucks with a GVW over 3.5 tonnes from overtaking multi-track vehicles."
+    },
+    "iden-e3": {
+      "question": "Which sign prohibits both standing still and parking?",
+      "options": [
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign"
+      ],
+      "explanation": "Sign E3 (blue sign with red cross) prohibits both standing still and parking."
+    },
+    "iden-f3b": {
+      "question": "Which sign indicates the end of a built-up area?",
+      "options": [
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign",
+        "Traffic sign"
+      ],
+      "explanation": "Sign F3b shows the silhouette of the built-up area with a diagonal red line and indicates the end of the built-up area."
+    },
+    "rule-estep-trottoir-2022": {
+      "question": "Can you ride a motorized e-scooter on the sidewalk?",
+      "options": [
+        "No, e-scooters follow the rules for cyclists and should never be ridden on the sidewalk (unless you walk them by the hand)",
+        "Yes, as long as you don't drive faster than 6 km/h",
+        "Yes, but only if there is no cycle path",
+        "Yes, but only within built-up areas"
+      ],
+      "explanation": "Since July 1, 2022 (Act May 15, 2022, art. 3, which amends art. 7bis), drivers of motorized propulsion equipment are equated with cyclists. They are no longer allowed to drive on the sidewalk, regardless of their speed."
+    },
+    "rule-estep-snelheid-2022": {
+      "question": "What is the maximum construction speed of a motorized propulsion device (such as an e-scooter) to be allowed to drive on public roads?",
+      "options": [
+        "18 km/h",
+        "25 km/h",
+        "30 km/h",
+        "45 km/h"
+      ],
+      "explanation": "According to Article 2.15.2 of the Highway Code, the maximum speed due to the design of a motorized propulsion device is a maximum of 25 km/h."
+    },
+    "rule-estep-parkeren-2022": {
+      "question": "Where can you leave an electric shared scooter after your ride?",
+      "options": [
+        "Random on the sidewalk, as long as it's flat on the ground",
+        "In the middle of the cycle path",
+        "Outside the road and parking lanes, without hindering or endangering other road users",
+        "Only in paid car parks"
+      ],
+      "explanation": "Article 23.3 requires that propulsion devices such as e-scooters be positioned outside the roadway and parking lanes, without hindering or endangering other road users. Specific drop zones are a municipal regulation, not a federal highway code rule."
+    },
+    "rule-gsm-houder-2022": {
+      "question": "Under what conditions is a driver allowed to use a smartphone for navigation while driving?",
+      "options": [
+        "As long as the device is on the driver's lap",
+        "When the driver holds the device with one hand",
+        "As long as the speaker is at maximum volume",
+        "Only when the device is attached to the vehicle in a specially intended holder"
+      ],
+      "explanation": "Article 8.4 of the Highway Code prohibits the use, holding or manipulation of a mobile device with a screen, unless it is attached to the vehicle in a suitable holder."
+    },
+    "rule-speed-pedelec-rijbewijs-2022": {
+      "question": "What minimum driving license do you need to drive a speed pedelec on public roads?",
+      "options": [
+        "At least a category AM driving license (moped) or category B (car)",
+        "No driver's license is required",
+        "Mandatory motorcycle license category A",
+        "Only a special bicycle certificate from the municipality"
+      ],
+      "explanation": "A speed pedelec is categorized as a class P moped. The driver must be at least 16 years old and have at least an AM driving license or a car driving license B."
+    },
+    "rule-speed-pedelec-snelheid-2022": {
+      "question": "Up to what maximum speed may the pedal assistance of a speed pedelec legally remain active?",
+      "options": [
+        "25 km/h",
+        "45 km/h",
+        "35 km/h",
+        "50 km/h"
+      ],
+      "explanation": "According to Article 2.17 of the Highway Code, a speed pedelec provides pedal assistance up to a maximum of 45 km/h. Above that speed, the auxiliary engine must switch off automatically."
+    },
+    "rule-velomobiel-hoogte-2022": {
+      "question": "Where on a velomobile should the mandatory reflective strip be placed?",
+      "options": [
+        "On the sides",
+        "Front only",
+        "Rear only",
+        "On the roof"
+      ],
+      "explanation": "Article 82.1.2, 6° prescribes that velomobiles must have a yellow or orange reflective strip on their sides."
+    },
+    "rule-reddingsstrook-vorming-2022": {
+      "question": "How are drivers supposed to form a rescue lane on a road with three lanes in the same direction in the event of a traffic jam?",
+      "options": [
+        "All cars must immediately swerve to the emergency lane",
+        "Vehicles in the middle lane must stop and turn off their engines",
+        "The two right lanes deviate to the left and the left lane to the right",
+        "The leftmost lane deviates as much as possible to the left, the other two lanes deviate as much as possible to the right"
+      ],
+      "explanation": "According to Articles 9.8 and 2.70, drivers in the far left lane must swerve as much as possible to the left and drivers in the other lanes to the right, so that there is free passage between them."
+    },
+    "rule-ritsen-locatie": {
+      "question": "Where should you merge in slowed down traffic during a lane reduction (zipping)?",
+      "options": [
+        "Just before the narrowing of the lane",
+        "At least 500 meters before the narrowing",
+        "As soon as you see the first road works announcement board",
+        "On the emergency lane to move forward more quickly"
+      ],
+      "explanation": "According to Article 12bis, drivers must continue driving in very slow traffic until just before the narrowing and only merge there."
+    },
+    "rule-ritsen-voorrang": {
+      "question": "How does priority work with mandatory zipping at the point of narrowing?",
+      "options": [
+        "Drivers in the main lane always have priority and do not have to let anyone in between",
+        "Drivers in the free lane must alternately give way to one merging driver",
+        "Whoever accelerates fastest has priority",
+        "Only trucks must give way to cars"
+      ],
+      "explanation": "Article 12bis stipulates that drivers in the free lane at the narrowing point must alternately give way to one merging vehicle."
+    },
+    "rule-fietsstraat-inhalen": {
+      "question": "Can a car overtake a cyclist in a bicycle street?",
+      "options": [
+        "Yes, if there is at least 1 meter between them",
+        "Yes, if the cyclist drives slower than 15 km/h",
+        "No, motor vehicles are never allowed to overtake cyclists in a bicycle street",
+        "Only if the cyclist expressly gives a hand gesture"
+      ],
+      "explanation": "In a bicycle street (art. 22novies) it is prohibited for motor vehicles to overtake cyclists at all times."
+    },
+    "rule-fietsstraat-snelheid": {
+      "question": "What is the absolute maximum speed for all traffic in a bicycle street?",
+      "options": [
+        "15 km/h",
+        "20 km/h",
+        "25 km/h",
+        "30 km/h"
+      ],
+      "explanation": "According to Article 22novies, the speed in a bicycle street may never exceed 30 km/h, neither for cars nor for cyclists."
+    },
+    "rule-fietser-b22": {
+      "question": "What does this permission sign (B22) allow for cyclists and drivers of speed pedelecs at a red traffic light?",
+      "options": [
+        "Cyclists may turn right at red lights, provided they give priority to other traffic and pedestrians",
+        "Cyclists must stop until the light turns green",
+        "Cyclists are automatically given absolute priority over crossing traffic when turning",
+        "All motorized vehicles are also allowed to turn right on red"
+      ],
+      "explanation": "Traffic sign B22 allows cyclists and speed pedelecs to continue and turn right at red or orange-yellow lights, provided they give way (art. 67.3)."
+    },
+    "rule-fietser-b23": {
+      "question": "What does this permission sign (B23) mean for cyclists and drivers of speed pedelecs at a red traffic light?",
+      "options": [
+        "Cyclists have to wait until it turns green before they can continue straight",
+        "Cyclists may ride straight through a red light, provided they give way to other traffic and pedestrians",
+        "Cyclists may turn left without stopping",
+        "The red light is defective and disabled"
+      ],
+      "explanation": "Sign B23 allows cyclists and drivers of speed pedelecs to drive straight ahead at a red or orange-yellow light, provided they give way (art. 67.3)."
+    },
+    "rule-voorrang-aardeweg": {
+      "question": "Does a driver coming from the right on a dirt road have priority over a driver on a public road with a carriageway?",
+      "options": [
+        "Yes, priority from the right applies always and everywhere",
+        "Only if the driver is driving an agricultural vehicle on the dirt road",
+        "No, anyone coming from a dirt road or a path onto a public road with a carriageway must give way",
+        "Only if the road is narrower than 3 meters"
+      ],
+      "explanation": "According to Article 12.3.1, b), every driver must give way when coming from an earth road or a path onto a public road with a carriageway."
+    },
+    "rule-voorrang-uitrit": {
+      "question": "Who has priority when a driver leaves a garage, parking lot or private property onto a public road?",
+      "options": [
+        "The driver coming out of the garage, coming from the right",
+        "The driver who leaves the garage, provided he blows the horn",
+        "Pedestrians have to wait, but vehicles have priority",
+        "Road users on public roads; the exiting driver performs a maneuver and must give priority to everyone"
+      ],
+      "explanation": "Driving onto a public road from a property or parking lot is, according to Article 12.4, a maneuver in which priority must be given to all other road users."
+    },
+    "rule-voorrang-afslaan-tegenligger": {
+      "question": "You turn left at a similar intersection. Do you have to give priority to an oncoming car that wants to drive straight ahead?",
+      "options": [
+        "Yes, anyone turning left must give priority to oncoming traffic going straight ahead or turning right",
+        "No, because whoever turns left has priority from the right compared to the oncoming vehicle",
+        "Only if the oncoming vehicle is already stopped at the intersection",
+        "Only within built-up areas"
+      ],
+      "explanation": "According to article 19.3.3°, the driver turning to the left must give priority to oncoming traffic on the carriageway he is about to leave."
+    },
+    "rule-voorrang-tram-algemeen": {
+      "question": "Does the general right-of-way priority apply to a tram at an intersection without traffic signs or traffic lights?",
+      "options": [
+        "Yes, a tram must always give priority to cars from the right",
+        "No, a tram has priority over all other road users, both from the left and from the right",
+        "Only if the tram comes from the left",
+        "Only if the tram has passengers on board"
+      ],
+      "explanation": "According to Articles 12.1 and 12.3.1, rail vehicles (trams) always have priority over other road users, unless otherwise arranged by traffic lights or authorized persons."
+    },
+    "rule-voorrang-tram-voetganger": {
+      "question": "Should a tram stop for a pedestrian crossing on a zebra crossing without traffic lights?",
+      "options": [
+        "Yes, pedestrians on a zebra crossing always have absolute priority over all vehicles including trams",
+        "Only if the pedestrian is a child or elderly person",
+        "No, the tram retains its right of way and does not have to stop for pedestrians crossing",
+        "Only at night when the tram has lights on"
+      ],
+      "explanation": "According to Article 12.1, every road user, including a crossing pedestrian, must give priority to rail vehicles such as the tram."
+    },
+    "rule-bus-bebouwde-kom": {
+      "question": "What should you do if a scheduled bus wants to leave its stop within a built-up area with flashing lights?",
+      "options": [
+        "Sound the horn and drive past quickly before the bus leaves",
+        "Always overtake on the left side",
+        "Just keep your speed; the bus has to wait",
+        "Slow down and stop if necessary to give the bus priority to leave the stop"
+      ],
+      "explanation": "Within built-up areas, according to Article 39, you must slow down and, if necessary, stop to give a bus that turns on its direction indicator the opportunity to leave its stop."
+    },
+    "rule-bus-buiten-bebouwde-kom": {
+      "question": "Do you have to stop outside the built-up area for a scheduled bus that wants to drive away from a bus stop with its direction indicator?",
+      "options": [
+        "No, the obligation to give priority to a driving bus only applies within built-up areas",
+        "Yes, this rule applies everywhere on public roads",
+        "Yes, but only on roads with a speed limit of 70 km/h",
+        "Only when the bus driver waves his hand"
+      ],
+      "explanation": "Article 39 obliges drivers to give way to a bus driving away only within built-up areas. Outside built-up areas, the bus driver must give priority before driving onto the road."
+    },
+    "rule-manoeuvre-achteruitrijden": {
+      "question": "Who has priority when you reverse out of a street or parking space?",
+      "options": [
+        "You, when you're already on the road with half the car",
+        "All other road users; Reversing is a maneuver where you must give priority to everyone",
+        "You have priority over cyclists and pedestrians",
+        "The priority of the right continues to apply"
+      ],
+      "explanation": "Reversing is a maneuver according to article 12.4. The driver performing a maneuver must give priority to all other road users."
+    },
+    "rule-manoeuvre-rijstrookwissel": {
+      "question": "What are the rules when changing lanes on a multi-lane road (other than a zipper situation)?",
+      "options": [
+        "As soon as you turn on your turn signal, drivers behind you in the lane in front of you must brake",
+        "You may only change if there is no other vehicle in sight within 500 meters",
+        "You are performing a maneuver and must give way to the drivers in the lane you are going to",
+        "Drivers in the left lane always have priority over drivers in the right lane"
+      ],
+      "explanation": "Changing lanes is a maneuver (art. 12.4). You must turn on your turn signal in time and give priority to traffic in the target lane."
+    },
+    "rule-oversteekplaats-fietser": {
+      "question": "Does a cyclist at a bicycle crossing (indicated by white blocks) automatically have priority over approaching cars on the road?",
+      "options": [
+        "Yes, just like pedestrians on a zebra crossing, cyclists crossing the road always have priority",
+        "Only if the cyclist comes from the right",
+        "Only if the cyclist cycles faster than 20 km/h",
+        "No, cyclists at a crossing must give way to approaching traffic on the roadway (unless traffic lights are green)"
+      ],
+      "explanation": "According to Article 40ter, cyclists do not have priority at a crossing bicycle crossing. They may only enter the crossing with caution, taking into account approaching traffic."
+    },
+    "rule-fietser-op-zebrapad": {
+      "question": "Does a cyclist who cycles across a zebra crossing have the same priority as a pedestrian?",
+      "options": [
+        "No, only those who dismount and walk with their bicycle in their hands are considered pedestrians and have priority",
+        "Yes, every cyclist on a zebra crossing has priority",
+        "Yes, provided he does not drive faster than 10 km/h",
+        "Only if there is no cycle path nearby"
+      ],
+      "explanation": "A cyclist who remains seated on his bicycle at a zebra crossing does not have pedestrian priority (art. 40.4.2°). Only when he gets off and goes on foot does he have priority as a pedestrian."
+    },
+    "rule-parkeren-zebrapad-afstand": {
+      "question": "At what minimum distance before a pedestrian crossing is stopping and parking on the road prohibited?",
+      "options": [
+        "At least 10 meters",
+        "At least 5 meters",
+        "At least 3 meters",
+        "At least 15 meters"
+      ],
+      "explanation": "Article 24.4° prohibits standing and parking at the crossing and on the roadway within a distance of 5 meters in front of the crossing."
+    },
+    "rule-parkeren-bushalte-afstand": {
+      "question": "Within what distance on either side of a bus stop sign is parking prohibited if there are no road markings?",
+      "options": [
+        "5 meters on either side",
+        "10 meters on either side",
+        "15 meters on either side of the board",
+        "25 meters on either side"
+      ],
+      "explanation": "According to article 25.1.2°, parking is prohibited less than 15 meters on either side of the sign indicating a bus or tram stop."
+    },
+    "rule-stilstaan-vs-parkeren": {
+      "question": "According to the highway code, what is the strict difference between standing still and parking?",
+      "options": [
+        "Standing still is when the engine is running; when the engine is off it is always parking",
+        "Standing still may last a maximum of 15 minutes regardless of the activity",
+        "There is no legal difference between standing still and parking",
+        "Standing still is only the time needed to allow people to get in or out or to load or unload goods; everything else is parking"
+      ],
+      "explanation": "According to Articles 2.22 and 2.23, standing still is limited to the time necessary for the boarding or disembarking of persons or the loading and unloading of goods. Any other standing still legally counts as parking."
+    },
+    "rule-parkeren-kruispunt-afstand": {
+      "question": "Within what distance from an intersection is it prohibited to park a vehicle on the road?",
+      "options": [
+        "Less than 5 meters from the extension of the outer edge of the transverse carriageway",
+        "Less than 2 meters from the intersection",
+        "Less than 10 meters from the intersection",
+        "Parking at an intersection is only prohibited if there is a yellow cross"
+      ],
+      "explanation": "Article 24, 7° prohibits standing or parking less than 5 meters from the extension of the nearest edge of the transverse carriageway of an intersection."
+    },
+    "rule-parkeren-brandkraan": {
+      "question": "At what minimum distance in front of or behind another stationary or parked vehicle are you not allowed to park?",
+      "options": [
+        "Less than 30 centimeters",
+        "Less than 1 meter",
+        "Less than 3 meters",
+        "There is no minimum distance as long as you don't collide"
+      ],
+      "explanation": "Article 25.1, 1° prohibits parking less than 1 meter in front of or behind another stationary or parked vehicle, and anywhere where the entry or exit of another vehicle would be impeded."
+    },
+    "rule-verlichting-tunnels": {
+      "question": "Which lights must be on when you enter a lighted tunnel during the day?",
+      "options": [
+        "The four direction indicators",
+        "Only the parking lights are sufficient",
+        "The dipped beams (or main beams) must be on, even in a lit tunnel",
+        "No lighting whatsoever when the tunnel is lit"
+      ],
+      "explanation": "A tunnel rarely offers more than 200 meters of clear visibility, even during the day; As a result, the general obligation of Article 30.1 to use the dipped beams (or high beams) applies. The highway code does not mention tunnels separately, but that visibility criterion almost always applies in practice."
+    },
+    "rule-verlichting-duisternis": {
+      "question": "From what point onwards must visibility be reduced during the day due to fog, snow or rain, at least the dipped beam headlights must be switched on?",
+      "options": [
+        "Visibility from less than 500 meters",
+        "Visibility from less than 300 meters",
+        "Only when you can see less than 50 meters away",
+        "Once visibility is reduced to less than approximately 200 metres"
+      ],
+      "explanation": "Article 30.1 requires the use of dipped beam headlights (or high beam headlights) between dusk and dawn, and during the day when visibility is less than approximately 200 meters."
+    },
+    "rule-grootlicht-tegenligger": {
+      "question": "What should you do with your high beams when an oncoming car approaches?",
+      "options": [
+        "Immediately switch to dipped beam as soon as the oncoming vehicle can be dazzled",
+        "Leave the high beams on when the street is unlit",
+        "Flash the high beams briefly and leave them on",
+        "Switch to parking lights only"
+      ],
+      "explanation": "According to Article 31.1, high beams must be extinguished and replaced by dipped beams as soon as an oncoming vehicle approaches to avoid dazzling."
+    },
+    "rule-inhalen-kruispunt": {
+      "question": "Are you allowed to overtake another car on the left at an intersection where priority from the right applies?",
+      "options": [
+        "Yes, as long as you don't drive faster than 50 km/h",
+        "No, overtaking a system of vehicles or a car on the left is prohibited at an intersection with priority from the right",
+        "Yes, but only if the intersection is clearly visible",
+        "Only if you use your horn"
+      ],
+      "explanation": "Article 17.2, 2°a prohibits overtaking a team or a motor vehicle with more than two wheels on the left at intersections where priority applies from the right."
+    },
+    "rule-inhalen-oversteekplaats": {
+      "question": "Are you allowed to overtake a vehicle that slows down or stops at a zebra crossing without traffic lights?",
+      "options": [
+        "Yes, provided you swerve to the left",
+        "Yes, if you don't see any pedestrians walking",
+        "No, it is strictly forbidden to overtake a vehicle approaching or stopping in front of a crossing",
+        "Only if you drive past at walking pace"
+      ],
+      "explanation": "Article 17.2, 5° prohibits overtaking a driver who stops in front of or approaches a pedestrian or cyclist crossing."
+    },
+    "rule-snelheid-woonerf": {
+      "question": "What maximum speed applies within a residential area or a property?",
+      "options": [
+        "30 km/h",
+        "10 km/h",
+        "15 km/h",
+        "20 km/h"
+      ],
+      "explanation": "According to Article 22bis, 3°, the speed in a yard or residential area may not exceed 20 km/h for all drivers."
+    },
+    "rule-woonerf-voetganger": {
+      "question": "What special rule applies to pedestrians and children playing within a yard or residential area?",
+      "options": [
+        "They may use the entire width of the public road and play there, without unnecessarily obstructing traffic",
+        "They must remain on the sidewalk",
+        "Children are only allowed to play in the street under the supervision of an adult",
+        "Pedestrians must always give way to approaching cars"
+      ],
+      "explanation": "According to article 22bis.1°, pedestrians may use the entire width of the public road and playing is permitted. Drivers must not endanger them."
+    },
+    "rule-slepen-snelheid": {
+      "question": "What is the maximum speed when a car tows another defective vehicle using a cable or tow bar?",
+      "options": [
+        "40 km/h",
+        "25 km/h",
+        "30 km/h",
+        "50 km/h"
+      ],
+      "explanation": "According to Article 49.1, the speed of a towed vehicle may never exceed 25 km/h during temporary towing with a cable or rod."
+    },
+    "rule-alcohol-alarmfase": {
+      "question": "What immediate measure does the police impose in the event of a breath test with an 'Alarm' result (between 0.5 and 0.8 per mille)?",
+      "options": [
+        "An immediate driving ban of 1 hour",
+        "Only a written warning without a driving ban",
+        "A temporary driving ban of 3 hours with suspension of the driver's license",
+        "A permanent revocation of the driver's license by the court"
+      ],
+      "explanation": "In the event of a breath test in the alarm phase (between 0.22 mg/l and 0.35 mg/l of exhaled air, or 0.5 and 0.8 per mille), an immediate temporary driving ban of 3 hours applies (Road Traffic Act art. 60)."
+    },
+    "rule-alcohol-positief-3uur": {
+      "question": "How long does the temporary driving ban imposed by the police last for a 'Positive' result from 0.8 per mille alcohol in the blood?",
+      "options": [
+        "Minstens 2 uur",
+        "Minstens 4 uur",
+        "Minstens 12 uur",
+        "Minstens 6 uur"
+      ],
+      "explanation": "From 0.35 mg/l exhaled alveolar air (0.8 per mille in the blood), the police imposes an immediate driving ban of at least 6 hours (Road Traffic Act art. 60)."
+    },
+    "rule-autosnelweg-omkeren": {
+      "question": "Are you allowed to turn around or reverse on a motorway if you have missed the exit?",
+      "options": [
+        "No, turning, reversing and driving over the central reservation are strictly prohibited on the motorway",
+        "Yes, if you stay on the emergency lane and turn on four indicators",
+        "Yes, as long as you don't drive backwards faster than 10 km/h",
+        "Only if the police direct traffic"
+      ],
+      "explanation": "According to Article 21.4, it is absolutely forbidden to make turns, reverse or use the central reservation on motorways."
+    },
+    "rule-autosnelweg-pechstrook": {
+      "question": "When can you use the emergency lane on a motorway with a vehicle?",
+      "options": [
+        "To make a phone call or take a rest",
+        "Only in case of breakdown or acute emergency, or when a dynamic traffic sign explicitly allows this",
+        "To drive past a traffic jam on the right to the nearest exit",
+        "When the other lanes are overcrowded"
+      ],
+      "explanation": "According to Articles 9.7 and 21.4, the emergency lane / emergency lane is exclusively intended for vehicles that are forced to stop due to breakdown or emergency, or as a rush-hour lane when indicated."
+    },
+    "rule-autosnelweg-inhalen-rechts": {
+      "question": "When are you allowed to overtake another car on the right on a motorway?",
+      "options": [
+        "When the left lane is traveling at a speed of less than 100 km/h",
+        "When you are in a hurry and the driver on the left does not want to move to the right",
+        "When traffic is in parallel traffic jams and your lane moves faster than the lane to your left",
+        "Overtaking on the right is strictly prohibited under all conceivable circumstances"
+      ],
+      "explanation": "According to Article 16.2, passing vehicles in parallel traffic jams does not count as overtaking. In normal flowing traffic, overtaking on the right is always prohibited."
+    },
+    "rule-rotonde-pinker": {
+      "question": "When should you turn on your right turn signal at a roundabout?",
+      "options": [
+        "Well before you enter the roundabout",
+        "Constantly as long as you continue to drive on the roundabout",
+        "Only if there is a cyclist riding next to you",
+        "When you leave the roundabout, do so in time before your chosen exit"
+      ],
+      "explanation": "You do not have to blink when entering a roundabout. According to Article 19.2, 1°, you are obliged to use your right turn signal as soon as you leave the roundabout."
+    },
+    "rule-rotonde-voorsorteren": {
+      "question": "Which lane do you prefer to choose on a multi-lane roundabout if you want to take the first exit?",
+      "options": [
+        "The leftmost inner lane",
+        "The middle lane",
+        "That doesn't make any legal difference",
+        "The rightmost lane"
+      ],
+      "explanation": "According to the general rule (art. 9.1.1) you must drive as close as possible to the right edge of the roadway. Those who leave the roundabout quickly (first exit) choose the right lane."
+    },
+    "rule-schoolbus-gevaarslichten": {
+      "question": "What should you do if a school bus is stationary and its four direction indicators (hazard lights) and the 'transport of children' sign are on?",
+      "options": [
+        "Sound the horn to warn children crossing the road",
+        "Just keep driving; the warning signal only applies to the bus passengers themselves",
+        "Turn around immediately and choose another route",
+        "Reduce your speed significantly and stop if necessary to ensure the safety of children"
+      ],
+      "explanation": "Article 39bis stipulates that drivers must significantly reduce their speed and, if necessary, stop when a school transport bus is stationary with the hazard lights switched on."
+    },
+    "rule-fietser-naast-elkaar": {
+      "question": "Are two cyclists allowed to ride next to each other on the road outside built-up areas?",
+      "options": [
+        "No, outside built-up areas cyclists must always ride one behind the other",
+        "Yes, cyclists are allowed to ride with a maximum of four people next to each other anytime and anywhere",
+        "Only if the road is wider than 7 meters",
+        "Yes, but they have to drive one behind the other as soon as a vehicle from behind approaches"
+      ],
+      "explanation": "According to Article 43.1, cyclists are allowed to ride two abreast, but outside built-up areas they must ride one behind the other when a vehicle approaching from behind is approaching."
+    },
+    "sit-01-b5-stop": {
+      "question": "You cycle to school and come to this intersection with a STOP sign. Should you stop here?",
+      "options": [
+        "No, as a cyclist I just have to slow down a little.",
+        "Yes, I must come to a complete stop and give priority to traffic from the left and right.",
+        "No, a STOP sign only applies to motorized vehicles."
+      ],
+      "explanation": "A STOP sign (B5) obliges every driver (including cyclists) to stop completely at the stop line and to give priority to drivers on the cross road."
+    },
+    "sit-02-b17-voorrang-rechts": {
+      "question": "You arrive at this intersection with traffic sign B17. What should you do?",
+      "options": [
+        "I make a mandatory stop and give priority to drivers from the left and right.",
+        "I can just drive on because sign B17 gives me priority.",
+        "I slow down and give priority to drivers coming from the right."
+      ],
+      "explanation": "Traffic sign B17 indicates that you are approaching an intersection where general right-of-way priority applies (art. 12.3.1)."
+    },
+    "sit-03-b1-haaientanden": {
+      "question": "You arrive by bike at this intersection with sign B1 and shark teeth. What should you do?",
+      "options": [
+        "I slow down and give priority to drivers on the cross road (from left and right).",
+        "I am always obliged to stop with one foot on the ground, even when there is no traffic approaching.",
+        "I can drive quietly, because shark teeth only apply to motorists."
+      ],
+      "explanation": "Traffic sign B1 (inverted triangle) and shark teeth oblige you to give priority to drivers on the cross road. You should only stop if necessary."
+    },
+    "sit-04-b22-rechtsaf-rood": {
+      "question": "The traffic light is red, but there is sign B22 (yellow bicycle with arrow) on the pole. Are you allowed to turn right?",
+      "options": [
+        "Yes, but only if there is no pedestrian crossing at all.",
+        "Yes, you may turn right at the red light provided you give priority to other road users.",
+        "No, at a red light you always have to wait until it turns green."
+      ],
+      "explanation": "Traffic sign B22 allows cyclists to carefully turn right through the red or orange-yellow light, provided they give priority to other road users."
+    },
+    "sit-05-f49-zebrapad-fietser": {
+      "question": "A pedestrian crosses the zebra crossing and a cyclist approaches. Who should give priority?",
+      "options": [
+        "The pedestrian must stop for the cyclist.",
+        "The cyclist must only give way if the pedestrian has already passed half the zebra crossing.",
+        "The cyclist must give way to the crossing pedestrian."
+      ],
+      "explanation": "Drivers (including cyclists) must give priority to pedestrians who are at or about to enter a crossing (art. 40.4.1)."
+    },
+    "sit-06-b19-smalle-doorgang": {
+      "question": "You approach this narrow passage with traffic sign B19. Who gets to drive through first?",
+      "options": [
+        "The driver from the opposite direction may drive through first.",
+        "You can drive through first because cyclists always have priority at a narrowing.",
+        "The tallest or fastest driver may drive through first."
+      ],
+      "explanation": "Sign B19 prohibits driving into the passageway if it is not possible to cross without the oncoming traffic having to stop. The oncoming vehicle has sign B21 and goes first."
+    },
+    "sit-07-kruispunt-drie-fietsers": {
+      "question": "Three cyclists arrive at this equivalent intersection simultaneously. Who gets to drive through first?",
+      "options": [
+        "Cyclist 2, because he is riding straight ahead.",
+        "Cyclist 1, because he has priority from the right and has no traffic from the right.",
+        "Cyclist 3, because he is riding closest to the middle of the road."
+      ],
+      "explanation": "Without priority signs, priority applies from the right. Cyclist 3 must give way to cyclist 2, who must give way to cyclist 1. Cyclist 1 has no traffic from the right and goes first."
+    },
+    "sit-08-licht-boven-bord": {
+      "question": "The traffic light is green, but there is also a STOP sign on the pole. What should you do?",
+      "options": [
+        "First stop at the STOP sign, and then continue driving when it is still green.",
+        "Stop and give way to crossing traffic from the right.",
+        "Continue without stopping, because working traffic lights take precedence over traffic signs."
+      ],
+      "explanation": "According to Article 6.3 of the Highway Code, the priority signs on the same road no longer apply as soon as the traffic lights are operational."
+    },
+    "sit-09-fietszone-f111": {
+      "question": "You are riding in this bicycle street (cycling zone, sign F111). What rule applies here for motorists?",
+      "options": [
+        "Motor vehicles are not allowed to overtake cyclists and the speed limit is 30 km/h.",
+        "Motor vehicles may always overtake cyclists provided they keep a minimum distance of 1 meter to the side.",
+        "Motor vehicles are not allowed to drive at all in a cycling zone."
+      ],
+      "explanation": "In a cycling zone (sign F111), motor vehicles are not allowed to overtake cyclists and a maximum speed of 30 km/h applies everywhere (art. 22novies)."
+    },
+    "sit-10-politieagent-halt": {
+      "question": "The police officer stands crosswise with his arms stretched horizontally at the intersection. What does this order mean?",
+      "options": [
+        "Continue if you want to turn right.",
+        "Stop for all road users approaching the officer from the front or behind.",
+        "Stopping only for motorized vehicles, not for cyclists or pedestrians."
+      ],
+      "explanation": "The horizontally extended arms of an authorized person mean 'stop' for all road users approaching from directions that cross the officer's chest or back (art. 4.1)."
+    },
+    "sit-11-plaats-geen-fietspad": {
+      "question": "There is no cycle path on this road, only a footpath. Where should you ride as a cyclist (10 years and older)?",
+      "options": [
+        "Right on the road.",
+        "On the sidewalk, as long as there are no pedestrians walking.",
+        "Left on the road against traffic to see cars approaching."
+      ],
+      "explanation": "If there is no cycle path, cyclists (10 years and older) must ride on the right of the road. The footpath is reserved for pedestrians (art. 9.1.2)."
+    },
+    "sit-12-step-trottoir": {
+      "question": "You ride a non-motorized scooter on public roads. Where should you drive?",
+      "options": [
+        "Always mandatory on the road between the cars.",
+        "That depends on your speed: at walking pace you follow the rules for pedestrians, faster those for cyclists.",
+        "Always on the cycle path, regardless of speed."
+      ],
+      "explanation": "Users of non-motorized propulsion devices follow the rules for pedestrians as long as they do not travel faster than walking pace. If they drive faster, the rules for cyclists apply (art. 7bis)."
+    },
+    "sit-13-bebouwde-kom-naast-elkaar": {
+      "question": "Two cyclists ride next to each other in a built-up area and a car approaches behind them. What should cyclists do?",
+      "options": [
+        "They must immediately drive one after the other.",
+        "They must stop and stand on the side of the road.",
+        "They may continue to drive next to each other, as long as crossing with oncoming traffic remains possible."
+      ],
+      "explanation": "Within built-up areas, cyclists are allowed to ride two abreast. They must only drive one behind the other when crossing with an oncoming vehicle is otherwise not possible (art. 43.2)."
+    },
+    "sit-14-fietspad-d7-enkelrichting": {
+      "question": "Are you allowed to cycle in the opposite direction on this cycle path indicated by sign D7?",
+      "options": [
+        "No, a cycle path may only be used in the direction of travel in which the D7 sign is visible.",
+        "Yes, you can always cycle in both directions on a cycle path.",
+        "Yes, but only if you live within a radius of 500 meters."
+      ],
+      "explanation": "A cycle path indicated with sign D7 may only be used in the direction in which the sign is visible, unless an undersign or road marking indicates that it is a two-way cycle path (art. 9.1.2.1°)."
+    },
+    "sit-15-kind-voetpad": {
+      "question": "Until what age are children allowed to ride a bicycle on the sidewalk?",
+      "options": [
+        "Up to 6 years.",
+        "Up to 10 years, provided they do not endanger pedestrians.",
+        "Children are never allowed to cycle on the sidewalk."
+      ],
+      "explanation": "Children under the age of 10 may ride their bicycle on the sidewalk or raised verge, provided they do not endanger other road users (art. 9.1.2.3°, increased from 9 to 10 years in 2022)."
+    },
+    "sit-16-voetganger-links-rijbaan": {
+      "question": "There is no sidewalk, verge or cycle path. On which side should pedestrians step onto the roadway?",
+      "options": [
+        "On the right, in the same direction as motorized traffic.",
+        "Pedestrians should never walk on the roadway if there is no sidewalk.",
+        "On the left side of the road, so that they can clearly see oncoming traffic approaching."
+      ],
+      "explanation": "When pedestrians have to use the road due to the lack of a sidewalk, accessible shoulder or cycle path, they must step to the left of the road compared to their walking direction (art. 42.2.1°)."
+    },
+    "sit-17-b9-voorrangsweg": {
+      "question": "You are driving on this road with traffic sign B9 (orange/yellow diamond). What priority rule applies here?",
+      "options": [
+        "Drivers from side streets must give you priority; you are driving on a priority road.",
+        "Right-hand priority still applies at every intersection.",
+        "This sign only indicates the end of the built-up area."
+      ],
+      "explanation": "Traffic sign B9 indicates that you are driving on a priority road. Drivers coming from side roads must give way to drivers on the main road (art. 67.3)."
+    },
+    "sit-18-b21-voorrang-tegenliggers": {
+      "question": "You approach this narrow passage with traffic sign B21 (blue square with white and red arrow). Who gets to drive through first?",
+      "options": [
+        "The oncoming vehicle can always drive through first.",
+        "You can drive through first; oncoming traffic must give way.",
+        "The largest car always goes first."
+      ],
+      "explanation": "Traffic sign B21 indicates that drivers have priority over oncoming drivers in a narrow passage (art. 67.4)."
+    },
+    "sit-19-f19-beperkt-eenrichting": {
+      "question": "You cycle to this street with sign F19 and bottom sign M2 (bicycle with arrows). What does this mean?",
+      "options": [
+        "Cyclists may enter this one-way street in both directions (limited one-way traffic).",
+        "Cyclists are only allowed to ride here between 9am and 5pm.",
+        "Cyclists must dismount and continue on foot."
+      ],
+      "explanation": "Sign F19 with subsign M2 indicates a street with limited one-way traffic (SUL): motorized traffic may only drive in one direction, but cyclists may ride in both directions (art. 65.2 & art. 71)."
+    },
+    "sit-20-f4a-zone-30": {
+      "question": "You drive past traffic sign F4a (zone 30). What speed limit applies from here?",
+      "options": [
+        "The speed limit is 50 km/h, except on school streets.",
+        "The maximum speed is 30 km/h in the entire zone up to the zone end sign.",
+        "The speed limit only applies during school hours."
+      ],
+      "explanation": "Traffic sign F4a indicates the start of a zone in which the speed is limited everywhere to a maximum of 30 km/h, until sign F4b indicates the end of the zone (art. 71 & art. 22quater)."
+    },
+    "sit-21-rotonde-voorrang": {
+      "question": "You approach this roundabout indicated by signs D5 and B1 with shark teeth. Who has priority?",
+      "options": [
+        "Drivers already driving on the roundabout have priority over oncoming traffic.",
+        "As the driving driver, you have priority from the right at the roundabout.",
+        "Whoever drives fastest always has priority."
+      ],
+      "explanation": "When entering a roundabout (sign D5 in combination with B1 and shark teeth), you must give priority to all drivers already driving on the roundabout (art. 12.3.1 and art. 67.2)."
+    },
+    "sit-22-overweg-slagbomen": {
+      "question": "The red lights flash and the railway crossing barriers go down. What should you do?",
+      "options": [
+        "Cross quickly as long as the barrier is not completely closed.",
+        "Stop immediately at the stop line or traffic light and wait until the lights go out and the barriers are fully open.",
+        "Sound the horn to warn the train driver that you want to pass."
+      ],
+      "explanation": "As soon as the red lights flash or the barriers start moving, it is prohibited to drive onto the level crossing. Drivers are obliged to stop (art. 20.3, 2°)."
+    },
+    "sit-23-voorsorteren-pijlen": {
+      "question": "You are driving in the lane with the arrow pointing to the left. Are you allowed to drive straight ahead at the intersection?",
+      "options": [
+        "Yes, if there is no other traffic driving next to you at that moment.",
+        "Yes, as long as you turn on your right turn signal.",
+        "No, pre-sorting arrows on the road surface require you to follow the indicated direction."
+      ],
+      "explanation": "Pre-sorting arrows placed on the roadway oblige drivers to follow the direction indicated by the arrows (art. 77.1)."
+    },
+    "sit-24-fietssuggestiestrook": {
+      "question": "You drive by car along this red-ochre colored bicycle suggestion lane (without traffic sign D7 or white broken line). Can you drive this?",
+      "options": [
+        "Yes, a bicycle lane is an integral part of the roadway; cars may drive on it, but may not endanger or hinder cyclists.",
+        "No, a bicycle lane is exclusively reserved for cyclists and prohibited for cars.",
+        "Only if you drive faster than 50 km/h."
+      ],
+      "explanation": "A bicycle lane is not a real bicycle path and does not have the legal status of a reserved section: it is part of the roadway over which cars are allowed to drive without hindering cyclists (art. 2.62 & art. 9.1.2)."
+    },
+    "sit-25-erf-woonerf-f12a": {
+      "question": "You enter a street with traffic sign F12a (yard/residential area). What rule applies here for pedestrians and speed?",
+      "options": [
+        "The speed limit is 30 km/h and pedestrians must stay on the sidewalk.",
+        "The speed limit is 20 km/h and pedestrians are allowed to use and play on the full width of the public road.",
+        "Motor vehicles are prohibited here at all times."
+      ],
+      "explanation": "Within a yard or residential area (sign F12a), a maximum speed of 20 km/h applies and pedestrians may use the entire width of the public road (art. 22bis)."
+    },
+    "sit-26-prioritair-voertuig": {
+      "question": "An ambulance is approaching behind you with blue flashing lights and the special sound device (siren) switched on. What should you do?",
+      "options": [
+        "Just keep your speed; the vehicle will overtake you automatically.",
+        "Immediately brake hard and stop in the middle of the road.",
+        "Immediately clear the passage, slow down and, if necessary, stop or swerve to give way."
+      ],
+      "explanation": "As soon as a priority vehicle uses its blue flashing lights and siren, every road user must immediately clear the passage and give way (art. 38)."
+    },
+    "sit-27-doorlopende-witte-streep": {
+      "question": "You are driving behind this slow tractor on a road with a continuous white line. Can you overtake the tractor by crossing the line?",
+      "options": [
+        "No, it is strictly forbidden to drive over or cross a solid white line, not even to overtake a slow vehicle.",
+        "Yes, you can always overtake agricultural vehicles and tractors across a continuous line.",
+        "Yes, as long as you don't drive faster than 30 km/h."
+      ],
+      "explanation": "A continuous white line may under no circumstances be crossed (art. 72.2). Overtaking by driving over the solid line is prohibited, even with a slow tractor."
+    },
+    "sit-28-parkeren-trottoir-verbod": {
+      "question": "Are you allowed to park your car with two wheels on the sidewalk as shown in this photo, if there is no traffic sign E9b?",
+      "options": [
+        "Yes, as long as there is at least 1 meter of space for pedestrians.",
+        "No, parking on the sidewalk is prohibited unless a specific traffic sign (such as E9b) expressly allows this.",
+        "Yes, but only at night and during weekends."
+      ],
+      "explanation": "Standing still and parking on the sidewalk is prohibited according to Article 24.1°, unless sign E9b explicitly allows this (Article 23.1 and Article 70)."
+    },
+    "sit-29-busstrook-f17": {
+      "question": "You drive a normal passenger car. Are you allowed to drive on this special roadbed or bus lane (sign F17 and marking 'BUS')?",
+      "options": [
+        "Yes, if there is no bus in sight at that moment.",
+        "Yes, to overtake a line of cars on the right.",
+        "No, regular cars are only allowed to drive in the immediate vicinity of an intersection to change directions."
+      ],
+      "explanation": "A bus lane or special road surface (sign F17) is reserved for public transport. Other drivers may only drive the last few meters to turn at an intersection (art. 72.5)."
+    },
+    "sit-30-blindengeleidehond-oversteken": {
+      "question": "A person with a white cane or guide dog wants to cross. What should you do as an approaching driver?",
+      "options": [
+        "Give way and in all circumstances yield and stop to allow the person to cross safely.",
+        "Briefly honk the horn to let us know that you are passing by.",
+        "Only stop if the person is already in the middle of the road."
+      ],
+      "explanation": "Drivers must in all circumstances give way and stop for blind people with a white cane or persons with a guide dog who are on the roadway (art. 40.2)."
+    },
+    "sit-31-rechtsaf-fietser-voorrang": {
+      "question": "You want to turn right by car at this intersection while a cyclist continues straight on the cycle path. Who has priority?",
+      "options": [
+        "The car, because turning right is a shorter turn.",
+        "The cyclist who continues straight on the same road has priority over the turning car.",
+        "Whoever reaches the intersection first has priority."
+      ],
+      "explanation": "A driver who changes direction (turning right) must give priority to other road users (such as cyclists) who continue to drive straight on the same public road (art. 19.3.2°)."
+    },
+    "sit-32-knipperlicht-beweegbare-brug": {
+      "question": "You approach this movable bridge where two red lights flash alternately. What does this signal mean?",
+      "options": [
+        "The bridge is open to shipping; it is forbidden to drive past the stop signal.",
+        "You can continue driving if you don't see a boat sailing.",
+        "The signal only applies to trucks heavier than 3.5 tons."
+      ],
+      "explanation": "Two alternately flashing red lights at a movable bridge mean 'prohibition on driving past the stop line or traffic light' (art. 64.1)."
+    },
+    "sit-33-geel-knipperlicht-kruispunt": {
+      "question": "The traffic lights at this intersection are flashing orange-yellow and there are no priority signs. Which priority rule applies?",
+      "options": [
+        "Drivers on the widest road always automatically have priority.",
+        "The general right-of-way priority applies to the intersection.",
+        "Everyone must come to a complete stop for 5 seconds."
+      ],
+      "explanation": "When traffic lights flash orange-yellow and there are no priority signs, the normal priority rules apply, namely the priority from the right (art. 6.3 & art. 12.3.1)."
+    },
+    "sit-34-fietsopstelvak-f107": {
+      "question": "Where should motorists stop at a red traffic light with a bicycle parking space (OFOS, sign F107) on the roadway?",
+      "options": [
+        "In the middle of the green bicycle parking area.",
+        "At the second stop line just before the traffic lights.",
+        "Before the first stop line, so that the line-up area remains completely free for cyclists and two-wheelers."
+      ],
+      "explanation": "Motorists must stop before the first stop line. The space between the two stop lines (the bicycle parking area, sign F107) is reserved for cyclists and two-wheeled moped riders (art. 77.8)."
+    },
+    "sit-35-schoolstraat-c3": {
+      "question": "What does sign C3 with the sign 'Schoolstraat' mean at the beginning of this street during the indicated hours?",
+      "options": [
+        "The street is closed to all motor vehicles during school start and end hours.",
+        "Cars are only allowed to drive there if they turn on their four hazard lights.",
+        "Parents who take their children to school by car are always allowed to drive through."
+      ],
+      "explanation": "In a school street (art. 2.68 and art. 22decies), the public road is closed to motor vehicles during certain hours. Only pedestrians, cyclists and emergency services are allowed through."
+    },
+    "sit-36-spitsstrook-matrixbord": {
+      "question": "A green arrow pointing downwards lights up on the matrix board above the emergency lane/rush-hour lane. Are you allowed to drive on this lane?",
+      "options": [
+        "No, the hard shoulder may never be used for driving.",
+        "Yes, the green arrow indicates that the rush hour lane is open as an extra lane.",
+        "Only if you maintain a speed of at least 130 km/h."
+      ],
+      "explanation": "When the dynamic lane signaling shows a green arrow above the rush-hour lane, it may be used as a full-fledged lane (art. 9.7 & art. 65.4)."
+    },
+    "sit-37-tram-halte-uitstappen": {
+      "question": "A tram stops on the carriageway at a stop without a raised platform and passengers get off. What should you do as a following driver?",
+      "options": [
+        "Drive quickly around the tram on the left.",
+        "Sound the horn so that the travelers move aside.",
+        "Stop at the entry and exit sides to allow travelers to safely reach the roadway or sidewalk."
+      ],
+      "explanation": "When a tram stops without a raised platform, drivers must stop on the boarding and alighting side to allow passengers to cross safely (art. 40.1)."
+    },
+    "sit-38-bevoegd-persoon-arm-omhoog": {
+      "question": "A police officer stands at the intersection with one arm raised vertically. What does this order mean?",
+      "options": [
+        "Stop for all road users from all directions, except those already at the intersection.",
+        "Stopping only for cyclists and pedestrians.",
+        "Traffic is allowed to move at a faster pace."
+      ],
+      "explanation": "A vertically raised arm of an authorized person means 'attention and stop' for all road users from all directions, except those already at the intersection (art. 4.1)."
+    },
+    "sit-39-afstand-inhalen-fietser": {
+      "question": "What minimum lateral distance must a car maintain when overtaking a cyclist outside built-up areas?",
+      "options": [
+        "At least 0.5 meters.",
+        "At least 1.5 meters.",
+        "At least 1 meter."
+      ],
+      "explanation": "Outside built-up areas, a driver must leave a lateral space of at least 1.5 meters when overtaking a cyclist or pedestrian (within built-up areas this is at least 1 meter, art. 40ter)."
+    },
+    "sit-40-reddingsstrook-file": {
+      "question": "There is a traffic jam on a two-lane highway. How should drivers form a rescue lane?",
+      "options": [
+        "All vehicles must move to the emergency lane.",
+        "Everyone just stays in the middle of their lane.",
+        "Vehicles in the left lane swerve as much as possible to the left, vehicles in the right lane as much as possible to the right."
+      ],
+      "explanation": "In the event of traffic jams, vehicles in the left lane must drive on the far left and those in the right lane must drive on the far right to leave a free rescue lane in the middle for emergency services (art. 2.70 & art. 9.8)."
+    },
+    "sit-41-c31b-rechtsaf-verboden-fietsers": {
+      "question": "You approach this intersection in Antwerp with sign C31b and a bottom sign 'EXCEPT' with a bicycle symbol. Are you allowed to turn right here by car?",
+      "options": [
+        "No, no one is allowed to turn right here, not even cyclists.",
+        "Yes, the ban only applies at night.",
+        "No, the ban applies to cars, but cyclists are exempt and are allowed to turn right."
+      ],
+      "explanation": "Sign C31b prohibits turning right at the intersection (art. 68 KB 1 December 1975). The 'EXCEPT' sign with bicycle symbol limits this ban to motorized traffic; cyclists are allowed to turn right."
+    },
+    "sit-42-e9a-gehandicaptenparkeerplaats": {
+      "question": "You see this parking sign in a parking lot. Who is allowed to park here?",
+      "options": [
+        "Only vehicles with a valid European disabled parking card.",
+        "Everyone, as long as the parking disc is used.",
+        "Taxis and delivery vehicles only."
+      ],
+      "explanation": "Sign E9a with wheelchair symbol indicates a parking space reserved exclusively for vehicles used by persons with disabilities and a valid parking card (art. 70.2.1)."
+    },
+    "sit-43-hoogte-gewicht-brug-bus-uitzondering": {
+      "question": "You approach this bridge with signs for a height restriction of 3.80 m and a weight restriction of 10 tons, with the bottom sign 'Excepte bus et autocars'. Is a 14-ton scheduled bus allowed to cross here?",
+      "options": [
+        "Yes, because the sign expressly excludes buses and coaches from the weight restriction.",
+        "Only if the bus is less than 3.80 m high, but the weight remains prohibited.",
+        "No, the weight ban applies to all vehicles without exception."
+      ],
+      "explanation": "Signs C29 (height) and C21 (mass) prohibit access above the indicated values ​​(art. 68), but the bottom sign 'Excepte bus et autocars' expressly excludes scheduled buses and coaches from both prohibition signs."
+    },
+    "sit-44-f103-voetgangerszone-laden-lossen": {
+      "question": "You drive a van to this street with sign F103 and the bottom sign 'Except loading and unloading from 6:30 PM to 11:30 AM'. Are you allowed to drive in here at 9am to deliver?",
+      "options": [
+        "No, a pedestrian zone is prohibited for vehicles at any time.",
+        "Yes, because 9 am falls within the time period in which loading and unloading is permitted.",
+        "Yes, but only if you use a bicycle instead of a van."
+      ],
+      "explanation": "Sign F103 indicates the beginning of a pedestrian zone, where vehicles are in principle not allowed to drive (art. 71.2). The bottom sign allows loading and unloading between 6:30 PM and 11:30 AM, so 9 AM falls within that exception."
+    },
+    "sit-45-c1-eenrichting-fietsers-bromfietsers": {
+      "question": "This street in Antwerp has sign C1 with a bottom sign 'EXCEPT' for cyclists and mopeds class A. Are you allowed to drive here with a moped class A, against the direction of other traffic?",
+      "options": [
+        "No, sign C1 prohibits this for all drivers without exception.",
+        "Only if you get off the moped and lead them by the hand.",
+        "Yes, the sign expressly excludes cyclists and class A mopeds from the ban."
+      ],
+      "explanation": "Sign C1 basically prohibits anyone from driving in that direction. A sign with a bicycle and moped symbol can exempt cyclists and class A mopeds from that ban, such as on a street with limited one-way traffic (art. 65.2)."
+    },
+    "sit-46-c3-verboden-toegang-beide-richtingen": {
+      "question": "At the entrance to the Market in Maaseik you will see this completely red sign. Can you drive here by car?",
+      "options": [
+        "No, sign C3 closes the road to all drivers in both directions.",
+        "Yes, as long as you drive at walking pace.",
+        "Yes, but only for parking."
+      ],
+      "explanation": "The completely red sign C3 prohibits access, in both directions, for any driver (art. 68 KB 1 December 1975); only pedestrians and any explicitly excluded categories are still allowed."
+    },
+    "sit-47-c31a-links-afslaan-verboden": {
+      "question": "You want to turn left at this intersection, but you see this sign hanging on the facade. Is that allowed?",
+      "options": [
+        "Yes, the ban only applies to trucks.",
+        "No, sign C31a prohibits turning in the direction of the arrow at the intersection, here on the left.",
+        "Yes, turning left is always allowed when there is no traffic approaching."
+      ],
+      "explanation": "Sign C31a prohibits drivers from turning at the next intersection in the direction indicated by the arrow, here to the left (art. 68 KB 1 December 1975)."
+    },
+    "sit-48-a45-overweg-enkel-spoor-zonder-slagbomen": {
+      "question": "You are approaching this railway crossing along the Maas. There are no barriers, only a St. Andrew's cross. What should you pay attention to?",
+      "options": [
+        "Without barriers there is no danger, you can just drive through.",
+        "You have to judge for yourself whether a train is coming and stop as soon as it approaches or the lights flash.",
+        "You must always stop completely here, even if there is clearly no train in sight."
+      ],
+      "explanation": "Sign A45 indicates a single track level crossing (art. 66). Without barriers, you have to be careful: stop as soon as a train approaches or the flashing lights come on, and only cross when it is safe (art. 20.3)."
+    },
+    "sit-49-d10-voetgangers-fietserspad": {
+      "question": "You cycle along the Maas in Liège on this path with sign D10. Can a class A moped also drive here?",
+      "options": [
+        "Yes, sign D10 allows pedestrians, cyclists and class A mopeds.",
+        "Yes, but only class A mopeds, not regular cyclists.",
+        "No, unlike sign D9, class A mopeds are not allowed to drive on a D10 path."
+      ],
+      "explanation": "Sign D10 indicates a path reserved for pedestrians and cyclists; In contrast to sign D9, class A mopeds are not allowed to drive here (art. 69.3)."
+    },
+    "sit-50-a23-schoolomgeving-zone30": {
+      "question": "Here you drive past a school area with a warning sign for children and a 30 km/h zone sign. What does this mean for your speed?",
+      "options": [
+        "You must drive a maximum of 30 km/h here, over the entire zone and not just at the sign.",
+        "Only at the blackboard itself the speed limit is 30 km/h, after which you can go faster again.",
+        "The speed limit only applies during school hours."
+      ],
+      "explanation": "The warning sign announces a place where many children may appear (art. 66); the zone sign F4a imposes a maximum speed of 30 km/h for the entire zone, until the sign F4b lifts this limit again (art. 71 & art. 22quater)."
+    },
+    "sit-51-a31-matrixbord-wegenwerken-file": {
+      "question": "On the motorway you see this electronic matrix sign: 'Working in Ghent-Seaport, traffic jam from Oostakker'. What do you do with this?",
+      "options": [
+        "You ignore the sign, because electronic signs are not binding.",
+        "You anticipate delays, reduce your speed in time and take into account traffic jams further down the road.",
+        "You must immediately stop on the road until the traffic jam has cleared."
+      ],
+      "explanation": "A variable information sign, just like a fixed A31 sign, warns of works and danger on the road ahead (art. 66); Drivers must adjust their speed in time and anticipate announced traffic disruptions."
+    },
+    "sit-52-a5-steile-helling-kemmelberg": {
+      "question": "You are cycling or driving onto Kemmelbergstraat and see this sign. What does it warn about?",
+      "options": [
+        "For a steep slope (climbing section of road).",
+        "Before a dangerous bend to the left.",
+        "For uneven road surfaces."
+      ],
+      "explanation": "Traffic sign A5 warns of a steep slope, such as here on the climb of the Kemmelberg in Heuvelland (art. 66 KB 1 December 1975)."
+    },
+    "sit-53-a13-oneffen-wegdek-vooraankondiging": {
+      "question": "You see this sign marked '150 m' along a rural road. What can you expect 150 meters away?",
+      "options": [
+        "A transverse dip, a donkey's ridge or another uneven road surface.",
+        "A mandatory stop with priority from the right.",
+        "The end of the public road."
+      ],
+      "explanation": "Traffic sign A13 warns of a cross-cut, a donkey's back or an uneven road surface; the bottom sign '150 m' indicates the distance to that hazard (art. 66 KB 1 December 1975)."
+    },
+    "sit-54-a39-einde-eenrichtingsverkeer": {
+      "question": "You're driving on a road at night and see these two triangles with a down arrow and an up arrow. What do they mean?",
+      "options": [
+        "That you are obliged to turn around.",
+        "That one-way traffic ends and traffic is allowed in both directions again.",
+        "That oncoming traffic is given priority in a narrow passage."
+      ],
+      "explanation": "Traffic sign A39 warns that one-way traffic ends and that traffic is allowed in both directions again; so pay attention again to oncoming traffic (art. 66 KB of December 1, 1975)."
+    },
+    "sit-55-d3-verplichte-rijrichting-pijl": {
+      "question": "At this intersection you will see a blue round sign with an arrow pointing straight ahead and to the left. Which directions can you follow?",
+      "options": [
+        "Just straight ahead.",
+        "Left only.",
+        "Straight ahead or left, you choose which of the two directions indicated."
+      ],
+      "explanation": "Sign D3 obliges drivers to follow one of the directions indicated by the arrows, here straight ahead or left; you can choose between the indicated directions, but not turn right (art. 69 KB 1 December 1975)."
+    },
+    "rule-gevarendriehoek-afstand": {
+      "question": "At what distance must you place a warning triangle in case of a breakdown on a motorway?",
+      "options": [
+        "At least 50 meters behind your vehicle",
+        "At least 30 meters ahead of your vehicle",
+        "Right next to your vehicle, within 5 meters",
+        "At least 100 meters ahead of your vehicle"
+      ],
+      "explanation": "In case of a breakdown or accident, place the warning triangle facing oncoming traffic: at least 30 meters on a normal road, at least 100 meters ahead of your vehicle on a motorway."
+    },
+    "rule-veiligheidsvest": {
+      "question": "When must the driver of a car wear a reflective safety vest?",
+      "options": [
+        "Only at night, regardless of the situation",
+        "A safety vest is never mandatory in Belgium, only recommended",
+        "In case of a breakdown or accident, as soon as he steps out of the vehicle",
+        "Only when passengers are on board"
+      ],
+      "explanation": "In case of a breakdown or accident, the driver must wear a retro-reflective safety vest as soon as they leave the vehicle; this is not mandatory for passengers, though recommended."
+    },
+    "rule-volgafstand": {
+      "question": "What is the rule of thumb for a safe following distance on roads where more than 50 km/h is allowed?",
+      "options": [
+        "At least 1 car length, regardless of speed",
+        "At least 2 seconds of following time behind the car ahead",
+        "There is no general rule of thumb, only a ban on tailgating",
+        "At least 5 seconds of following time, always"
+      ],
+      "explanation": "On roads with a speed limit above 50 km/h, the 'two-second rule' is the rule of thumb for a safe following distance; on wet roads, 3 seconds is safer."
+    },
+    "rule-aanhangwagen-code96": {
+      "question": "With a category B license and code 96, you may tow a trailer with an MTM above 750 kg. Up to what maximum combined weight (towing vehicle + trailer)?",
+      "options": [
+        "4,250 kg",
+        "3,500 kg",
+        "7,500 kg",
+        "6,000 kg"
+      ],
+      "explanation": "With category B alone, a trailer up to 750 kg MTM is allowed; with code 96, the trailer may be heavier, as long as the combined weight of towing vehicle and trailer does not exceed 4,250 kg."
+    },
+    "rule-autokeuring-nieuwe-wagen": {
+      "question": "How many years after purchase must a new passenger car undergo its first periodic technical inspection?",
+      "options": [
+        "1 year",
+        "2 years",
+        "6 years",
+        "4 years"
+      ],
+      "explanation": "A new passenger car only needs to be presented for its first technical inspection 4 years after purchase."
+    },
+    "rule-rijbewijs-am-praktijk": {
+      "question": "From what age can you take the practical exam for the AM license, required to ride a moped up to 45 km/h?",
+      "options": [
+        "15 years",
+        "18 years",
+        "16 years",
+        "17 years"
+      ],
+      "explanation": "The theory exam for the AM license can be taken from age 15 years and 9 months, but the practical exam only from age 16."
+    },
+    "rule-drugs-nultolerantie": {
+      "question": "What is the legal rule for driving under the influence of illegal drugs in Belgium?",
+      "options": [
+        "Only punishable for professional drivers",
+        "Zero tolerance: any trace of an illegal drug in a positive saliva test is punishable",
+        "Allowed as long as you are not clearly unfit to drive",
+        "Only punishable on a second offense within a year"
+      ],
+      "explanation": "Belgium applies a zero-tolerance policy for drugs in traffic: as soon as a saliva test shows a trace of an illegal drug, it is punishable, regardless of the amount."
+    },
+    "rule-vluchtmisdrijf": {
+      "question": "What are you legally required to do if you are involved in a traffic accident?",
+      "options": [
+        "Only stay if there are injuries, otherwise you may leave",
+        "You may leave as soon as you leave your details on a note",
+        "Only stay if you are at fault yourself",
+        "Stay at the scene so the necessary findings can be made"
+      ],
+      "explanation": "Anyone involved in an accident must stay at the scene so the findings can be made; leaving to avoid this is a hit-and-run offense (art. 33 §1 of the Traffic Act of 16 March 1968)."
+    },
+    "rule-lading-uitstekend": {
+      "question": "How far may cargo protrude behind your vehicle at most without mandatory extra signaling?",
+      "options": [
+        "1 meter",
+        "50 centimeters",
+        "3 meters",
+        "2 meters"
+      ],
+      "explanation": "Cargo may protrude at most 1 meter behind the vehicle without special signaling; for long indivisible items this may be up to 3 meters, but then a red-and-white warning board is mandatory."
+    },
+    "rule-motorhelm": {
+      "question": "Who is required to wear a motorcycle helmet on a motorcycle over 50 cc?",
+      "options": [
+        "Only the driver",
+        "Both the driver and the passenger",
+        "Only the passenger",
+        "No one, a bicycle helmet suffices for both"
+      ],
+      "explanation": "Both the driver and the passenger of a motorcycle over 50 cc must wear an approved CE-labeled motorcycle helmet."
+    }
+  }
+}

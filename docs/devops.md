@@ -84,6 +84,24 @@ quiz banks check
 - `check` prints every problem with the bank name and exits with code 1 when it finds one.
 - Both commands accept `--format json` for one JSON document on stdout.
 
+### Importing a Question Bank
+The `belgian-traffic-rules` bank comes from the sibling project [verkeersregels-quiz](https://github.com/gpellicciotta/verkeersregels-quiz).
+Import it again whenever that project changes, such as for the 2027 traffic code:
+
+```bash
+python scripts/devops.py import-bank belgian-traffic-rules --dry-run
+python scripts/devops.py import-bank belgian-traffic-rules
+```
+
+- `--source {{path}}` names the source checkout; the default is `../verkeersregels-quiz`.
+- A task worktree lies elsewhere, so pass the real path of the checkout there.
+- `--dry-run` reports the planned files and counts, and writes nothing.
+- The action runs [import-traffic-rules.js](../scripts/import-traffic-rules.js), which replaces the bank folder as a whole.
+- The script checks the new bank first and keeps the old bank when the check fails.
+- `SOURCES.md` records the source commit, the import date, and the origin and license of every file.
+- A rerun from the same clean commit changes no file, so `git status` shows what the source changed.
+- Review the diff, run `quiz banks check belgian-traffic-rules`, and commit the bank.
+
 ---
 
 ## Task Coordination Protocol

@@ -1,0 +1,55 @@
+{
+  "rec-a1a": {
+    "question": "What does this traffic sign mean?",
+    "options": [
+      "Dangerous bend to the left",
+      "Dangerous bend to the right",
+      "Lane narrowing",
+      "Two-way traffic"
+    ],
+    "explanation": "This hazard sign warns of a dangerous bend to the left.",
+    "signTitle": "Dangerous bend to the left",
+    "signExplanation": "This hazard sign warns of a dangerous bend to the left."
+  },
+  "iden-b19": {
+    "question": "Which sign corresponds to this situation: a narrow passage where you must give priority to drivers coming from the opposite direction?",
+    "options": [
+      "assets/signs/B19.svg",
+      "assets/signs/B1.svg",
+      "assets/signs/B17.svg",
+      "assets/signs/B9.svg"
+    ],
+    "explanation": "Sign B19 indicates a narrow passage where you must give priority to oncoming traffic."
+  },
+  "rule-snelheid-bebouwd": {
+    "question": "What is the general maximum speed within built-up areas in Flanders, unless otherwise indicated?",
+    "options": [
+      "50 km/h",
+      "30 km/h",
+      "70 km/h",
+      "90 km/h"
+    ],
+    "explanation": "In Flanders and Wallonia, the standard speed limit within built-up areas is 50 km/h (art. 11.1). In the Brussels Capital Region, on the other hand, the standard speed is 30 km/h."
+  },
+  "rule-rotonde": {
+    "question": "Who has priority at a roundabout indicated by sign D5?",
+    "options": [
+      "The traffic that wants to enter the roundabout",
+      "Always traffic from the right",
+      "The largest vehicle",
+      "The traffic already on the roundabout"
+    ],
+    "explanation": "At a roundabout indicated by sign D5, traffic already on it has priority over those who want to join (art. 12.3.1).",
+    "signTitle": "Mandatory circulating traffic (roundabout)",
+    "signExplanation": "Sign D5 indicates a roundabout where traffic must drive in the indicated direction. Drivers on the roundabout have priority over approaching traffic that wants to enter (art. 12.3.1 and art. 68.3 of the Highway Code)."
+  },
+  "sit-01-b5-stop": {
+    "question": "You cycle to school and come to this intersection with a STOP sign. Should you stop here?",
+    "options": [
+      "No, as a cyclist I just have to slow down a little.",
+      "Yes, I must come to a complete stop and give priority to traffic from the left and right.",
+      "No, a STOP sign only applies to motorized vehicles."
+    ],
+    "explanation": "A STOP sign (B5) obliges every driver (including cyclists) to stop completely at the stop line and to give priority to drivers on the cross road."
+  }
+}
