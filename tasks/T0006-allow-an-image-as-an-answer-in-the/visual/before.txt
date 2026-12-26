@@ -1,0 +1,14 @@
+Parsed answers: [{"letter":"A","text":"!Vlag A","extra":null},{"letter":"B","text":"!Vlag B","extra":"sinds 1937 officieel"},{"letter":"C","text":"!Vlag C","extra":null},{"letter":"D","text":"!Vlag D","extra":null}]
+GET /presenter -> 200
+GET /moderator -> 200
+GET / -> 200
+GET /media/flag-a.svg -> 200
+Anna answers D -> 200
+Bram answers B -> 200
+presenter-open: {"boxes":4,"images":[],"texts":["!Vlag A","!Vlag B","!Vlag C","!Vlag D"]}
+moderator-open: {"boxes":0,"images":[],"texts":[]}
+player-open: {"boxes":4,"images":[],"texts":["!Vlag A","!Vlag B","!Vlag C","!Vlag D"]}
+presenter-closed: {"boxes":4,"images":[],"texts":["!Vlag A","!Vlag B","!Vlag C","!Vlag D"]}
+moderator-closed: {"boxes":0,"images":[],"texts":[]}
+player-closed: {"boxes":4,"images":[],"texts":["!Vlag A","!Vlag B","!Vlag C","!Vlag D"]}
+Browser problems: none
