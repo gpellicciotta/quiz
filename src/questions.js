@@ -3,7 +3,9 @@
 import { LANGUAGES } from './languages.js';
 
 const HEADING_RE = /^#{1,6}\s+(.*?)\s*$/;
-const ANSWER_RE = /^\s*([A-D])\.\s+(.+?)\s*$/;
+const ANSWER_RE = /^\s*([A-F])\.\s+(.+?)\s*$/;
+// After the first answer, any capital letter starts an answer line, so a seventh answer "G." is caught, not dropped.
+const LATER_ANSWER_RE = /^\s*([A-Z])\.\s+(.+?)\s*$/;
 const BULLET_RE = /^\s*[-*]\s+(.+?)\s*$/;
 const IMAGE_RE = /!\[([^\]]*)\]\(([^)]+)\)/;
 const LINK_RE = /\[([^\]]+)\]\([^)]+\)/g;
@@ -17,7 +19,8 @@ const FRONT_MATTER_KEYS = ['language', 'points'];
 const POINTS_RE = /\s*\(Points:\s*([^)]*)\)\s*$/i;
 const MAX_POINTS = 100;
 
-const ANSWER_LETTERS = ['A', 'B', 'C', 'D'];
+const ANSWER_LETTERS = 'ABCDEF';
+const MIN_ANSWERS = 2;
 const DEFAULT_POINTS = 1;
 
 export class QuizFormatError extends Error {
@@ -92,7 +95,7 @@ function parseInfoSlide(section) {
 }
 
 function parseAnswer(line, title) {
-    const match = line.match(ANSWER_RE);
+    const match = line.match(LATER_ANSWER_RE);
     const withExtra = splitExtra(match[2]);
     const correct = withExtra.text.match(CORRECT_RE);
     const text = plainText(withExtra.text.replace(CORRECT_RE, ''));
@@ -120,10 +123,12 @@ function parseQuestionSlide(section, defaultPoints) {
     const marker = section.title.match(POINTS_RE);
     const title = marker ? section.title.slice(0, marker.index) : section.title;
     const ownPoints = marker ? parsePoints(marker[1], `in the heading of "${title}"`) : null;
-    const answerLines = lines.filter((line) => ANSWER_RE.test(line));
-    const letters = answerLines.map((line) => line.match(ANSWER_RE)[1]);
-    if (letters.join('') !== ANSWER_LETTERS.join('')) {
-        throw new QuizFormatError(`Question "${title}" needs exactly four answers, A to D, in order.`);
+    const first = lines.findIndex((line) => ANSWER_RE.test(line));
+    const answerLines = first < 0 ? [] : lines.slice(first).filter((line) => LATER_ANSWER_RE.test(line));
+    const letters = answerLines.map((line) => line.match(LATER_ANSWER_RE)[1]).join('');
+    if (letters.length < MIN_ANSWERS || letters !== ANSWER_LETTERS.slice(0, letters.length)) {
+        const found = letters === '' ? 'none' : letters.split('').join(', ');
+        throw new QuizFormatError(`Question "${title}" needs two to six answers, A to F in order from A without gaps; found ${found}.`);
     }
 
     const parsed = answerLines.map((line) => parseAnswer(line, title));

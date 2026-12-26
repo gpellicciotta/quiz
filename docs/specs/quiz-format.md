@@ -41,7 +41,7 @@ language: nl
 ---
 
 ## Questions
-A question slide holds the question text, an optional image, and exactly four answers:
+A question slide holds the question text, an optional image, and two to six answers:
 
 ```markdown
 # Vraag 1 - Japan
@@ -56,11 +56,26 @@ C. KFC (Correct: {{source-url}}) (Extra: known as Kentucky for Christmas)
 D. Pizza Hut
 ```
 
-- Answers start with `A.` to `D.`, each on its own line, in that order.
+- Answers start with `A.` to `F.`, each on its own line.
+- The letters run in order from `A`, without gaps, so three answers use `A.`, `B.`, and `C.`.
+- After the first answer, a line that starts with a capital letter and a period counts as an answer.
+- A line that starts with `E.` or `F.` on an info slide stays ordinary text.
 - Exactly one answer carries `(Correct)` or `(Correct: {{source-url}})`.
 - `(Extra: {{text}})` after the question or an answer adds a note that appears once the question is closed.
 - A question scores the `points` of the front matter.
 - `(Points: {{number}})` at the end of a question heading sets the points of that question instead.
 - The screens show the heading without the points marker.
 - Markdown links in text are reduced to their link text.
-- The server refuses to start a quiz that breaks these rules and names the question at fault.
+- The server refuses to start a quiz that breaks these rules and names the file and the question at fault.
+
+A question with three answers and its own points:
+
+```markdown
+# Vraag 2 - Rudolph (Points: 2)
+
+Which color is the nose of Rudolph?
+
+A. Blue
+B. Red (Correct) (Extra: it glows in the dark)
+C. Green
+```

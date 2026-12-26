@@ -65,12 +65,63 @@ describe('parseQuiz', () => {
         expect(() => parseQuiz(question('A. a (Correct)\nB. b (Correct)\nC. c\nD. d'))).toThrow(QuizFormatError);
     });
 
-    it('rejects a question without four answers', () => {
-        expect(() => parseQuiz(question('A. a (Correct)\nB. b\nC. c'))).toThrow(QuizFormatError);
-    });
-
     it('rejects a file without questions', () => {
         expect(() => parseQuiz('# Title\n\nJust text.\n')).toThrow(QuizFormatError);
+    });
+});
+
+describe('the number of answers', () => {
+    const quizWith = (answers, frontMatter = '') => parseQuiz(`${frontMatter}# Title\n\n# Vraag 1 - Count\n\nWhat?\n\n${answers.join('\n')}\n`);
+    const slideOf = (quiz) => quiz.slides[1];
+
+    it('accepts two answers', () => {
+        const slide = slideOf(quizWith(['A. Yes', 'B. No (Correct)']));
+        expect(slide.answers.map((answer) => answer.letter)).toEqual(['A', 'B']);
+        expect(slide.correct).toBe('B');
+        expect(slide.points).toBe(1);
+    });
+
+    it('accepts three answers', () => {
+        const slide = slideOf(quizWith(['A. One', 'B. Two (Correct: https://example.com/two)', 'C. Three'], '---\npoints: 2\n---\n'));
+        expect(slide.answers).toEqual([
+            { letter: 'A', text: 'One', extra: null },
+            { letter: 'B', text: 'Two', extra: null },
+            { letter: 'C', text: 'Three', extra: null },
+        ]);
+        expect(slide.correct).toBe('B');
+        expect(slide.source).toBe('https://example.com/two');
+        expect(slide.points).toBe(2);
+    });
+
+    it('accepts six answers, with the correct marker on F', () => {
+        const slide = slideOf(quizWith(['A. a', 'B. b', 'C. c', 'D. d', 'E. e (Extra: almost)', 'F. f (Correct)']));
+        expect(slide.answers.map((answer) => answer.letter)).toEqual(['A', 'B', 'C', 'D', 'E', 'F']);
+        expect(slide.answers[4]).toEqual({ letter: 'E', text: 'e', extra: 'almost' });
+        expect(slide.correct).toBe('F');
+        expect(slide.points).toBe(1);
+    });
+
+    it('rejects one answer, seven answers, a gap and a wrong order, naming the question and the rule', () => {
+        const wrongLists = {
+            'one answer': ['A. a (Correct)'],
+            'seven answers': ['A. a (Correct)', 'B. b', 'C. c', 'D. d', 'E. e', 'F. f', 'G. g'],
+            'a gap': ['A. a (Correct)', 'B. b', 'D. d'],
+            'a wrong order': ['A. a (Correct)', 'C. c', 'B. b'],
+            'no answer A': ['B. b (Correct)', 'C. c'],
+        };
+        for (const [name, answers] of Object.entries(wrongLists)) {
+            expect(() => quizWith(answers), name).toThrow(QuizFormatError);
+            expect(() => quizWith(answers), name).toThrow(/"Vraag 1 - Count" needs two to six answers, A to F in order/);
+        }
+    });
+
+    it('keeps a line that starts with "E." or "F." on an info slide as ordinary text', () => {
+        const quiz = parseQuiz('# Title\n\nE. Begin here.\nF. Then this.\n\n# Vraag 1\n\nWhat?\n\nA. One (Correct)\nB. Two\n');
+        expect(quiz.slides[0]).toEqual({
+            kind: 'info',
+            title: 'Title',
+            blocks: [{ type: 'paragraph', text: 'E. Begin here. F. Then this.' }],
+        });
     });
 });
 
@@ -81,6 +132,15 @@ describe('the real quiz file', () => {
         expect(questions).toHaveLength(25);
         expect(questions.reduce((sum, slide) => sum + slide.points, 0)).toBe(29);
         expect(questions.at(-1).points).toBe(5);
+    });
+
+    it('keeps four answers per question in both quizzes', async () => {
+        for (const name of ['kerstquiz-2026', 'sport-2026']) {
+            const markdown = await readFile(new URL(`../quizzes/${name}.md`, import.meta.url), 'utf8');
+            const questions = parseQuiz(markdown).slides.filter((slide) => slide.kind === 'question');
+            expect(questions.length, name).toBe(25);
+            expect(questions.every((slide) => slide.answers.map((answer) => answer.letter).join('') === 'ABCD'), name).toBe(true);
+        }
     });
 });
 

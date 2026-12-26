@@ -2,7 +2,7 @@
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { parseQuiz } from './questions.js';
+import { parseQuiz, QuizFormatError } from './questions.js';
 
 const QUIZ_EXTENSION = '.md';
 
@@ -68,9 +68,16 @@ export function loadQuiz(directory, reference) {
         const available = names.length > 0 ? names.join(', ') : 'none';
         throw new QuizNotFoundError(`Quiz "${reference}" not found. Available quizzes: ${available}.`);
     }
-    return {
-        name: name ?? path.basename(quizPath, path.extname(quizPath)),
-        path: quizPath,
-        quiz: parseQuiz(readFileSync(quizPath, 'utf8')),
-    };
+    let quiz;
+    try {
+        quiz = parseQuiz(readFileSync(quizPath, 'utf8'));
+    }
+    catch (error) {
+        // The caller names the file at fault, which it cannot know before loadQuiz returns.
+        if (error instanceof QuizFormatError) {
+            error.quizPath = quizPath;
+        }
+        throw error;
+    }
+    return { name: name ?? path.basename(quizPath, path.extname(quizPath)), path: quizPath, quiz };
 }

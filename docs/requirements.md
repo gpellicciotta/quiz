@@ -32,3 +32,4 @@ Scope and requirements of the quiz project.
 - `TEC-4`: A phone that sleeps or reloads rejoins as the same player.
 - `TEC-5`: The player and moderator pages work at widths from 360 px; the presenter screen targets 16:9 displays.
 - `TEC-6`: A quiz is one markdown file that people can edit by hand.
+- `TEC-7`: A question has two to six answers, of which exactly one is correct.

@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -173,5 +173,57 @@ describe('quiz CLI', () => {
         const log = await readFile(logPath, 'utf8');
         expect(log).toMatch(/^\[\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\] \*\*\[INFO\]\*\* {2}Starting quiz v/);
         expect(log).not.toContain('2468');
+    });
+
+    it('serves a quiz that mixes two, four and six answers per question', async () => {
+        const answers = (count, correct) => 'ABCDEF'.slice(0, count).split('')
+            .map((letter) => `${letter}. Answer ${letter}${letter === correct ? ' (Correct)' : ''}`).join('\n');
+        const quizPath = path.join(directory, 'mixed.md');
+        await writeFile(quizPath, [
+            '# Mixed',
+            `# Vraag 1 - Two\n\nWhich one?\n\n${answers(2, 'B')}`,
+            `# Vraag 2 - Four\n\nWhich one?\n\n${answers(4, 'C')}`,
+            `# Vraag 3 - Six\n\nWhich one?\n\n${answers(6, 'F')}`,
+        ].join('\n\n'));
+        const cli = startCli(['serve', quizPath, '--port', '0', '--state-file', path.join(directory, 'mixed.json'), '--moderator-pin', '1357']);
+        const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
+        const base = new URL('/', presenterUrl);
+        const post = (pathname, body) => fetch(new URL(pathname, base), { method: 'POST', body: JSON.stringify(body) });
+        // Reads the first view that the event stream sends, then closes the stream.
+        const presenterView = async () => {
+            const controller = new AbortController();
+            const response = await fetch(new URL('/api/events?role=presenter', base), { signal: controller.signal });
+            const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+            let text = '';
+            while (!/^data: .*\n/m.test(text)) {
+                text += (await reader.read()).value;
+            }
+            controller.abort();
+            return JSON.parse(text.match(/^data: (.*)$/m)[1]);
+        };
+
+        const { token } = await (await post('/api/join', { code: (await presenterView()).code, name: 'Anna' })).json();
+        const seen = [];
+        while (seen.length < 3) {
+            expect((await post('/api/moderator', { pin: '1357', action: 'next' })).status).toBe(200);
+            const { slide } = await presenterView();
+            if (slide?.kind === 'question' && slide.phase === 'open') {
+                seen.push(slide.answers.map((answer) => answer.letter).join(''));
+                const last = seen.at(-1).at(-1);
+                expect((await post('/api/answer', { token, answer: last })).status, last).toBe(200);
+            }
+        }
+        expect(seen).toEqual(['AB', 'ABCD', 'ABCDEF']);
+
+        cli.child.stdin.write('q\n');
+        expect((await cli.exited).code).toBe(0);
+    });
+
+    it('refuses a quiz with seven answers and names the question', async () => {
+        const quizPath = path.join(directory, 'seven.md');
+        await writeFile(quizPath, '# Seven\n\n# Vraag 1 - Too many\n\nWhich one?\n\nA. a (Correct)\nB. b\nC. c\nD. d\nE. e\nF. f\nG. g\n');
+        const result = await runCli(['serve', quizPath, '--port', '0', '--state-file', path.join(directory, 'seven.json')]);
+        expect(result.code).toBe(1);
+        expect(result.stderr).toContain('"Vraag 1 - Too many" needs two to six answers');
     });
 });

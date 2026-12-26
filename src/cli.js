@@ -180,7 +180,6 @@ function relativeToCwd(filePath) {
 async function serve(options, logger) {
     const startedAt = Date.now();
     const loaded = loadQuiz(QUIZZES_DIRECTORY, options.quizReference);
-    options.quizPath = loaded.path;
     const { quiz } = loaded;
     const statePath = options.statePath ?? path.join(STATE_DIRECTORY, `${loaded.name}.json`);
     mkdirSync(path.dirname(statePath), { recursive: true });
@@ -288,7 +287,7 @@ async function main(argv) {
     }
     catch (error) {
         if (error instanceof QuizFormatError) {
-            logger.error(`${relativeToCwd(options.quizPath)}: ${error.message}`);
+            logger.error(`${relativeToCwd(error.quizPath)}: ${error.message}`);
         }
         else if (error instanceof QuizNotFoundError) {
             logger.error(error.message);

@@ -64,6 +64,7 @@ quiz serve sport-2026
 
 ## Writing a Quiz
 Add a markdown file to [quizzes/](quizzes/), following the [quiz format](docs/specs/quiz-format.md).
+Each question has two to six answers, `A.` to `F.`, and exactly one is marked `(Correct)`.
 Check it with `quiz list`, which reports every quiz that does not parse.
 
 ---
