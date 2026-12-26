@@ -5,9 +5,9 @@ session: claude-20261226-a1b88f
 needs: []
 branch: task/T0011-add-items-and-templates-to-the-bank-format
 worktree: .plan/work/T0011-add-items-and-templates-to-the-bank-format
-status: active
+status: completed
 started_at: "2026-12-26T16:31:38Z"
-ended_at: —
+ended_at: "2026-12-26T17:09:12Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-26T17:06:26Z"
 reviewed_by: "@claude"
 review_session: claude-20261226-ff388d
+completion-commit: 37961322314f49561f167f6a6bcbb1b7d00fda53
 ---
 # T0011: Add items and templates to the bank format and generate questions from them
 
@@ -76,4 +77,7 @@ A bank may hold written questions, items with templates, or both.
 - [2026-12-26] **[Review]**
   Round 1 approved by @claude: The work meets every goal and technical specification point.
   - Findings: [review-findings-1.md](T0011-add-items-and-templates-to-the-bank-format/review-findings-1.md).
+
+- [2026-12-26] **[Complete]**
+  Task completed successfully.
 

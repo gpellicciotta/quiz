@@ -12,8 +12,8 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [x] T0008 Add the quiz banks list and quiz banks check commands.
 - [x] T0009 Import the Belgian traffic rules as a question bank with a repeatable devops action.
 - [x] T0010 Add the devops generate action that draws a quiz file and its media from a question bank.
-- [~] T0011 [owner: @claude] Add items and templates to the bank format and generate questions from them.
-- [ ] T0012 [needs: T0011] Import the country data with flags as a question bank with the repeatable devops action.
+- [x] T0011 Add items and templates to the bank format and generate questions from them.
+- [ ] T0012 Import the country data with flags as a question bank with the repeatable devops action.
 - [ ] T0013 [needs: T0012] Shrink the country locator maps and add them to the country bank.
 
 ## Backlog
