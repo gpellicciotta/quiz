@@ -32,7 +32,7 @@ Add a `map` field to the country items and templates that ask for a country by i
 - [x] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [x] **[Implement]** Run the import with maps and commit the shrunk maps.
 - [x] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
-- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
+- [x] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
