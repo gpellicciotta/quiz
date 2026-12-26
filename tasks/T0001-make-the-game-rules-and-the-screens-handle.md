@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 793.1, input: 114, output: 41358, cache_read: 6855602, cache_write: 166351}
 ---
 # T0001: Make the game rules and the screens handle two to six answers per question
 
