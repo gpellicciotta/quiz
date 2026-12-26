@@ -1,11 +1,11 @@
 ---
 id: T0013
-owner: ~
-needs: [T0012]
-branch: —
-worktree: —
-status: ready
-started_at: —
+owner: "@claude"
+needs: []
+branch: task/T0013-shrink-the-country-locator-maps-and-add-them
+worktree: .plan/work/T0013-shrink-the-country-locator-maps-and-add-them
+status: active
+started_at: "2026-12-26T17:46:09Z"
 ended_at: —
 review: agent
 preview: none
