@@ -139,4 +139,8 @@ No correct answer was marked on any screen while a question was open (`"correct"
 - Country to flag: [presenter, open](visual/after-land-name-to-flag-open-presenter.png), [player, open](visual/after-land-name-to-flag-open-player.png).
 - Country to capital: [presenter, closed](visual/after-land-name-to-capital-closed-presenter.png), [player, closed](visual/after-land-name-to-capital-closed-player.png).
 - Capital to country: [presenter, open](visual/after-land-capital-to-name-open-presenter.png), [moderator, closed](visual/after-land-capital-to-name-closed-moderator.png).
+- Flag to country, presenter closed: [before](visual/before-land-flag-to-name-closed-presenter.png), [after](visual/after-land-flag-to-name-closed-presenter.png).
+- Country to flag, player open: [before](visual/before-land-name-to-flag-open-player.png), [after](visual/after-land-name-to-flag-open-player.png).
+- Country to capital, presenter closed: [before](visual/before-land-name-to-capital-closed-presenter.png), [after](visual/after-land-name-to-capital-closed-presenter.png).
+- Capital to country, moderator closed: [before](visual/before-land-capital-to-name-closed-moderator.png), [after](visual/after-land-capital-to-name-closed-moderator.png).
 - Each quiz has open and closed shots on all three screens in `visual/`, each `after-*` with a `before-*` twin.
