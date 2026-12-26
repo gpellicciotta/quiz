@@ -64,3 +64,6 @@ Anyone can draw them again with one devops action, and change the colors in one 
 - [2026-12-26] **[Verify]**
   Ran the new tests: 3 files failed because the modules did not exist; see validation-proof.md.
 
+- [2026-12-26] **[Implement]**
+  Added build-world-map.js, draw-map.js, and the build-world-map action, and removed the shrinking and the credits.
+
