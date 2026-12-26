@@ -1,0 +1,1937 @@
+
+ RUN  v5.1.2 C:/Dev-Projects/2026-kerstquiz/.plan/work/T0011-add-items-and-templates-to-the-bank-format
+
+ ❯ tests/generate.test.js (38 tests | 15 failed) 10008ms
+   ❯ generateQuiz (15)
+     × writes a translation with the heading word of its language 75ms
+   ❯ generateQuiz with items and templates (13)
+     × fills the placeholders and asks the text field 32ms
+     × shows the media field with the neutral alt text of the template 11ms
+     × gives image answers for a media ask field 4ms
+     × takes the wrong answers from items with the same distractors value first 5ms
+     × never repeats a wrong answer and never repeats the correct answer 3ms
+     × skips an item without the asked field and never offers its value 3ms
+     × gives the same quiz for a seed, and another quiz for another seed 3ms
+     × asks each item once while the pool has enough items 3ms
+     × limits the pairs to the templates and matches the tags of the item and the template 5ms
+     × names the templates on the info slide 4ms
+     × refuses an unknown template and too few pairs, and names the templates 9ms
+     × draws a translation and skips the items that it leaves out 3ms
+     × draws written questions and pairs from a bank that holds both 2ms
+   ❯ generate-quiz.js (9)
+     × draws from the templates that --templates names and writes a quiz that loadQuiz accepts 494ms
+ ❯ tests/banks.test.js (116 tests | 66 failed) 26412ms
+   ❯ listBanks (2)
+     × describes a valid bank and lists a broken bank with its error 349ms
+   ❯ loadBank (3)
+     × loads a valid bank with its questions and its translation 50ms
+   ❯ checkBank (48)
+     × reports neither questions nor items 131ms
+   ❯ items and templates (63)
+     × accepts a bank of items and templates without written questions 90ms
+     × loads the items, the templates, and their translation 121ms
+     × lists the item count, the templates with their questions, and the pool 234ms
+     × counts the written questions and the pairs of a bank that holds both 346ms
+     × reports items that are no list 332ms
+     × reports an empty item list 385ms
+     × reports items without templates 341ms
+     × reports templates without items 331ms
+     × reports an item that is no object 202ms
+     × reports an invalid item id 92ms
+     × reports a duplicate item id 138ms
+     × reports a template that is no object 134ms
+     × reports an invalid template id 163ms
+     × reports a duplicate template id 125ms
+     × reports an item with an unknown item key and names the item 308ms
+     × reports an item with tags that are no list and names the item 443ms
+     × reports an item with a tag that is not kebab-case and names the item 719ms
+     × reports an item with a missing source and names the item 715ms
+     × reports an item with fields that are no object and names the item 181ms
+     × reports an item with no fields and names the item 253ms
+     × reports an item with a field name that is not kebab-case and names the item 774ms
+     × reports an item with an empty text field and names the item 265ms
+     × reports an item with a field that is a number and names the item 223ms
+     × reports an item with a missing media file and names the item 433ms
+     × reports an item with an unknown media key and names the item 434ms
+     × reports a field that is text in one item and media in another 454ms
+     × reports a template with an unknown template key and names the template 233ms
+     × reports a template with tags that are no list and names the template 662ms
+     × reports a template with an empty question text and names the template 561ms
+     × reports a template with no ask field and names the template 243ms
+     × reports a template with an ask field that no item has and names the template 383ms
+     × reports a template with a show field that no item has and names the template 374ms
+     × reports a template with a show field with text and names the template 134ms
+     × reports a template with the same show and ask field and names the template 101ms
+     × reports a template with an alt text without an image and names the template 82ms
+     × reports a template with an empty alt text and names the template 120ms
+     × reports a template with one option and names the template 318ms
+     × reports a template with seven options and names the template 72ms
+     × reports a template with options that are no number and names the template 69ms
+     × reports a template with a distractors field that no item has and names the template 220ms
+     × reports a template with a distractors field with media and names the template 627ms
+     × reports a template with a placeholder that no item has and names the template 227ms
+     × reports a template with a placeholder for a media field and names the template 226ms
+     × reports a template with a placeholder that gives the answer away and names the template 202ms
+     × reports a template with more options than different answers 137ms
+     × reads a placeholder with underscores as a field with dashes 107ms
+     × reports a template that fits no item 104ms
+     × reports a translation with no items 100ms
+     × reports a translation with no templates 178ms
+     × reports a translation with questions the bank lacks 564ms
+     × reports a translation with an item the bank lacks 188ms
+     × reports a translation with an item entry that is no object 434ms
+     × reports a translation with a missing text field 702ms
+     × reports a translation with a media field 191ms
+     × reports a translation with an unknown field 159ms
+     × reports a translation with an empty field 109ms
+     × reports a translation with a missing template 263ms
+     × reports a translation with a template the bank lacks 138ms
+     × reports a translation with an empty template question 153ms
+     × reports a translation with a missing alt text 112ms
+     × reports a translation with an alt text the bank lacks 99ms
+     × reports a translation with an unknown template key 83ms
+     × reports a translation with a placeholder that no item has 105ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 81 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/banks.test.js > listBanks > describes a valid bank and lists a broken bank with its error
+AssertionError: expected [ { name: 'broken-bank', …(6) }, …(1) ] to deeply equal [ { name: 'broken-bank', …(9) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -1,30 +1,24 @@
+  [
+    {
+      "error": "SOURCES.md is missing; it states where the data and the media come from, with their licenses.",
+-     "items": 0,
+      "language": null,
+      "name": "broken-bank",
+-     "pool": 0,
+      "questions": 0,
+      "tags": {},
+-     "templates": {},
+      "title": null,
+      "translations": [],
+    },
+    {
+      "error": null,
+-     "items": 0,
+      "language": "nl",
+      "name": "sample-bank",
+-     "pool": 3,
+      "questions": 3,
+      "tags": {
+        "danger": 1,
+        "recognize": 2,
+      },
+-     "templates": {},
+      "title": "Sample bank",
+      "translations": [
+        "fr",
+      ],
+    },
+
+ ❯ tests/banks.test.js:50:38
+     48|         await writeFile(path.join(directory, 'README.md'), 'not a bank…
+     49|
+     50|         expect(listBanks(directory)).toEqual([
+       |                                      ^
+     51|             {
+     52|                 name: 'broken-bank',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/76]⎯
+
+ FAIL  tests/banks.test.js > loadBank > loads a valid bank with its questions and its translation
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ tests/banks.test.js:94:30
+     92|         expect(loaded.questions[1].options[0]).toEqual({ media: { file…
+     93|         expect(Object.keys(loaded.translations)).toEqual(['fr']);
+     94|         expect(loaded.items).toEqual([]);
+       |                              ^
+     95|         expect(loaded.templates).toEqual([]);
+     96|         expect(Object.keys(loaded.translations.fr)).toEqual(['question…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/76]⎯
+
+ FAIL  tests/banks.test.js > checkBank > reports neither questions nor items
+AssertionError: expected [ …(4) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /bank\.json needs "questions", or "items" with "templates"/
+
++ Received:
+[
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.fr.json: question \"rec-a1a\" is not in the bank.",
+  "translations.fr.json: question \"pick-sign\" is not in the bank.",
+  "translations.fr.json: question \"speed-1\" is not in the bank.",
+]
+
+ ❯ tests/banks.test.js:179:44
+    177|     ])('reports %s', async (_label, edit, message) => {
+    178|         await editBank(edit);
+    179|         expect(checkBank(directory, BANK)).toContainEqual(expect.strin…
+       |                                            ^
+    180|     });
+    181|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > accepts a bank of items and templates without written questions
+AssertionError: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
++ ]
+
+ ❯ tests/banks.test.js:270:49
+    268|
+    269|     it('accepts a bank of items and templates without written question…
+    270|         expect(checkBank(directory, ITEM_BANK)).toEqual([]);
+       |                                                 ^
+    271|     });
+    272|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > loads the items, the templates, and their translation
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ tests/banks.test.js:274:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > lists the item count, the templates with their questions, and the pool
+AssertionError: expected [ { name: 'sample-countries', …(6) } ] to deeply equal [ { name: 'sample-countries', …(9) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "error": null,
+-     "items": 7,
+-     "language": "en",
++     "error": "bank.json has an unknown key \"items\". bank.json has an unknown key \"templates\". bank.json \"questions\" must be a list of at least one question. (and 3 more)",
++     "language": null,
+      "name": "sample-countries",
+-     "pool": 18,
+      "questions": 0,
+-     "tags": {
+-       "asia": 9,
+-       "benelux": 6,
+-       "capital": 6,
+-       "europe": 9,
+-       "flag": 12,
+-     },
+-     "templates": {
+-       "flag-to-name": 6,
+-       "name-to-capital": 6,
+-       "name-to-flag": 6,
+-     },
+-     "title": "Sample countries",
+-     "translations": [
+-       "nl",
+-     ],
++     "tags": {},
++     "title": null,
++     "translations": [],
+    },
+  ]
+
+ ❯ tests/banks.test.js:285:38
+    283|
+    284|     it('lists the item count, the templates with their questions, and …
+    285|         expect(listBanks(directory)).toEqual([
+       |                                      ^
+    286|             {
+    287|                 name: ITEM_BANK,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > counts the written questions and the pairs of a bank that holds both
+AssertionError: expected 'bank.json has an unknown key "items".…' to be null
+
+- Expected:
+null
+
++ Received:
+"bank.json has an unknown key \"items\". bank.json has an unknown key \"templates\"."
+
+ ❯ tests/banks.test.js:308:30
+    306|         await rm(path.join(bankDirectory, 'translations.nl.json'));
+    307|         const [listed] = listBanks(directory);
+    308|         expect(listed.error).toBeNull();
+       |                              ^
+    309|         expect(listed.questions).toBe(1);
+    310|         expect(listed.pool).toBe(19);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports items that are no list
+ FAIL  tests/banks.test.js > items and templates > reports an empty item list
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /bank\.json "items" must be a list of at least one item/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:326:49
+    324|     ])('reports %s', async (_label, edit, message) => {
+    325|         await editBank(edit);
+    326|         expect(checkBank(directory, ITEM_BANK)).toContainEqual(expect.…
+       |                                                 ^
+    327|     });
+    328|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports items without templates
+AssertionError: expected [ …(5) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /bank\.json "templates" must be a list of at least one template, as the bank has items/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:326:49
+    324|     ])('reports %s', async (_label, edit, message) => {
+    325|         await editBank(edit);
+    326|         expect(checkBank(directory, ITEM_BANK)).toContainEqual(expect.…
+       |                                                 ^
+    327|     });
+    328|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports templates without items
+AssertionError: expected [ …(5) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /bank\.json "items" must be a list of at least one item, as the bank has templates/
+
++ Received:
+[
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:326:49
+    324|     ])('reports %s', async (_label, edit, message) => {
+    325|         await editBank(edit);
+    326|         expect(checkBank(directory, ITEM_BANK)).toContainEqual(expect.…
+       |                                                 ^
+    327|     });
+    328|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports an item that is no object
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /Item 8 must be an object/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:326:49
+    324|     ])('reports %s', async (_label, edit, message) => {
+    325|         await editBank(edit);
+    326|         expect(checkBank(directory, ITEM_BANK)).toContainEqual(expect.…
+       |                                                 ^
+    327|     });
+    328|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports an invalid item id
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /Item 1 has an invalid id "BE"/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:326:49
+    324|     ])('reports %s', async (_label, edit, message) => {
+    325|         await editBank(edit);
+    326|         expect(checkBank(directory, ITEM_BANK)).toContainEqual(expect.…
+       |                                                 ^
+    327|     });
+    328|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a duplicate item id
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /Item "be" appears more than once/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:326:49
+    324|     ])('reports %s', async (_label, edit, message) => {
+    325|         await editBank(edit);
+    326|         expect(checkBank(directory, ITEM_BANK)).toContainEqual(expect.…
+       |                                                 ^
+    327|     });
+    328|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template that is no object
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /Template 4 must be an object/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:326:49
+    324|     ])('reports %s', async (_label, edit, message) => {
+    325|         await editBank(edit);
+    326|         expect(checkBank(directory, ITEM_BANK)).toContainEqual(expect.…
+       |                                                 ^
+    327|     });
+    328|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports an invalid template id
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /Template 1 has an invalid id "Flag to name"/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:326:49
+    324|     ])('reports %s', async (_label, edit, message) => {
+    325|         await editBank(edit);
+    326|         expect(checkBank(directory, ITEM_BANK)).toContainEqual(expect.…
+       |                                                 ^
+    327|     });
+    328|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a duplicate template id
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /Template "flag-to-name" appears more than once/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:326:49
+    324|     ])('reports %s', async (_label, edit, message) => {
+    325|         await editBank(edit);
+    326|         expect(checkBank(directory, ITEM_BANK)).toContainEqual(expect.…
+       |                                                 ^
+    327|     });
+    328|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports an item with an unknown item key and names the item
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /has an unknown key "population"/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:344:26
+    342|         await editItem('be', edit);
+    343|         const problems = checkBank(directory, ITEM_BANK);
+    344|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    345|         expect(problems.find((problem) => message.test(problem))).toMa…
+    346|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports an item with tags that are no list and names the item
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching /"tags" must be a list/
+
+- Expected:
+StringMatching /"tags" must be a list/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:344:26
+    342|         await editItem('be', edit);
+    343|         const problems = checkBank(directory, ITEM_BANK);
+    344|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    345|         expect(problems.find((problem) => message.test(problem))).toMa…
+    346|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports an item with a tag that is not kebab-case and names the item
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /tag "Europe" must be lowercase kebab-case/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:344:26
+    342|         await editItem('be', edit);
+    343|         const problems = checkBank(directory, ITEM_BANK);
+    344|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    345|         expect(problems.find((problem) => message.test(problem))).toMa…
+    346|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports an item with a missing source and names the item
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"source" must be an http or https URL/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:344:26
+    342|         await editItem('be', edit);
+    343|         const problems = checkBank(directory, ITEM_BANK);
+    344|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    345|         expect(problems.find((problem) => message.test(problem))).toMa…
+    346|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports an item with fields that are no object and names the item
+ FAIL  tests/banks.test.js > items and templates > reports an item with no fields and names the item
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"fields" must be an object of at least one field/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:344:26
+    342|         await editItem('be', edit);
+    343|         const problems = checkBank(directory, ITEM_BANK);
+    344|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    345|         expect(problems.find((problem) => message.test(problem))).toMa…
+    346|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports an item with a field name that is not kebab-case and names the item
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /field "Name" must have a lowercase kebab-case name/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:344:26
+    342|         await editItem('be', edit);
+    343|         const problems = checkBank(directory, ITEM_BANK);
+    344|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    345|         expect(problems.find((problem) => message.test(problem))).toMa…
+    346|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports an item with an empty text field and names the item
+ FAIL  tests/banks.test.js > items and templates > reports an item with a field that is a number and names the item
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /field "capital" must be a non-empty string or a media object/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:344:26
+    342|         await editItem('be', edit);
+    343|         const problems = checkBank(directory, ITEM_BANK);
+    344|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    345|         expect(problems.find((problem) => message.test(problem))).toMa…
+    346|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports an item with a missing media file and names the item
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /field "flag" media file "flags\/gone.svg" is missing/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:344:26
+    342|         await editItem('be', edit);
+    343|         const problems = checkBank(directory, ITEM_BANK);
+    344|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    345|         expect(problems.find((problem) => message.test(problem))).toMa…
+    346|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports an item with an unknown media key and names the item
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /field "flag" media has an unknown key "width"/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:344:26
+    342|         await editItem('be', edit);
+    343|         const problems = checkBank(directory, ITEM_BANK);
+    344|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    345|         expect(problems.find((problem) => message.test(problem))).toMa…
+    346|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a field that is text in one item and media in another
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /^Item "nl" field "flag" is text, but it is media in item "be"/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:350:49
+    348|     it('reports a field that is text in one item and media in another'…
+    349|         await editItem('nl', (item) => (item.fields.flag = 'red, white…
+    350|         expect(checkBank(directory, ITEM_BANK)).toContainEqual(expect.…
+       |                                                 ^
+    351|     });
+    352|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with an unknown template key and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /has an unknown key "hint"/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with tags that are no list and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching /"tags" must be a list/
+
+- Expected:
+StringMatching /"tags" must be a list/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with an empty question text and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"question" must be a non-empty string/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with no ask field and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"ask" must name a field of the items/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with an ask field that no item has and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"ask" names no field of the items: "anthem"/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with a show field that no item has and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"show" names no field of the items: "map"/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with a show field with text and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"show" must name a media field, not the text field "capital"/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with the same show and ask field and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"show" and "ask" must name different fields/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with an alt text without an image and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching /"alt" needs an image/
+
+- Expected:
+StringMatching /"alt" needs an image/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with an empty alt text and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"alt" must be a non-empty string/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with one option and names the template
+ FAIL  tests/banks.test.js > items and templates > reports a template with seven options and names the template
+ FAIL  tests/banks.test.js > items and templates > reports a template with options that are no number and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"options" must be a whole number from two to six/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with a distractors field that no item has and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"distractors" names no field of the items: "continent"/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with a distractors field with media and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"distractors" must name a text field, not the media field "flag"/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with a placeholder that no item has and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"question" placeholder "{{country}}" names no text field of the items/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with a placeholder for a media field and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"question" placeholder "{{flag}}" names no text field of the items/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with a placeholder that gives the answer away and names the template
+AssertionError: expected [ …(6) ] to deep equally contain StringMatching{…}
+
+- Expected:
+StringMatching /"question" placeholder "{{capital}}" gives the answer away/
+
++ Received:
+[
+  "bank.json has an unknown key \"items\".",
+  "bank.json has an unknown key \"templates\".",
+  "bank.json \"questions\" must be a list of at least one question.",
+  "translations.nl.json has an unknown key \"items\".",
+  "translations.nl.json has an unknown key \"templates\".",
+  "translations.nl.json \"questions\" must be an object of questions by id.",
+]
+
+ ❯ tests/banks.test.js:375:26
+    373|         await editTemplate(id, edit);
+    374|         const problems = checkBank(directory, ITEM_BANK);
+    375|         expect(problems).toContainEqual(expect.stringMatching(message)…
+       |                          ^
+    376|         expect(problems.find((problem) => message.test(problem))).toMa…
+    377|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template with more options than different answers
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /^Template "name-to-capital" needs 5 different values of "capital", but the items have 4/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:385:49
+    383|             bank.templates[1].options = 5;
+    384|         });
+    385|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    386|     });
+    387|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reads a placeholder with underscores as a field with dashes
+AssertionError: expected [ …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
++ ]
+
+ ❯ tests/banks.test.js:400:49
+    398|             }
+    399|         });
+    400|         expect(checkBank(directory, ITEM_BANK)).toEqual([]);
+       |                                                 ^
+    401|     });
+    402|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a template that fits no item
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /^Template "name-to-capital" fits no item/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:409:49
+    407|         });
+    408|         await editItemTranslation((file) => (file.items.aq.motto = 'Ge…
+    409|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    410|     });
+    411|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with no items
+AssertionError: expected [ …(5) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json "items" must be an object of items by id/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with no templates
+AssertionError: expected [ …(5) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json "templates" must be an object of templates by id/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with questions the bank lacks
+AssertionError: expected [ …(5) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json "questions" must be left out, as bank\.json has none/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with an item the bank lacks
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: item "pe" is not in the bank/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with an item entry that is no object
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: item "be" must be an object/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with a missing text field
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: item "be" field "capital" is missing/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with a media field
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: item "be" has no text field "flag" to translate/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with an unknown field
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: item "be" has no text field "motto" to translate/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with an empty field
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: item "be" field "name" must be a non-empty string/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with a missing template
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: template "name-to-flag" is missing/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with a template the bank lacks
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: template "other" is not in the bank/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with an empty template question
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: template "flag-to-name" "question" must be a non-empty string/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with a missing alt text
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: template "flag-to-name" must have an "alt", a non-empty string, as the bank template has one/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with an alt text the bank lacks
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: template "name-to-capital" must not have an "alt", as the bank template has none/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with an unknown template key
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: template "flag-to-name" has an unknown key "note"/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/76]⎯
+
+ FAIL  tests/banks.test.js > items and templates > reports a translation with a placeholder that no item has
+AssertionError: expected [ …(6) ] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+  [
+-   StringMatching /translations\.nl\.json: template "name-to-capital" "question" placeholder "{{land}}" names no text field of the items/,
++   "bank.json has an unknown key \"items\".",
++   "bank.json has an unknown key \"templates\".",
++   "bank.json \"questions\" must be a list of at least one question.",
++   "translations.nl.json has an unknown key \"items\".",
++   "translations.nl.json has an unknown key \"templates\".",
++   "translations.nl.json \"questions\" must be an object of questions by id.",
+  ]
+
+ ❯ tests/banks.test.js:431:49
+    429|     ])('reports a translation with %s', async (_label, edit, message) …
+    430|         await editItemTranslation(edit);
+    431|         expect(checkBank(directory, ITEM_BANK)).toEqual([expect.string…
+       |                                                 ^
+    432|     });
+    433| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz > writes a translation with the heading word of its language
+AssertionError: expected [ …(4) ] to deeply equal [ 'Que faites-vous ?', …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "Que faites-vous ?",
+-   "Quel panneau ?",
+-   "Quel panneau convient ?",
+-   "Une question ?",
++   "# Welk bord (zie foto) hoort bij [zone 30]?",
++   "- Een vraag met witruimte en een streepje",
++   "Wat doe je hier?",
++   "Welk bord past?",
+  ]
+
+ ❯ tests/generate.test.js:245:58
+    243|         const slides = questionSlides(result.markdown);
+    244|         expect(slides.map((slide) => slide.title)).toEqual(['Question …
+    245|         expect(slides.map((slide) => slide.text).sort()).toEqual(['Que…
+       |                                                          ^
+    246|         const images = slides.find((slide) => slide.text === 'Quel pan…
+    247|         expect(images.answers.map((answer) => answer.image?.alt ?? ans…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > fills the placeholders and asks the text field
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ countries tests/generate.test.js:274:45
+ ❯ tests/generate.test.js:289:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > shows the media field with the neutral alt text of the template
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ countries tests/generate.test.js:274:45
+ ❯ tests/generate.test.js:301:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > gives image answers for a media ask field
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ countries tests/generate.test.js:274:45
+ ❯ tests/generate.test.js:313:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > takes the wrong answers from items with the same distractors value first
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ countries tests/generate.test.js:274:45
+ ❯ tests/generate.test.js:327:72
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > never repeats a wrong answer and never repeats the correct answer
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ countries tests/generate.test.js:274:45
+ ❯ tests/generate.test.js:343:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > skips an item without the asked field and never offers its value
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ countries tests/generate.test.js:274:45
+ ❯ tests/generate.test.js:357:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > gives the same quiz for a seed, and another quiz for another seed
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ countries tests/generate.test.js:274:45
+ ❯ tests/generate.test.js:367:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > asks each item once while the pool has enough items
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ countries tests/generate.test.js:274:45
+ ❯ tests/generate.test.js:374:40
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > limits the pairs to the templates and matches the tags of the item and the template
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ countries tests/generate.test.js:274:45
+ ❯ tests/generate.test.js:382:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > names the templates on the info slide
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ countries tests/generate.test.js:274:45
+ ❯ tests/generate.test.js:395:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > refuses an unknown template and too few pairs, and names the templates
+AssertionError: expected [Function unknown] to throw error matching /no template "anthem".*flag-to-name, n…/ but got 'Bank "sample-countries" has 6 problem…'
+
+- Expected:
+/no template "anthem".*flag-to-name, name-to-capital, name-to-flag/
+
++ Received:
+"Bank \"sample-countries\" has 6 problems: bank.json has an unknown key \"items\". bank.json has an unknown key \"templates\". bank.json \"questions\" must be a list of at least one question. (and 3 more)"
+
+ ❯ tests/generate.test.js:402:25
+    400|     it('refuses an unknown template and too few pairs, and names the t…
+    401|         const unknown = () => generateQuiz(countries(), { seed: 1, tem…
+    402|         expect(unknown).toThrow(/no template "anthem".*flag-to-name, n…
+       |                         ^
+    403|         expect(() => generateQuiz(plainBank(3), { seed: 1, templates: …
+    404|         const few = () => generateQuiz(countries(), { seed: 1, length:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > draws a translation and skips the items that it leaves out
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ countries tests/generate.test.js:274:45
+ ❯ tests/generate.test.js:417:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/76]⎯
+
+ FAIL  tests/generate.test.js > generateQuiz with items and templates > draws written questions and pairs from a bank that holds both
+BankFormatError: Bank "sample-countries" has 6 problems: bank.json has an unknown key "items". bank.json has an unknown key "templates". bank.json "questions" must be a list of at least one question. (and 3 more)
+ ❯ loadBank src/banks.js:387:15
+    385|     const { problems, bank, translations, mediaDirectory } = readBank(…
+    386|     if (problems.length > 0) {
+    387|         throw new BankFormatError(found, problems);
+       |               ^
+    388|     }
+    389|     return {
+ ❯ countries tests/generate.test.js:274:45
+ ❯ tests/generate.test.js:433:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/76]⎯
+
+ FAIL  tests/generate.test.js > generate-quiz.js > draws from the templates that --templates names and writes a quiz that loadQuiz accepts
+AssertionError: expected 'Error: Unknown option \'--templates\'…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ Error: Unknown option '--templates'. To specify a positional argument starting with a '-', place it at the end of the command after '--', as in '-- "--templates"
++
+
+ ❯ tests/generate.test.js:490:31
+    488|         await cp(fixtureItemBanks, data, { recursive: true });
+    489|         const result = await generate('sample-countries', '--templates…
+    490|         expect(result.stderr).toBe('');
+       |                               ^
+    491|         expect(result.code).toBe(0);
+    492|         const report = JSON.parse(result.stdout);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/76]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  81 failed | 73 passed (154)
+   Start at  17:44:42
+   Duration  27.30s (tests 99%, import 1%)
+
+exit=1

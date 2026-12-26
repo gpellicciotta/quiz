@@ -1,0 +1,97 @@
+
+ RUN  v5.1.2 C:/Dev-Projects/2026-kerstquiz/.plan/work/T0011-add-items-and-templates-to-the-bank-format
+
+ ❯ tests/generate.slow.test.js (9 tests | 1 failed) 24477ms
+   ❯ devops generate (4)
+     × passes --templates through to the generator 2852ms
+ ❯ tests/cli.slow.test.js (19 tests | 2 failed) 26147ms
+   ❯ quiz CLI (19)
+     ❯ banks (6)
+       × lists the items, the templates, and the pool of a bank with items 916ms
+       × lists the banks as one JSON document 772ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/cli.slow.test.js > quiz CLI > banks > lists the items, the templates, and the pool of a bank with items
+AssertionError: expected 'sample-bank       Sample bank  3 ques…' to match /sample-countries\s+Sample countries\s…/
+
+- Expected:
+/sample-countries\s+Sample countries\s+0 questions, 7 items, 3 templates, a pool of 18 questions, languages en, nl, 5 tags\n/
+
++ Received:
+"sample-bank       Sample bank  3 questions, languages nl, fr, 2 tags
+sample-countries               invalid: bank.json has an unknown key \"items\". bank.json has an unknown key \"templates\". bank.json \"questions\" must be a list of at least one question. (and 3 more)
+"
+
+ ❯ tests/cli.slow.test.js:328:33
+    326|             expect(text.code).toBe(0);
+    327|             expect(text.stdout).toContain('3 questions, languages nl, …
+    328|             expect(text.stdout).toMatch(/sample-countries\s+Sample cou…
+       |                                 ^
+    329|
+    330|             const verbose = await runCli(['banks', 'list', '--verbose'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/cli.slow.test.js > quiz CLI > banks > lists the banks as one JSON document
+AssertionError: expected { name: 'sample-bank', …(6) } to deeply equal { name: 'sample-bank', …(9) }
+
+- Expected
++ Received
+
+  {
+    "error": null,
+-   "items": 0,
+    "language": "nl",
+    "name": "sample-bank",
+-   "pool": 3,
+    "questions": 3,
+    "tags": {
+      "danger": 1,
+      "recognize": 2,
+    },
+-   "templates": {},
+    "title": "Sample bank",
+    "translations": [
+      "fr",
+    ],
+  }
+
+ ❯ tests/cli.slow.test.js:339:30
+    337|             const banks = JSON.parse(json.stdout);
+    338|             expect(banks.map((bank) => bank.name)).toEqual(['broken-ba…
+    339|             expect(banks[1]).toEqual({
+       |                              ^
+    340|                 name: 'sample-bank',
+    341|                 title: 'Sample bank',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/generate.slow.test.js > devops generate > passes --templates through to the generator
+AssertionError: expected '**[ERROR]** unrecognized arguments: -…' to contain 'no template "flag-to-name"; it has no…'
+
+- Expected
++ Received
+
+- no template "flag-to-name"; it has no templates
++ **[ERROR]** unrecognized arguments: --templates flag-to-name
++             Usage: devops generate [options]
++
+
+ ❯ tests/generate.slow.test.js:58:31
+     56|         const result = await capture('python', [devops, 'generate', BA…
+     57|         expect(result.code).toBe(2);
+     58|         expect(result.stderr).toContain('no template "flag-to-name"; i…
+       |                               ^
+     59|     });
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 25 passed (28)
+   Start at  17:45:20
+   Duration  27.20s (tests 99%, import 1%)
+
+exit=1
