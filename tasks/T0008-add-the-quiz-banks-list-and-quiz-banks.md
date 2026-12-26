@@ -59,3 +59,6 @@ Both commands support `--format text|json`.
 - [2026-12-26] **[Verify]**
   Recorded the five failing bank command tests in validation-proof.md before the implementation.
 
+- [2026-12-26] **[Doc]**
+  Documented both commands in README.md, docs/devops.md, AGENTS.md, both specifications, and CHANGELOG.md.
+
