@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 384.1, input: 98, output: 23898, cache_read: 4251662, cache_write: 108007}
-work_duration: 384.1
+work_duration: 394.5
 ---
 # T0006: Allow an image as an answer in the quiz format
 
