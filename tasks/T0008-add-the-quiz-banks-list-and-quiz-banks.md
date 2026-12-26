@@ -32,3 +32,7 @@ Both commands support `--format text|json`.
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Decided]**
+  Chose the undocumented QUIZ_DATA_DIRECTORY environment variable so the slow tests point the bank commands at temporary data folders.
+
