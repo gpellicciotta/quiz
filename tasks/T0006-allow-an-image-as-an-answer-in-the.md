@@ -25,7 +25,7 @@ The correct and extra markers work on image answers as they do on text answers.
 - [x] **[Implement]** Author the failing tests that the technical specification names.
 - [x] **[Verify]**    Run the new tests and record their failure output.
 - [x] **[Implement]** Implement the change until the new tests pass.
-- [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
+- [x] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
 - [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
