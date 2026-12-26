@@ -66,3 +66,6 @@ The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and 
 - [2026-12-26] **[Read]**
   Read the technical specification, banks.js, devops.py, and the source questions, translations, and SOURCES.md of verkeersregels-quiz.
 
+- [2026-12-26] **[Implement]**
+  Wrote 20 failing tests for the mapping, the sources file, the import, and the script; they failed because the script was missing.
+
