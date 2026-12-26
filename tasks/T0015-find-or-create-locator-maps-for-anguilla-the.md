@@ -76,3 +76,6 @@ Anyone can draw them again with one devops action, and change the colors in one 
 - [2026-12-26] **[Doc]**
   Updated README.md, AGENTS.md, devops.md, the architecture specification, and CHANGELOG.md.
 
+- [2026-12-26] **[Review]**
+  Fixed three small points of the approved review: a comment, a test, and the declared files.
+
