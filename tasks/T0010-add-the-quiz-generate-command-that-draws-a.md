@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 1804.5, input: 2, output: 4}
 ---
 # T0010: Add the devops generate action that draws a quiz file and its media from a question bank
 
