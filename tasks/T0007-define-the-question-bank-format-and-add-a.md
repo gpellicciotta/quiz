@@ -33,3 +33,7 @@ It adds no bank data and no command.
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Implement]**
+  Added the bank loader in src/banks.js with 52 tests and a fixture bank; the new tests failed first on the missing module.
+
