@@ -41,3 +41,6 @@ Both existing quizzes keep parsing to the same slides.
   Fixed two defects the red phase exposed: the parser dropped answer lines after D, and a format error crashed quiz serve.
   - Undeclared files: src/quizzes.js and src/cli.js, for the crash fix.
 
+- [2026-12-26] **[Verify]**
+  Ran python scripts/devops.py check with exit code 0: 97 fast and 10 slow tests passed, lint clean.
+
