@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 5, duration_s: 2689.0, input: 110, output: 21194, cache_read: 8504213, cache_write: 62219}
 work_duration: 2751.9
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T18:33:03Z"
 ---
 # T0013: Shrink the country locator maps and add them to the country bank
 
@@ -92,4 +95,7 @@ Add a `map` field to the country items and templates that ask for a country by i
 
 - [2026-12-26] **[Verify]**
   Ran python scripts/devops.py check with exit code 0: 330 fast and 28 slow tests passed.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
