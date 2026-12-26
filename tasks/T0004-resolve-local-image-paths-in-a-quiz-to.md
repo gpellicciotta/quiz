@@ -43,3 +43,7 @@ The server refuses to start a quiz that names a missing file and names the quest
   Ran the failing tests, then the full check; all 119 tests passed and lint is clean.
   - Evidence in validation-proof.md.
 
+- [2026-12-26] **[Visual]**
+  Captured before and after screens for a local SVG and JPEG; after shows no console or network errors.
+  - Screenshots linked in validation-proof.md.
+
