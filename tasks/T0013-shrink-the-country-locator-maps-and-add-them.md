@@ -76,3 +76,8 @@ Add a `map` field to the country items and templates that ask for a country by i
   - Reopenings: 0.
   - Undeclared: package.json, docs/specs/architecture-spec.md.
 
+- [2026-12-26] **[Verify]**
+  Completion validation found 2 errors; pending fix turn 1 of 2.
+  - TF017.
+  - TF020.
+
