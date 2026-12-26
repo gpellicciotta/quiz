@@ -38,3 +38,6 @@ The bank passes `quiz banks check`, and its `SOURCES.md` records the origin and 
 - [2026-12-26] **[Decided]**
   Question media keep a Dutch alt text only; the bank format has no translated question alt. Image options get neutral alt texts in all five languages.
 
+- [2026-12-26] **[Decided]**
+  A rerun keeps the recorded import date when the source commit is unchanged and clean, so the import stays repeatable across days.
+
