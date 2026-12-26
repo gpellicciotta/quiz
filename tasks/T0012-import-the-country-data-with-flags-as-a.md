@@ -64,3 +64,6 @@ Generated quizzes are exempt from the rule that every source link was fetched an
   - Markdown, ruff, and eslint passed.
   - Fast suite: 317 tests passed; slow suite: 28 tests passed.
 
+- [2026-12-26] **[Implement]**
+  Ran the import and committed the bank data, 237 flags, and SOURCES.md; a rerun left every file unchanged.
+
