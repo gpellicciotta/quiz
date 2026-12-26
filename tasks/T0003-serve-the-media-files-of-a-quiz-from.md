@@ -5,9 +5,9 @@ session: claude-20261226-c62cde
 needs: []
 branch: task/T0003-serve-the-media-files-of-a-quiz-from
 worktree: .plan/work/T0003-serve-the-media-files-of-a-quiz-from
-status: active
+status: completed
 started_at: "2026-12-26T14:42:10Z"
-ended_at: —
+ended_at: "2026-12-26T14:48:29Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-26T14:47:26Z"
 reviewed_by: "@claude"
 review_session: claude-20261226-324575
+completion-commit: 3eb9496fce4be0682f7e20010b2e00f85129c1ce
 ---
 # T0003: Serve the media files of a quiz from a folder beside its quiz file
 
@@ -68,4 +69,7 @@ The quiz format does not refer to these files yet; T0004 adds that.
 - [2026-12-26] **[Review]**
   Round 1 approved by @claude: The work meets every goal and technical requirement.
   - Findings: [review-findings-1.md](T0003-serve-the-media-files-of-a-quiz-from/review-findings-1.md).
+
+- [2026-12-26] **[Complete]**
+  Task completed successfully.
 
