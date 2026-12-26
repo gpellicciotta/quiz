@@ -23,7 +23,7 @@ The locator maps stay out; T0013 adds them.
 Generated quizzes are exempt from the rule that every source link was fetched and read.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical specification and the code it names.
+- [x] **[Read]**      Read the technical specification and the code it names.
 - [ ] **[Verify]**    Fetch and read the license pages of the country data and the flag images.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
