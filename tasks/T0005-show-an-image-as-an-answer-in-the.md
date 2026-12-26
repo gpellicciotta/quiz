@@ -45,3 +45,9 @@ The quiz format cannot express image answers until T0006, so no quiz changes in 
   - Lines touched: 151.
   - Reopenings: 0.
 
+- [2026-12-26] **[Visual]**
+  Stored before and after screenshots of both screens; text-only screens stayed pixel-identical.
+  - [Presenter after](T0005-show-an-image-as-an-answer-in-the/visual/after-presenter-6-image-closed.png).
+  - [Player after](T0005-show-an-image-as-an-answer-in-the/visual/after-player-4-image-open.png).
+  - [All links](T0005-show-an-image-as-an-answer-in-the/validation-proof.md).
+
