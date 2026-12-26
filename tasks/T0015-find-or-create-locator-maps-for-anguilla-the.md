@@ -10,6 +10,9 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T20:53:29Z"
 ---
 # T0015: Draw the locator maps of all countries from Natural Earth data instead of shrinking the Wikipedia maps
 
@@ -42,4 +45,7 @@ Anyone can draw them again with one devops action, and change the colors in one 
 
 - [2026-12-26] **[Verify]**
   Drew all 249 maps; 351 fast and 28 slow tests passed. Before and after screenshots are linked in validation-proof.md, such as [the player page](T0015-find-or-create-locator-maps-for-anguilla-the/visual/after-check-maps-open-player.png).
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
