@@ -53,3 +53,6 @@ Both commands support `--format text|json`.
   Completion validation found 1 errors; pending fix turn 1 of 2.
   - TF020.
 
+- [2026-12-26] **[Read]**
+  Read the technical specification, src/cli.js, src/banks.js, the slow CLI tests, and the bank fixture.
+
