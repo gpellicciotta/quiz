@@ -21,7 +21,7 @@ The server serves that folder at `/media/{{file}}` and nothing outside it.
 The quiz format does not refer to these files yet; T0004 adds that.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical specification and the code it names.
+- [x] **[Read]**      Read the technical specification and the code it names.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Implement the change until the new tests pass.
