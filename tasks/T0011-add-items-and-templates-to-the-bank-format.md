@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 4, duration_s: 1968.0, input: 42, output: 6294, cache_read: 3396721, cache_write: 21413}
 work_duration: 2035.5
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T17:06:26Z"
 ---
 # T0011: Add items and templates to the bank format and generate questions from them
 
@@ -63,4 +66,7 @@ A bank may hold written questions, items with templates, or both.
 
 - [2026-12-26] **[Doc]**
   Updated question-bank-format.md, architecture-spec.md, devops.md, README.md, and CHANGELOG.md for items, templates, and --templates.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
