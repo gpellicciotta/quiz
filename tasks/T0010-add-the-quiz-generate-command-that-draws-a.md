@@ -70,3 +70,6 @@ A seed makes a draw repeatable.
   - TF017.
   - TF020.
 
+- [2026-12-26] **[Read]**
+  Read the technical specification, banks.js, questions.js, quizzes.js, devops.py, and the import script.
+
