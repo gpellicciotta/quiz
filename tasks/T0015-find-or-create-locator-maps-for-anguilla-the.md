@@ -1,11 +1,11 @@
 ---
 id: T0015
-owner: ~
+owner: "@claude-code"
 needs: []
 branch: —
 worktree: —
-status: ready
-started_at: —
+status: active
+started_at: "2026-12-26T20:45:50Z"
 ended_at: —
 review: agent
 preview: none
@@ -20,7 +20,7 @@ All maps then share one style, need no credit per map, and include the four coun
 Anyone can draw them again with one devops action, and change the colors in one place.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical specification, the study, and the code they name.
+- [x] **[Read]**      Read the technical specification, the study, and the code they name.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
 - [ ] **[Implement]** Implement the world file, the drawing, and the import change until the new tests pass.
