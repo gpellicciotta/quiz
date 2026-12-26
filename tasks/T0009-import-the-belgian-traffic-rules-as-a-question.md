@@ -1,6 +1,7 @@
 ---
 id: T0009
 owner: "@claude"
+session: claude-20261226-eabc17
 needs: []
 branch: task/T0009-import-the-belgian-traffic-rules-as-a-question
 worktree: .plan/work/T0009-import-the-belgian-traffic-rules-as-a-question
