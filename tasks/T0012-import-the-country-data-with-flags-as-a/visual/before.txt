@@ -1,0 +1,48 @@
+$ node C:\Users\giova\AppData\Local\Temp\quiz-t0012-csOF\before\src\cli.js serve C:/Users/giova/AppData/Local/Temp/quiz-t0012-csOF/quizzes/land-flag-to-name.md --port 64865 --state-file C:\Users\giova\AppData\Local\Temp\quiz-t0012-state-mjlZjP\state.json --moderator-pin 4321 --new-game
+CLI PID: 8388
+start -> 200
+Vraag 1: Anna A -> 200, Bram B -> 200
+land-flag-to-name open presenter: {"question":"Vraag 1","boxes":4,"images":["q01.svg:Vlag:loaded"],"correct":0}
+land-flag-to-name open moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-flag-to-name open player: {"question":"Vraag 1","boxes":4,"images":["q01.svg:Vlag:loaded"],"correct":0}
+land-flag-to-name closed presenter: {"question":"Vraag 1","boxes":4,"images":["q01.svg:Vlag:loaded"],"correct":1}
+land-flag-to-name closed moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-flag-to-name closed player: {"question":"Vraag 1","boxes":4,"images":["q01.svg:Vlag:loaded"],"correct":1}
+Browser problems: none
+CLI exit code: 0
+$ node C:\Users\giova\AppData\Local\Temp\quiz-t0012-csOF\before\src\cli.js serve C:/Users/giova/AppData/Local/Temp/quiz-t0012-csOF/quizzes/land-name-to-flag.md --port 61120 --state-file C:\Users\giova\AppData\Local\Temp\quiz-t0012-state-6dbQA0\state.json --moderator-pin 4321 --new-game
+CLI PID: 28676
+start -> 200
+Vraag 1: Anna A -> 200, Bram B -> 200
+land-name-to-flag open presenter: {"question":"Vraag 1","boxes":4,"images":["q01-a.svg:Vlag:loaded","q01-b.svg:Vlag:loaded","q01-c.svg:Vlag:loaded","q01-d.svg:Vlag:loaded"],"correct":0}
+land-name-to-flag open moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-name-to-flag open player: {"question":"Vraag 1","boxes":4,"images":["q01-a.svg:Vlag:loaded","q01-b.svg:Vlag:loaded","q01-c.svg:Vlag:loaded","q01-d.svg:Vlag:loaded"],"correct":0}
+land-name-to-flag closed presenter: {"question":"Vraag 1","boxes":4,"images":["q01-a.svg:Vlag:loaded","q01-b.svg:Vlag:loaded","q01-c.svg:Vlag:loaded","q01-d.svg:Vlag:loaded"],"correct":1}
+land-name-to-flag closed moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-name-to-flag closed player: {"question":"Vraag 1","boxes":4,"images":["q01-a.svg:Vlag:loaded","q01-b.svg:Vlag:loaded","q01-c.svg:Vlag:loaded","q01-d.svg:Vlag:loaded"],"correct":1}
+Browser problems: none
+CLI exit code: 0
+$ node C:\Users\giova\AppData\Local\Temp\quiz-t0012-csOF\before\src\cli.js serve C:/Users/giova/AppData/Local/Temp/quiz-t0012-csOF/quizzes/land-name-to-capital.md --port 61835 --state-file C:\Users\giova\AppData\Local\Temp\quiz-t0012-state-2jW6pt\state.json --moderator-pin 4321 --new-game
+CLI PID: 27676
+start -> 200
+Vraag 1: Anna A -> 200, Bram B -> 200
+land-name-to-capital open presenter: {"question":"Vraag 1","boxes":4,"images":[],"correct":0}
+land-name-to-capital open moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-name-to-capital open player: {"question":"Vraag 1","boxes":4,"images":[],"correct":0}
+land-name-to-capital closed presenter: {"question":"Vraag 1","boxes":4,"images":[],"correct":1}
+land-name-to-capital closed moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-name-to-capital closed player: {"question":"Vraag 1","boxes":4,"images":[],"correct":1}
+Browser problems: none
+CLI exit code: 0
+$ node C:\Users\giova\AppData\Local\Temp\quiz-t0012-csOF\before\src\cli.js serve C:/Users/giova/AppData/Local/Temp/quiz-t0012-csOF/quizzes/land-capital-to-name.md --port 57161 --state-file C:\Users\giova\AppData\Local\Temp\quiz-t0012-state-qxBKbx\state.json --moderator-pin 4321 --new-game
+CLI PID: 6500
+start -> 200
+Vraag 1: Anna A -> 200, Bram B -> 200
+land-capital-to-name open presenter: {"question":"Vraag 1","boxes":4,"images":[],"correct":0}
+land-capital-to-name open moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-capital-to-name open player: {"question":"Vraag 1","boxes":4,"images":[],"correct":0}
+land-capital-to-name closed presenter: {"question":"Vraag 1","boxes":4,"images":[],"correct":1}
+land-capital-to-name closed moderator: {"question":"Vraag 1 van 5","boxes":0,"images":[],"correct":0}
+land-capital-to-name closed player: {"question":"Vraag 1","boxes":4,"images":[],"correct":1}
+Browser problems: none
+CLI exit code: 0
