@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 559.3, input: 102, output: 33837, cache_read: 5767740, cache_write: 143926}
+  worker: {turns: 2, duration_s: 583.8, input: 110, output: 35065, cache_read: 6434315, cache_write: 150295}
 work_duration: 572.6
 ---
 # T0005: Show an image as an answer in the question views and on the screens
