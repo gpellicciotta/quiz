@@ -1,6 +1,7 @@
 ---
 id: T0007
 owner: "@claude"
+session: claude-20261226-30110f
 needs: []
 branch: task/T0007-define-the-question-bank-format-and-add-a
 worktree: .plan/work/T0007-define-the-question-bank-format-and-add-a
