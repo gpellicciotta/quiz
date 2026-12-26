@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 384.1, input: 98, output: 23898, cache_read: 4251662, cache_write: 108007}
+  worker: {turns: 2, duration_s: 411.2, input: 108, output: 24892, cache_read: 4773231, cache_write: 113559}
 work_duration: 394.5
 ---
 # T0006: Allow an image as an answer in the quiz format
