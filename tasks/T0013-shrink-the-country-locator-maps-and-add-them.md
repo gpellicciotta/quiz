@@ -5,9 +5,9 @@ session: claude-20261226-6fdd0b
 needs: []
 branch: task/T0013-shrink-the-country-locator-maps-and-add-them
 worktree: .plan/work/T0013-shrink-the-country-locator-maps-and-add-them
-status: active
+status: completed
 started_at: "2026-12-26T17:46:09Z"
-ended_at: —
+ended_at: "2026-12-26T18:35:00Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-26T18:33:03Z"
 reviewed_by: "@claude"
 review_session: claude-20261226-a5ffbe
+completion-commit: 19af93bb6b87eb887df7e0ee0c3ce8ca82ebbd41
 ---
 # T0013: Shrink the country locator maps and add them to the country bank
 
@@ -105,4 +106,7 @@ Add a `map` field to the country items and templates that ask for a country by i
 - [2026-12-26] **[Review]**
   Round 1 approved by @claude: Approved: the work meets every goal and requirement of the technical specification.
   - Findings: [review-findings-1.md](T0013-shrink-the-country-locator-maps-and-add-them/review-findings-1.md).
+
+- [2026-12-26] **[Complete]**
+  Task completed successfully.
 

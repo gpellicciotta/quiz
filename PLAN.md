@@ -14,7 +14,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [x] T0010 Add the devops generate action that draws a quiz file and its media from a question bank.
 - [x] T0011 Add items and templates to the bank format and generate questions from them.
 - [x] T0012 Import the country data with flags as a question bank with the repeatable devops action.
-- [~] T0013 [owner: @claude] Shrink the country locator maps and add them to the country bank.
+- [x] T0013 Shrink the country locator maps and add them to the country bank.
 
 ## Backlog
 - [ ] T0014 Make the traffic rules import keep the old bank when Windows refuses the folder rename.
