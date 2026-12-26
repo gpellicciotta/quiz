@@ -14,9 +14,11 @@ protocol: standard
 usage:
   worker: {turns: 4, duration_s: 1968.0, input: 42, output: 6294, cache_read: 3396721, cache_write: 21413}
 work_duration: 2035.5
-review_status: pending
+review_status: approved
 review_round: 1
 review_requested_at: "2026-12-26T17:06:26Z"
+reviewed_by: "@claude"
+review_session: claude-20261226-ff388d
 ---
 # T0011: Add items and templates to the bank format and generate questions from them
 
@@ -34,7 +36,7 @@ A bank may hold written questions, items with templates, or both.
 - [x] **[Implement]** Implement the change until the new tests pass.
 - [x] **[Verify]**    Run `python scripts/devops.py check` and record its output.
 - [x] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
-- [ ] **[Review]**    Obtain review approval of the finished work before completion.
+- [x] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
 - [2026-12-26] **[Doc]**
@@ -69,4 +71,8 @@ A bank may hold written questions, items with templates, or both.
 
 - [2026-12-26] **[Review]**
   Round 1 requested (mode: agent).
+
+- [2026-12-26] **[Review]**
+  Round 1 approved by @claude: The work meets every goal and technical specification point.
+  - Findings: [review-findings-1.md](T0011-add-items-and-templates-to-the-bank-format/review-findings-1.md).
 
