@@ -156,6 +156,65 @@ describe('answering', () => {
     });
 });
 
+describe('questions with two to six answers', () => {
+    function questionWith(count, correct, points = 2) {
+        const letters = 'ABCDEF'.slice(0, count).split('');
+        return {
+            kind: 'question',
+            title: `${count} answers`,
+            text: 'Which one?',
+            image: null,
+            points,
+            correct,
+            extra: null,
+            answers: letters.map((letter) => ({ letter, text: `Answer ${letter}`, extra: null })),
+        };
+    }
+
+    // Slides: 0 = six answers (correct E), 1 = three answers (correct B).
+    const varied = [questionWith(6, 'E'), questionWith(3, 'B')];
+
+    function openSlide(index) {
+        advance(game, varied, 'start');
+        advance(game, varied, 'open');
+        for (let i = 0; i < index; i++) {
+            advance(game, varied, 'close');
+            advance(game, varied, 'next');
+            advance(game, varied, 'open');
+        }
+    }
+
+    it('accepts letter F on a six-answer question and grades E as correct', () => {
+        openSlide(0);
+        submitAnswer(game, varied, ann.token, 'e');
+        submitAnswer(game, varied, bob.token, 'F');
+        expect(playerView(game, varied, bob.id).slide.myAnswer).toBe('F');
+        advance(game, varied, 'close');
+
+        expect(ranking(game, varied).map((player) => [player.name, player.score])).toEqual([['Ann', 2], ['Bob', 0]]);
+        const presenter = presenterView(game, varied);
+        expect(presenter.slide.correct).toBe('E');
+        expect(presenter.slide.answers.map((answer) => answer.picks)).toEqual([[], [], [], [], ['Ann'], ['Bob']]);
+        expect(playerView(game, varied, ann.id).slide).toMatchObject({ correct: 'E', myAnswer: 'E', gained: 2 });
+        expect(playerView(game, varied, ann.id).slide.answers.map((answer) => answer.letter)).toEqual(['A', 'B', 'C', 'D', 'E', 'F']);
+    });
+
+    it('rejects letter D on a three-answer question', () => {
+        openSlide(1);
+        expect(errorCode(() => submitAnswer(game, varied, ann.token, 'D'))).toBe('invalid-answer');
+        expect(errorCode(() => submitAnswer(game, varied, ann.token, 'F'))).toBe('invalid-answer');
+        submitAnswer(game, varied, ann.token, 'C');
+        expect(playerView(game, varied, ann.id).slide.myAnswer).toBe('C');
+    });
+
+    it('rejects letters that are no single answer letter', () => {
+        openSlide(0);
+        for (const answer of ['G', 'AB', '', null, 'a b']) {
+            expect(errorCode(() => submitAnswer(game, varied, ann.token, answer)), String(answer)).toBe('invalid-answer');
+        }
+    });
+});
+
 describe('scoring', () => {
     it('grades a question only when it closes', () => {
         advanceTimes(game, 4);

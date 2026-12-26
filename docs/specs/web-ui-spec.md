@@ -46,7 +46,7 @@ registration open       per slide:                            final ranking
 - Snow stops for users who ask for reduced motion.
 - Text: light on dark, in the system sans-serif font, with gold for titles, codes, and scores.
 - Panels: translucent cards with a thin light border.
-- Answers: each letter has a fixed color: `A` blue, `B` green, `C` orange, `D` red.
+- Answers: each letter has a fixed color: `A` blue, `B` green, `C` orange, `D` red, `E` purple, `F` cyan.
 - Results: green marks a correct answer and red a wrong one.
 - The pages use their own stylesheets, [theme.css](../../src/web/assets/theme.css) and [app.css](../../src/web/assets/app.css), not a shared design system.
 
@@ -55,8 +55,13 @@ registration open       per slide:                            final ranking
 ## Shared Components
 
 ### Answer Grid
-- Four boxes, each with a round colored letter badge and the answer text.
-- The presenter shows the boxes in two columns; a phone shows them in one column.
+- Two to six boxes, each with a round colored letter badge and the answer text.
+- A phone shows the boxes in one column, at any count.
+- The presenter shows up to four boxes in two columns.
+- Without a picture, the presenter shows five or six boxes in three columns.
+- Next to a picture, the presenter shows five or six boxes in two columns of lower rows.
+- On the presenter, a box grows for a long answer instead of cutting it off.
+- If the question still does not fit the screen, the presenter zooms it out, down to 60%.
 - On the player page, the boxes are buttons, disabled unless the question is open.
 - The player's own pick gets a highlighted border.
 - After closing, the correct box fills with its color, and the other boxes turn gray.

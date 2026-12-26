@@ -291,6 +291,30 @@ describe('playing a question', () => {
         expect(JSON.stringify(await moderator.next())).not.toMatch(/"correct"/);
     });
 
+    it('accepts letter F on a six-answer question and shows six answers to the player', async () => {
+        const six = {
+            kind: 'question',
+            title: 'Six answers',
+            text: 'Which one?',
+            image: null,
+            points: 1,
+            correct: 'E',
+            extra: null,
+            answers: 'ABCDEF'.split('').map((letter) => ({ letter, text: `Answer ${letter}`, extra: null })),
+        };
+        await quizServer.stop();
+        await startServer({ quiz: { ...quiz, slides: [six] }, newGame: true });
+        const ann = await join('Ann');
+        await moderate('next', { expected: 'start' });
+        await moderate('next', { expected: 'open' });
+
+        expect(await post('/api/answer', { token: ann.token, answer: 'F' })).toEqual({ status: 200, body: { ok: true } });
+        const view = await (await openEvents(`role=player&token=${ann.token}`)).next();
+        expect(view.slide.answers.map((answer) => answer.letter)).toEqual(['A', 'B', 'C', 'D', 'E', 'F']);
+        expect(view.slide.myAnswer).toBe('F');
+        expect(await post('/api/answer', { token: ann.token, answer: 'G' })).toEqual({ status: 400, body: { error: 'invalid-answer' } });
+    });
+
     it('rejects answers from unknown players', async () => {
         expect(await post('/api/answer', { token: 'nope', answer: 'A' })).toEqual({ status: 403, body: { error: 'unknown-player' } });
     });

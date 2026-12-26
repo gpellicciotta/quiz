@@ -4,8 +4,6 @@
 export const MAX_PLAYERS = 12;
 export const MAX_NAME_LENGTH = 20;
 
-const ANSWER_LETTERS = ['A', 'B', 'C', 'D'];
-
 export class GameError extends Error {
     constructor(code) {
         super(code);
@@ -138,7 +136,8 @@ export function submitAnswer(game, slides, token, answer) {
         throw new GameError('answers-closed');
     }
     const letter = String(answer ?? '').trim().toUpperCase();
-    if (!ANSWER_LETTERS.includes(letter)) {
+    // A question has two to six answers, so only the letters of the current question count.
+    if (!slides[game.slideIndex].answers.some((option) => option.letter === letter)) {
         throw new GameError('invalid-answer');
     }
     game.answers[game.slideIndex] ??= {};

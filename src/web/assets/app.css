@@ -455,8 +455,27 @@ html.presenter {
     text-wrap: balance;
 }
 
+/* Rows keep their height but grow for long answers, so no text is cut off. */
+.stage .answer-grid {
+    grid-auto-rows: minmax(9rem, auto);
+}
+
 .stage .answer-box {
+    padding-block: 0.6rem;
     font-size: 1.8rem;
+}
+
+/* Five or six answers: three columns without a picture, three lower rows next to one. */
+.stage .answer-grid:has(> .answer-box:nth-child(5)) .answer-box {
+    font-size: 1.5rem;
+}
+
+.stage .no-image .answer-grid:has(> .answer-box:nth-child(5)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stage .question-container:not(.no-image) .answer-grid:has(> .answer-box:nth-child(5)) {
+    grid-auto-rows: minmax(7rem, auto);
 }
 
 .answer-extra {

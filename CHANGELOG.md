@@ -12,6 +12,8 @@ All notable changes to this project are documented here.
 - Content: Question headings can start with `Question` or `Domanda`.
 - Content: **[breaking]** A heading with `bonus` no longer scores 5 points; use `(Points: 5)` in the heading.
 - DevEx: Lowered the required Node.js version to 22.12.
+- BackEnd: The game accepts only the answer letters of the current question, for two to six answers.
+- FrontEnd: The screens show two to six answers, with colors for `E` and `F` and a presenter layout that fits.
 
 ## v1.0.0 [released: 2026-12-25]
 - Content: Added the [Sport in 2026](quizzes/sport-2026.md) quiz next to the [2026 Kerstquiz](quizzes/kerstquiz-2026.md).

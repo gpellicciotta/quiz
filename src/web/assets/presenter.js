@@ -44,6 +44,24 @@ function phaseNote(state) {
     return slide.extra ?? t('presenter.closed');
 }
 
+// Long answers next to a picture can outgrow the screen: zoom the question out until it fits.
+const MIN_ZOOM = 0.6;
+const ZOOM_STEP = 0.05;
+
+function fitQuestion() {
+    const stage = document.querySelector('.stage-question');
+    const container = stage?.querySelector('.question-container');
+    if (!container) {
+        return;
+    }
+    let zoom = 1;
+    container.style.zoom = '';
+    while (stage.scrollHeight > window.innerHeight + 1 && zoom > MIN_ZOOM) {
+        zoom -= ZOOM_STEP;
+        container.style.zoom = String(zoom);
+    }
+}
+
 function questionSlide(state) {
     const { slide } = state;
     const container = slide.image ? 'question-container' : 'question-container no-image';
@@ -51,7 +69,7 @@ function questionSlide(state) {
         el('p', { class: 'question-title' }, slide.title, slide.points > 1 && ` · ${points(slide.points)}`),
         el('div', { class: container },
             el('div', { class: 'question-text' }, slide.text),
-            slide.image && el('div', { class: 'question-image' }, el('img', { src: slide.image.url, alt: slide.image.alt })),
+            slide.image && el('div', { class: 'question-image' }, el('img', { src: slide.image.url, alt: slide.image.alt, onload: fitQuestion })),
             answerGrid(slide, { showDetails: true }),
         ),
         el('p', { class: `stage-note phase-${slide.phase}` }, phaseNote(state)),
@@ -116,6 +134,8 @@ function draw(state) {
         ),
         offlineBanner(),
     );
+    fitQuestion();
 }
 
+window.addEventListener('resize', fitQuestion);
 connectEvents('/api/events?role=presenter', draw);

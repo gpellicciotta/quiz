@@ -136,7 +136,7 @@ export function offlineBanner() {
 }
 
 /**
- * Builds the four answer boxes of a question.
+ * Builds the answer boxes of a question, two to six of them.
  * @param {object} slide question slide as sent by the server
  * @param {object} [options]
  * @param {string | null} [options.selected] letter to highlight as the player's pick

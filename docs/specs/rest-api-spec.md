@@ -32,7 +32,7 @@ A failed request returns a JSON object with one machine-readable code:
 - `400 Bad Request`:
   - `invalid-request`: the body is not a JSON object, is too large, or the event stream role is unknown.
   - `invalid-name`: the name is empty or longer than 20 characters.
-  - `invalid-answer`: the answer is not `A`, `B`, `C`, or `D`.
+  - `invalid-answer`: the answer is not the letter of an answer of the current question.
   - `unknown-action`: the moderator action is not known.
 - `403 Forbidden`:
   - `wrong-code`: the join code does not match.
@@ -113,7 +113,7 @@ Response: `200 OK` with `text/event-stream`.
 - `title`, `text`, and `points`: the heading, the question, and its value.
 - `image`: `{ "url", "alt" }`, or `null`.
 - `phase`: `show`, `open`, or `closed`.
-- `answers`: four objects with `letter` and `text`.
+- `answers`: two to six objects with `letter` and `text`, lettered from `A` on.
 - `correct`: the correct letter, present only in the `closed` phase and never for the moderator.
 
 ### Presenter View
@@ -229,7 +229,7 @@ Content-Type: application/json
 
 { "token": "{{player-token}}", "answer": "C" }
 ```
-- The answer is a letter from `A` to `D`, in either case.
+- The answer is the letter of one of the question's answers, from `A` to at most `F`, in either case.
 - A later answer replaces the earlier one while the question is open.
 
 Response: `200 OK` with `{ "ok": true }`.

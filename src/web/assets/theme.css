@@ -84,6 +84,8 @@
 .answer-box:has(.answer-option.answer-b) { border-color: #16a34a; background: rgba(22,163,74,0.04); }
 .answer-box:has(.answer-option.answer-c) { border-color: #d97706; background: rgba(217,119,6,0.04); }
 .answer-box:has(.answer-option.answer-d) { border-color: #dc2626; background: rgba(220,98,38,0.04); }
+.answer-box:has(.answer-option.answer-e) { border-color: #9333ea; background: rgba(147,51,234,0.04); }
+.answer-box:has(.answer-option.answer-f) { border-color: #0891b2; background: rgba(8,145,178,0.04); }
 
 /* Circular letter badge */
 .answer-option {
@@ -111,6 +113,8 @@
 .answer-option.answer-b { background: #16a34a; }
 .answer-option.answer-c { background: #d97706; }
 .answer-option.answer-d { background: #dc2626; }
+.answer-option.answer-e { background: #9333ea; }
+.answer-option.answer-f { background: #0891b2; }
 
 /* Revealed answers: color the correct one based on its type, and grey out incorrect ones */
 .answer-box.correct.revealed:has(.answer-a) {
@@ -134,6 +138,18 @@
 .answer-box.correct.revealed:has(.answer-d) {
     background-color: #dc2626;
     border-color: #dc2626;
+    color: white;
+}
+
+.answer-box.correct.revealed:has(.answer-e) {
+    background-color: #9333ea;
+    border-color: #9333ea;
+    color: white;
+}
+
+.answer-box.correct.revealed:has(.answer-f) {
+    background-color: #0891b2;
+    border-color: #0891b2;
     color: white;
 }
 
