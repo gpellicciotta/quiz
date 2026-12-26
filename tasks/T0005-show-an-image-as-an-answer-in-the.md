@@ -61,3 +61,6 @@ The quiz format cannot express image answers until T0006, so no quiz changes in 
 - [2026-12-26] **[Read]**
   Read the technical specification, game.js, common.js, the three page scripts, both stylesheets, and the view tests.
 
+- [2026-12-26] **[Implement]**
+  Authored three view tests for image answers: images per role and phase, none for the moderator, none on text-only answers.
+
