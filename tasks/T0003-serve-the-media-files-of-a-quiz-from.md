@@ -1,11 +1,11 @@
 ---
 id: T0003
-owner: ~
+owner: "@claude"
 needs: []
-branch: —
-worktree: —
-status: ready
-started_at: —
+branch: task/T0003-serve-the-media-files-of-a-quiz-from
+worktree: .plan/work/T0003-serve-the-media-files-of-a-quiz-from
+status: active
+started_at: "2026-12-26T14:42:10Z"
 ended_at: —
 review: agent
 preview: none
