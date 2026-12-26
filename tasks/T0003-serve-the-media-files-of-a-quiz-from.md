@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 286.0, input: 74, output: 18212, cache_read: 2652331, cache_write: 82594}
 work_duration: 277.4
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T14:47:26Z"
 ---
 # T0003: Serve the media files of a quiz from a folder beside its quiz file
 
@@ -55,4 +58,7 @@ The quiz format does not refer to these files yet; T0004 adds that.
 
 - [2026-12-26] **[Verify]**
   Recorded the failing output of the new server and CLI tests in validation-proof.md before implementing.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
