@@ -37,3 +37,6 @@ The screens lay out two to six answer boxes without overflow, on a phone and on 
 - [2026-12-26] **[Implement]**
   Read the specification; the moderator page shows no answers, so only the player page and presenter needed layout work.
 
+- [2026-12-26] **[Verify]**
+  Recorded the red phase: three new tests failed with invalid-answer and a missing rejection; see validation-proof.md.
+
