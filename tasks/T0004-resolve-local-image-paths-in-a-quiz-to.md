@@ -56,3 +56,8 @@ The server refuses to start a quiz that names a missing file and names the quest
 - [2026-12-26] **[Doc]**
   Updated the quiz format, REST API, architecture, requirements TEC-1, and CHANGELOG.md.
 
+- [2026-12-26] **[Verify]**
+  Completion validation found 2 errors; pending fix turn 1 of 2.
+  - TF017.
+  - TF020.
+
