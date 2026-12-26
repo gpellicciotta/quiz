@@ -14,6 +14,9 @@ protocol: standard
 usage:
   worker: {turns: 2, duration_s: 664.5, input: 138, output: 35677, cache_read: 6888698, cache_write: 127204}
 work_duration: 620.1
+review_status: pending
+review_round: 1
+review_requested_at: "2026-12-26T14:40:20Z"
 ---
 # T0002: Allow two to six answers per question in the quiz format
 
@@ -65,4 +68,7 @@ Both existing quizzes keep parsing to the same slides.
 - [2026-12-26] **[Verify]**
   Completion validation found 1 errors; pending fix turn 1 of 2.
   - TF017.
+
+- [2026-12-26] **[Review]**
+  Round 1 requested (mode: agent).
 
