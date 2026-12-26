@@ -84,3 +84,6 @@ Add a `map` field to the country items and templates that ask for a country by i
 - [2026-12-26] **[Read]**
   Read the technical spec, import-countries.js, its tests, banks.js media checks, and the generator media handling.
 
+- [2026-12-26] **[Implement]**
+  Authored failing tests for the map field, map templates, shrinkMap, map sources, and the fixture import with maps.
+
