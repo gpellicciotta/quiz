@@ -52,3 +52,9 @@ Both existing quizzes keep parsing to the same slides.
 - [2026-12-26] **[Doc]**
   Updated quiz-format.md with a three-answer example, requirements.md with TEC-7, README.md, and CHANGELOG.md.
 
+- [2026-12-26] **[Verify]**
+  Recorded the task outcomes.
+  - Files touched: 8.
+  - Lines touched: 186.
+  - Reopenings: 0.
+
