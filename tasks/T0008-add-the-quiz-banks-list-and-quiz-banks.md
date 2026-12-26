@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 301.8, input: 44, output: 14059, cache_read: 1611213, cache_write: 77318}
+  worker: {turns: 2, duration_s: 322.1, input: 54, output: 15007, cache_read: 2013403, cache_write: 84144}
 work_duration: 314.0
 ---
 # T0008: Add the quiz banks list and quiz banks check commands
