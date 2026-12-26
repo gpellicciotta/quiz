@@ -43,3 +43,7 @@ The screens lay out two to six answer boxes without overflow, on a phone and on 
 - [2026-12-26] **[Decided]**
   Presenter rows grow for long answers, and a fit step zooms the question out to 60% when it would overflow.
 
+- [2026-12-26] **[Implement]**
+  Touched undeclared presenter.js for the fit step and common.js for a stale comment.
+  - Size note: 10 counted files exceed the typical line; the two extra files are small.
+
