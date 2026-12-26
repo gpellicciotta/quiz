@@ -12,7 +12,7 @@ review: agent
 preview: none
 protocol: standard
 usage:
-  worker: {turns: 1, duration_s: 610.7, input: 116, output: 31699, cache_read: 5467388, cache_write: 116353}
+  worker: {turns: 2, duration_s: 664.5, input: 138, output: 35677, cache_read: 6888698, cache_write: 127204}
 work_duration: 620.1
 ---
 # T0002: Allow two to six answers per question in the quiz format
