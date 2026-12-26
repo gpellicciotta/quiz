@@ -33,3 +33,9 @@ The quiz format cannot express image answers until T0006, so no quiz changes in 
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Implement]**
+  Passed answer images through the question views and rendered them stacked above the answer text in every answer box.
+  - Undeclared file touched: src/web/assets/presenter.js, one line.
+  - It reruns the zoom-to-fit after an answer image loads.
+
