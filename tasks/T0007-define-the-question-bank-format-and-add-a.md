@@ -11,6 +11,8 @@ ended_at: —
 review: agent
 preview: none
 protocol: standard
+usage:
+  worker: {turns: 1, duration_s: 372.9, input: 68, output: 27224, cache_read: 2660074, cache_write: 84383}
 ---
 # T0007: Define the question bank format and add a loader that validates the banks in the data folder
 
