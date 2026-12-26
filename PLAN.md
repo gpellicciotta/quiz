@@ -7,6 +7,7 @@ An overview of all tasks and their planning, possibly split by milestone.
 - [ ] T0003 Serve the media files of a quiz from a folder beside its quiz file.
 - [ ] T0004 [needs: T0003] Resolve local image paths in a quiz to its media folder and check them at startup.
 - [ ] T0005 [needs: T0001] Show an image as an answer in the question views and on the screens.
+- [ ] T0006 [needs: T0004, T0005] Allow an image as an answer in the quiz format.
 
 ## Backlog
 *(Currently no tasks)*
