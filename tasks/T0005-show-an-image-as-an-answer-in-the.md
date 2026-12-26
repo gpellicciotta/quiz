@@ -58,3 +58,6 @@ The quiz format cannot express image answers until T0006, so no quiz changes in 
   Completion validation found 1 errors; pending fix turn 1 of 2.
   - TF020.
 
+- [2026-12-26] **[Read]**
+  Read the technical specification, game.js, common.js, the three page scripts, both stylesheets, and the view tests.
+
