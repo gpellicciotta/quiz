@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 1, duration_s: 1804.5, input: 2, output: 4}
-work_duration: 1804.5
+work_duration: 1836.6
 ---
 # T0010: Add the devops generate action that draws a quiz file and its media from a question bank
 
