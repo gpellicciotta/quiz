@@ -65,3 +65,7 @@ Add a `map` field to the country items and templates that ask for a country by i
   - Before: old bank has no map-to-name template, exit 2.
   - Links: validation-proof.md#screenshots and visual/.
 
+- [2026-12-26] **[Doc]**
+  Updated README.md, devops.md, the architecture spec, and CHANGELOG.md; filed T0014 for the same unsafe swap in the traffic rules import.
+  - Comparison scripts and contact sheets saved in compare/.
+
