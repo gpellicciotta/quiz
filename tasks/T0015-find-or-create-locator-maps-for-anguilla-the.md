@@ -14,24 +14,20 @@ protocol: standard
 # T0015: Draw the locator maps of all countries from Natural Earth data instead of shrinking the Wikipedia maps
 
 ## Goals
-Give the four countries without a map in the bank `data/countries/` a locator map that works as a quiz question.
-The source project has unusable files for them:
-- `ai` and `vg`: the map shows the name of the territory, which gives the answer away.
-- `tc`: the map highlights all of North America.
-- `yt`: the file shows a coat of arms.
-
-Prefer a map from Wikimedia Commons; create one only when none fits.
-Credit each map with its file, author, and license.
+Draw the locator maps of all 249 items of the bank `data/countries/` with our own code, from public domain data.
+The user chose this after the study in the companion folder.
+All maps then share one style, need no credit per map, and include the four countries that had no map.
+Anyone can draw them again with one devops action, and change the colors in one place.
 
 ## Task Execution Steps
-- [ ] **[Read]**      Read the technical specification and the code it names.
-- [ ] **[Decide]**    Choose a map per country, look at each image, and log its Commons page, author, and license.
+- [ ] **[Read]**      Read the technical specification, the study, and the code they name.
 - [ ] **[Implement]** Author the failing tests that the technical specification names.
 - [ ] **[Verify]**    Run the new tests and record their failure output.
-- [ ] **[Implement]** Implement the change, run the import, and commit the four maps.
+- [ ] **[Implement]** Implement the world file, the drawing, and the import change until the new tests pass.
+- [ ] **[Implement]** Build the world file, run the import, and look at all 249 maps.
 - [ ] **[Verify]**    Run `python scripts/devops.py check` and record its output.
-- [ ] **[Visual]**    Capture the four maps on the presenter screen and the player page, and check the browser console.
-- [ ] **[Doc]**       Update docs/devops.md and CHANGELOG.md.
+- [ ] **[Visual]**    Capture before and after screenshots of the screens and check the browser console.
+- [ ] **[Doc]**       Update the specifications, the other documentation, and CHANGELOG.md.
 - [ ] **[Review]**    Obtain review approval of the finished work before completion.
 
 ## Execution Log
