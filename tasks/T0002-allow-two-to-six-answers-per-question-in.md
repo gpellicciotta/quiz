@@ -33,3 +33,7 @@ Both existing quizzes keep parsing to the same slides.
 ## Execution Log
 - [2026-12-26] **[Doc]**
   Companion task file scaffolded at task creation.
+
+- [2026-12-26] **[Verify]**
+  Recorded the red phase: five parser tests and two CLI tests failed; see validation-proof.md.
+
