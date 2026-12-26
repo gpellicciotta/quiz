@@ -50,3 +50,6 @@ The quiz format does not refer to these files yet; T0004 adds that.
   Completion validation found 1 errors; pending fix turn 1 of 2.
   - TF020.
 
+- [2026-12-26] **[Read]**
+  Read the technical specification, server.js, cli.js, quizzes.js, and the server and CLI tests.
+
