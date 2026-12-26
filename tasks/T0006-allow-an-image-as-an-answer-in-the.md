@@ -55,3 +55,6 @@ The correct and extra markers work on image answers as they do on text answers.
   Completion validation found 1 errors; pending fix turn 1 of 2.
   - TF020.
 
+- [2026-12-26] **[Read]**
+  Read the technical specification, the parser in questions.js, the media check in quizzes.js, and the T0004 and T0005 changes.
+
