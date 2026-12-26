@@ -1,11 +1,11 @@
 ---
 id: T0008
-owner: ~
-needs: [T0007]
-branch: —
-worktree: —
-status: ready
-started_at: —
+owner: "@claude"
+needs: []
+branch: task/T0008-add-the-quiz-banks-list-and-quiz-banks
+worktree: .plan/work/T0008-add-the-quiz-banks-list-and-quiz-banks
+status: active
+started_at: "2026-12-26T15:30:13Z"
 ended_at: —
 review: agent
 preview: none
