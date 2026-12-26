@@ -13,7 +13,7 @@ preview: none
 protocol: standard
 usage:
   worker: {turns: 3, duration_s: 1940.4, input: 32, output: 5495, cache_read: 2614669, cache_write: 16041}
-work_duration: 2005.7
+work_duration: 2035.5
 ---
 # T0011: Add items and templates to the bank format and generate questions from them
 
