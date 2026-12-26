@@ -87,3 +87,6 @@ Add a `map` field to the country items and templates that ask for a country by i
 - [2026-12-26] **[Implement]**
   Authored failing tests for the map field, map templates, shrinkMap, map sources, and the fixture import with maps.
 
+- [2026-12-26] **[Verify]**
+  Recorded red runs: 12 failed of 33, then 4 failed for replaceDirectory; see validation-proof.md.
+
