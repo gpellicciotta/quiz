@@ -59,3 +59,8 @@ Generated quizzes are exempt from the rule that every source link was fetched an
 - [2026-12-26] **[Implement]**
   Added scripts/import-countries.js and the countries bank to the devops import-bank action; the 24 new tests pass.
 
+- [2026-12-26] **[Verify]**
+  Ran python scripts/devops.py check; it exited 0.
+  - Markdown, ruff, and eslint passed.
+  - Fast suite: 317 tests passed; slow suite: 28 tests passed.
+
