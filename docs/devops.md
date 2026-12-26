@@ -86,22 +86,29 @@ quiz banks check
 - Both commands accept `--format json` for one JSON document on stdout.
 
 ### Importing a Question Bank
-The `belgian-traffic-rules` bank comes from the sibling project [verkeersregels-quiz](https://github.com/gpellicciotta/verkeersregels-quiz).
-Import it again whenever that project changes, such as for the 2027 traffic code:
+Two banks come from sibling projects; import a bank again whenever its source project changes:
+
+| Bank                    | Source project                                                              | Script                                                        |
+| :---------------------- | :-------------------------------------------------------------------------- | :------------------------------------------------------------ |
+| `belgian-traffic-rules` | [verkeersregels-quiz](https://github.com/gpellicciotta/verkeersregels-quiz) | [import-traffic-rules.js](../scripts/import-traffic-rules.js) |
+| `countries`             | [country-study-help](https://github.com/gpellicciotta/country-study-help)   | [import-countries.js](../scripts/import-countries.js)         |
 
 ```bash
 python scripts/devops.py import-bank belgian-traffic-rules --dry-run
 python scripts/devops.py import-bank belgian-traffic-rules
+python scripts/devops.py import-bank countries
 ```
 
-- `--source {{path}}` names the source checkout; the default is `../verkeersregels-quiz`.
+- `--source {{path}}` names the source checkout; the default is the sibling folder of the source project.
 - A task worktree lies elsewhere, so pass the real path of the checkout there.
 - `--dry-run` reports the planned files and counts, and writes nothing.
-- The action runs [import-traffic-rules.js](../scripts/import-traffic-rules.js), which replaces the bank folder as a whole.
+- The action runs the script of the bank, which replaces the bank folder as a whole.
 - The script checks the new bank first and keeps the old bank when the check fails.
 - `SOURCES.md` records the source commit, the import date, and the origin and license of every file.
 - A rerun from the same clean commit changes no file, so `git status` shows what the source changed.
-- Review the diff, run `quiz banks check belgian-traffic-rules`, and commit the bank.
+- Review the diff, run `quiz banks check {{bank}}`, and commit the bank.
+- The `countries` import leaves out the flag of a territory that shows the flag of another item.
+  - Its `SOURCES.md` lists those items; without that, a flag question would have two correct answers.
 
 ### Generating a Quiz from a Bank
 Draw a quiz from a bank into [quizzes/](../quizzes/); preview the draw first, then write it:

@@ -1,0 +1,1261 @@
+{
+  "items": {
+    "ad": {
+      "name": "Andorra",
+      "capital": "Andorra la Vella",
+      "region": "Europa"
+    },
+    "ae": {
+      "name": "Verenigde Arabische Emiraten",
+      "capital": "Abu Dhabi",
+      "region": "Azië"
+    },
+    "af": {
+      "name": "Afghanistan",
+      "capital": "Kaboel",
+      "region": "Azië"
+    },
+    "ag": {
+      "name": "Antigua en Barbuda",
+      "capital": "Saint John's",
+      "region": "Amerika"
+    },
+    "ai": {
+      "name": "Anguilla",
+      "capital": "De Vallei",
+      "region": "Amerika"
+    },
+    "al": {
+      "name": "Albanië",
+      "capital": "Tirana",
+      "region": "Europa"
+    },
+    "am": {
+      "name": "Armenië",
+      "capital": "Jerevan",
+      "region": "Azië"
+    },
+    "ao": {
+      "name": "Angola",
+      "capital": "Luanda",
+      "region": "Afrika"
+    },
+    "aq": {
+      "name": "Antarctica",
+      "region": "Antarctica"
+    },
+    "ar": {
+      "name": "Argentinië",
+      "capital": "Buenos Aires",
+      "region": "Amerika"
+    },
+    "as": {
+      "name": "Amerikaans Samoa",
+      "capital": "Pago Pago",
+      "region": "Oceanië"
+    },
+    "at": {
+      "name": "Oostenrijk",
+      "capital": "Wenen",
+      "region": "Europa"
+    },
+    "au": {
+      "name": "Australië",
+      "capital": "Canberra",
+      "region": "Oceanië"
+    },
+    "aw": {
+      "name": "Aruba",
+      "capital": "Oranjestad",
+      "region": "Amerika"
+    },
+    "ax": {
+      "name": "Ålandeilanden",
+      "capital": "Mariehamn",
+      "region": "Europa"
+    },
+    "az": {
+      "name": "Azerbeidzjan",
+      "capital": "Bakoe",
+      "region": "Azië"
+    },
+    "ba": {
+      "name": "Bosnië en Herzegovina",
+      "capital": "Sarajevo",
+      "region": "Europa"
+    },
+    "bb": {
+      "name": "Barbados",
+      "capital": "Bridgetown",
+      "region": "Amerika"
+    },
+    "bd": {
+      "name": "Bangladesh",
+      "capital": "Dhaka",
+      "region": "Azië"
+    },
+    "be": {
+      "name": "België",
+      "capital": "Brussel",
+      "region": "Europa"
+    },
+    "bf": {
+      "name": "Burkina Faso",
+      "capital": "Ouagadougou",
+      "region": "Afrika"
+    },
+    "bg": {
+      "name": "Bulgarije",
+      "capital": "Sofia",
+      "region": "Europa"
+    },
+    "bh": {
+      "name": "Bahrein",
+      "capital": "Manama",
+      "region": "Azië"
+    },
+    "bi": {
+      "name": "Burundi",
+      "capital": "Gitega",
+      "region": "Afrika"
+    },
+    "bj": {
+      "name": "Benin",
+      "capital": "Porto-Novo",
+      "region": "Afrika"
+    },
+    "bl": {
+      "name": "Saint Barthélemy",
+      "capital": "Gustavia",
+      "region": "Amerika"
+    },
+    "bm": {
+      "name": "Bermuda",
+      "capital": "Hamilton",
+      "region": "Amerika"
+    },
+    "bn": {
+      "name": "Brunei",
+      "capital": "Bandar Seri Begawan",
+      "region": "Azië"
+    },
+    "bo": {
+      "name": "Bolivia",
+      "capital": "Sucre",
+      "region": "Amerika"
+    },
+    "bq": {
+      "name": "Bonaire, Sint Eustatius en Saba",
+      "capital": "Kralendijk",
+      "region": "Amerika"
+    },
+    "br": {
+      "name": "Brazilië",
+      "capital": "Brasilia",
+      "region": "Amerika"
+    },
+    "bs": {
+      "name": "Bahama’s",
+      "capital": "Nassau",
+      "region": "Amerika"
+    },
+    "bt": {
+      "name": "Bhutan",
+      "capital": "Thimphu",
+      "region": "Azië"
+    },
+    "bv": {
+      "name": "Bouveteiland",
+      "region": "Antarctica"
+    },
+    "bw": {
+      "name": "Botswana",
+      "capital": "Gaborone",
+      "region": "Afrika"
+    },
+    "by": {
+      "name": "Wit-Rusland",
+      "capital": "Minsk",
+      "region": "Europa"
+    },
+    "bz": {
+      "name": "Belize",
+      "capital": "Belmopan",
+      "region": "Amerika"
+    },
+    "ca": {
+      "name": "Canada",
+      "capital": "Ottawa",
+      "region": "Amerika"
+    },
+    "cc": {
+      "name": "Cocoseilanden",
+      "capital": "West Island",
+      "region": "Oceanië"
+    },
+    "cd": {
+      "name": "Congo (DRC)",
+      "capital": "Kinshasa",
+      "region": "Afrika"
+    },
+    "cf": {
+      "name": "Centraal-Afrikaanse Republiek",
+      "capital": "Bangui",
+      "region": "Afrika"
+    },
+    "cg": {
+      "name": "Congo",
+      "capital": "Brazzaville",
+      "region": "Afrika"
+    },
+    "ch": {
+      "name": "Zwitserland",
+      "capital": "Bern",
+      "region": "Europa"
+    },
+    "ci": {
+      "name": "Ivoorkust",
+      "capital": "Yamoussoukro",
+      "region": "Afrika"
+    },
+    "ck": {
+      "name": "Cookeilanden",
+      "capital": "Avarua",
+      "region": "Oceanië"
+    },
+    "cl": {
+      "name": "Chili",
+      "capital": "Santiago",
+      "region": "Amerika"
+    },
+    "cm": {
+      "name": "Kameroen",
+      "capital": "Yaoundé",
+      "region": "Afrika"
+    },
+    "cn": {
+      "name": "China",
+      "capital": "Peking",
+      "region": "Azië"
+    },
+    "co": {
+      "name": "Colombia",
+      "capital": "Bogotá",
+      "region": "Amerika"
+    },
+    "cr": {
+      "name": "Costa Rica",
+      "capital": "San José",
+      "region": "Amerika"
+    },
+    "cu": {
+      "name": "Cuba",
+      "capital": "Havana",
+      "region": "Amerika"
+    },
+    "cv": {
+      "name": "Kaapverdië",
+      "capital": "Praia",
+      "region": "Afrika"
+    },
+    "cw": {
+      "name": "Curaçao",
+      "capital": "Willemstad",
+      "region": "Amerika"
+    },
+    "cx": {
+      "name": "Christmaseiland",
+      "capital": "Flying Fish Cove",
+      "region": "Oceanië"
+    },
+    "cy": {
+      "name": "Cyprus",
+      "capital": "Nicosia",
+      "region": "Europa"
+    },
+    "cz": {
+      "name": "Tsjechië",
+      "capital": "Praag",
+      "region": "Europa"
+    },
+    "de": {
+      "name": "Duitsland",
+      "capital": "Berlijn",
+      "region": "Europa"
+    },
+    "dj": {
+      "name": "Djibouti",
+      "capital": "Djibouti",
+      "region": "Afrika"
+    },
+    "dk": {
+      "name": "Denemarken",
+      "capital": "Kopenhagen",
+      "region": "Europa"
+    },
+    "dm": {
+      "name": "Dominica",
+      "capital": "Roseau",
+      "region": "Amerika"
+    },
+    "do": {
+      "name": "Dominicaanse Republiek",
+      "capital": "Santo Domingo",
+      "region": "Amerika"
+    },
+    "dz": {
+      "name": "Algerije",
+      "capital": "Algiers",
+      "region": "Afrika"
+    },
+    "ec": {
+      "name": "Ecuador",
+      "capital": "Quito",
+      "region": "Amerika"
+    },
+    "ee": {
+      "name": "Estland",
+      "capital": "Tallinn",
+      "region": "Europa"
+    },
+    "eg": {
+      "name": "Egypte",
+      "capital": "Caïro",
+      "region": "Afrika"
+    },
+    "eh": {
+      "name": "Westelijke Sahara",
+      "capital": "El Aaiún",
+      "region": "Afrika"
+    },
+    "er": {
+      "name": "Eritrea",
+      "capital": "Asmara",
+      "region": "Afrika"
+    },
+    "es": {
+      "name": "Spanje",
+      "capital": "Madrid",
+      "region": "Europa"
+    },
+    "et": {
+      "name": "Ethiopië",
+      "capital": "Addis Abeba",
+      "region": "Afrika"
+    },
+    "fi": {
+      "name": "Finland",
+      "capital": "Helsinki",
+      "region": "Europa"
+    },
+    "fj": {
+      "name": "Fiji",
+      "capital": "Suva",
+      "region": "Oceanië"
+    },
+    "fk": {
+      "name": "Falklandeilanden",
+      "capital": "Stanley",
+      "region": "Amerika"
+    },
+    "fm": {
+      "name": "Micronesië",
+      "capital": "Palikir",
+      "region": "Oceanië"
+    },
+    "fo": {
+      "name": "Faeröer",
+      "capital": "Tórshavn",
+      "region": "Europa"
+    },
+    "fr": {
+      "name": "Frankrijk",
+      "capital": "Parijs",
+      "region": "Europa"
+    },
+    "ga": {
+      "name": "Gabon",
+      "capital": "Libreville",
+      "region": "Afrika"
+    },
+    "gb": {
+      "name": "Verenigd Koninkrijk",
+      "capital": "Londen",
+      "region": "Europa"
+    },
+    "gd": {
+      "name": "Grenada",
+      "capital": "St. George's",
+      "region": "Amerika"
+    },
+    "ge": {
+      "name": "Georgië",
+      "capital": "Tbilisi",
+      "region": "Azië"
+    },
+    "gf": {
+      "name": "Frans-Guyana",
+      "capital": "Cayenne",
+      "region": "Amerika"
+    },
+    "gg": {
+      "name": "Guernsey",
+      "capital": "St. Peter Port",
+      "region": "Europa"
+    },
+    "gh": {
+      "name": "Ghana",
+      "capital": "Accra",
+      "region": "Afrika"
+    },
+    "gi": {
+      "name": "Gibraltar",
+      "capital": "Gibraltar",
+      "region": "Europa"
+    },
+    "gl": {
+      "name": "Groenland",
+      "capital": "Nuuk",
+      "region": "Amerika"
+    },
+    "gm": {
+      "name": "Gambia",
+      "capital": "Banjul",
+      "region": "Afrika"
+    },
+    "gn": {
+      "name": "Guinee",
+      "capital": "Conakry",
+      "region": "Afrika"
+    },
+    "gp": {
+      "name": "Guadeloupe",
+      "capital": "Basse-Terre",
+      "region": "Amerika"
+    },
+    "gq": {
+      "name": "Equatoriaal-Guinea",
+      "capital": "Malabo",
+      "region": "Afrika"
+    },
+    "gr": {
+      "name": "Griekenland",
+      "capital": "Athene",
+      "region": "Europa"
+    },
+    "gs": {
+      "name": "Zuid-Georgia en Zuidelijke Sandwicheilanden",
+      "capital": "King Edward Point",
+      "region": "Antarctica"
+    },
+    "gt": {
+      "name": "Guatemala",
+      "capital": "Guatemala-Stad",
+      "region": "Amerika"
+    },
+    "gu": {
+      "name": "Guam",
+      "capital": "Hagåtña",
+      "region": "Oceanië"
+    },
+    "gw": {
+      "name": "Guinee-Bissau",
+      "capital": "Bissau",
+      "region": "Afrika"
+    },
+    "gy": {
+      "name": "Guyana",
+      "capital": "Georgetown",
+      "region": "Amerika"
+    },
+    "hk": {
+      "name": "Hongkong",
+      "capital": "Stad Victoria",
+      "region": "Azië"
+    },
+    "hm": {
+      "name": "Heard-en McDonaldeilanden",
+      "region": "Antarctica"
+    },
+    "hn": {
+      "name": "Honduras",
+      "capital": "Tegucigalpa",
+      "region": "Amerika"
+    },
+    "hr": {
+      "name": "Kroatië",
+      "capital": "Zagreb",
+      "region": "Europa"
+    },
+    "ht": {
+      "name": "Haïti",
+      "capital": "Port-au-Prince",
+      "region": "Amerika"
+    },
+    "hu": {
+      "name": "Hongarije",
+      "capital": "Boedapest",
+      "region": "Europa"
+    },
+    "id": {
+      "name": "Indonesië",
+      "capital": "Jakarta",
+      "region": "Azië"
+    },
+    "ie": {
+      "name": "Ierland",
+      "capital": "Dublin",
+      "region": "Europa"
+    },
+    "il": {
+      "name": "Israël",
+      "capital": "Jeruzalem",
+      "region": "Azië"
+    },
+    "im": {
+      "name": "Isle of Man",
+      "capital": "Douglas",
+      "region": "Europa"
+    },
+    "in": {
+      "name": "India",
+      "capital": "New Delhi",
+      "region": "Azië"
+    },
+    "io": {
+      "name": "Britse Gebieden in de Indische Oceaan",
+      "capital": "Diego Garcia",
+      "region": "Afrika"
+    },
+    "iq": {
+      "name": "Irak",
+      "capital": "Bagdad",
+      "region": "Azië"
+    },
+    "ir": {
+      "name": "Iran",
+      "capital": "Teheran",
+      "region": "Azië"
+    },
+    "is": {
+      "name": "IJsland",
+      "capital": "Reykjavik",
+      "region": "Europa"
+    },
+    "it": {
+      "name": "Italië",
+      "capital": "Rome",
+      "region": "Europa"
+    },
+    "je": {
+      "name": "Jersey",
+      "capital": "Saint Helier",
+      "region": "Europa"
+    },
+    "jm": {
+      "name": "Jamaica",
+      "capital": "Kingston",
+      "region": "Amerika"
+    },
+    "jo": {
+      "name": "Jordanië",
+      "capital": "Amman",
+      "region": "Azië"
+    },
+    "jp": {
+      "name": "Japan",
+      "capital": "Tokio",
+      "region": "Azië"
+    },
+    "ke": {
+      "name": "Kenia",
+      "capital": "Nairobi",
+      "region": "Afrika"
+    },
+    "kg": {
+      "name": "Kirgizië",
+      "capital": "Bisjkek",
+      "region": "Azië"
+    },
+    "kh": {
+      "name": "Cambodja",
+      "capital": "Phnom Penh",
+      "region": "Azië"
+    },
+    "ki": {
+      "name": "Kiribati",
+      "capital": "Zuid-Tarawa",
+      "region": "Oceanië"
+    },
+    "km": {
+      "name": "Comoren",
+      "capital": "Moroni",
+      "region": "Afrika"
+    },
+    "kn": {
+      "name": "Saint Kitts en Nevis",
+      "capital": "Basseterre",
+      "region": "Amerika"
+    },
+    "kp": {
+      "name": "Noord-Korea",
+      "capital": "Pyongyang",
+      "region": "Azië"
+    },
+    "kr": {
+      "name": "Zuid-Korea",
+      "capital": "Seoul",
+      "region": "Azië"
+    },
+    "kw": {
+      "name": "Koeweit",
+      "capital": "Koeweit-Stad",
+      "region": "Azië"
+    },
+    "ky": {
+      "name": "Caymaneilanden",
+      "capital": "George Town",
+      "region": "Amerika"
+    },
+    "kz": {
+      "name": "Kazachstan",
+      "capital": "Nur-Sultan",
+      "region": "Azië"
+    },
+    "la": {
+      "name": "Laos",
+      "capital": "Vientiane",
+      "region": "Azië"
+    },
+    "lb": {
+      "name": "Libanon",
+      "capital": "Beiroet",
+      "region": "Azië"
+    },
+    "lc": {
+      "name": "Saint Lucia",
+      "capital": "Castries",
+      "region": "Amerika"
+    },
+    "li": {
+      "name": "Liechtenstein",
+      "capital": "Vaduz",
+      "region": "Europa"
+    },
+    "lk": {
+      "name": "Sri Lanka",
+      "capital": "Sri Jayawardenepura Kotte",
+      "region": "Azië"
+    },
+    "lr": {
+      "name": "Liberia",
+      "capital": "Monrovia",
+      "region": "Afrika"
+    },
+    "ls": {
+      "name": "Lesotho",
+      "capital": "Maseru",
+      "region": "Afrika"
+    },
+    "lt": {
+      "name": "Litouwen",
+      "capital": "Vilnius",
+      "region": "Europa"
+    },
+    "lu": {
+      "name": "Luxemburg",
+      "capital": "Luxemburg",
+      "region": "Europa"
+    },
+    "lv": {
+      "name": "Letland",
+      "capital": "Riga",
+      "region": "Europa"
+    },
+    "ly": {
+      "name": "Libië",
+      "capital": "Tripoli",
+      "region": "Afrika"
+    },
+    "ma": {
+      "name": "Marokko",
+      "capital": "Rabat",
+      "region": "Afrika"
+    },
+    "mc": {
+      "name": "Monaco",
+      "capital": "Monaco",
+      "region": "Europa"
+    },
+    "md": {
+      "name": "Moldavië",
+      "capital": "Chisinau",
+      "region": "Europa"
+    },
+    "me": {
+      "name": "Montenegro",
+      "capital": "Podgorica",
+      "region": "Europa"
+    },
+    "mf": {
+      "name": "Saint-Martin",
+      "capital": "Marigot",
+      "region": "Amerika"
+    },
+    "mg": {
+      "name": "Madagaskar",
+      "capital": "Antananarivo",
+      "region": "Afrika"
+    },
+    "mh": {
+      "name": "Marshalleilanden",
+      "capital": "Majuro",
+      "region": "Oceanië"
+    },
+    "mk": {
+      "name": "Noord-Macedonië",
+      "capital": "Skopje",
+      "region": "Europa"
+    },
+    "ml": {
+      "name": "Mali",
+      "capital": "Bamako",
+      "region": "Afrika"
+    },
+    "mm": {
+      "name": "Myanmar",
+      "capital": "Naypyidaw",
+      "region": "Azië"
+    },
+    "mn": {
+      "name": "Mongolië",
+      "capital": "Ulaanbaatar",
+      "region": "Azië"
+    },
+    "mo": {
+      "name": "Macao",
+      "region": "Azië"
+    },
+    "mp": {
+      "name": "Noordelijke Marianeneilanden",
+      "capital": "Saipan",
+      "region": "Oceanië"
+    },
+    "mq": {
+      "name": "Martinique",
+      "capital": "Fort-de-France",
+      "region": "Amerika"
+    },
+    "mr": {
+      "name": "Mauritanië",
+      "capital": "Nouakchott",
+      "region": "Afrika"
+    },
+    "ms": {
+      "name": "Montserrat",
+      "capital": "Plymouth",
+      "region": "Amerika"
+    },
+    "mt": {
+      "name": "Malta",
+      "capital": "Valletta",
+      "region": "Europa"
+    },
+    "mu": {
+      "name": "Mauritius",
+      "capital": "Port Louis",
+      "region": "Afrika"
+    },
+    "mv": {
+      "name": "Maldiven",
+      "capital": "Malé",
+      "region": "Azië"
+    },
+    "mw": {
+      "name": "Malawi",
+      "capital": "Lilongwe",
+      "region": "Afrika"
+    },
+    "mx": {
+      "name": "Mexico",
+      "capital": "Mexico-Stad",
+      "region": "Amerika"
+    },
+    "my": {
+      "name": "Maleisië",
+      "capital": "Kuala Lumpur",
+      "region": "Azië"
+    },
+    "mz": {
+      "name": "Mozambique",
+      "capital": "Maputo",
+      "region": "Afrika"
+    },
+    "na": {
+      "name": "Namibië",
+      "capital": "Windhoek",
+      "region": "Afrika"
+    },
+    "nc": {
+      "name": "Nieuw-Caledonië",
+      "capital": "Nouméa",
+      "region": "Oceanië"
+    },
+    "ne": {
+      "name": "Niger",
+      "capital": "Niamey",
+      "region": "Afrika"
+    },
+    "nf": {
+      "name": "Norfolkeiland",
+      "capital": "Kingston",
+      "region": "Oceanië"
+    },
+    "ng": {
+      "name": "Nigeria",
+      "capital": "Abuja",
+      "region": "Afrika"
+    },
+    "ni": {
+      "name": "Nicaragua",
+      "capital": "Managua",
+      "region": "Amerika"
+    },
+    "nl": {
+      "name": "Nederland",
+      "capital": "Amsterdam",
+      "region": "Europa"
+    },
+    "no": {
+      "name": "Noorwegen",
+      "capital": "Oslo",
+      "region": "Europa"
+    },
+    "np": {
+      "name": "Nepal",
+      "capital": "Kathmandu",
+      "region": "Azië"
+    },
+    "nr": {
+      "name": "Nauru",
+      "capital": "Yaren",
+      "region": "Oceanië"
+    },
+    "nu": {
+      "name": "Niue",
+      "capital": "Alofi",
+      "region": "Oceanië"
+    },
+    "nz": {
+      "name": "Nieuw-Zeeland",
+      "capital": "Wellington",
+      "region": "Oceanië"
+    },
+    "om": {
+      "name": "Oman",
+      "capital": "Muscat",
+      "region": "Azië"
+    },
+    "pa": {
+      "name": "Panama",
+      "capital": "Panama-Stad",
+      "region": "Amerika"
+    },
+    "pe": {
+      "name": "Peru",
+      "capital": "Lima",
+      "region": "Amerika"
+    },
+    "pf": {
+      "name": "Frans-Polynesië",
+      "capital": "Papeetē",
+      "region": "Oceanië"
+    },
+    "pg": {
+      "name": "Papoea-Nieuw-Guinea",
+      "capital": "Port Moresby",
+      "region": "Oceanië"
+    },
+    "ph": {
+      "name": "Filipijnen",
+      "capital": "Manilla",
+      "region": "Azië"
+    },
+    "pk": {
+      "name": "Pakistan",
+      "capital": "Islamabad",
+      "region": "Azië"
+    },
+    "pl": {
+      "name": "Polen",
+      "capital": "Warschau",
+      "region": "Europa"
+    },
+    "pm": {
+      "name": "Saint Pierre en Miquelon",
+      "capital": "Saint-Pierre",
+      "region": "Amerika"
+    },
+    "pn": {
+      "name": "Pitcairneilanden",
+      "capital": "Adamstown",
+      "region": "Oceanië"
+    },
+    "pr": {
+      "name": "Puerto Rico",
+      "capital": "San Juan",
+      "region": "Amerika"
+    },
+    "ps": {
+      "name": "Palestijnse gebieden",
+      "capital": "Ramallah",
+      "region": "Azië"
+    },
+    "pt": {
+      "name": "Portugal",
+      "capital": "Lissabon",
+      "region": "Europa"
+    },
+    "pw": {
+      "name": "Palau",
+      "capital": "Ngerulmud",
+      "region": "Oceanië"
+    },
+    "py": {
+      "name": "Paraguay",
+      "capital": "Asunción",
+      "region": "Amerika"
+    },
+    "qa": {
+      "name": "Qatar",
+      "capital": "Doha",
+      "region": "Azië"
+    },
+    "re": {
+      "name": "Réunion",
+      "capital": "Saint-Denis",
+      "region": "Afrika"
+    },
+    "ro": {
+      "name": "Roemenië",
+      "capital": "Boekarest",
+      "region": "Europa"
+    },
+    "rs": {
+      "name": "Servië",
+      "capital": "Belgrado",
+      "region": "Europa"
+    },
+    "ru": {
+      "name": "Rusland",
+      "capital": "Moskou",
+      "region": "Europa"
+    },
+    "rw": {
+      "name": "Rwanda",
+      "capital": "Kigali",
+      "region": "Afrika"
+    },
+    "sa": {
+      "name": "Saoedi-Arabië",
+      "capital": "Riyad",
+      "region": "Azië"
+    },
+    "sb": {
+      "name": "Salomonseilanden",
+      "capital": "Honiara",
+      "region": "Oceanië"
+    },
+    "sc": {
+      "name": "Seychellen",
+      "capital": "Victoria",
+      "region": "Afrika"
+    },
+    "sd": {
+      "name": "Soedan",
+      "capital": "Khartoem",
+      "region": "Afrika"
+    },
+    "se": {
+      "name": "Zweden",
+      "capital": "Stockholm",
+      "region": "Europa"
+    },
+    "sg": {
+      "name": "Singapore",
+      "capital": "Singapore",
+      "region": "Azië"
+    },
+    "sh": {
+      "name": "Sint-Helena, Ascension en Tristan da Cunha",
+      "capital": "Jamestown",
+      "region": "Afrika"
+    },
+    "si": {
+      "name": "Slovenië",
+      "capital": "Ljubljana",
+      "region": "Europa"
+    },
+    "sj": {
+      "name": "Svalbard en Jan Mayen",
+      "capital": "Longyearbyen",
+      "region": "Europa"
+    },
+    "sk": {
+      "name": "Slowakije",
+      "capital": "Bratislava",
+      "region": "Europa"
+    },
+    "sl": {
+      "name": "Sierra Leone",
+      "capital": "Freetown",
+      "region": "Afrika"
+    },
+    "sm": {
+      "name": "San Marino",
+      "capital": "Stad San Marino",
+      "region": "Europa"
+    },
+    "sn": {
+      "name": "Senegal",
+      "capital": "Dakar",
+      "region": "Afrika"
+    },
+    "so": {
+      "name": "Somalië",
+      "capital": "Mogadishu",
+      "region": "Afrika"
+    },
+    "sr": {
+      "name": "Suriname",
+      "capital": "Paramaribo",
+      "region": "Amerika"
+    },
+    "ss": {
+      "name": "Zuid-Soedan",
+      "capital": "Djoeba",
+      "region": "Afrika"
+    },
+    "st": {
+      "name": "Sao Tomé en Principe",
+      "capital": "São Tomé",
+      "region": "Afrika"
+    },
+    "sv": {
+      "name": "El Salvador",
+      "capital": "San Salvador",
+      "region": "Amerika"
+    },
+    "sx": {
+      "name": "Sint Maarten",
+      "capital": "Philipsburg",
+      "region": "Amerika"
+    },
+    "sy": {
+      "name": "Syrië",
+      "capital": "Damascus",
+      "region": "Azië"
+    },
+    "sz": {
+      "name": "Swaziland",
+      "capital": "Mbabane",
+      "region": "Afrika"
+    },
+    "tc": {
+      "name": "Turks-en Caicoseilanden",
+      "capital": "Cockburn Town",
+      "region": "Amerika"
+    },
+    "td": {
+      "name": "Tsjaad",
+      "capital": "N'Djamena",
+      "region": "Afrika"
+    },
+    "tf": {
+      "name": "Franse Gebieden in de zuidelijke Indische Oceaan",
+      "capital": "Port-aux-Français",
+      "region": "Antarctica"
+    },
+    "tg": {
+      "name": "Togo",
+      "capital": "Lomé",
+      "region": "Afrika"
+    },
+    "th": {
+      "name": "Thailand",
+      "capital": "Bangkok",
+      "region": "Azië"
+    },
+    "tj": {
+      "name": "Tadzjikistan",
+      "capital": "Dushanbe",
+      "region": "Azië"
+    },
+    "tk": {
+      "name": "Tokelau",
+      "capital": "Fakaofo",
+      "region": "Oceanië"
+    },
+    "tl": {
+      "name": "Oost-Timor",
+      "capital": "Dili",
+      "region": "Azië"
+    },
+    "tm": {
+      "name": "Turkmenistan",
+      "capital": "Asjchabat",
+      "region": "Azië"
+    },
+    "tn": {
+      "name": "Tunesië",
+      "capital": "Tunis",
+      "region": "Afrika"
+    },
+    "to": {
+      "name": "Tonga",
+      "capital": "Nuku'alofa",
+      "region": "Oceanië"
+    },
+    "tr": {
+      "name": "Turkije",
+      "capital": "Ankara",
+      "region": "Azië"
+    },
+    "tt": {
+      "name": "Trinidad en Tobago",
+      "capital": "Port of Spain",
+      "region": "Amerika"
+    },
+    "tv": {
+      "name": "Tuvalu",
+      "capital": "Funafuti",
+      "region": "Oceanië"
+    },
+    "tw": {
+      "name": "Taiwan",
+      "capital": "Taipei",
+      "region": "Azië"
+    },
+    "tz": {
+      "name": "Tanzania",
+      "capital": "Dodoma",
+      "region": "Afrika"
+    },
+    "ua": {
+      "name": "Oekraïne",
+      "capital": "Kiev",
+      "region": "Europa"
+    },
+    "ug": {
+      "name": "Oeganda",
+      "capital": "Kampala",
+      "region": "Afrika"
+    },
+    "us": {
+      "name": "Verenigde Staten",
+      "capital": "Washington, DC",
+      "region": "Amerika"
+    },
+    "uy": {
+      "name": "Uruguay",
+      "capital": "Montevideo",
+      "region": "Amerika"
+    },
+    "uz": {
+      "name": "Oezbekistan",
+      "capital": "Tasjkent",
+      "region": "Azië"
+    },
+    "va": {
+      "name": "Vaticaanstad",
+      "capital": "Vaticaanstad",
+      "region": "Europa"
+    },
+    "vc": {
+      "name": "Saint Vincent en de Grenadines",
+      "capital": "Kingstown",
+      "region": "Amerika"
+    },
+    "ve": {
+      "name": "Venezuela",
+      "capital": "Caracas",
+      "region": "Amerika"
+    },
+    "vg": {
+      "name": "Britse Maagdeneilanden",
+      "capital": "Road Town",
+      "region": "Amerika"
+    },
+    "vi": {
+      "name": "Amerikaanse Maagdeneilanden",
+      "capital": "Charlotte Amalie",
+      "region": "Amerika"
+    },
+    "vn": {
+      "name": "Vietnam",
+      "capital": "Hanoi",
+      "region": "Azië"
+    },
+    "vu": {
+      "name": "Vanuatu",
+      "capital": "Port Vila",
+      "region": "Oceanië"
+    },
+    "wf": {
+      "name": "Wallis en Futuna",
+      "capital": "Mata-Utu",
+      "region": "Oceanië"
+    },
+    "ws": {
+      "name": "Samoa",
+      "capital": "Apia",
+      "region": "Oceanië"
+    },
+    "xk": {
+      "name": "Kosovo",
+      "capital": "Pristina",
+      "region": "Europa"
+    },
+    "ye": {
+      "name": "Jemen",
+      "capital": "Sana'a",
+      "region": "Azië"
+    },
+    "yt": {
+      "name": "Mayotte",
+      "capital": "Mamoudzou",
+      "region": "Afrika"
+    },
+    "za": {
+      "name": "Zuid-Afrika",
+      "capital": "Pretoria (uitvoerende macht)",
+      "region": "Afrika"
+    },
+    "zm": {
+      "name": "Zambia",
+      "capital": "Lusaka",
+      "region": "Afrika"
+    },
+    "zw": {
+      "name": "Zimbabwe",
+      "capital": "Harare",
+      "region": "Afrika"
+    }
+  },
+  "templates": {
+    "flag-to-name": {
+      "question": "Welk land heeft deze vlag?",
+      "alt": "Vlag"
+    },
+    "name-to-flag": {
+      "question": "Welke vlag hoort bij dit land: {{name}}?",
+      "alt": "Vlag"
+    },
+    "name-to-capital": {
+      "question": "Wat is de hoofdstad van dit land: {{name}}?"
+    },
+    "capital-to-name": {
+      "question": "Welk land heeft deze hoofdstad: {{capital}}?"
+    }
+  }
+}

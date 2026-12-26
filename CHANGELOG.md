@@ -28,6 +28,8 @@ All notable changes to this project are documented here.
 - Content: A question bank can hold items with fields and templates that turn them into questions, next to written questions.
 - DevEx: `generate` draws template questions with wrong answers from other items, and `--templates {{ids}}` limits the draw to those templates.
 - CLI: `quiz banks list` shows the item count, the templates, and the pool size of a bank with templates.
+- Content: Added the `countries` bank: 249 countries with name, capital, region, and flag, in English, Dutch, and Italian.
+- DevEx: Added `python scripts/devops.py import-bank countries` to import that bank again from country-study-help.
 
 ## v1.0.0 [released: 2026-12-25]
 - Content: Added the [Sport in 2026](quizzes/sport-2026.md) quiz next to the [2026 Kerstquiz](quizzes/kerstquiz-2026.md).

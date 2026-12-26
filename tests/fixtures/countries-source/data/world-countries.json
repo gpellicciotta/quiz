@@ -1,0 +1,349 @@
+[
+  {
+    "name": {
+      "common": "Belgium",
+      "official": "Kingdom of Belgium"
+    },
+    "cca2": "BE",
+    "cca3": "BEL",
+    "independent": true,
+    "unMember": true,
+    "capital": [
+      "Brussels"
+    ],
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "translations": {
+      "nld": {
+        "common": "België",
+        "official": "Koninkrijk België",
+        "capital": "Brussel"
+      },
+      "ita": {
+        "common": "Belgio",
+        "official": "Regno del Belgio",
+        "capital": "Bruxelles"
+      }
+    },
+    "wikipedia": {
+      "eng": "https://en.wikipedia.org/wiki/Belgium",
+      "nld": "https://nl.wikipedia.org/wiki/Belgi%C3%AB",
+      "ita": "https://it.wikipedia.org/wiki/Belgio"
+    }
+  },
+  {
+    "name": {
+      "common": "Netherlands",
+      "official": "Kingdom of the Netherlands"
+    },
+    "cca2": "NL",
+    "cca3": "NLD",
+    "independent": true,
+    "unMember": true,
+    "capital": [
+      "Amsterdam"
+    ],
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "translations": {
+      "nld": {
+        "common": "Nederland",
+        "official": "Nederland",
+        "capital": "Amsterdam"
+      },
+      "ita": {
+        "common": "Paesi Bassi",
+        "official": "Paesi Bassi",
+        "capital": " Amsterdam"
+      }
+    },
+    "wikipedia": {
+      "eng": "https://en.wikipedia.org/wiki/Netherlands",
+      "nld": "https://nl.wikipedia.org/wiki/Nederland",
+      "ita": "https://it.wikipedia.org/wiki/Paesi%20Bassi"
+    }
+  },
+  {
+    "name": {
+      "common": "France",
+      "official": "French Republic"
+    },
+    "cca2": "FR",
+    "cca3": "FRA",
+    "independent": true,
+    "unMember": true,
+    "capital": [
+      "Paris"
+    ],
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "translations": {
+      "nld": {
+        "common": "Frankrijk",
+        "official": "Franse Republiek",
+        "capital": "Parijs"
+      },
+      "ita": {
+        "common": "Francia",
+        "official": "Repubblica francese",
+        "capital": "Parigi"
+      }
+    },
+    "wikipedia": {
+      "eng": "https://en.wikipedia.org/wiki/France",
+      "nld": "https://nl.wikipedia.org/wiki/Frankrijk",
+      "ita": "https://it.wikipedia.org/wiki/Francia"
+    }
+  },
+  {
+    "name": {
+      "common": "Germany",
+      "official": "Federal Republic of Germany"
+    },
+    "cca2": "DE",
+    "cca3": "DEU",
+    "independent": true,
+    "unMember": true,
+    "capital": [
+      "Berlin"
+    ],
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "translations": {
+      "nld": {
+        "common": "Duitsland",
+        "official": "Bondsrepubliek Duitsland",
+        "capital": "Berlijn"
+      },
+      "ita": {
+        "common": "Germania",
+        "official": "Repubblica federale di Germania",
+        "capital": "Berlino"
+      }
+    },
+    "wikipedia": {
+      "eng": "https://en.wikipedia.org/wiki/Germany",
+      "nld": "https://nl.wikipedia.org/wiki/Duitsland",
+      "ita": "https://it.wikipedia.org/wiki/Germania"
+    }
+  },
+  {
+    "name": {
+      "common": "French Guiana",
+      "official": "Guiana"
+    },
+    "cca2": "GF",
+    "cca3": "GUF",
+    "independent": false,
+    "unMember": false,
+    "capital": [
+      "Cayenne"
+    ],
+    "region": "Americas",
+    "subregion": "South America",
+    "translations": {
+      "nld": {
+        "common": "Frans-Guyana",
+        "official": "Guyana",
+        "capital": "Cayenne"
+      },
+      "ita": {
+        "common": "Guyana francese",
+        "official": "Guiana",
+        "capital": "Cayenna"
+      }
+    },
+    "wikipedia": {
+      "eng": "https://en.wikipedia.org/wiki/French%20Guiana",
+      "nld": "https://nl.wikipedia.org/wiki/Frans-Guyana",
+      "ita": "https://it.wikipedia.org/wiki/Guyana%20francese"
+    }
+  },
+  {
+    "name": {
+      "common": "South Africa",
+      "official": "Republic of South Africa"
+    },
+    "cca2": "ZA",
+    "cca3": "ZAF",
+    "independent": true,
+    "unMember": true,
+    "capital": [
+      "Pretoria (executive)",
+      "Cape Town (legislative)",
+      "Bloemfontein (judicial)"
+    ],
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "translations": {
+      "nld": {
+        "common": "Zuid-Afrika",
+        "official": "Republiek Zuid-Afrika",
+        "capital": "Pretoria (uitvoerende macht), Kaapstad (wetgevende macht), Bloemfontein (rechterlijke macht)"
+      },
+      "ita": {
+        "common": "Sudafrica",
+        "official": "Repubblica del Sudafrica",
+        "capital": "Pretoria (amministrativa), Città del Capo (legislativa), Bloemfontein (giudiziaria)"
+      }
+    },
+    "wikipedia": {
+      "eng": "https://en.wikipedia.org/wiki/South%20Africa",
+      "nld": "https://nl.wikipedia.org/wiki/Zuid-Afrika",
+      "ita": "https://it.wikipedia.org/wiki/Sud%20Africa"
+    }
+  },
+  {
+    "name": {
+      "common": "Palestine",
+      "official": "State of Palestine"
+    },
+    "cca2": "PS",
+    "cca3": "PSE",
+    "independent": false,
+    "unMember": false,
+    "capital": [
+      "Ramallah",
+      "Jerusalem"
+    ],
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "translations": {
+      "nld": {
+        "common": "Palestijnse gebieden",
+        "official": "Staat Palestina",
+        "capital": "Ramallah"
+      },
+      "ita": {
+        "common": "Palestina",
+        "official": "Stato di Palestina",
+        "capital": " Ramallah"
+      }
+    },
+    "wikipedia": {
+      "eng": "https://en.wikipedia.org/wiki/Palestine",
+      "nld": "https://nl.wikipedia.org/wiki/Palestijnse%20gebieden",
+      "ita": "https://it.wikipedia.org/wiki/Palestina"
+    }
+  },
+  {
+    "name": {
+      "common": "Antarctica",
+      "official": "Antarctica"
+    },
+    "cca2": "AQ",
+    "cca3": "ATA",
+    "independent": false,
+    "unMember": false,
+    "region": "Antarctic",
+    "translations": {
+      "nld": {
+        "common": "Antarctica",
+        "official": "Antarctica",
+        "capital": ""
+      },
+      "ita": {
+        "common": "Antartide",
+        "official": "Antartide",
+        "capital": ""
+      }
+    },
+    "wikipedia": {
+      "eng": "https://en.wikipedia.org/wiki/Antarctica",
+      "nld": "https://nl.wikipedia.org/wiki/Antarctica",
+      "ita": "https://it.wikipedia.org/wiki/Antartide"
+    }
+  },
+  {
+    "name": {
+      "common": "United States",
+      "official": "United States of America"
+    },
+    "cca2": "US",
+    "cca3": "USA",
+    "independent": true,
+    "unMember": true,
+    "capital": [
+      "Washington, D.C."
+    ],
+    "region": "Americas",
+    "subregion": "North America",
+    "translations": {
+      "nld": {
+        "common": "Verenigde Staten",
+        "official": "Verenigde Staten van Amerika",
+        "capital": "Washington, DC"
+      },
+      "ita": {
+        "common": "Stati Uniti d'America",
+        "official": "Stati Uniti d'America",
+        "capital": "Washington, DC"
+      }
+    },
+    "wikipedia": {
+      "eng": "https://en.wikipedia.org/wiki/United%20States",
+      "nld": "https://nl.wikipedia.org/wiki/Verenigde%20Staten",
+      "ita": "https://it.wikipedia.org/wiki/Stati%20Uniti%20d'America"
+    }
+  },
+  {
+    "name": {
+      "common": "Norway",
+      "official": "Kingdom of Norway"
+    },
+    "cca2": "NO",
+    "cca3": "NOR",
+    "independent": true,
+    "unMember": true,
+    "capital": [
+      "Oslo"
+    ],
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "translations": {
+      "nld": {
+        "common": "Noorwegen",
+        "official": "Koninkrijk Noorwegen",
+        "capital": "Oslo"
+      },
+      "ita": {
+        "common": "Norvegia",
+        "official": "Regno di Norvegia",
+        "capital": "Oslo"
+      }
+    },
+    "wikipedia": {
+      "eng": "https://en.wikipedia.org/wiki/Norway",
+      "nld": "https://nl.wikipedia.org/wiki/Noorwegen",
+      "ita": "https://it.wikipedia.org/wiki/Norvegia"
+    }
+  },
+  {
+    "name": {
+      "common": "Bouvet Island",
+      "official": "Bouvet Island"
+    },
+    "cca2": "BV",
+    "cca3": "BVT",
+    "independent": false,
+    "unMember": false,
+    "region": "Antarctic",
+    "translations": {
+      "nld": {
+        "common": "Bouveteiland",
+        "official": "Bouvet Island",
+        "capital": ""
+      },
+      "ita": {
+        "common": "Isola Bouvet",
+        "official": "Isola Bouvet",
+        "capital": ""
+      }
+    },
+    "wikipedia": {
+      "eng": "https://en.wikipedia.org/wiki/Bouvet%20Island",
+      "nld": "https://nl.wikipedia.org/wiki/Bouveteiland",
+      "ita": "https://it.wikipedia.org/wiki/Isola%20Bouvet"
+    }
+  }
+]

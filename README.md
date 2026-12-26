@@ -74,7 +74,11 @@ List them with `quiz banks list`, and check them with `quiz banks check`, which 
 The `belgian-traffic-rules` bank holds 353 questions on the Belgian traffic rules, in Dutch with four translations.
 It comes from [verkeersregels-quiz](https://github.com/gpellicciotta/verkeersregels-quiz), with 197 traffic signs and 55 photos.
 Its [SOURCES.md](data/belgian-traffic-rules/SOURCES.md) states the origin and license of every file.
-[devops.md](docs/devops.md#importing-a-question-bank) explains how to import it again.
+The `countries` bank holds 249 countries and territories, with their name, capital, region, and flag.
+It comes from [country-study-help](https://github.com/gpellicciotta/country-study-help), in English, Dutch, and Italian.
+Its templates ask for the country by flag or capital, and for the flag or capital by country.
+Its [SOURCES.md](data/countries/SOURCES.md) states the origin and license of the data and the flags.
+[devops.md](docs/devops.md#importing-a-question-bank) explains how to import a bank again.
 
 Draw a quiz from a bank, then serve it like any other quiz:
 

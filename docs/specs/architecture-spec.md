@@ -80,6 +80,8 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - `quiz banks list` and `quiz banks check` report on the banks; no route uses them yet.
 - [import-traffic-rules.js](../../scripts/import-traffic-rules.js) generates the `belgian-traffic-rules` bank from verkeersregels-quiz.
   - The `import-bank` action of [devops.py](../../scripts/devops.py) runs it; pure functions map the source data.
+- [import-countries.js](../../scripts/import-countries.js) generates the `countries` bank from country-study-help in the same way.
+  - It leaves out a flag that another item shows too, so every flag question has one correct answer.
   - Git stores the files below `data/*/media/` as binary, byte for byte, so their recorded hashes stay valid.
 - [generate.js](../../src/generate.js) draws a quiz from a bank and writes it as quiz markdown, as pure functions.
   - A seeded generator picks the questions and shuffles their answers, so a seed repeats a draw.

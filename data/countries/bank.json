@@ -1,0 +1,4133 @@
+{
+  "format": 1,
+  "title": "Countries of the world",
+  "language": "en",
+  "items": [
+    {
+      "id": "ad",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Andorra",
+      "fields": {
+        "name": "Andorra",
+        "capital": "Andorra la Vella",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/ad.svg"
+        }
+      }
+    },
+    {
+      "id": "ae",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/United%20Arab%20Emirates",
+      "fields": {
+        "name": "United Arab Emirates",
+        "capital": "Abu Dhabi",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/ae.svg"
+        }
+      }
+    },
+    {
+      "id": "af",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Afghanistan",
+      "fields": {
+        "name": "Afghanistan",
+        "capital": "Kabul",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/af.svg"
+        }
+      }
+    },
+    {
+      "id": "ag",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Antigua%20and%20Barbuda",
+      "fields": {
+        "name": "Antigua and Barbuda",
+        "capital": "Saint John's",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/ag.svg"
+        }
+      }
+    },
+    {
+      "id": "ai",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Anguilla",
+      "fields": {
+        "name": "Anguilla",
+        "capital": "The Valley",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/ai.svg"
+        }
+      }
+    },
+    {
+      "id": "al",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Albania",
+      "fields": {
+        "name": "Albania",
+        "capital": "Tirana",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/al.svg"
+        }
+      }
+    },
+    {
+      "id": "am",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Armenia",
+      "fields": {
+        "name": "Armenia",
+        "capital": "Yerevan",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/am.svg"
+        }
+      }
+    },
+    {
+      "id": "ao",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Angola",
+      "fields": {
+        "name": "Angola",
+        "capital": "Luanda",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/ao.svg"
+        }
+      }
+    },
+    {
+      "id": "aq",
+      "tags": [
+        "antarctic"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Antarctica",
+      "fields": {
+        "name": "Antarctica",
+        "region": "Antarctic",
+        "flag": {
+          "file": "flags/aq.svg"
+        }
+      }
+    },
+    {
+      "id": "ar",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Argentina",
+      "fields": {
+        "name": "Argentina",
+        "capital": "Buenos Aires",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/ar.svg"
+        }
+      }
+    },
+    {
+      "id": "as",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/American%20Samoa",
+      "fields": {
+        "name": "American Samoa",
+        "capital": "Pago Pago",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/as.svg"
+        }
+      }
+    },
+    {
+      "id": "at",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Austria",
+      "fields": {
+        "name": "Austria",
+        "capital": "Vienna",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/at.svg"
+        }
+      }
+    },
+    {
+      "id": "au",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Australia",
+      "fields": {
+        "name": "Australia",
+        "capital": "Canberra",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/au.svg"
+        }
+      }
+    },
+    {
+      "id": "aw",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Aruba",
+      "fields": {
+        "name": "Aruba",
+        "capital": "Oranjestad",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/aw.svg"
+        }
+      }
+    },
+    {
+      "id": "ax",
+      "tags": [
+        "europe"
+      ],
+      "source": "https://en.wikipedia.org/wiki/%C3%85land%20Islands",
+      "fields": {
+        "name": "Åland Islands",
+        "capital": "Mariehamn",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/ax.svg"
+        }
+      }
+    },
+    {
+      "id": "az",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Azerbaijan",
+      "fields": {
+        "name": "Azerbaijan",
+        "capital": "Baku",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/az.svg"
+        }
+      }
+    },
+    {
+      "id": "ba",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bosnia%20and%20Herzegovina",
+      "fields": {
+        "name": "Bosnia and Herzegovina",
+        "capital": "Sarajevo",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/ba.svg"
+        }
+      }
+    },
+    {
+      "id": "bb",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Barbados",
+      "fields": {
+        "name": "Barbados",
+        "capital": "Bridgetown",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/bb.svg"
+        }
+      }
+    },
+    {
+      "id": "bd",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bangladesh",
+      "fields": {
+        "name": "Bangladesh",
+        "capital": "Dhaka",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/bd.svg"
+        }
+      }
+    },
+    {
+      "id": "be",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Belgium",
+      "fields": {
+        "name": "Belgium",
+        "capital": "Brussels",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/be.svg"
+        }
+      }
+    },
+    {
+      "id": "bf",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Burkina%20Faso",
+      "fields": {
+        "name": "Burkina Faso",
+        "capital": "Ouagadougou",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/bf.svg"
+        }
+      }
+    },
+    {
+      "id": "bg",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bulgaria",
+      "fields": {
+        "name": "Bulgaria",
+        "capital": "Sofia",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/bg.svg"
+        }
+      }
+    },
+    {
+      "id": "bh",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bahrain",
+      "fields": {
+        "name": "Bahrain",
+        "capital": "Manama",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/bh.svg"
+        }
+      }
+    },
+    {
+      "id": "bi",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Burundi",
+      "fields": {
+        "name": "Burundi",
+        "capital": "Gitega",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/bi.svg"
+        }
+      }
+    },
+    {
+      "id": "bj",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Benin",
+      "fields": {
+        "name": "Benin",
+        "capital": "Porto-Novo",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/bj.svg"
+        }
+      }
+    },
+    {
+      "id": "bl",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Saint%20Barth%C3%A9lemy",
+      "fields": {
+        "name": "Saint Barthélemy",
+        "capital": "Gustavia",
+        "region": "Americas"
+      }
+    },
+    {
+      "id": "bm",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bermuda",
+      "fields": {
+        "name": "Bermuda",
+        "capital": "Hamilton",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/bm.svg"
+        }
+      }
+    },
+    {
+      "id": "bn",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Brunei",
+      "fields": {
+        "name": "Brunei",
+        "capital": "Bandar Seri Begawan",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/bn.svg"
+        }
+      }
+    },
+    {
+      "id": "bo",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bolivia",
+      "fields": {
+        "name": "Bolivia",
+        "capital": "Sucre",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/bo.svg"
+        }
+      }
+    },
+    {
+      "id": "bq",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Caribbean%20Netherlands",
+      "fields": {
+        "name": "Bonaire, Sint Eustatius and Saba",
+        "capital": "Kralendijk",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/bq.svg"
+        }
+      }
+    },
+    {
+      "id": "br",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Brazil",
+      "fields": {
+        "name": "Brazil",
+        "capital": "Brasília",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/br.svg"
+        }
+      }
+    },
+    {
+      "id": "bs",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bahamas",
+      "fields": {
+        "name": "Bahamas",
+        "capital": "Nassau",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/bs.svg"
+        }
+      }
+    },
+    {
+      "id": "bt",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bhutan",
+      "fields": {
+        "name": "Bhutan",
+        "capital": "Thimphu",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/bt.svg"
+        }
+      }
+    },
+    {
+      "id": "bv",
+      "tags": [
+        "antarctic"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bouvet%20Island",
+      "fields": {
+        "name": "Bouvet Island",
+        "region": "Antarctic"
+      }
+    },
+    {
+      "id": "bw",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Botswana",
+      "fields": {
+        "name": "Botswana",
+        "capital": "Gaborone",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/bw.svg"
+        }
+      }
+    },
+    {
+      "id": "by",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Belarus",
+      "fields": {
+        "name": "Belarus",
+        "capital": "Minsk",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/by.svg"
+        }
+      }
+    },
+    {
+      "id": "bz",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Belize",
+      "fields": {
+        "name": "Belize",
+        "capital": "Belmopan",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/bz.svg"
+        }
+      }
+    },
+    {
+      "id": "ca",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Canada",
+      "fields": {
+        "name": "Canada",
+        "capital": "Ottawa",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/ca.svg"
+        }
+      }
+    },
+    {
+      "id": "cc",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Cocos%20(Keeling)%20Islands",
+      "fields": {
+        "name": "Cocos (Keeling) Islands",
+        "capital": "West Island",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/cc.svg"
+        }
+      }
+    },
+    {
+      "id": "cd",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/DR%20Congo",
+      "fields": {
+        "name": "DR Congo",
+        "capital": "Kinshasa",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/cd.svg"
+        }
+      }
+    },
+    {
+      "id": "cf",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Central%20African%20Republic",
+      "fields": {
+        "name": "Central African Republic",
+        "capital": "Bangui",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/cf.svg"
+        }
+      }
+    },
+    {
+      "id": "cg",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Republic%20of%20the%20Congo",
+      "fields": {
+        "name": "Republic of the Congo",
+        "capital": "Brazzaville",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/cg.svg"
+        }
+      }
+    },
+    {
+      "id": "ch",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Switzerland",
+      "fields": {
+        "name": "Switzerland",
+        "capital": "Bern",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/ch.svg"
+        }
+      }
+    },
+    {
+      "id": "ci",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Ivory%20Coast",
+      "fields": {
+        "name": "Ivory Coast",
+        "capital": "Yamoussoukro",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/ci.svg"
+        }
+      }
+    },
+    {
+      "id": "ck",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Cook%20Islands",
+      "fields": {
+        "name": "Cook Islands",
+        "capital": "Avarua",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/ck.svg"
+        }
+      }
+    },
+    {
+      "id": "cl",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Chile",
+      "fields": {
+        "name": "Chile",
+        "capital": "Santiago",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/cl.svg"
+        }
+      }
+    },
+    {
+      "id": "cm",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Cameroon",
+      "fields": {
+        "name": "Cameroon",
+        "capital": "Yaoundé",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/cm.svg"
+        }
+      }
+    },
+    {
+      "id": "cn",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/China",
+      "fields": {
+        "name": "China",
+        "capital": "Beijing",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/cn.svg"
+        }
+      }
+    },
+    {
+      "id": "co",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Colombia",
+      "fields": {
+        "name": "Colombia",
+        "capital": "Bogotá",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/co.svg"
+        }
+      }
+    },
+    {
+      "id": "cr",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Costa%20Rica",
+      "fields": {
+        "name": "Costa Rica",
+        "capital": "San José",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/cr.svg"
+        }
+      }
+    },
+    {
+      "id": "cu",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Cuba",
+      "fields": {
+        "name": "Cuba",
+        "capital": "Havana",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/cu.svg"
+        }
+      }
+    },
+    {
+      "id": "cv",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Cape%20Verde",
+      "fields": {
+        "name": "Cape Verde",
+        "capital": "Praia",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/cv.svg"
+        }
+      }
+    },
+    {
+      "id": "cw",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Cura%C3%A7ao",
+      "fields": {
+        "name": "Curaçao",
+        "capital": "Willemstad",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/cw.svg"
+        }
+      }
+    },
+    {
+      "id": "cx",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Christmas%20Island",
+      "fields": {
+        "name": "Christmas Island",
+        "capital": "Flying Fish Cove",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/cx.svg"
+        }
+      }
+    },
+    {
+      "id": "cy",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Cyprus",
+      "fields": {
+        "name": "Cyprus",
+        "capital": "Nicosia",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/cy.svg"
+        }
+      }
+    },
+    {
+      "id": "cz",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Czechia",
+      "fields": {
+        "name": "Czechia",
+        "capital": "Prague",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/cz.svg"
+        }
+      }
+    },
+    {
+      "id": "de",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Germany",
+      "fields": {
+        "name": "Germany",
+        "capital": "Berlin",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/de.svg"
+        }
+      }
+    },
+    {
+      "id": "dj",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Djibouti",
+      "fields": {
+        "name": "Djibouti",
+        "capital": "Djibouti",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/dj.svg"
+        }
+      }
+    },
+    {
+      "id": "dk",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Denmark",
+      "fields": {
+        "name": "Denmark",
+        "capital": "Copenhagen",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/dk.svg"
+        }
+      }
+    },
+    {
+      "id": "dm",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Dominica",
+      "fields": {
+        "name": "Dominica",
+        "capital": "Roseau",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/dm.svg"
+        }
+      }
+    },
+    {
+      "id": "do",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Dominican%20Republic",
+      "fields": {
+        "name": "Dominican Republic",
+        "capital": "Santo Domingo",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/do.svg"
+        }
+      }
+    },
+    {
+      "id": "dz",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Algeria",
+      "fields": {
+        "name": "Algeria",
+        "capital": "Algiers",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/dz.svg"
+        }
+      }
+    },
+    {
+      "id": "ec",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Ecuador",
+      "fields": {
+        "name": "Ecuador",
+        "capital": "Quito",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/ec.svg"
+        }
+      }
+    },
+    {
+      "id": "ee",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Estonia",
+      "fields": {
+        "name": "Estonia",
+        "capital": "Tallinn",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/ee.svg"
+        }
+      }
+    },
+    {
+      "id": "eg",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Egypt",
+      "fields": {
+        "name": "Egypt",
+        "capital": "Cairo",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/eg.svg"
+        }
+      }
+    },
+    {
+      "id": "eh",
+      "tags": [
+        "africa"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Western%20Sahara",
+      "fields": {
+        "name": "Western Sahara",
+        "capital": "El Aaiún",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/eh.svg"
+        }
+      }
+    },
+    {
+      "id": "er",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Eritrea",
+      "fields": {
+        "name": "Eritrea",
+        "capital": "Asmara",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/er.svg"
+        }
+      }
+    },
+    {
+      "id": "es",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Spain",
+      "fields": {
+        "name": "Spain",
+        "capital": "Madrid",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/es.svg"
+        }
+      }
+    },
+    {
+      "id": "et",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Ethiopia",
+      "fields": {
+        "name": "Ethiopia",
+        "capital": "Addis Ababa",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/et.svg"
+        }
+      }
+    },
+    {
+      "id": "fi",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Finland",
+      "fields": {
+        "name": "Finland",
+        "capital": "Helsinki",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/fi.svg"
+        }
+      }
+    },
+    {
+      "id": "fj",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fiji",
+      "fields": {
+        "name": "Fiji",
+        "capital": "Suva",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/fj.svg"
+        }
+      }
+    },
+    {
+      "id": "fk",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Falkland%20Islands",
+      "fields": {
+        "name": "Falkland Islands",
+        "capital": "Stanley",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/fk.svg"
+        }
+      }
+    },
+    {
+      "id": "fm",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Micronesia",
+      "fields": {
+        "name": "Micronesia",
+        "capital": "Palikir",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/fm.svg"
+        }
+      }
+    },
+    {
+      "id": "fo",
+      "tags": [
+        "europe"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Faroe%20Islands",
+      "fields": {
+        "name": "Faroe Islands",
+        "capital": "Tórshavn",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/fo.svg"
+        }
+      }
+    },
+    {
+      "id": "fr",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/France",
+      "fields": {
+        "name": "France",
+        "capital": "Paris",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/fr.svg"
+        }
+      }
+    },
+    {
+      "id": "ga",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Gabon",
+      "fields": {
+        "name": "Gabon",
+        "capital": "Libreville",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/ga.svg"
+        }
+      }
+    },
+    {
+      "id": "gb",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/United%20Kingdom",
+      "fields": {
+        "name": "United Kingdom",
+        "capital": "London",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/gb.svg"
+        }
+      }
+    },
+    {
+      "id": "gd",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Grenada",
+      "fields": {
+        "name": "Grenada",
+        "capital": "St. George's",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/gd.svg"
+        }
+      }
+    },
+    {
+      "id": "ge",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Georgia",
+      "fields": {
+        "name": "Georgia",
+        "capital": "Tbilisi",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/ge.svg"
+        }
+      }
+    },
+    {
+      "id": "gf",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/French%20Guiana",
+      "fields": {
+        "name": "French Guiana",
+        "capital": "Cayenne",
+        "region": "Americas"
+      }
+    },
+    {
+      "id": "gg",
+      "tags": [
+        "europe"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Guernsey",
+      "fields": {
+        "name": "Guernsey",
+        "capital": "St. Peter Port",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/gg.svg"
+        }
+      }
+    },
+    {
+      "id": "gh",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Ghana",
+      "fields": {
+        "name": "Ghana",
+        "capital": "Accra",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/gh.svg"
+        }
+      }
+    },
+    {
+      "id": "gi",
+      "tags": [
+        "europe"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Gibraltar",
+      "fields": {
+        "name": "Gibraltar",
+        "capital": "Gibraltar",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/gi.svg"
+        }
+      }
+    },
+    {
+      "id": "gl",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Greenland",
+      "fields": {
+        "name": "Greenland",
+        "capital": "Nuuk",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/gl.svg"
+        }
+      }
+    },
+    {
+      "id": "gm",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Gambia",
+      "fields": {
+        "name": "Gambia",
+        "capital": "Banjul",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/gm.svg"
+        }
+      }
+    },
+    {
+      "id": "gn",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Guinea",
+      "fields": {
+        "name": "Guinea",
+        "capital": "Conakry",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/gn.svg"
+        }
+      }
+    },
+    {
+      "id": "gp",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Guadeloupe",
+      "fields": {
+        "name": "Guadeloupe",
+        "capital": "Basse-Terre",
+        "region": "Americas"
+      }
+    },
+    {
+      "id": "gq",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Equatorial%20Guinea",
+      "fields": {
+        "name": "Equatorial Guinea",
+        "capital": "Malabo",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/gq.svg"
+        }
+      }
+    },
+    {
+      "id": "gr",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Greece",
+      "fields": {
+        "name": "Greece",
+        "capital": "Athens",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/gr.svg"
+        }
+      }
+    },
+    {
+      "id": "gs",
+      "tags": [
+        "antarctic"
+      ],
+      "source": "https://en.wikipedia.org/wiki/South%20Georgia",
+      "fields": {
+        "name": "South Georgia",
+        "capital": "King Edward Point",
+        "region": "Antarctic",
+        "flag": {
+          "file": "flags/gs.svg"
+        }
+      }
+    },
+    {
+      "id": "gt",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Guatemala",
+      "fields": {
+        "name": "Guatemala",
+        "capital": "Guatemala City",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/gt.svg"
+        }
+      }
+    },
+    {
+      "id": "gu",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Guam",
+      "fields": {
+        "name": "Guam",
+        "capital": "Hagåtña",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/gu.svg"
+        }
+      }
+    },
+    {
+      "id": "gw",
+      "tags": [
+        "africa",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Guinea-Bissau",
+      "fields": {
+        "name": "Guinea-Bissau",
+        "capital": "Bissau",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/gw.svg"
+        }
+      }
+    },
+    {
+      "id": "gy",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Guyana",
+      "fields": {
+        "name": "Guyana",
+        "capital": "Georgetown",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/gy.svg"
+        }
+      }
+    },
+    {
+      "id": "hk",
+      "tags": [
+        "asia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Hong%20Kong",
+      "fields": {
+        "name": "Hong Kong",
+        "capital": "City of Victoria",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/hk.svg"
+        }
+      }
+    },
+    {
+      "id": "hm",
+      "tags": [
+        "antarctic"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Heard%20Island%20and%20McDonald%20Islands",
+      "fields": {
+        "name": "Heard Island and McDonald Islands",
+        "region": "Antarctic"
+      }
+    },
+    {
+      "id": "hn",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Honduras",
+      "fields": {
+        "name": "Honduras",
+        "capital": "Tegucigalpa",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/hn.svg"
+        }
+      }
+    },
+    {
+      "id": "hr",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Croatia",
+      "fields": {
+        "name": "Croatia",
+        "capital": "Zagreb",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/hr.svg"
+        }
+      }
+    },
+    {
+      "id": "ht",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Haiti",
+      "fields": {
+        "name": "Haiti",
+        "capital": "Port-au-Prince",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/ht.svg"
+        }
+      }
+    },
+    {
+      "id": "hu",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Hungary",
+      "fields": {
+        "name": "Hungary",
+        "capital": "Budapest",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/hu.svg"
+        }
+      }
+    },
+    {
+      "id": "id",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Indonesia",
+      "fields": {
+        "name": "Indonesia",
+        "capital": "Jakarta",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/id.svg"
+        }
+      }
+    },
+    {
+      "id": "ie",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Ireland",
+      "fields": {
+        "name": "Ireland",
+        "capital": "Dublin",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/ie.svg"
+        }
+      }
+    },
+    {
+      "id": "il",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Israel",
+      "fields": {
+        "name": "Israel",
+        "capital": "Jerusalem",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/il.svg"
+        }
+      }
+    },
+    {
+      "id": "im",
+      "tags": [
+        "europe"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Isle%20of%20Man",
+      "fields": {
+        "name": "Isle of Man",
+        "capital": "Douglas",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/im.svg"
+        }
+      }
+    },
+    {
+      "id": "in",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/India",
+      "fields": {
+        "name": "India",
+        "capital": "New Delhi",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/in.svg"
+        }
+      }
+    },
+    {
+      "id": "io",
+      "tags": [
+        "africa"
+      ],
+      "source": "https://en.wikipedia.org/wiki/British%20Indian%20Ocean%20Territory",
+      "fields": {
+        "name": "British Indian Ocean Territory",
+        "capital": "Diego Garcia",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/io.svg"
+        }
+      }
+    },
+    {
+      "id": "iq",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Iraq",
+      "fields": {
+        "name": "Iraq",
+        "capital": "Baghdad",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/iq.svg"
+        }
+      }
+    },
+    {
+      "id": "ir",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Iran",
+      "fields": {
+        "name": "Iran",
+        "capital": "Tehran",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/ir.svg"
+        }
+      }
+    },
+    {
+      "id": "is",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Iceland",
+      "fields": {
+        "name": "Iceland",
+        "capital": "Reykjavik",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/is.svg"
+        }
+      }
+    },
+    {
+      "id": "it",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Italy",
+      "fields": {
+        "name": "Italy",
+        "capital": "Rome",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/it.svg"
+        }
+      }
+    },
+    {
+      "id": "je",
+      "tags": [
+        "europe"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Jersey",
+      "fields": {
+        "name": "Jersey",
+        "capital": "Saint Helier",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/je.svg"
+        }
+      }
+    },
+    {
+      "id": "jm",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Jamaica",
+      "fields": {
+        "name": "Jamaica",
+        "capital": "Kingston",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/jm.svg"
+        }
+      }
+    },
+    {
+      "id": "jo",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Jordan",
+      "fields": {
+        "name": "Jordan",
+        "capital": "Amman",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/jo.svg"
+        }
+      }
+    },
+    {
+      "id": "jp",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Japan",
+      "fields": {
+        "name": "Japan",
+        "capital": "Tokyo",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/jp.svg"
+        }
+      }
+    },
+    {
+      "id": "ke",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Kenya",
+      "fields": {
+        "name": "Kenya",
+        "capital": "Nairobi",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/ke.svg"
+        }
+      }
+    },
+    {
+      "id": "kg",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Kyrgyzstan",
+      "fields": {
+        "name": "Kyrgyzstan",
+        "capital": "Bishkek",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/kg.svg"
+        }
+      }
+    },
+    {
+      "id": "kh",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Cambodia",
+      "fields": {
+        "name": "Cambodia",
+        "capital": "Phnom Penh",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/kh.svg"
+        }
+      }
+    },
+    {
+      "id": "ki",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Kiribati",
+      "fields": {
+        "name": "Kiribati",
+        "capital": "South Tarawa",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/ki.svg"
+        }
+      }
+    },
+    {
+      "id": "km",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Comoros",
+      "fields": {
+        "name": "Comoros",
+        "capital": "Moroni",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/km.svg"
+        }
+      }
+    },
+    {
+      "id": "kn",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Saint%20Kitts%20and%20Nevis",
+      "fields": {
+        "name": "Saint Kitts and Nevis",
+        "capital": "Basseterre",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/kn.svg"
+        }
+      }
+    },
+    {
+      "id": "kp",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/North%20Korea",
+      "fields": {
+        "name": "North Korea",
+        "capital": "Pyongyang",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/kp.svg"
+        }
+      }
+    },
+    {
+      "id": "kr",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/South%20Korea",
+      "fields": {
+        "name": "South Korea",
+        "capital": "Seoul",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/kr.svg"
+        }
+      }
+    },
+    {
+      "id": "kw",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Kuwait",
+      "fields": {
+        "name": "Kuwait",
+        "capital": "Kuwait City",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/kw.svg"
+        }
+      }
+    },
+    {
+      "id": "ky",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Cayman%20Islands",
+      "fields": {
+        "name": "Cayman Islands",
+        "capital": "George Town",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/ky.svg"
+        }
+      }
+    },
+    {
+      "id": "kz",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Kazakhstan",
+      "fields": {
+        "name": "Kazakhstan",
+        "capital": "Nur-Sultan",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/kz.svg"
+        }
+      }
+    },
+    {
+      "id": "la",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Laos",
+      "fields": {
+        "name": "Laos",
+        "capital": "Vientiane",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/la.svg"
+        }
+      }
+    },
+    {
+      "id": "lb",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Lebanon",
+      "fields": {
+        "name": "Lebanon",
+        "capital": "Beirut",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/lb.svg"
+        }
+      }
+    },
+    {
+      "id": "lc",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Saint%20Lucia",
+      "fields": {
+        "name": "Saint Lucia",
+        "capital": "Castries",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/lc.svg"
+        }
+      }
+    },
+    {
+      "id": "li",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Liechtenstein",
+      "fields": {
+        "name": "Liechtenstein",
+        "capital": "Vaduz",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/li.svg"
+        }
+      }
+    },
+    {
+      "id": "lk",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Sri%20Lanka",
+      "fields": {
+        "name": "Sri Lanka",
+        "capital": "Sri Jayawardenepura Kotte",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/lk.svg"
+        }
+      }
+    },
+    {
+      "id": "lr",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Liberia",
+      "fields": {
+        "name": "Liberia",
+        "capital": "Monrovia",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/lr.svg"
+        }
+      }
+    },
+    {
+      "id": "ls",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Lesotho",
+      "fields": {
+        "name": "Lesotho",
+        "capital": "Maseru",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/ls.svg"
+        }
+      }
+    },
+    {
+      "id": "lt",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Lithuania",
+      "fields": {
+        "name": "Lithuania",
+        "capital": "Vilnius",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/lt.svg"
+        }
+      }
+    },
+    {
+      "id": "lu",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Luxembourg",
+      "fields": {
+        "name": "Luxembourg",
+        "capital": "Luxembourg",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/lu.svg"
+        }
+      }
+    },
+    {
+      "id": "lv",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Latvia",
+      "fields": {
+        "name": "Latvia",
+        "capital": "Riga",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/lv.svg"
+        }
+      }
+    },
+    {
+      "id": "ly",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Libya",
+      "fields": {
+        "name": "Libya",
+        "capital": "Tripoli",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/ly.svg"
+        }
+      }
+    },
+    {
+      "id": "ma",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Morocco",
+      "fields": {
+        "name": "Morocco",
+        "capital": "Rabat",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/ma.svg"
+        }
+      }
+    },
+    {
+      "id": "mc",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Monaco",
+      "fields": {
+        "name": "Monaco",
+        "capital": "Monaco",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/mc.svg"
+        }
+      }
+    },
+    {
+      "id": "md",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Moldova",
+      "fields": {
+        "name": "Moldova",
+        "capital": "Chișinău",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/md.svg"
+        }
+      }
+    },
+    {
+      "id": "me",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Montenegro",
+      "fields": {
+        "name": "Montenegro",
+        "capital": "Podgorica",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/me.svg"
+        }
+      }
+    },
+    {
+      "id": "mf",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Saint%20Martin",
+      "fields": {
+        "name": "Saint Martin",
+        "capital": "Marigot",
+        "region": "Americas"
+      }
+    },
+    {
+      "id": "mg",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Madagascar",
+      "fields": {
+        "name": "Madagascar",
+        "capital": "Antananarivo",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/mg.svg"
+        }
+      }
+    },
+    {
+      "id": "mh",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Marshall%20Islands",
+      "fields": {
+        "name": "Marshall Islands",
+        "capital": "Majuro",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/mh.svg"
+        }
+      }
+    },
+    {
+      "id": "mk",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/North%20Macedonia",
+      "fields": {
+        "name": "North Macedonia",
+        "capital": "Skopje",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/mk.svg"
+        }
+      }
+    },
+    {
+      "id": "ml",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Mali",
+      "fields": {
+        "name": "Mali",
+        "capital": "Bamako",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/ml.svg"
+        }
+      }
+    },
+    {
+      "id": "mm",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Myanmar",
+      "fields": {
+        "name": "Myanmar",
+        "capital": "Naypyidaw",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/mm.svg"
+        }
+      }
+    },
+    {
+      "id": "mn",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Mongolia",
+      "fields": {
+        "name": "Mongolia",
+        "capital": "Ulan Bator",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/mn.svg"
+        }
+      }
+    },
+    {
+      "id": "mo",
+      "tags": [
+        "asia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Macau",
+      "fields": {
+        "name": "Macau",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/mo.svg"
+        }
+      }
+    },
+    {
+      "id": "mp",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Northern%20Mariana%20Islands",
+      "fields": {
+        "name": "Northern Mariana Islands",
+        "capital": "Saipan",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/mp.svg"
+        }
+      }
+    },
+    {
+      "id": "mq",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Martinique",
+      "fields": {
+        "name": "Martinique",
+        "capital": "Fort-de-France",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/mq.svg"
+        }
+      }
+    },
+    {
+      "id": "mr",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Mauritania",
+      "fields": {
+        "name": "Mauritania",
+        "capital": "Nouakchott",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/mr.svg"
+        }
+      }
+    },
+    {
+      "id": "ms",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Montserrat",
+      "fields": {
+        "name": "Montserrat",
+        "capital": "Plymouth",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/ms.svg"
+        }
+      }
+    },
+    {
+      "id": "mt",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Malta",
+      "fields": {
+        "name": "Malta",
+        "capital": "Valletta",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/mt.svg"
+        }
+      }
+    },
+    {
+      "id": "mu",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Mauritius",
+      "fields": {
+        "name": "Mauritius",
+        "capital": "Port Louis",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/mu.svg"
+        }
+      }
+    },
+    {
+      "id": "mv",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Maldives",
+      "fields": {
+        "name": "Maldives",
+        "capital": "Malé",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/mv.svg"
+        }
+      }
+    },
+    {
+      "id": "mw",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Malawi",
+      "fields": {
+        "name": "Malawi",
+        "capital": "Lilongwe",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/mw.svg"
+        }
+      }
+    },
+    {
+      "id": "mx",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Mexico",
+      "fields": {
+        "name": "Mexico",
+        "capital": "Mexico City",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/mx.svg"
+        }
+      }
+    },
+    {
+      "id": "my",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Malaysia",
+      "fields": {
+        "name": "Malaysia",
+        "capital": "Kuala Lumpur",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/my.svg"
+        }
+      }
+    },
+    {
+      "id": "mz",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Mozambique",
+      "fields": {
+        "name": "Mozambique",
+        "capital": "Maputo",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/mz.svg"
+        }
+      }
+    },
+    {
+      "id": "na",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Namibia",
+      "fields": {
+        "name": "Namibia",
+        "capital": "Windhoek",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/na.svg"
+        }
+      }
+    },
+    {
+      "id": "nc",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/New%20Caledonia",
+      "fields": {
+        "name": "New Caledonia",
+        "capital": "Nouméa",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/nc.svg"
+        }
+      }
+    },
+    {
+      "id": "ne",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Niger",
+      "fields": {
+        "name": "Niger",
+        "capital": "Niamey",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/ne.svg"
+        }
+      }
+    },
+    {
+      "id": "nf",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Norfolk%20Island",
+      "fields": {
+        "name": "Norfolk Island",
+        "capital": "Kingston",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/nf.svg"
+        }
+      }
+    },
+    {
+      "id": "ng",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Nigeria",
+      "fields": {
+        "name": "Nigeria",
+        "capital": "Abuja",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/ng.svg"
+        }
+      }
+    },
+    {
+      "id": "ni",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Nicaragua",
+      "fields": {
+        "name": "Nicaragua",
+        "capital": "Managua",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/ni.svg"
+        }
+      }
+    },
+    {
+      "id": "nl",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Netherlands",
+      "fields": {
+        "name": "Netherlands",
+        "capital": "Amsterdam",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/nl.svg"
+        }
+      }
+    },
+    {
+      "id": "no",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Norway",
+      "fields": {
+        "name": "Norway",
+        "capital": "Oslo",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/no.svg"
+        }
+      }
+    },
+    {
+      "id": "np",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Nepal",
+      "fields": {
+        "name": "Nepal",
+        "capital": "Kathmandu",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/np.svg"
+        }
+      }
+    },
+    {
+      "id": "nr",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Nauru",
+      "fields": {
+        "name": "Nauru",
+        "capital": "Yaren",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/nr.svg"
+        }
+      }
+    },
+    {
+      "id": "nu",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Niue",
+      "fields": {
+        "name": "Niue",
+        "capital": "Alofi",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/nu.svg"
+        }
+      }
+    },
+    {
+      "id": "nz",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/New%20Zealand",
+      "fields": {
+        "name": "New Zealand",
+        "capital": "Wellington",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/nz.svg"
+        }
+      }
+    },
+    {
+      "id": "om",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Oman",
+      "fields": {
+        "name": "Oman",
+        "capital": "Muscat",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/om.svg"
+        }
+      }
+    },
+    {
+      "id": "pa",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Panama",
+      "fields": {
+        "name": "Panama",
+        "capital": "Panama City",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/pa.svg"
+        }
+      }
+    },
+    {
+      "id": "pe",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Peru",
+      "fields": {
+        "name": "Peru",
+        "capital": "Lima",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/pe.svg"
+        }
+      }
+    },
+    {
+      "id": "pf",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/French%20Polynesia",
+      "fields": {
+        "name": "French Polynesia",
+        "capital": "Papeetē",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/pf.svg"
+        }
+      }
+    },
+    {
+      "id": "pg",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Papua%20New%20Guinea",
+      "fields": {
+        "name": "Papua New Guinea",
+        "capital": "Port Moresby",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/pg.svg"
+        }
+      }
+    },
+    {
+      "id": "ph",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Philippines",
+      "fields": {
+        "name": "Philippines",
+        "capital": "Manila",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/ph.svg"
+        }
+      }
+    },
+    {
+      "id": "pk",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Pakistan",
+      "fields": {
+        "name": "Pakistan",
+        "capital": "Islamabad",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/pk.svg"
+        }
+      }
+    },
+    {
+      "id": "pl",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Poland",
+      "fields": {
+        "name": "Poland",
+        "capital": "Warsaw",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/pl.svg"
+        }
+      }
+    },
+    {
+      "id": "pm",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Saint%20Pierre%20and%20Miquelon",
+      "fields": {
+        "name": "Saint Pierre and Miquelon",
+        "capital": "Saint-Pierre",
+        "region": "Americas"
+      }
+    },
+    {
+      "id": "pn",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Pitcairn%20Islands",
+      "fields": {
+        "name": "Pitcairn Islands",
+        "capital": "Adamstown",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/pn.svg"
+        }
+      }
+    },
+    {
+      "id": "pr",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Puerto%20Rico",
+      "fields": {
+        "name": "Puerto Rico",
+        "capital": "San Juan",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/pr.svg"
+        }
+      }
+    },
+    {
+      "id": "ps",
+      "tags": [
+        "asia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Palestine",
+      "fields": {
+        "name": "Palestine",
+        "capital": "Ramallah",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/ps.svg"
+        }
+      }
+    },
+    {
+      "id": "pt",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Portugal",
+      "fields": {
+        "name": "Portugal",
+        "capital": "Lisbon",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/pt.svg"
+        }
+      }
+    },
+    {
+      "id": "pw",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Palau",
+      "fields": {
+        "name": "Palau",
+        "capital": "Ngerulmud",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/pw.svg"
+        }
+      }
+    },
+    {
+      "id": "py",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Paraguay",
+      "fields": {
+        "name": "Paraguay",
+        "capital": "Asunción",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/py.svg"
+        }
+      }
+    },
+    {
+      "id": "qa",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Qatar",
+      "fields": {
+        "name": "Qatar",
+        "capital": "Doha",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/qa.svg"
+        }
+      }
+    },
+    {
+      "id": "re",
+      "tags": [
+        "africa"
+      ],
+      "source": "https://en.wikipedia.org/wiki/R%C3%A9union",
+      "fields": {
+        "name": "Réunion",
+        "capital": "Saint-Denis",
+        "region": "Africa"
+      }
+    },
+    {
+      "id": "ro",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Romania",
+      "fields": {
+        "name": "Romania",
+        "capital": "Bucharest",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/ro.svg"
+        }
+      }
+    },
+    {
+      "id": "rs",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Serbia",
+      "fields": {
+        "name": "Serbia",
+        "capital": "Belgrade",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/rs.svg"
+        }
+      }
+    },
+    {
+      "id": "ru",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Russia",
+      "fields": {
+        "name": "Russia",
+        "capital": "Moscow",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/ru.svg"
+        }
+      }
+    },
+    {
+      "id": "rw",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Rwanda",
+      "fields": {
+        "name": "Rwanda",
+        "capital": "Kigali",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/rw.svg"
+        }
+      }
+    },
+    {
+      "id": "sa",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Saudi%20Arabia",
+      "fields": {
+        "name": "Saudi Arabia",
+        "capital": "Riyadh",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/sa.svg"
+        }
+      }
+    },
+    {
+      "id": "sb",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Solomon%20Islands",
+      "fields": {
+        "name": "Solomon Islands",
+        "capital": "Honiara",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/sb.svg"
+        }
+      }
+    },
+    {
+      "id": "sc",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Seychelles",
+      "fields": {
+        "name": "Seychelles",
+        "capital": "Victoria",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/sc.svg"
+        }
+      }
+    },
+    {
+      "id": "sd",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Sudan",
+      "fields": {
+        "name": "Sudan",
+        "capital": "Khartoum",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/sd.svg"
+        }
+      }
+    },
+    {
+      "id": "se",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Sweden",
+      "fields": {
+        "name": "Sweden",
+        "capital": "Stockholm",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/se.svg"
+        }
+      }
+    },
+    {
+      "id": "sg",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Singapore",
+      "fields": {
+        "name": "Singapore",
+        "capital": "Singapore",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/sg.svg"
+        }
+      }
+    },
+    {
+      "id": "sh",
+      "tags": [
+        "africa"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Saint%20Helena%2C%20Ascension%20and%20Tristan%20da%20Cunha",
+      "fields": {
+        "name": "Saint Helena, Ascension and Tristan da Cunha",
+        "capital": "Jamestown",
+        "region": "Africa"
+      }
+    },
+    {
+      "id": "si",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Slovenia",
+      "fields": {
+        "name": "Slovenia",
+        "capital": "Ljubljana",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/si.svg"
+        }
+      }
+    },
+    {
+      "id": "sj",
+      "tags": [
+        "europe"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Svalbard%20and%20Jan%20Mayen",
+      "fields": {
+        "name": "Svalbard and Jan Mayen",
+        "capital": "Longyearbyen",
+        "region": "Europe"
+      }
+    },
+    {
+      "id": "sk",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Slovakia",
+      "fields": {
+        "name": "Slovakia",
+        "capital": "Bratislava",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/sk.svg"
+        }
+      }
+    },
+    {
+      "id": "sl",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Sierra%20Leone",
+      "fields": {
+        "name": "Sierra Leone",
+        "capital": "Freetown",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/sl.svg"
+        }
+      }
+    },
+    {
+      "id": "sm",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/San%20Marino",
+      "fields": {
+        "name": "San Marino",
+        "capital": "City of San Marino",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/sm.svg"
+        }
+      }
+    },
+    {
+      "id": "sn",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Senegal",
+      "fields": {
+        "name": "Senegal",
+        "capital": "Dakar",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/sn.svg"
+        }
+      }
+    },
+    {
+      "id": "so",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Somalia",
+      "fields": {
+        "name": "Somalia",
+        "capital": "Mogadishu",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/so.svg"
+        }
+      }
+    },
+    {
+      "id": "sr",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Suriname",
+      "fields": {
+        "name": "Suriname",
+        "capital": "Paramaribo",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/sr.svg"
+        }
+      }
+    },
+    {
+      "id": "ss",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/South%20Sudan",
+      "fields": {
+        "name": "South Sudan",
+        "capital": "Juba",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/ss.svg"
+        }
+      }
+    },
+    {
+      "id": "st",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/S%C3%A3o%20Tom%C3%A9%20and%20Pr%C3%ADncipe",
+      "fields": {
+        "name": "São Tomé and Príncipe",
+        "capital": "São Tomé",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/st.svg"
+        }
+      }
+    },
+    {
+      "id": "sv",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/El%20Salvador",
+      "fields": {
+        "name": "El Salvador",
+        "capital": "San Salvador",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/sv.svg"
+        }
+      }
+    },
+    {
+      "id": "sx",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Sint%20Maarten",
+      "fields": {
+        "name": "Sint Maarten",
+        "capital": "Philipsburg",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/sx.svg"
+        }
+      }
+    },
+    {
+      "id": "sy",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Syria",
+      "fields": {
+        "name": "Syria",
+        "capital": "Damascus",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/sy.svg"
+        }
+      }
+    },
+    {
+      "id": "sz",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Eswatini",
+      "fields": {
+        "name": "Eswatini",
+        "capital": "Mbabane",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/sz.svg"
+        }
+      }
+    },
+    {
+      "id": "tc",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Turks%20and%20Caicos%20Islands",
+      "fields": {
+        "name": "Turks and Caicos Islands",
+        "capital": "Cockburn Town",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/tc.svg"
+        }
+      }
+    },
+    {
+      "id": "td",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Chad",
+      "fields": {
+        "name": "Chad",
+        "capital": "N'Djamena",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/td.svg"
+        }
+      }
+    },
+    {
+      "id": "tf",
+      "tags": [
+        "antarctic"
+      ],
+      "source": "https://en.wikipedia.org/wiki/French%20Southern%20and%20Antarctic%20Lands",
+      "fields": {
+        "name": "French Southern and Antarctic Lands",
+        "capital": "Port-aux-Français",
+        "region": "Antarctic",
+        "flag": {
+          "file": "flags/tf.svg"
+        }
+      }
+    },
+    {
+      "id": "tg",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Togo",
+      "fields": {
+        "name": "Togo",
+        "capital": "Lomé",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/tg.svg"
+        }
+      }
+    },
+    {
+      "id": "th",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Thailand",
+      "fields": {
+        "name": "Thailand",
+        "capital": "Bangkok",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/th.svg"
+        }
+      }
+    },
+    {
+      "id": "tj",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tajikistan",
+      "fields": {
+        "name": "Tajikistan",
+        "capital": "Dushanbe",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/tj.svg"
+        }
+      }
+    },
+    {
+      "id": "tk",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tokelau",
+      "fields": {
+        "name": "Tokelau",
+        "capital": "Fakaofo",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/tk.svg"
+        }
+      }
+    },
+    {
+      "id": "tl",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Timor-Leste",
+      "fields": {
+        "name": "Timor-Leste",
+        "capital": "Dili",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/tl.svg"
+        }
+      }
+    },
+    {
+      "id": "tm",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Turkmenistan",
+      "fields": {
+        "name": "Turkmenistan",
+        "capital": "Ashgabat",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/tm.svg"
+        }
+      }
+    },
+    {
+      "id": "tn",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tunisia",
+      "fields": {
+        "name": "Tunisia",
+        "capital": "Tunis",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/tn.svg"
+        }
+      }
+    },
+    {
+      "id": "to",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tonga",
+      "fields": {
+        "name": "Tonga",
+        "capital": "Nuku'alofa",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/to.svg"
+        }
+      }
+    },
+    {
+      "id": "tr",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Turkey",
+      "fields": {
+        "name": "Turkey",
+        "capital": "Ankara",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/tr.svg"
+        }
+      }
+    },
+    {
+      "id": "tt",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Trinidad%20and%20Tobago",
+      "fields": {
+        "name": "Trinidad and Tobago",
+        "capital": "Port of Spain",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/tt.svg"
+        }
+      }
+    },
+    {
+      "id": "tv",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tuvalu",
+      "fields": {
+        "name": "Tuvalu",
+        "capital": "Funafuti",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/tv.svg"
+        }
+      }
+    },
+    {
+      "id": "tw",
+      "tags": [
+        "asia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Taiwan",
+      "fields": {
+        "name": "Taiwan",
+        "capital": "Taipei",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/tw.svg"
+        }
+      }
+    },
+    {
+      "id": "tz",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tanzania",
+      "fields": {
+        "name": "Tanzania",
+        "capital": "Dodoma",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/tz.svg"
+        }
+      }
+    },
+    {
+      "id": "ua",
+      "tags": [
+        "europe",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Ukraine",
+      "fields": {
+        "name": "Ukraine",
+        "capital": "Kyiv",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/ua.svg"
+        }
+      }
+    },
+    {
+      "id": "ug",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Uganda",
+      "fields": {
+        "name": "Uganda",
+        "capital": "Kampala",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/ug.svg"
+        }
+      }
+    },
+    {
+      "id": "us",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/United%20States",
+      "fields": {
+        "name": "United States",
+        "capital": "Washington, D.C.",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/us.svg"
+        }
+      }
+    },
+    {
+      "id": "uy",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Uruguay",
+      "fields": {
+        "name": "Uruguay",
+        "capital": "Montevideo",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/uy.svg"
+        }
+      }
+    },
+    {
+      "id": "uz",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Uzbekistan",
+      "fields": {
+        "name": "Uzbekistan",
+        "capital": "Tashkent",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/uz.svg"
+        }
+      }
+    },
+    {
+      "id": "va",
+      "tags": [
+        "europe",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Vatican%20City",
+      "fields": {
+        "name": "Vatican City",
+        "capital": "Vatican City",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/va.svg"
+        }
+      }
+    },
+    {
+      "id": "vc",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Saint%20Vincent%20and%20the%20Grenadines",
+      "fields": {
+        "name": "Saint Vincent and the Grenadines",
+        "capital": "Kingstown",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/vc.svg"
+        }
+      }
+    },
+    {
+      "id": "ve",
+      "tags": [
+        "americas",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Venezuela",
+      "fields": {
+        "name": "Venezuela",
+        "capital": "Caracas",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/ve.svg"
+        }
+      }
+    },
+    {
+      "id": "vg",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/British%20Virgin%20Islands",
+      "fields": {
+        "name": "British Virgin Islands",
+        "capital": "Road Town",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/vg.svg"
+        }
+      }
+    },
+    {
+      "id": "vi",
+      "tags": [
+        "americas"
+      ],
+      "source": "https://en.wikipedia.org/wiki/United%20States%20Virgin%20Islands",
+      "fields": {
+        "name": "United States Virgin Islands",
+        "capital": "Charlotte Amalie",
+        "region": "Americas",
+        "flag": {
+          "file": "flags/vi.svg"
+        }
+      }
+    },
+    {
+      "id": "vn",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Vietnam",
+      "fields": {
+        "name": "Vietnam",
+        "capital": "Hanoi",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/vn.svg"
+        }
+      }
+    },
+    {
+      "id": "vu",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Vanuatu",
+      "fields": {
+        "name": "Vanuatu",
+        "capital": "Port Vila",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/vu.svg"
+        }
+      }
+    },
+    {
+      "id": "wf",
+      "tags": [
+        "oceania"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Wallis%20and%20Futuna",
+      "fields": {
+        "name": "Wallis and Futuna",
+        "capital": "Mata-Utu",
+        "region": "Oceania"
+      }
+    },
+    {
+      "id": "ws",
+      "tags": [
+        "oceania",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Samoa",
+      "fields": {
+        "name": "Samoa",
+        "capital": "Apia",
+        "region": "Oceania",
+        "flag": {
+          "file": "flags/ws.svg"
+        }
+      }
+    },
+    {
+      "id": "xk",
+      "tags": [
+        "europe"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Kosovo",
+      "fields": {
+        "name": "Kosovo",
+        "capital": "Pristina",
+        "region": "Europe",
+        "flag": {
+          "file": "flags/xk.svg"
+        }
+      }
+    },
+    {
+      "id": "ye",
+      "tags": [
+        "asia",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Yemen",
+      "fields": {
+        "name": "Yemen",
+        "capital": "Sana'a",
+        "region": "Asia",
+        "flag": {
+          "file": "flags/ye.svg"
+        }
+      }
+    },
+    {
+      "id": "yt",
+      "tags": [
+        "africa"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Mayotte",
+      "fields": {
+        "name": "Mayotte",
+        "capital": "Mamoudzou",
+        "region": "Africa"
+      }
+    },
+    {
+      "id": "za",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/South%20Africa",
+      "fields": {
+        "name": "South Africa",
+        "capital": "Pretoria (executive)",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/za.svg"
+        }
+      }
+    },
+    {
+      "id": "zm",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Zambia",
+      "fields": {
+        "name": "Zambia",
+        "capital": "Lusaka",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/zm.svg"
+        }
+      }
+    },
+    {
+      "id": "zw",
+      "tags": [
+        "africa",
+        "un-member",
+        "independent"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Zimbabwe",
+      "fields": {
+        "name": "Zimbabwe",
+        "capital": "Harare",
+        "region": "Africa",
+        "flag": {
+          "file": "flags/zw.svg"
+        }
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "flag-to-name",
+      "tags": [
+        "flag"
+      ],
+      "question": "Which country has this flag?",
+      "show": "flag",
+      "alt": "Flag",
+      "ask": "name",
+      "options": 4,
+      "distractors": "region"
+    },
+    {
+      "id": "name-to-flag",
+      "tags": [
+        "flag"
+      ],
+      "question": "Which flag belongs to this country: {{name}}?",
+      "alt": "Flag",
+      "ask": "flag",
+      "options": 4,
+      "distractors": "region"
+    },
+    {
+      "id": "name-to-capital",
+      "tags": [
+        "capital"
+      ],
+      "question": "What is the capital of this country: {{name}}?",
+      "ask": "capital",
+      "options": 4,
+      "distractors": "region"
+    },
+    {
+      "id": "capital-to-name",
+      "tags": [
+        "capital"
+      ],
+      "question": "Which country has this capital: {{capital}}?",
+      "ask": "name",
+      "options": 4,
+      "distractors": "region"
+    }
+  ]
+}

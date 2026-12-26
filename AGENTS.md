@@ -24,7 +24,8 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
   - Image files of a quiz go in a flat folder beside it, `quizzes/{{quiz}}/`, served at `/media/{{file}}`.
 - `data/`: one folder per question bank, in the [question bank format](docs/specs/question-bank-format.md).
   - Check the banks with `node src/cli.js banks check`.
-  - Never edit `data/belgian-traffic-rules/` by hand; rerun `python scripts/devops.py import-bank belgian-traffic-rules`.
+  - Never edit `data/belgian-traffic-rules/` or `data/countries/` by hand.
+    Rerun `python scripts/devops.py import-bank {{bank}}` instead.
 - [cli.js](src/cli.js): the `quiz` command line, with the `serve`, `list`, and `banks` subcommands.
 - [quizzes.js](src/quizzes.js) and [questions.js](src/questions.js): the quiz catalog and the markdown parser.
 - [banks.js](src/banks.js): the question bank loader, which lists, checks, and loads banks.

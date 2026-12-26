@@ -21,7 +21,11 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 VENV_DIR = REPO_ROOT / ".venv"
-IMPORT_SCRIPTS = {"belgian-traffic-rules": "import-traffic-rules.js"}
+# Each importable bank, with its import script and the sibling checkout of its source project.
+IMPORT_SCRIPTS = {
+    "belgian-traffic-rules": ("import-traffic-rules.js", "verkeersregels-quiz"),
+    "countries": ("import-countries.js", "country-study-help"),
+}
 GENERATE_SCRIPT = "generate-quiz.js"
 VENV_PYTHON = VENV_DIR / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
 
@@ -76,8 +80,10 @@ def build_cli(root: Path = REPO_ROOT) -> DevopsCli:
     def import_bank(args, logger) -> int:
         """Import a question bank from its source project, replacing its folder in data/."""
         project.logger = logger
-        script = root / "scripts" / IMPORT_SCRIPTS[args.bank]
-        options = ["--source", str(Path(args.source).resolve())] + (["--dry-run"] if args.dry_run else [])
+        script_name, source_project = IMPORT_SCRIPTS[args.bank]
+        source = Path(args.source) if args.source else root.parent / source_project
+        options = ["--source", str(source.resolve())] + (["--dry-run"] if args.dry_run else [])
+        script = root / "scripts" / script_name
         return project.runner([resolve_executable("node") or "node", str(script), *options], project.root, logger)
 
     def generate(args, logger) -> int:
@@ -135,8 +141,7 @@ def build_cli(root: Path = REPO_ROOT) -> DevopsCli:
             parser.add_argument("bank", choices=sorted(IMPORT_SCRIPTS), help="the bank to import"),
             parser.add_argument(
                 "--source",
-                default=str(root.parent / "verkeersregels-quiz"),
-                help="the source project checkout (default: ../verkeersregels-quiz)",
+                help="the source project checkout (default: ../verkeersregels-quiz or ../country-study-help)",
             ),
             parser.add_argument("--dry-run", action="store_true", help="report the planned files and write nothing"),
         ),
