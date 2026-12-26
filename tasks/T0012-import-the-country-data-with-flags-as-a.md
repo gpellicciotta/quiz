@@ -1,11 +1,11 @@
 ---
 id: T0012
-owner: ~
-needs: [T0011]
-branch: —
-worktree: —
-status: ready
-started_at: —
+owner: "@claude"
+needs: []
+branch: task/T0012-import-the-country-data-with-flags-as-a
+worktree: .plan/work/T0012-import-the-country-data-with-flags-as-a
+status: active
+started_at: "2026-12-26T17:09:40Z"
 ended_at: —
 review: agent
 preview: none
