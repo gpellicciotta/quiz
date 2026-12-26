@@ -39,3 +39,9 @@ The quiz format cannot express image answers until T0006, so no quiz changes in 
   - Undeclared file touched: src/web/assets/presenter.js, one line.
   - It reruns the zoom-to-fit after an answer image loads.
 
+- [2026-12-26] **[Verify]**
+  Recorded red tests, a passing devops check, 96 screenshots, and accessible names in validation-proof.md.
+  - Files touched: 8.
+  - Lines touched: 151.
+  - Reopenings: 0.
+
