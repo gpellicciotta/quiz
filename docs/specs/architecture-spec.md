@@ -86,8 +86,9 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
   - The map shows the country in its region, a small globe, and a magnifier or a ring for a tiny country.
   - [build-world-map.js](../../scripts/build-world-map.js) writes the shapes from Natural Earth data to [world-map.json](../../scripts/world-map.json).
   - The drawing packages `d3-geo`, `topojson-*`, and `sharp` are development dependencies; the server needs none of them.
-  - It swaps the bank folder in only after the new bank passes the check, and keeps the old one otherwise.
   - Git stores the files below `data/*/media/` as binary, byte for byte, so their recorded hashes stay valid.
+- [replace-directory.js](../../scripts/replace-directory.js) swaps a new bank folder in for both imports, after the bank check passes.
+  - The old folder waits beside it as `.{{bank}}-old`, and moves back when Windows refuses the swap.
 - [generate.js](../../src/generate.js) draws a quiz from a bank and writes it as quiz markdown, as pure functions.
   - A seeded generator picks the questions and shuffles their answers, so a seed repeats a draw.
   - A template question takes its wrong answers from other items, first from items with the same `distractors` value.

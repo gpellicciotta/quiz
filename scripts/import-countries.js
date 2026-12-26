@@ -4,13 +4,14 @@
 // The mapping is pure functions; file access stays in importBank and main.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { checkBank } from '../src/banks.js';
 import { NATURAL_EARTH_VERSION } from './build-world-map.js';
 import { createMapDrawer, loadWorld } from './draw-map.js';
+import { replaceDirectory, ReplaceDirectoryError } from './replace-directory.js';
 
 export const BANK_NAME = 'countries';
 
@@ -22,11 +23,6 @@ const FLAG_FOLDER = 'img/flags/4x3';
 const TITLE = 'Countries of the world';
 const LANGUAGE = 'en';
 const STAGING = '.import';
-const BACKUP = '.import-old';
-// Windows refuses to rename a folder for a moment while a virus scanner reads its new files.
-const RENAME_ATTEMPTS = 10;
-const RENAME_WAIT = 500;
-const RETRY_CODES = new Set(['EPERM', 'EACCES', 'EBUSY']);
 
 const EXIT_OK = 0;
 const EXIT_FAILURE = 1;
@@ -435,48 +431,6 @@ function planBank(source, bankDirectory, date, hasMap) {
     return { files, mapped, counts };
 }
 
-async function renameWithRetry(from, to, rename, wait) {
-    for (let attempt = 1; ; attempt++) {
-        try {
-            rename(from, to);
-            return;
-        }
-        catch (error) {
-            if (!RETRY_CODES.has(error.code) || attempt >= RENAME_ATTEMPTS) {
-                throw error;
-            }
-            await new Promise((resolve) => setTimeout(resolve, wait));
-        }
-    }
-}
-
-/**
- * Replaces the target folder by the staged folder; the old folder stays in place until the new one can take its place.
- * @param {string} staged the folder that holds the new content
- * @param {string} target the folder to replace, which may be missing
- * @param {{ rename?: function, wait?: number }} options the rename function and the milliseconds between attempts
- * @returns {Promise<void>}
- * @throws {Error} the last rename error, after the old folder is back in place
- */
-export async function replaceDirectory(staged, target, { rename = renameSync, wait = RENAME_WAIT } = {}) {
-    const backup = path.join(path.dirname(staged), BACKUP);
-    rmSync(backup, { recursive: true, force: true });
-    const hadTarget = existsSync(target);
-    if (hadTarget) {
-        await renameWithRetry(target, backup, rename, wait);
-    }
-    try {
-        await renameWithRetry(staged, target, rename, wait);
-    }
-    catch (error) {
-        if (hadTarget) {
-            await renameWithRetry(backup, target, rename, wait);
-        }
-        throw error;
-    }
-    rmSync(backup, { recursive: true, force: true });
-}
-
 function writeFiles(directory, files) {
     for (const [relative, content] of files) {
         const file = path.join(directory, ...relative.split('/'));
@@ -491,6 +445,7 @@ function writeFiles(directory, files) {
  *   drawer draws the locator maps, by default those of draw-map.js
  * @returns {Promise<{ bankDirectory: string, files: string[], counts: { items: number, flags: number, maps: number, translations: number, templates: number } }>}
  * @throws {ImportError} when the source is missing or invalid, or the bank fails the check
+ * @throws {ReplaceDirectoryError} when the new bank cannot take the place of the old one
  */
 export async function importBank({ source, data, date = today(), dryRun = false, drawer = createMapDrawer(loadWorld()) }) {
     if (!existsSync(source)) {
@@ -580,7 +535,7 @@ export async function main(argv) {
         return EXIT_OK;
     }
     catch (error) {
-        process.stderr.write(`Error: ${error instanceof ImportError ? error.message : error.stack}\n`);
+        process.stderr.write(`Error: ${error instanceof ImportError || error instanceof ReplaceDirectoryError ? error.message : error.stack}\n`);
         return EXIT_FAILURE;
     }
 }

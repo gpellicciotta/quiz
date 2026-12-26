@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v2.1.0-pre
+- DevEx: `import-bank` keeps the old bank and explains the cause when Windows refuses to replace the bank folder.
 - Content: The `countries` bank has a map for all 249 items, drawn in one style from public domain Natural Earth data.
 - DevEx: `import-bank countries` draws the maps with colors from one place, and no longer reads the maps of country-study-help.
 - DevEx: Added `python scripts/devops.py build-world-map` to build the country shapes from a pinned Natural Earth version.

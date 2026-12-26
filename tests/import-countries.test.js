@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { existsSync, renameSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +10,7 @@ import { checkBank, listBanks, loadBank } from '../src/banks.js';
 import { generateQuiz } from '../src/generate.js';
 import { createMapDrawer, loadWorld } from '../scripts/draw-map.js';
 import {
-    BANK_NAME, buildSources, importBank, mapCountry, mapItemTranslation, replaceDirectory, sharedFlags, TEMPLATES,
+    BANK_NAME, buildSources, importBank, mapCountry, mapItemTranslation, sharedFlags, TEMPLATES,
 } from '../scripts/import-countries.js';
 
 const run = promisify(execFile);
@@ -229,65 +229,6 @@ describe('buildSources', () => {
         expect(text).toMatch(/## Left-Out Maps\n[^#]*- `zz`\n/);
         expect(text).not.toMatch(/Commons|country-map-credits/);
         expect(text).not.toMatch(/:\n\n- /);
-    });
-});
-
-describe('replaceDirectory', () => {
-    let directory;
-    let staged;
-    let target;
-
-    beforeEach(async () => {
-        directory = await mkdtemp(path.join(tmpdir(), 'quiz-replace-directory-'));
-        staged = path.join(directory, 'staged');
-        target = path.join(directory, 'target');
-        await mkdir(staged);
-        await mkdir(target);
-        await writeFile(path.join(staged, 'new.txt'), 'new');
-        await writeFile(path.join(target, 'old.txt'), 'old');
-    });
-
-    afterEach(async () => {
-        await rm(directory, { recursive: true, force: true });
-    });
-
-    const refused = () => Object.assign(new Error('operation not permitted'), { code: 'EPERM' });
-
-    it('moves the staged folder into place and removes the old one', async () => {
-        await replaceDirectory(staged, target);
-        expect(await readdir(target)).toEqual(['new.txt']);
-        expect(await readdir(directory)).toEqual(['target']);
-    });
-
-    it('retries a rename that Windows refuses for a moment', async () => {
-        let refusals = 2;
-        const rename = (from, to) => {
-            if (from === staged && refusals > 0) {
-                refusals -= 1;
-                throw refused();
-            }
-            renameSync(from, to);
-        };
-        await replaceDirectory(staged, target, { rename, wait: 1 });
-        expect(refusals).toBe(0);
-        expect(await readdir(target)).toEqual(['new.txt']);
-    });
-
-    it('keeps the old folder when the staged folder cannot be moved into place', async () => {
-        const rename = (from, to) => {
-            if (from === staged) {
-                throw refused();
-            }
-            renameSync(from, to);
-        };
-        await expect(replaceDirectory(staged, target, { rename, wait: 1 })).rejects.toThrow(/operation not permitted/);
-        expect(await readdir(target)).toEqual(['old.txt']);
-    });
-
-    it('moves the staged folder into place when there is no old folder', async () => {
-        await rm(target, { recursive: true });
-        await replaceDirectory(staged, target);
-        expect(await readdir(target)).toEqual(['new.txt']);
     });
 });
 

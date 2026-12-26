@@ -4,11 +4,12 @@
 // The mapping is pure functions; file access stays in importBank and main.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { checkBank } from '../src/banks.js';
+import { replaceDirectory, ReplaceDirectoryError } from './replace-directory.js';
 
 export const BANK_NAME = 'belgian-traffic-rules';
 
@@ -414,11 +415,13 @@ function writeFiles(directory, files) {
 
 /**
  * Imports the source project as the bank, replacing its folder as a whole, and checks the result.
- * @param {{ source: string, data: string, date?: string, dryRun?: boolean }} options
+ * @param {{ source: string, data: string, date?: string, dryRun?: boolean, replacement?: object }} options
+ *   replacement holds the options of replaceDirectory
  * @returns {Promise<{ bankDirectory: string, files: string[], counts: { questions: number, translations: number, signs: number, situations: number } }>}
  * @throws {ImportError} when the source is missing or invalid, or the bank fails the check
+ * @throws {ReplaceDirectoryError} when the new bank cannot take the place of the old one
  */
-export async function importBank({ source, data, date = today(), dryRun = false }) {
+export async function importBank({ source, data, date = today(), dryRun = false, replacement = {} }) {
     if (!existsSync(source)) {
         throw new ImportError(`The source folder ${source} does not exist; pass the verkeersregels-quiz checkout with --source.`);
     }
@@ -436,8 +439,7 @@ export async function importBank({ source, data, date = today(), dryRun = false 
         if (problems.length > 0) {
             throw new ImportError(`The imported bank fails the check, so the import keeps the old bank:\n${problems.join('\n')}`);
         }
-        rmSync(bankDirectory, { recursive: true, force: true });
-        renameSync(path.join(staging, BANK_NAME), bankDirectory);
+        await replaceDirectory(path.join(staging, BANK_NAME), bankDirectory, replacement);
     }
     finally {
         rmSync(staging, { recursive: true, force: true });
@@ -504,7 +506,7 @@ export async function main(argv) {
         return EXIT_OK;
     }
     catch (error) {
-        process.stderr.write(`Error: ${error instanceof ImportError ? error.message : error.stack}\n`);
+        process.stderr.write(`Error: ${error instanceof ImportError || error instanceof ReplaceDirectoryError ? error.message : error.stack}\n`);
         return EXIT_FAILURE;
     }
 }

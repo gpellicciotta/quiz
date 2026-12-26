@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { cp, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, renameSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -241,6 +241,23 @@ describe('importBank', () => {
         await importBank({ source, data, date: DATE });
         expect(existsSync(stray)).toBe(false);
     });
+
+    it.each([['old', () => path.join(data, BANK_NAME)], ['new', () => path.join(data, '.import', BANK_NAME)]])(
+        'keeps every file of the old bank when Windows refuses to move the %s folder',
+        async (_label, folder) => {
+            await importBank({ source, data, date: DATE });
+            const old = await snapshot(data);
+            const rename = (from, to) => {
+                if (from === folder()) {
+                    throw Object.assign(new Error('operation not permitted'), { code: 'EPERM' });
+                }
+                renameSync(from, to);
+            };
+            const imported = importBank({ source, data, date: '2026-12-31', replacement: { rename, wait: 1 } });
+            await expect(imported).rejects.toThrow(/old folder is unchanged/);
+            expect(await snapshot(data)).toEqual(old);
+        },
+    );
 
     it('writes nothing on a dry run', async () => {
         const result = await importBank({ source, data, date: DATE, dryRun: true });

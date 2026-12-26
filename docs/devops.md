@@ -104,6 +104,9 @@ python scripts/devops.py import-bank countries
 - `--dry-run` reports the planned files and counts, and writes nothing.
 - The action runs the script of the bank, which replaces the bank folder as a whole.
 - The script checks the new bank first and keeps the old bank when the check fails.
+- It also keeps the old bank when Windows refuses to move the folder, because a program has one of its files open.
+  - It tries for about five seconds, then exits with code 1; close the program and run the import again.
+  - The error names the folder `data/.{{bank}}-old` in the rare case that the old bank could not move back.
 - `SOURCES.md` records the source commit, the import date, and the origin and license of every file.
 - A rerun from the same clean commit changes no file, so `git status` shows what the source changed.
 - Review the diff, run `quiz banks check {{bank}}`, and commit the bank.
