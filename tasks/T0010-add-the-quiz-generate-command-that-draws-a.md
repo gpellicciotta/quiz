@@ -5,9 +5,9 @@ session: claude-20261226-2257ec
 needs: []
 branch: task/T0010-add-the-quiz-generate-command-that-draws-a
 worktree: .plan/work/T0010-add-the-quiz-generate-command-that-draws-a
-status: active
+status: completed
 started_at: "2026-12-26T15:52:09Z"
-ended_at: —
+ended_at: "2026-12-26T16:31:09Z"
 review: agent
 preview: none
 protocol: standard
@@ -20,6 +20,7 @@ review_round: 1
 review_requested_at: "2026-12-26T16:28:48Z"
 reviewed_by: "@claude"
 review_session: claude-20261226-5bd7f1
+completion-commit: e478001df3c5bb9b28dfed4c0d4530f5853017c1
 ---
 # T0010: Add the devops generate action that draws a quiz file and its media from a question bank
 
@@ -89,4 +90,7 @@ A seed makes a draw repeatable.
 - [2026-12-26] **[Review]**
   Round 1 approved by @claude: The work meets every goal and acceptance criterion of the technical specification.
   - Findings: [review-findings-1.md](T0010-add-the-quiz-generate-command-that-draws-a/review-findings-1.md).
+
+- [2026-12-26] **[Complete]**
+  Task completed successfully.
 
