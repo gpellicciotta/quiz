@@ -62,6 +62,20 @@ quiz serve sport-2026
 
 ---
 
+## Printing a Quiz
+Write a quiz as two PDF files, one with the questions and one with the answers:
+
+```bash
+quiz export sport-2026
+```
+
+- `sport-2026-questions.pdf` is for the players: one question per landscape A4 page, without the correct answers.
+- `sport-2026-answers.pdf` is for the moderator: a compact list with the correct answer and its explanation per question.
+- The files go to `work/pdf/`; `--output {{folder}}` picks another folder.
+- The command prints with the installed Chrome or Edge; `--browser {{path}}` names another Chromium-based browser.
+
+---
+
 ## Writing a Quiz
 Add a markdown file to [quizzes/](quizzes/), following the [quiz format](docs/specs/quiz-format.md).
 Each question has two to six answers, `A.` to `F.`, and exactly one is marked `(Correct)`.

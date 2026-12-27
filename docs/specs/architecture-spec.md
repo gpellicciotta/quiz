@@ -57,7 +57,7 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 ## Components
 
 ### Command Line
-- [cli.js](../../src/cli.js) parses the arguments and offers the `serve`, `list`, `banks`, `help`, and `version` subcommands.
+- [cli.js](../../src/cli.js) parses the arguments and offers the `serve`, `export`, `list`, `banks`, `help`, and `version` subcommands.
 - `quiz serve {{quiz}}` loads one quiz, starts the server, and prints the three addresses, the join code, and the PIN.
 - [network.js](../../src/network.js) picks the home network address that phones can reach, preferring `192.168.*` over virtual adapters.
 - [logger.js](../../src/logger.js) writes log entries to the console and, with `--log-file`, to a file.
@@ -71,6 +71,14 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - Loading or listing a quiz fails when its media folder lacks a local image that a question or answer names.
 - The game rules handle two to six answers per question; the quiz format yields four.
 - The server parses the quiz once at start and keeps the slides in memory.
+
+### PDF Export
+- [pdf-document.js](../../src/pdf-document.js) renders the questions or the answers as one self-contained HTML page, as a pure function.
+  - The questions document gets each question without its correct answer, extra facts, and source.
+  - The answers document lists the title, the correct answer, and the explanations of each question in one row.
+  - A script in the page zooms a long question out until it fits on its landscape A4 page.
+- [pdf.js](../../src/pdf.js) embeds the images and prints the HTML with an installed Chrome or Edge in headless mode.
+- The browser is an external program, so the export adds no package; the server does not need it.
 
 ### Question Banks
 - A question bank is a pool of questions, larger than one game, in a folder below `data/`.
@@ -178,6 +186,7 @@ Moderator            Server                      Presenter and players
 ---
 
 ## Answer Secrecy
+- The answers PDF of `quiz export` holds every correct answer, so it is for the moderator only.
 - The correct answer lives only in the server's memory and in the quiz file until the moderator closes the question.
 - The presenter and player views get the `correct` field only in the `closed` phase.
 - The moderator view never gets a correct answer, so the moderator can play along.

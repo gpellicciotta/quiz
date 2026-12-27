@@ -5,6 +5,7 @@ import { DEFAULT_LANGUAGE, LANGUAGES } from '../src/languages.js';
 import { createTranslator } from '../src/web/assets/i18n.js';
 
 const assets = fileURLToPath(new URL('../src/web/assets/', import.meta.url));
+const pdfDocument = fileURLToPath(new URL('../src/pdf-document.js', import.meta.url));
 const PLACEHOLDER_RE = /\{\{[a-z-]+\}\}/g;
 const PLURAL_SUFFIX_RE = /\.(zero|one|two|few|many|other)$/;
 
@@ -38,11 +39,12 @@ describe('the interface languages', () => {
         }
     });
 
-    it('define every key that the pages use', () => {
+    it('define every key that the pages and the PDF documents use', () => {
         const used = new Set();
         const plurals = new Set();
-        for (const file of readdirSync(assets).filter((name) => name.endsWith('.js') && !name.startsWith('lang-'))) {
-            const source = readFileSync(assets + file, 'utf8');
+        const pages = readdirSync(assets).filter((name) => name.endsWith('.js') && !name.startsWith('lang-')).map((name) => assets + name);
+        for (const file of [...pages, pdfDocument]) {
+            const source = readFileSync(file, 'utf8');
             for (const match of source.matchAll(/\bt\('([^']+)'/g)) {
                 used.add(match[1]);
             }

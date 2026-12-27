@@ -35,7 +35,8 @@ const CONTENT_TYPES = {
     '.css': 'text/css; charset=utf-8',
     '.js': 'text/javascript; charset=utf-8',
 };
-const MEDIA_TYPES = {
+/** The content type of each image extension that a media folder can hold. */
+export const MEDIA_TYPES = {
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
     '.jpg': 'image/jpeg',

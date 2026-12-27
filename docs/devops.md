@@ -71,6 +71,22 @@ quiz serve {{quiz}}
 
 ---
 
+## Printing a Quiz
+Write the questions and the answers of a quiz as two PDF files:
+
+```bash
+quiz export {{quiz}} --dry-run
+quiz export {{quiz}}
+```
+
+- The files are `{{quiz}}-questions.pdf` and `{{quiz}}-answers.pdf` in `work/pdf/`, or in the folder of `--output`.
+- A new export replaces the earlier files; close them first in a PDF viewer that locks them.
+- The command needs Chrome or Edge, or the Chromium-based browser that `--browser {{path}}` names.
+- Remote images need an internet connection; the export fails when one does not load.
+- `--format json` prints one JSON document with the files and, after a real run, their page counts.
+
+---
+
 ## Checking Question Banks
 List the question banks in `data/`, then check one bank or all of them:
 

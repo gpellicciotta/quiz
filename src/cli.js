@@ -11,6 +11,7 @@ import { checkBank, listBanks } from './banks.js';
 import { DEFAULT_LANGUAGE, LANGUAGES } from './languages.js';
 import { createLogger, LOG_LEVELS } from './logger.js';
 import { pickLanAddress } from './network.js';
+import { BrowserError, findBrowser, ImageError, loadImages, OutputError, plannedFiles, writePdfs } from './pdf.js';
 import { QuizFormatError } from './questions.js';
 import { listQuizzes, loadQuiz, QuizNotFoundError } from './quizzes.js';
 import { createQuizServer, listMediaFiles } from './server.js';
@@ -23,9 +24,10 @@ const PROJECT_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const DEFAULT_PORT = 2512;
 const QUIZZES_DIRECTORY = path.join(PROJECT_ROOT, 'quizzes');
 const STATE_DIRECTORY = path.join(PROJECT_ROOT, 'work', 'games');
+const PDF_DIRECTORY = path.join(PROJECT_ROOT, 'work', 'pdf');
 // The tests point the bank commands at fixture banks through this undocumented variable.
 const DATA_DIRECTORY = process.env.QUIZ_DATA_DIRECTORY ? path.resolve(process.env.QUIZ_DATA_DIRECTORY) : path.join(PROJECT_ROOT, 'data');
-const COMMANDS = ['serve', 'list', 'banks', 'help', 'version'];
+const COMMANDS = ['serve', 'export', 'list', 'banks', 'help', 'version'];
 const BANK_ACTIONS = ['list', 'check'];
 const FORMATS = ['text', 'json'];
 const STOP_WORDS = ['q', 'quit', 'stop', 'exit'];
@@ -41,6 +43,9 @@ const OPTIONS = {
     'new-game': { type: 'boolean' },
     'language': { type: 'string' },
     'moderator-pin': { type: 'string' },
+    'output': { type: 'string' },
+    'browser': { type: 'string' },
+    'dry-run': { type: 'boolean' },
     'log-file': { type: 'string' },
     'log-level': { type: 'string' },
     'verbose': { type: 'boolean', short: 'v' },
@@ -55,6 +60,7 @@ ${packageInfo.description}
 
 Usage:
   quiz serve <quiz> [options]
+  quiz export <quiz> [--output <folder>] [--language <code>] [--browser <path>] [--dry-run] [--format text|json]
   quiz list [--format text|json]
   quiz banks list [--format text|json] [--verbose]
   quiz banks check [<bank>] [--format text|json]
@@ -63,6 +69,7 @@ Usage:
 
 Subcommands:
   serve <quiz>    Start the server for one quiz: a name from "quiz list", or a path to a markdown file.
+  export <quiz>   Write two PDF files: the questions, one per page, and a condensed answer list.
   list            List the quizzes in the quizzes directory.
   banks list      List the question banks in the data directory; add --verbose for their templates and tags.
   banks check     Check one question bank, or all of them, and print every problem.
@@ -70,12 +77,15 @@ Subcommands:
   version         Show the version.
 
 Options:
-  --format <format>        Output of "list", "banks list", and "banks check": text or json. Default: text.
+  --format <format>        Output of "export", "list", "banks list", and "banks check": text or json. Default: text.
   --port <number>          Port to listen on; 0 picks a free port. Default: ${DEFAULT_PORT}.
   --address <address>      Address of this computer that players use. Default: detected.
   --state-file <file>      File the running game is saved to. Default: work/games/<quiz>.json.
   --new-game               Ignore a saved game and start a new one.
-  --language <code>        Language of the screens: ${LANGUAGES.join(', ')}. Default: the quiz's language, else ${DEFAULT_LANGUAGE}.
+  --output <folder>        Folder for the PDF files; earlier files are replaced. Default: work/pdf.
+  --browser <path>         Chromium-based browser that prints the PDF files. Default: the installed Chrome or Edge.
+  --dry-run                Report the PDF files that "export" would write, and write nothing.
+  --language <code>        Language of the screens and the PDF files: ${LANGUAGES.join(', ')}. Default: the quiz's language, else ${DEFAULT_LANGUAGE}.
   --moderator-pin <pin>    PIN for the moderator page. Default: a random 4-digit PIN.
   --log-file <file>        Also append log entries to this file.
   --log-level <level>      Logging threshold: ${LOG_LEVELS.join(', ')}. Default: INFO.
@@ -102,6 +112,11 @@ Playing:
 Quizzes:
   Every markdown file in the quizzes directory is one quiz, named after its file.
   docs/specs/quiz-format.md describes the format.
+
+Printing:
+  "quiz export <quiz>" writes <quiz>-questions.pdf for the players and <quiz>-answers.pdf for the moderator.
+  The questions file gives every question one landscape A4 page; the info slides are left out.
+  The answers file lists the correct answer and its explanation per question, in one compact row each.
 
 Question banks:
   Every folder in the data directory is one question bank, named after its folder.
@@ -167,13 +182,14 @@ function parseCommandLine(argv) {
         throw new UsageError(`Unknown subcommand "${command}".`);
     }
     const wantsHelp = Boolean(values.help || values.version) || command === 'help' || command === 'version';
-    const expectedArguments = command === 'serve' ? 1 : 0;
+    const takesQuiz = command === 'serve' || command === 'export';
+    const expectedArguments = takesQuiz ? 1 : 0;
     if (command !== 'banks' && positionals.length - 1 > expectedArguments) {
         throw new UsageError(`Unexpected argument "${positionals[expectedArguments + 1]}".`);
     }
-    if (command === 'serve' && positionals.length < 2 && !wantsHelp) {
+    if (takesQuiz && positionals.length < 2 && !wantsHelp) {
         const names = listQuizzes(QUIZZES_DIRECTORY).map((quiz) => quiz.name);
-        throw new UsageError(`Name the quiz to play: quiz serve <quiz>.\nAvailable quizzes: ${names.join(', ') || 'none'}.`);
+        throw new UsageError(`Name the quiz: quiz ${command} <quiz>.\nAvailable quizzes: ${names.join(', ') || 'none'}.`);
     }
     const { bankAction, bankName } = command === 'banks' ? parseBanksArguments(positionals, wantsHelp) : {};
     const format = values.format ?? 'text';
@@ -206,12 +222,15 @@ function parseCommandLine(argv) {
         verbose: Boolean(values.verbose || values.debug),
         port,
         address: values.address ?? null,
-        quizReference: command === 'serve' ? positionals[1] ?? null : null,
+        quizReference: takesQuiz ? positionals[1] ?? null : null,
         bankAction,
         bankName,
         format,
         statePath: values['state-file'] ? path.resolve(values['state-file']) : null,
         newGame: Boolean(values['new-game']),
+        outputDirectory: values.output ? path.resolve(values.output) : PDF_DIRECTORY,
+        browser: values.browser ? path.resolve(values.browser) : null,
+        dryRun: Boolean(values['dry-run']),
         language,
         moderatorPin: pin ?? null,
         logFile: values['log-file'] ? path.resolve(values['log-file']) : null,
@@ -297,6 +316,25 @@ async function serve(options, logger) {
     await quizServer.stop();
     const seconds = ((Date.now() - startedAt) / 1000).toFixed(1);
     logger.info(`Stopped ${packageInfo.name} after ${seconds}s with status: ok`);
+}
+
+async function exportPdfs(options) {
+    const { name, quiz, mediaDirectory } = loadQuiz(QUIZZES_DIRECTORY, options.quizReference);
+    const language = options.language ?? quiz.language ?? DEFAULT_LANGUAGE;
+    let files = plannedFiles(name, options.outputDirectory);
+    const browser = findBrowser(options.browser);
+    const images = await loadImages(quiz, mediaDirectory);
+    if (!options.dryRun) {
+        files = await writePdfs({ quiz, files, language, images, browser });
+    }
+    if (options.format === 'json') {
+        process.stdout.write(JSON.stringify({ quiz: name, language, dryRun: options.dryRun, files }, null, 2) + '\n');
+        return;
+    }
+    for (const file of files) {
+        const shown = relativeToCwd(file.path);
+        process.stdout.write(options.dryRun ? `Would write ${shown}\n` : `Wrote ${shown} (${plural(file.pages, 'page')})\n`);
+    }
 }
 
 function list(options) {
@@ -401,14 +439,14 @@ async function main(argv) {
 
     const logger = createLogger({ level: options.logLevel, verbose: options.verbose, filePath: options.logFile });
     try {
-        await serve(options, logger);
+        await (options.command === 'export' ? exportPdfs(options) : serve(options, logger));
         return EXIT_OK;
     }
     catch (error) {
         if (error instanceof QuizFormatError) {
             logger.error(`${relativeToCwd(error.quizPath)}: ${error.message}`);
         }
-        else if (error instanceof QuizNotFoundError) {
+        else if ([QuizNotFoundError, BrowserError, ImageError, OutputError].some((type) => error instanceof type)) {
             logger.error(error.message);
         }
         else if (error.code === 'ENOENT') {

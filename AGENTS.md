@@ -26,10 +26,11 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
   - Check the banks with `node src/cli.js banks check`.
   - Never edit `data/belgian-traffic-rules/` or `data/countries/` by hand.
     Rerun `python scripts/devops.py import-bank {{bank}}` instead.
-- [cli.js](src/cli.js): the `quiz` command line, with the `serve`, `list`, and `banks` subcommands.
+- [cli.js](src/cli.js): the `quiz` command line, with the `serve`, `export`, `list`, and `banks` subcommands.
 - [quizzes.js](src/quizzes.js) and [questions.js](src/questions.js): the quiz catalog and the markdown parser.
 - [banks.js](src/banks.js): the question bank loader, which lists, checks, and loads banks.
 - [generate.js](src/generate.js): the seeded draw of a quiz from a bank; [generate-quiz.js](scripts/generate-quiz.js) writes it.
+- [pdf-document.js](src/pdf-document.js) and [pdf.js](src/pdf.js): the printable pages of a quiz, and their printing to PDF.
 - [game.js](src/game.js): the game rules and the views per role, as pure functions on plain data.
 - [server.js](src/server.js): the HTTP server, the server-sent events, and the saved game state.
 - [docs/specs/](docs/specs/): the [architecture](docs/specs/architecture-spec.md), [web UI](docs/specs/web-ui-spec.md), and [REST API](docs/specs/rest-api-spec.md) specifications.

@@ -73,4 +73,5 @@ export default {
     'presenter.answered': 'Ha risposto',
     'presenter.played.one': '1 domanda giocata',
     'presenter.played.other': '{{count}} domande giocate',
+    'pdf.answers': 'Risposte',
 };

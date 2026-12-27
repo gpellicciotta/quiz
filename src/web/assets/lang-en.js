@@ -73,4 +73,5 @@ export default {
     'presenter.answered': 'Has answered',
     'presenter.played.one': '1 question played',
     'presenter.played.other': '{{count}} questions played',
+    'pdf.answers': 'Answers',
 };
