@@ -6,6 +6,9 @@ All notable changes to this project are documented here.
 ---
 
 ## v2.1.0-pre
+- Content: Added a quiz about the Belgian traffic rules and four country quizzes: flags, capitals, maps, and a mix.
+- FrontEnd: With a time limit, the presenter screen counts down and each question closes by itself when the time is up.
+- CLI: Added `--time-limit {{seconds}}` to `quiz serve`, and `time-limit` to the front matter of a quiz.
 - CLI: Added `quiz export {{quiz}}`, which writes a PDF with one question per page and a condensed answers PDF.
 - DevEx: `import-bank` keeps the old bank and explains the cause when Windows refuses to replace the bank folder.
 - Content: The `countries` bank has a map for all 249 items, drawn in one style from public domain Natural Earth data.

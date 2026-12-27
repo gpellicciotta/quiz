@@ -28,6 +28,8 @@ language: nl
 - Without `language`, the screens are English; `quiz serve --language {{code}}` overrides the quiz.
 - `language` sets the interface only; write the questions and answers in any language.
 - `points` sets the points for each correct answer: a whole number from 1 to 100, by default 1.
+- `time-limit` sets the seconds to answer each question: a whole number from 5 to 600, by default no limit.
+- `quiz serve --time-limit {{seconds}}` overrides the quiz; `0` turns the limit off.
 - The parser reads flat `{{key}}: {{value}}` pairs only, not nested YAML, and rejects unknown keys.
 
 ---

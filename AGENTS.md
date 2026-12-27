@@ -42,7 +42,7 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 - [scripts/](scripts/): the bootstrap and devops scripts, with the pinned support.python requirement.
 
 ## Project Conventions
-- The two quizzes are Dutch; code, comments, and documentation are US English.
+- The quizzes are Dutch; code, comments, and documentation are US English.
 - Screen text lives only in the language files `src/web/assets/lang-{{code}}.js`, with identical keys in every language.
 - The server has one runtime dependency, `qrcode-generator`; add no others without need.
 - The pages use their own stylesheet, not the support.webapp design system.

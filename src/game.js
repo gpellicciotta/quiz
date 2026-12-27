@@ -19,6 +19,7 @@ export function createGame(code) {
         players: [],
         slideIndex: -1,
         questionPhase: null, // 'show' -> 'open' -> 'closed' on question slides, null elsewhere
+        closesAt: null, // when the open question closes by itself, in milliseconds since the epoch
         answers: {}, // slide index -> player id -> answer letter
     };
 }
@@ -99,8 +100,9 @@ function enterSlide(game, slides, index) {
 /**
  * Moves the quiz one step forward.
  * Passing the action the moderator saw guards against a double tap skipping a step.
+ * A time limit in seconds gives a question that opens now a deadline.
  */
-export function advance(game, slides, expectedAction = null) {
+export function advance(game, slides, expectedAction = null, { timeLimit = null, now = Date.now() } = {}) {
     const action = nextAction(game, slides);
     if (action === null) {
         throw new GameError('finished');
@@ -108,6 +110,7 @@ export function advance(game, slides, expectedAction = null) {
     if (expectedAction !== null && expectedAction !== action) {
         throw new GameError('out-of-sync');
     }
+    game.closesAt = null;
     switch (action) {
         case 'start':
             if (game.players.length === 0) {
@@ -118,6 +121,7 @@ export function advance(game, slides, expectedAction = null) {
             break;
         case 'open':
             game.questionPhase = 'open';
+            game.closesAt = timeLimit === null ? null : now + timeLimit * 1000;
             break;
         case 'close':
             game.questionPhase = 'closed';
@@ -127,12 +131,26 @@ export function advance(game, slides, expectedAction = null) {
     }
 }
 
-export function submitAnswer(game, slides, token, answer) {
+// A game that an older version saved has no deadline field.
+function isExpired(game, now) {
+    return game.questionPhase === 'open' && (game.closesAt ?? null) !== null && now >= game.closesAt;
+}
+
+/** Closes the open question when its deadline has passed, and returns whether it did. */
+export function closeExpired(game, slides, now = Date.now()) {
+    if (!isExpired(game, now)) {
+        return false;
+    }
+    advance(game, slides, 'close');
+    return true;
+}
+
+export function submitAnswer(game, slides, token, answer, now = Date.now()) {
     const player = findPlayerByToken(game, token);
     if (!player) {
         throw new GameError('unknown-player');
     }
-    if (game.stage !== 'running' || game.questionPhase !== 'open') {
+    if (game.stage !== 'running' || game.questionPhase !== 'open' || isExpired(game, now)) {
         throw new GameError('answers-closed');
     }
     const letter = String(answer ?? '').trim().toUpperCase();
@@ -212,6 +230,9 @@ function presenterSlide(game, slide) {
         return slide;
     }
     const view = openQuestion(game, slide);
+    if (game.questionPhase === 'open' && game.closesAt) {
+        view.closesAt = game.closesAt;
+    }
     if (game.questionPhase === 'closed') {
         const answers = currentAnswers(game);
         view.correct = slide.correct;

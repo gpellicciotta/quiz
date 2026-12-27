@@ -457,6 +457,53 @@ html.presenter {
     font-size: 1.6rem;
 }
 
+/* The title stays centered; the clock sits at its right, and overlaps the gaps so that it moves nothing. */
+.question-head {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+.question-head .question-title {
+    grid-column: 2;
+}
+
+.countdown {
+    grid-column: 3;
+    justify-self: end;
+    min-width: 9.5rem;
+    margin-block: -1.4rem;
+    padding: 0.1rem 1.2rem;
+    border: 0.2rem solid var(--gold);
+    border-radius: 1rem;
+    background: rgba(10, 20, 36, 0.85);
+    color: var(--gold);
+    font-size: 3.6rem;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The last seconds: a filled, larger, pulsing clock, so color is not the only signal. */
+.countdown.last-seconds {
+    border-color: #fff;
+    background: #c81e1e;
+    color: #fff;
+    transform: scale(1.08);
+    transform-origin: right bottom;
+    animation: countdown-pulse 1s ease-in-out infinite;
+}
+
+@keyframes countdown-pulse {
+    50% { transform: scale(1.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .countdown.last-seconds {
+        animation: none;
+    }
+}
+
 .stage .question-text {
     font-size: 2.1rem;
     line-height: 1.25;

@@ -62,11 +62,42 @@ function fitQuestion() {
     }
 }
 
+// The countdown of an open question; the server closes the question, the page only shows the time left.
+const LAST_SECONDS = 5;
+const TICK_MS = 100;
+let deadline = null; // on the clock of performance.now(), which no change of the system time affects
+let ticker = null;
+
+function updateCountdown() {
+    const clock = document.querySelector('.countdown');
+    if (!clock || deadline === null) {
+        return;
+    }
+    const seconds = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+    const text = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+    if (clock.textContent !== text) {
+        clock.textContent = text;
+    }
+    clock.classList.toggle('last-seconds', seconds <= LAST_SECONDS);
+}
+
+function startCountdown(remainingMs) {
+    clearInterval(ticker);
+    deadline = remainingMs === undefined ? null : performance.now() + remainingMs;
+    if (deadline !== null) {
+        updateCountdown();
+        ticker = setInterval(updateCountdown, TICK_MS);
+    }
+}
+
 function questionSlide(state) {
     const { slide } = state;
     const container = slide.image ? 'question-container' : 'question-container no-image';
     return [
-        el('p', { class: 'question-title' }, slide.title, slide.points > 1 && ` · ${points(slide.points)}`),
+        el('div', { class: 'question-head' },
+            el('p', { class: 'question-title' }, slide.title, slide.points > 1 && ` · ${points(slide.points)}`),
+            state.remainingMs !== undefined && el('div', { class: 'countdown', role: 'timer' }),
+        ),
         el('div', { class: container },
             el('div', { class: 'question-text' }, slide.text),
             slide.image && el('div', { class: 'question-image' }, el('img', { src: slide.image.url, alt: slide.image.alt, onload: fitQuestion })),
@@ -134,6 +165,7 @@ function draw(state) {
         ),
         offlineBanner(),
     );
+    startCountdown(state.remainingMs);
     fitQuestion();
 }
 

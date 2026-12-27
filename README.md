@@ -7,6 +7,11 @@ Quiz is a live quiz server for one moderator and a few players on a home network
 The server plays any quiz from [quizzes/](quizzes/):
 - [kerstquiz-2026.md](quizzes/kerstquiz-2026.md): the 2026 Kerstquiz, with Christmas traditions and the year 2026.
 - [sport-2026.md](quizzes/sport-2026.md): Sport in 2026, with the sports achievements of the year.
+- [verkeersregels.md](quizzes/verkeersregels.md): 20 questions about the Belgian traffic rules.
+- [landen-vlaggen.md](quizzes/landen-vlaggen.md): 20 questions about the flags of countries.
+- [landen-hoofdsteden.md](quizzes/landen-hoofdsteden.md): 20 questions about capitals.
+- [landen-kaarten.md](quizzes/landen-kaarten.md): 20 questions about countries on the map.
+- [landen-mix.md](quizzes/landen-mix.md): 20 questions that mix flags, capitals, and maps.
 
 ---
 
@@ -20,7 +25,7 @@ Players answer on their phone, and the moderator drives the quiz from a second p
 ![The player page with a selected answer](docs/img/player.png) ![The moderator page with an open question](docs/img/moderator.png)
 
 The screens come in English, Dutch, French, and Italian; the screenshots show the Dutch screens.
-Both quizzes are written in Dutch.
+All quizzes are written in Dutch.
 
 ---
 
@@ -53,6 +58,7 @@ quiz serve sport-2026
 5. For each question, show it, open it for answers, and close it.
 
 - Players can change their answer until the moderator closes the question.
+- With `--time-limit 30`, the big screen counts down 30 seconds, and the question then closes by itself.
 - A closed question shows the correct answer and updates the ranking on the big screen.
 - The moderator page never shows a correct answer, so the moderator can play in a second browser tab.
 - The screens use the language the quiz names, or English; `--language fr` picks another one.

@@ -446,3 +446,93 @@ describe('a quiz with a local image', () => {
         expect(await image.text()).toBe(SVG);
     });
 });
+
+describe('the time limit', () => {
+    const wait = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
+
+    async function restart(options) {
+        await quizServer.stop();
+        await startServer(options);
+    }
+
+    // Reads presenter views until one has the phase, and returns it.
+    async function viewInPhase(stream, phase) {
+        for (;;) {
+            const view = await stream.next();
+            if (view.slide?.phase === phase) {
+                return view;
+            }
+        }
+    }
+
+    async function openFirstQuestion() {
+        const player = await join('Ann');
+        for (const expected of ['start', 'next', 'next', 'open']) {
+            expect((await moderate('next', { expected })).status, expected).toBe(200);
+        }
+        return player;
+    }
+
+    it('closes an open question by itself and tells the presenter how long it takes', async () => {
+        await restart({ timeLimit: 0.4 });
+        const presenter = await openEvents('role=presenter');
+        const { token } = await openFirstQuestion();
+        const open = await viewInPhase(presenter, 'open');
+        expect(open.remainingMs).toBeGreaterThan(0);
+        expect(open.remainingMs).toBeLessThanOrEqual(400);
+        expect(open.slide).not.toHaveProperty('correct');
+        expect((await post('/api/answer', { token, answer: 'C' })).status).toBe(200);
+
+        const closed = await viewInPhase(presenter, 'closed');
+        expect(closed.slide.correct).toBe('C');
+        expect(closed.players[0].score).toBe(1);
+        expect(closed).not.toHaveProperty('remainingMs');
+        expect((await moderate('next', { expected: 'close' })).body.error).toBe('out-of-sync');
+        expect((await post('/api/answer', { token, answer: 'A' })).body.error).toBe('answers-closed');
+        expect(JSON.parse(await readFile(statePath, 'utf8')).game.questionPhase).toBe('closed');
+    });
+
+    it('leaves no timer behind after a manual close, a new game, or a stop', async () => {
+        await restart({ timeLimit: 0.4 });
+        await openFirstQuestion();
+        await moderate('next', { expected: 'close' });
+        await moderate('next', { expected: 'next' });
+        await wait(500);
+        expect(quizServer.game.questionPhase).toBe('show');
+
+        await moderate('next', { expected: 'open' });
+        await moderate('reset');
+        await wait(500);
+        expect(quizServer.game.stage).toBe('lobby');
+
+        await openFirstQuestion();
+        await quizServer.stop();
+        await wait(500);
+        expect(quizServer.game.questionPhase).toBe('open');
+    });
+
+    it('keeps the deadline over a restart and closes a question that expired meanwhile', async () => {
+        await restart({ timeLimit: 60 });
+        await openFirstQuestion();
+        const { closesAt } = quizServer.game;
+        await restart({ timeLimit: 60 });
+        expect(quizServer.resumed).toBe(true);
+        expect(quizServer.game).toMatchObject({ questionPhase: 'open', closesAt });
+        const presenter = await openEvents('role=presenter');
+        expect((await presenter.next()).remainingMs).toBeLessThanOrEqual(60_000);
+
+        await quizServer.stop();
+        const saved = JSON.parse(await readFile(statePath, 'utf8'));
+        saved.game.closesAt = Date.now() - 1000;
+        await writeFile(statePath, JSON.stringify(saved));
+        await startServer({ timeLimit: 60 });
+        expect(quizServer.game).toMatchObject({ questionPhase: 'closed', closesAt: null });
+    });
+
+    it('drops a saved deadline when the server restarts without a limit', async () => {
+        await restart({ timeLimit: 60 });
+        await openFirstQuestion();
+        await restart({});
+        expect(quizServer.game).toMatchObject({ questionPhase: 'open', closesAt: null });
+    });
+});

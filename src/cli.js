@@ -12,7 +12,7 @@ import { DEFAULT_LANGUAGE, LANGUAGES } from './languages.js';
 import { createLogger, LOG_LEVELS } from './logger.js';
 import { pickLanAddress } from './network.js';
 import { BrowserError, findBrowser, ImageError, loadImages, OutputError, plannedFiles, writePdfs } from './pdf.js';
-import { QuizFormatError } from './questions.js';
+import { MAX_TIME_LIMIT, MIN_TIME_LIMIT, parseTimeLimit, QuizFormatError } from './questions.js';
 import { listQuizzes, loadQuiz, QuizNotFoundError } from './quizzes.js';
 import { createQuizServer, listMediaFiles } from './server.js';
 
@@ -42,6 +42,7 @@ const OPTIONS = {
     'state-file': { type: 'string' },
     'new-game': { type: 'boolean' },
     'language': { type: 'string' },
+    'time-limit': { type: 'string' },
     'moderator-pin': { type: 'string' },
     'output': { type: 'string' },
     'browser': { type: 'string' },
@@ -86,6 +87,7 @@ Options:
   --browser <path>         Chromium-based browser that prints the PDF files. Default: the installed Chrome or Edge.
   --dry-run                Report the PDF files that "export" would write, and write nothing.
   --language <code>        Language of the screens and the PDF files: ${LANGUAGES.join(', ')}. Default: the quiz's language, else ${DEFAULT_LANGUAGE}.
+  --time-limit <seconds>   Seconds to answer each question, from ${MIN_TIME_LIMIT} to ${MAX_TIME_LIMIT}; 0 for no limit. Default: the quiz's limit, else none.
   --moderator-pin <pin>    PIN for the moderator page. Default: a random 4-digit PIN.
   --log-file <file>        Also append log entries to this file.
   --log-level <level>      Logging threshold: ${LOG_LEVELS.join(', ')}. Default: INFO.
@@ -108,6 +110,7 @@ Playing:
   4. Players scan the QR code on the presenter screen, or type the address and the code.
   5. The moderator starts the quiz; registration closes at that moment.
   6. For every question the moderator shows it, opens it for answers and closes it.
+     With a time limit, the presenter screen counts down and the question closes by itself.
 
 Quizzes:
   Every markdown file in the quizzes directory is one quiz, named after its file.
@@ -210,6 +213,11 @@ function parseCommandLine(argv) {
     if (language !== null && !LANGUAGES.includes(language)) {
         throw new UsageError(`Invalid language "${values.language}"; expected one of ${LANGUAGES.join(', ')}.`);
     }
+    const timeLimitText = values['time-limit'];
+    const timeLimit = timeLimitText === undefined || timeLimitText === '0' ? null : parseTimeLimit(timeLimitText);
+    if (timeLimit === null && timeLimitText !== undefined && timeLimitText !== '0') {
+        throw new UsageError(`Invalid time limit "${timeLimitText}"; expected whole seconds from ${MIN_TIME_LIMIT} to ${MAX_TIME_LIMIT}, or 0 for no limit.`);
+    }
     const pin = values['moderator-pin'];
     if (pin !== undefined && !/^\d{4,8}$/.test(pin)) {
         throw new UsageError('Invalid moderator PIN; expected 4 to 8 digits.');
@@ -232,6 +240,8 @@ function parseCommandLine(argv) {
         browser: values.browser ? path.resolve(values.browser) : null,
         dryRun: Boolean(values['dry-run']),
         language,
+        timeLimit,
+        overridesTimeLimit: timeLimitText !== undefined,
         moderatorPin: pin ?? null,
         logFile: values['log-file'] ? path.resolve(values['log-file']) : null,
         logLevel,
@@ -250,6 +260,10 @@ function describeMedia(mediaDirectory) {
     return `${relativeToCwd(mediaDirectory)} (${count} ${count === 1 ? 'file' : 'files'})`;
 }
 
+function describeTimeLimit(timeLimit, source) {
+    return timeLimit === null ? `none (from ${source})` : `${timeLimit} seconds per question (from ${source})`;
+}
+
 async function serve(options, logger) {
     const startedAt = Date.now();
     const loaded = loadQuiz(QUIZZES_DIRECTORY, options.quizReference);
@@ -258,6 +272,8 @@ async function serve(options, logger) {
     mkdirSync(path.dirname(statePath), { recursive: true });
     const language = options.language ?? quiz.language ?? DEFAULT_LANGUAGE;
     const languageSource = options.language ? '--language' : (quiz.language ? 'the quiz' : 'the default');
+    const timeLimit = options.overridesTimeLimit ? options.timeLimit : quiz.timeLimit;
+    const timeLimitSource = options.overridesTimeLimit ? '--time-limit' : (quiz.timeLimit === null ? 'the default' : 'the quiz');
     const questionCount = quiz.slides.filter((slide) => slide.kind === 'question').length;
     const { mediaDirectory } = loaded;
     const quizServer = createQuizServer({
@@ -267,6 +283,7 @@ async function serve(options, logger) {
         newGame: options.newGame,
         language,
         mediaDirectory,
+        timeLimit,
         logger,
     });
 
@@ -282,6 +299,7 @@ async function serve(options, logger) {
         `- Quiz: ${quiz.title} (${relativeToCwd(loaded.path)}, ${questionCount} questions, ${quiz.slides.length} slides)`,
         `- Media folder: ${describeMedia(mediaDirectory)}`,
         `- Language: ${language} (from ${languageSource})`,
+        `- Time limit: ${describeTimeLimit(timeLimit, timeLimitSource)}`,
         `- State file: ${relativeToCwd(statePath)} (${quizServer.resumed ? 'resumed the saved game' : 'new game'})`,
         `- Port: ${port}`,
         `- Player address: ${quizServer.publicUrl}`,

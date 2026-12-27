@@ -16,9 +16,12 @@ const CORRECT_RE = /\s*\(Correct(?::\s*([^)]*))?\)/;
 const QUESTION_TITLE_RE = /^(Vraag|Question|Domanda)\b/i;
 const FRONT_MATTER_FENCE = '---';
 const FRONT_MATTER_ENTRY_RE = /^\s*([A-Za-z][\w-]*)\s*:\s*(.*)$/;
-const FRONT_MATTER_KEYS = ['language', 'points'];
+const FRONT_MATTER_KEYS = ['language', 'points', 'time-limit'];
 const POINTS_RE = /\s*\(Points:\s*([^)]*)\)\s*$/i;
 const MAX_POINTS = 100;
+/** The bounds of the time limit per question, in seconds. */
+export const MIN_TIME_LIMIT = 5;
+export const MAX_TIME_LIMIT = 600;
 const REMOTE_IMAGE_RE = /^https?:\/\//i;
 const SCHEME_RE = /^[a-z][a-z0-9+.-]*:/i;
 
@@ -247,16 +250,35 @@ function languageOf(metadata) {
     return language;
 }
 
+/** Reads a time limit in whole seconds; returns null when the text is none from MIN_TIME_LIMIT to MAX_TIME_LIMIT. */
+export function parseTimeLimit(text) {
+    const seconds = Number(text);
+    return /^\d+$/.test(text) && seconds >= MIN_TIME_LIMIT && seconds <= MAX_TIME_LIMIT ? seconds : null;
+}
+
+function timeLimitOf(metadata) {
+    const text = metadata['time-limit'];
+    if (text === undefined) {
+        return null;
+    }
+    const seconds = parseTimeLimit(text);
+    if (seconds === null) {
+        throw new QuizFormatError(`Invalid time limit "${text}" in the front matter; expected whole seconds from ${MIN_TIME_LIMIT} to ${MAX_TIME_LIMIT}.`);
+    }
+    return seconds;
+}
+
 /**
  * Parses the quiz markdown.
  * Front matter at the top holds the metadata, such as the interface language.
  * Every heading starts a slide; a heading such as "Vraag 1" or "Question 1" starts a question slide.
  * @param {string} markdown
- * @returns {{ title: string, language: string | null, slides: object[] }}
+ * @returns {{ title: string, language: string | null, timeLimit: number | null, slides: object[] }}
  */
 export function parseQuiz(markdown) {
     const { metadata, body } = splitFrontMatter(markdown);
     const language = languageOf(metadata);
+    const timeLimit = timeLimitOf(metadata);
     const defaultPoints = metadata.points === undefined ? DEFAULT_POINTS : parsePoints(metadata.points, 'in the front matter');
     const sections = splitSections(body);
     const slides = sections.map((section) => {
@@ -265,5 +287,5 @@ export function parseQuiz(markdown) {
     if (!slides.some((slide) => slide.kind === 'question')) {
         throw new QuizFormatError('The quiz file contains no questions; a question heading starts with "Vraag", "Question" or "Domanda".');
     }
-    return { title: sections[0].title, language, slides };
+    return { title: sections[0].title, language, timeLimit, slides };
 }

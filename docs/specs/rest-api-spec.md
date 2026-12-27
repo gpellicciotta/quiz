@@ -44,7 +44,7 @@ A failed request returns a JSON object with one machine-readable code:
   - `registration-closed`: the quiz has started, so nobody can join or be removed.
   - `name-taken`: another player has this name, ignoring case.
   - `game-full`: the game already has 12 players.
-  - `answers-closed`: the current slide is not a question that is open for answers.
+  - `answers-closed`: the current slide is not a question that is open for answers, or its time is up.
   - `no-players`: the moderator tried to start without players.
   - `out-of-sync`: the `expected` step is not the game's next step.
   - `finished`: the quiz is over and cannot advance.
@@ -169,6 +169,9 @@ Response: `200 OK` with `text/event-stream`.
 - An info slide has `kind` `info`, a `title`, and `blocks` of the type `paragraph` (`text`) or `list` (`items`).
 - In the `closed` phase, the slide adds `correct`, `extra`, and per answer `extra` and `picks`.
 - `picks` holds the names of the players who chose that answer.
+- With a time limit, the view of an open question adds two fields:
+  - `slide.closesAt`: when the server closes the question, in milliseconds since the epoch on the server clock.
+  - `remainingMs`: the milliseconds left when the server sent the message, so the browser clock does not matter.
 
 ### Player View
 ```json
@@ -273,6 +276,7 @@ Actions:
 - `check` only verifies the PIN and changes nothing.
 - `next` moves the game one step: start, open the question, close the question, next slide, or finish.
 - `next` with an `expected` step that is no longer the next step fails with `out-of-sync`, which stops a double tap.
+  - A `close` that arrives just after the time limit closed the question fails in the same way.
 - `remove` removes a player and works only in the `lobby` stage.
 - `reset` discards the game and starts a new one with a new join code; all players must join again.
 

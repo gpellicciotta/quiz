@@ -61,9 +61,11 @@ describe('loadQuiz', () => {
 describe('the quizzes of this project', () => {
     it('all parse without errors', () => {
         const quizzes = listQuizzes(realQuizzes);
-        expect(quizzes.map((quiz) => quiz.name)).toEqual(['kerstquiz-2026', 'sport-2026']);
+        expect(quizzes.map((quiz) => quiz.name)).toEqual([
+            'kerstquiz-2026', 'landen-hoofdsteden', 'landen-kaarten', 'landen-mix', 'landen-vlaggen', 'sport-2026', 'verkeersregels',
+        ]);
         expect(quizzes.filter((quiz) => quiz.error !== null)).toEqual([]);
-        expect(quizzes.map((quiz) => quiz.language)).toEqual(['nl', 'nl']);
+        expect(quizzes.every((quiz) => quiz.language === 'nl')).toBe(true);
     });
 });
 

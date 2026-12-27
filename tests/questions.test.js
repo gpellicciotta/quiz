@@ -313,3 +313,21 @@ describe('image answers', () => {
         }
     });
 });
+
+describe('the time limit of a quiz', () => {
+    const withLimit = (value) => parseQuiz(`---\ntime-limit: ${value}\n---\n\n# Quiz\n\n# Vraag 1\n\nWhich?\n\nA. One (Correct)\nB. Two\n`);
+
+    it('reads whole seconds from 5 to 600', () => {
+        expect([5, 30, 600].map((value) => withLimit(value).timeLimit)).toEqual([5, 30, 600]);
+    });
+
+    it('is null without the key', () => {
+        expect(parseQuiz('# Quiz\n\n# Vraag 1\n\nWhich?\n\nA. One (Correct)\nB. Two\n').timeLimit).toBeNull();
+    });
+
+    it('rejects any other value and names the range', () => {
+        for (const value of ['0', '4', '601', '12.5', '-5', 'soon', '']) {
+            expect(() => withLimit(value), value).toThrow(/time limit.*5 to 600/i);
+        }
+    });
+});

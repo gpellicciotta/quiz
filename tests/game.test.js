@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
     advance,
+    closeExpired,
     createGame,
     GameError,
     joinPlayer,
@@ -368,5 +369,57 @@ describe('views', () => {
         expect(moderatorView(game, slides)).toMatchObject({ answeredCount: 1, nextAction: 'close' });
         advanceTimes(game, 5);
         expect(playerView(game, slides, bob.id).ranking.map((player) => player.name)).toEqual(['Ann', 'Bob']);
+    });
+});
+
+describe('the time limit', () => {
+    const NOW = 1_000_000;
+    const open = (options) => {
+        advanceTimes(game, 3);
+        advance(game, slides, 'open', options);
+    };
+
+    it('sets a deadline when a question opens and rejects an answer from that moment on', () => {
+        open({ timeLimit: 30, now: NOW });
+        expect(game.closesAt).toBe(NOW + 30_000);
+        submitAnswer(game, slides, ann.token, 'C', NOW + 29_999);
+        expect(errorCode(() => submitAnswer(game, slides, bob.token, 'C', NOW + 30_000))).toBe('answers-closed');
+    });
+
+    it('closes and grades an expired question once, and never an earlier or a later one', () => {
+        open({ timeLimit: 30, now: NOW });
+        submitAnswer(game, slides, ann.token, 'C', NOW);
+        expect(closeExpired(game, slides, NOW + 29_999)).toBe(false);
+        expect(game.questionPhase).toBe('open');
+        expect(closeExpired(game, slides, NOW + 30_000)).toBe(true);
+        expect(game).toMatchObject({ questionPhase: 'closed', closesAt: null });
+        expect(ranking(game, slides)[0]).toMatchObject({ name: 'Ann', score: 1 });
+        expect(errorCode(() => advance(game, slides, 'close'))).toBe('out-of-sync');
+        advance(game, slides);
+        expect(closeExpired(game, slides, NOW + 90_000)).toBe(false);
+        expect(game.questionPhase).toBe('show');
+    });
+
+    it('drops the deadline when the moderator closes the question earlier', () => {
+        open({ timeLimit: 30, now: NOW });
+        advance(game, slides, 'close');
+        expect(game.closesAt).toBeNull();
+    });
+
+    it('gives the deadline to the presenter only while the question is open', () => {
+        advanceTimes(game, 3);
+        expect(presenterView(game, slides).slide).not.toHaveProperty('closesAt');
+        advance(game, slides, 'open', { timeLimit: 30, now: NOW });
+        expect(presenterView(game, slides).slide.closesAt).toBe(NOW + 30_000);
+        expect(presenterView(game, slides).slide).not.toHaveProperty('correct');
+        advance(game, slides);
+        expect(presenterView(game, slides).slide).not.toHaveProperty('closesAt');
+    });
+
+    it('is absent by default', () => {
+        open();
+        expect(game.closesAt).toBeNull();
+        expect(closeExpired(game, slides, Number.MAX_SAFE_INTEGER)).toBe(false);
+        expect(presenterView(game, slides).slide).not.toHaveProperty('closesAt');
     });
 });

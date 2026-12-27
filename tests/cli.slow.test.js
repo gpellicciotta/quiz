@@ -115,6 +115,8 @@ describe('quiz CLI', () => {
             ['serve', fixturePath, '--log-level', 'LOUD'],
             ['list', '--format', 'xml'],
             ['serve', fixturePath, '--language', 'de'],
+            ['serve', fixturePath, '--time-limit', '4'],
+            ['serve', fixturePath, '--time-limit', 'soon'],
         ];
         for (const args of invalid) {
             const result = await runCli(args);
@@ -210,6 +212,29 @@ describe('quiz CLI', () => {
         const result = await cli.exited;
         expect(result.code).toBe(0);
         expect(result.stdout).toMatch(/- Media folder: flags \(2 files\)\n/);
+    });
+
+    it('closes an opened question by itself after --time-limit seconds, which overrides the quiz', async () => {
+        const quizPath = path.join(directory, 'timed.md');
+        await writeFile(quizPath, '---\ntime-limit: 600\n---\n\n# Timed\n\n# Vraag 1\n\nWhich?\n\nA. One (Correct)\nB. Two\n');
+        const cli = startCli(['serve', quizPath, '--port', '0', '--state-file', path.join(directory, 'timed.json'), '--moderator-pin', '1357', '--time-limit', '5']);
+        const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
+        const base = new URL('/', presenterUrl);
+        const post = (pathname, body) => fetch(new URL(pathname, base), { method: 'POST', body: JSON.stringify(body) });
+        await post('/api/join', { code: (await firstPresenterView(base)).code, name: 'Anna' });
+        for (const expected of ['start', 'next', 'open']) {
+            expect((await post('/api/moderator', { pin: '1357', action: 'next', expected })).status, expected).toBe(200);
+        }
+        const open = await firstPresenterView(base);
+        expect(open.slide.phase).toBe('open');
+        expect(open.remainingMs).toBeGreaterThan(3000);
+        await new Promise((resolve) => setTimeout(resolve, open.remainingMs + 500));
+        expect((await firstPresenterView(base)).slide).toMatchObject({ phase: 'closed', correct: 'A' });
+
+        cli.child.stdin.write('q\n');
+        const result = await cli.exited;
+        expect(result.code).toBe(0);
+        expect(result.stdout).toContain('- Time limit: 5 seconds per question (from --time-limit)');
     });
 
     it('serves a quiz that mixes two, four and six answers per question', async () => {

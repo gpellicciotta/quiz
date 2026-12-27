@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import qrcode from 'qrcode-generator';
 import {
     advance,
+    closeExpired,
     createGame,
     findPlayerByToken,
     GameError,
@@ -163,6 +164,7 @@ async function readJsonBody(request) {
  * @param {boolean} [options.newGame] ignore a saved game
  * @param {string} [options.language] interface language of the three screens
  * @param {string | null} [options.mediaDirectory] folder whose image files are served at /media/
+ * @param {number | null} [options.timeLimit] seconds until an open question closes by itself; null for no limit
  * @param {object} options.logger
  */
 export function createQuizServer({
@@ -172,6 +174,7 @@ export function createQuizServer({
     newGame = false,
     language = DEFAULT_LANGUAGE,
     mediaDirectory = null,
+    timeLimit = null,
     logger,
 }) {
     const { slides } = quiz;
@@ -179,6 +182,7 @@ export function createQuizServer({
     const clients = new Set();
     let publicUrl = '';
     let heartbeat = null;
+    let closeTimer = null;
     let resumed = false;
     let game = loadGame();
     moderatorPin ??= newModeratorPin();
@@ -232,17 +236,53 @@ export function createQuizServer({
 
     // Sends a client its view, unless nothing it can see has changed.
     function push(client) {
-        const payload = JSON.stringify(viewFor(client));
+        const view = viewFor(client);
+        const payload = JSON.stringify(view);
         if (payload !== client.lastPayload) {
             client.lastPayload = payload;
-            client.response.write(`data: ${payload}\n\n`);
+            // The time left counts from the moment of sending, so a browser with a wrong clock counts down right.
+            const message = view.slide?.closesAt
+                ? JSON.stringify({ ...view, remainingMs: Math.max(0, view.slide.closesAt - Date.now()) })
+                : payload;
+            client.response.write(`data: ${message}\n\n`);
+        }
+    }
+
+    function pushAll() {
+        for (const client of clients) {
+            push(client);
         }
     }
 
     function gameChanged() {
+        scheduleClose();
         saveGame();
-        for (const client of clients) {
-            push(client);
+        pushAll();
+    }
+
+    // Keeps one timer for the open question; any change of the game replaces or clears it.
+    function scheduleClose() {
+        clearTimeout(closeTimer);
+        if (game.closesAt) {
+            closeTimer = setTimeout(closeOnTime, Math.max(0, game.closesAt - Date.now()));
+            closeTimer.unref();
+        }
+    }
+
+    function closeOnTime() {
+        if (!closeExpired(game, slides)) {
+            // A timer can fire a moment early.
+            scheduleClose();
+            return;
+        }
+        logger.detail(`The time is up. ${describeGame()}`, 'game');
+        try {
+            gameChanged();
+        }
+        catch (error) {
+            // Nobody waits for this step, so the screens must still show it when saving fails.
+            logger.error(`Could not save the game: ${error.message}`, 'server');
+            pushAll();
         }
     }
 
@@ -292,7 +332,7 @@ export function createQuizServer({
             case 'check':
                 return { ok: true };
             case 'next':
-                advance(game, slides, body.expected ?? null);
+                advance(game, slides, body.expected ?? null, { timeLimit });
                 logger.detail(describeGame(), 'game');
                 break;
             case 'remove':
@@ -408,6 +448,11 @@ export function createQuizServer({
         });
         const actualPort = httpServer.address().port;
         publicUrl = `http://${publicHost}:${actualPort}`;
+        if (timeLimit === null) {
+            game.closesAt = null;
+        }
+        closeExpired(game, slides);
+        scheduleClose();
         saveGame();
         heartbeat = setInterval(() => {
             for (const client of clients) {
@@ -420,6 +465,7 @@ export function createQuizServer({
 
     async function stop() {
         clearInterval(heartbeat);
+        clearTimeout(closeTimer);
         for (const client of clients) {
             client.response.end();
         }

@@ -110,6 +110,8 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - A game moves through the stages `lobby`, `running`, and `finished`.
 - A question slide moves through the phases `show`, `open`, and `closed`; an info slide has no phase.
 - `advance` moves the game one step: start, open the question, close the question, next slide, or finish.
+- With a time limit, opening a question sets `closesAt`; `closeExpired` closes it once that moment has passed.
+- An answer after `closesAt` is refused, even when the timer of the server still has to fire.
 - A question counts for the score once it is closed; tied players share a rank.
 - `presenterView`, `playerView`, and `moderatorView` build what each role may see.
 
@@ -119,6 +121,8 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - It serves the image files in the media folder of the quiz at `/media/{{file}}`, and nothing outside it.
 - It accepts actions as JSON `POST` requests and applies them to the game through the game rules.
 - It keeps one open event stream per connected screen and pushes views over it.
+- It keeps one timer for the open question; every change of the game replaces or clears that timer.
+- The time limit comes from `--time-limit`, else from the front matter of the quiz, else there is none.
 - The `qrcode-generator` package draws the QR code and is the only runtime dependency.
 
 ### Web Pages
@@ -217,6 +221,7 @@ Moderator            Server                      Presenter and players
     "players": [{ "id": "{{player-id}}", "token": "{{player-token}}", "name": "Anna" }],
     "slideIndex": 4,
     "questionPhase": "open",
+    "closesAt": null,
     "answers": { "4": { "{{player-id}}": "C" } }
   }
 }
@@ -224,6 +229,7 @@ Moderator            Server                      Presenter and players
 - The server writes the file after every change, through a temporary file and a rename.
 - At start, the server resumes the saved game when the version and the fingerprint match.
 - The fingerprint is a SHA-256 hash of the slides, so an edited quiz starts a new game.
+- A resumed game keeps the deadline of an open question, and closes the question when it passed meanwhile.
 - `--new-game` ignores the saved game, and `--state-file` names another file.
 - Scores are not stored; the server computes them from the answers and the slides.
 

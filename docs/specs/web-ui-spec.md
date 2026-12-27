@@ -117,6 +117,9 @@ registration open       per slide:                            final ranking
 - Question:
   - The question title, with the points when the question is worth more than one.
   - The question text, an optional picture, and the answer grid.
+  - With a time limit, a clock such as `0:24` at the right of the title while the question is open (`FUN-12`).
+    - It counts down in the browser and gets the time left from the server, so a wrong or reloaded browser stays right.
+    - In the last 5 seconds it grows, fills with red, and pulses; reduced motion stops the pulse.
   - A phase note: "Lees de vraag. Antwoorden kan zo meteen.", then the answered count, then the closing remark.
 - Finished: "Eindstand" with the winner or the tied winners and their points.
 
@@ -211,7 +214,8 @@ registration open       per slide:                            final ranking
 - The moderator presses "Volgende"; everybody reads the question on the big screen.
 - The moderator presses "Open voor antwoorden"; the answer buttons on the phones become active.
 - The big screen and the moderator page count the answers that came in.
-- The moderator presses "Sluit de vraag"; every screen shows the correct answer and the new scores.
+- With a time limit, the big screen counts down, and the question closes by itself when the time is up.
+- The moderator presses "Sluit de vraag", or the time runs out; every screen shows the correct answer and the new scores.
 
 ### Recovering From Trouble
 - A phone that slept reconnects when its page is visible again and shows the current question.

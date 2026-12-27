@@ -66,6 +66,7 @@ quiz serve {{quiz}}
 - The server saves each game under `work/games/`, and a restart resumes it.
 - Pass `--new-game` to start again, or use the new game button on the moderator page.
 - Pass `--language {{code}}` to show the screens in `en`, `nl`, `fr`, or `it`.
+- Pass `--time-limit {{seconds}}` to close each question by itself after that time; `0` turns off the limit of the quiz.
 - Type `q` and press Enter to stop the server.
 - Run `quiz help --verbose` for all server options.
 
