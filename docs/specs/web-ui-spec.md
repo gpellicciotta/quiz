@@ -49,6 +49,7 @@ registration open       per slide:                            final ranking
 - Panels: translucent cards with a thin light border.
 - Answers: each letter has a fixed color: `A` blue, `B` green, `C` orange, `D` red, `E` purple, `F` cyan.
 - Results: green marks a correct answer and red a wrong one.
+- Pictures: a thin white frame keeps each question or answer picture apart from the background.
 - The pages use their own stylesheets, [theme.css](../../src/web/assets/theme.css) and [app.css](../../src/web/assets/app.css), not a shared design system.
 
 ---
@@ -63,13 +64,14 @@ registration open       per slide:                            final ranking
   - After closing, the images of the incorrect answers fade to gray.
 - A phone shows the boxes in one column, at any count.
 - The presenter shows up to four boxes in two columns.
+- A question picture fills its column on the presenter up to a fixed height, and keeps its aspect ratio.
 - Without a picture, the presenter shows five or six boxes in three columns.
 - Next to a picture, the presenter shows five or six boxes in two columns of lower rows.
 - On the presenter, a box grows for a long answer instead of cutting it off.
 - If the question still does not fit the screen, the presenter zooms it out, down to 60%.
 - On the player page, the boxes are buttons, disabled unless the question is open.
 - The player's own pick gets a highlighted border.
-- After closing, the correct box fills with its color, and the other boxes turn gray.
+- After closing, the correct box and its badge turn green, whatever the letter, and the other boxes turn gray.
 - After closing, the presenter also shows a remark per answer and the names of the players who picked it.
 
 ### Ranking List

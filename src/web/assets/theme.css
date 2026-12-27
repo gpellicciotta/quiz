@@ -33,11 +33,18 @@
     user-select: none;
 }
 
+/* A light frame keeps a flag or a sign apart from a background of the same color. */
+.question-image img,
+.question-picture,
+.answer-image {
+    border: 2px solid #fff;
+}
+
+/* As wide as its column, but at most 20rem high; the page sets --ratio (width / height) when the picture loads. */
 .question-image img {
     margin: 0;
-    width: 100%;
+    width: min(100%, 20rem * var(--ratio, 1));
     height: auto;
-    max-height: 80%;
     border-radius: 8px;
 }
 
@@ -145,41 +152,15 @@
 .answer-option.answer-e { background: #9333ea; }
 .answer-option.answer-f { background: #0891b2; }
 
-/* Revealed answers: color the correct one based on its type, and grey out incorrect ones */
-.answer-box.correct.revealed:has(.answer-a) {
-    background-color: #2563eb;
-    border-color: #2563eb;
+/* Revealed answers: the correct one turns green whatever its letter, since its own red could read as wrong. */
+.answer-box.correct.revealed {
+    background-color: #15803d;
+    border-color: #4ade80;
     color: white;
 }
 
-.answer-box.correct.revealed:has(.answer-b) {
-    background-color: #16a34a;
-    border-color: #16a34a;
-    color: white;
-}
-
-.answer-box.correct.revealed:has(.answer-c) {
-    background-color: #d97706;
-    border-color: #d97706;
-    color: white;
-}
-
-.answer-box.correct.revealed:has(.answer-d) {
-    background-color: #dc2626;
-    border-color: #dc2626;
-    color: white;
-}
-
-.answer-box.correct.revealed:has(.answer-e) {
-    background-color: #9333ea;
-    border-color: #9333ea;
-    color: white;
-}
-
-.answer-box.correct.revealed:has(.answer-f) {
-    background-color: #0891b2;
-    border-color: #0891b2;
-    color: white;
+.answer-box.correct.revealed .answer-option {
+    background-color: #15803d;
 }
 
 .answer-box.incorrect.revealed {

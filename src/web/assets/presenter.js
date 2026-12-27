@@ -90,6 +90,12 @@ function startCountdown(remainingMs) {
     }
 }
 
+// The style sheet needs the proportions to limit the height without distorting the picture or its frame.
+function showQuestionImage({ target }) {
+    target.style.setProperty('--ratio', String(target.naturalWidth / target.naturalHeight || 1));
+    fitQuestion();
+}
+
 function questionSlide(state) {
     const { slide } = state;
     const container = slide.image ? 'question-container' : 'question-container no-image';
@@ -100,7 +106,7 @@ function questionSlide(state) {
         ),
         el('div', { class: container },
             el('div', { class: 'question-text' }, slide.text),
-            slide.image && el('div', { class: 'question-image' }, el('img', { src: slide.image.url, alt: slide.image.alt, onload: fitQuestion })),
+            slide.image && el('div', { class: 'question-image' }, el('img', { src: slide.image.url, alt: slide.image.alt, onload: showQuestionImage })),
             answerGrid(slide, { showDetails: true, onImageLoad: fitQuestion }),
         ),
         el('p', { class: `stage-note phase-${slide.phase}` }, phaseNote(state)),

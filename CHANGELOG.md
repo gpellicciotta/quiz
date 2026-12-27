@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 ---
 
 ## v2.1.0-pre
+- FrontEnd: The correct answer turns green for every letter, and pictures have a white frame that sets them off from the background.
+- FrontEnd: The presenter no longer distorts question pictures, and tall ones no longer push the question off the screen.
 - CLI: `quiz serve` works without a quiz name; the moderator then chooses the first quiz before players can join.
 - FrontEnd: The moderator can reopen the previous question, which discards its answers and points.
 - FrontEnd: The moderator can choose the quiz for a new game, and upload a new quiz file from the moderator page.
