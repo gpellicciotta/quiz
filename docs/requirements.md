@@ -12,7 +12,7 @@ Scope and requirements of the quiz project.
 ---
 
 ## Functional Requirements
-- `FUN-1`: The operator names the quiz to play when starting the server.
+- `FUN-1`: The operator names the quiz to play when starting the server, or leaves the choice to the moderator.
 - `FUN-2`: The presenter screen shows a join code, a QR code, and the registered players.
 - `FUN-3`: A player registers with the join code and a name; registration closes when the quiz starts.
 - `FUN-4`: The moderator steps each question through three phases: shown, open for answers, and closed.

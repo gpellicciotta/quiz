@@ -171,9 +171,9 @@ async function readJsonBody(request, maxBytes = MAX_BODY_BYTES, tooLargeCode = '
 
 /**
  * @param {object} options
- * @param {{ title: string, slides: object[] }} options.quiz parsed quiz
+ * @param {{ title: string, slides: object[] } | null} options.quiz parsed quiz; null lets the moderator choose one first
  * @param {string} [options.name] name of the quiz
- * @param {string} options.statePath file the game state is saved to
+ * @param {string | null} options.statePath file the game state is saved to; null without a quiz
  * @param {string | null} [options.moderatorPin] defaults to the saved PIN, or else a random one
  * @param {boolean} [options.newGame] ignore a saved game
  * @param {string} [options.language] interface language of the three screens
@@ -196,14 +196,15 @@ export function createQuizServer({
     setup = (loaded) => loaded,
     logger,
 }) {
-    let { slides } = quiz;
+    let slides = quiz?.slides ?? [];
     let questionsFingerprint = fingerprint(slides);
     const clients = new Set();
     let publicUrl = '';
     let heartbeat = null;
     let closeTimer = null;
     let resumed = false;
-    let game = loadGame();
+    // Without a quiz there is no game yet, so nobody can join.
+    let game = quiz ? loadGame() : null;
     moderatorPin ??= newModeratorPin();
 
     function loadGame() {
@@ -235,7 +236,17 @@ export function createQuizServer({
         return `${publicUrl}/?code=${game.code}`;
     }
 
+    // The view of every screen while the moderator still has to choose a quiz.
+    // A player keeps a token, because the chosen quiz can resume the game it belongs to.
+    function choosingView(client) {
+        const isStranger = client.role === 'moderator' && client.pin !== moderatorPin;
+        return { role: client.role, stage: isStranger ? 'unauthorized' : 'choosing', language };
+    }
+
     function viewFor(client) {
+        if (!game) {
+            return choosingView(client);
+        }
         const shared = { quiz: name, quizTitle: quiz.title, language };
         if (client.role === 'presenter') {
             return { ...presenterView(game, slides), ...shared, joinUrl: joinUrl(), joinHost: publicUrl.replace(/^http:\/\//, '') };
@@ -329,7 +340,14 @@ export function createQuizServer({
         push(client);
     }
 
+    function requireGame() {
+        if (!game) {
+            throw new RequestError('no-quiz');
+        }
+    }
+
     function handleJoin(body) {
+        requireGame();
         const player = joinPlayer(game, body, ids);
         logger.detail(`${player.name} registered; ${game.players.length} players.`, 'game');
         gameChanged();
@@ -337,6 +355,7 @@ export function createQuizServer({
     }
 
     function handleAnswer(body) {
+        requireGame();
         submitAnswer(game, slides, body.token, body.answer);
         logger.debug(`${findPlayerByToken(game, body.token).name} answered.`, 'game');
         gameChanged();
@@ -352,19 +371,26 @@ export function createQuizServer({
             case 'check':
                 return { ok: true };
             case 'next':
+                requireGame();
                 advance(game, slides, body.expected ?? null, { timeLimit });
                 logger.detail(describeGame(), 'game');
                 break;
             case 'back':
+                requireGame();
                 reopenPrevious(game, slides, body.expected ?? null, { timeLimit });
                 logger.detail(`The moderator went back and discarded the answers. ${describeGame()}`, 'game');
                 break;
             case 'remove':
+                requireGame();
                 removePlayer(game, body.playerId);
                 break;
             case 'quizzes':
-                return { ok: true, current: name, quizzes: library ? library.list() : [{ name, title: quiz.title }] };
+                return { ok: true, current: name, quizzes: library ? library.list() : (quiz ? [{ name, title: quiz.title }] : []) };
+            case 'choose':
+                chooseFirstQuiz(body.quiz);
+                return { ok: true };
             case 'reset':
+                requireGame();
                 if (body.quiz !== undefined) {
                     switchQuiz(body.quiz);
                 }
@@ -380,6 +406,30 @@ export function createQuizServer({
             logger.info(`To resume this game after a restart, serve the quiz "${name}".`, 'server');
         }
         return { ok: true };
+    }
+
+    // Starts the first quiz of a server that started without one; like a restart, it resumes an unfinished game.
+    function chooseFirstQuiz(reference) {
+        if (game) {
+            throw new RequestError('out-of-sync');
+        }
+        switchQuiz(reference);
+        game = loadGame();
+        if (game.stage === 'finished') {
+            resumed = false;
+            game = createGame(newCode());
+        }
+        catchUpWithClock();
+        logger.info(`The moderator chose "${quiz.title}" (${resumed ? 'resumed the saved game' : 'new game'}) with code ${game.code}.`, 'game');
+        gameChanged();
+    }
+
+    // Corrects the deadline of a game that was saved before a restart.
+    function catchUpWithClock() {
+        if (timeLimit === null) {
+            game.closesAt = null;
+        }
+        closeExpired(game, slides);
     }
 
     // Removes the game the moderator left for another quiz, so a restart cannot bring it back.
@@ -476,6 +526,9 @@ export function createQuizServer({
             }
             switch (pathname) {
                 case '/qr.svg':
+                    if (!game) {
+                        break;
+                    }
                     return sendText(response, 'image/svg+xml; charset=utf-8', joinQrSvg());
                 case '/api/events':
                     return openEvents(request, response, url);
@@ -528,12 +581,11 @@ export function createQuizServer({
         });
         const actualPort = httpServer.address().port;
         publicUrl = `http://${publicHost}:${actualPort}`;
-        if (timeLimit === null) {
-            game.closesAt = null;
+        if (game) {
+            catchUpWithClock();
+            scheduleClose();
+            saveGame();
         }
-        closeExpired(game, slides);
-        scheduleClose();
-        saveGame();
         heartbeat = setInterval(() => {
             for (const client of clients) {
                 client.response.write(': ping\n\n');

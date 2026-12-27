@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v2.1.0-pre
+- CLI: `quiz serve` works without a quiz name; the moderator then chooses the first quiz before players can join.
 - FrontEnd: The moderator can reopen the previous question, which discards its answers and points.
 - FrontEnd: The moderator can choose the quiz for a new game, and upload a new quiz file from the moderator page.
 - Content: Added a quiz about the Belgian traffic rules and four country quizzes: flags, capitals, maps, and a mix.

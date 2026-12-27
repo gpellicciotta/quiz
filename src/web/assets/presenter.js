@@ -144,7 +144,22 @@ function sidebar(state) {
     );
 }
 
+// Before the moderator chose a quiz there are no players, so the screen has no sidebar.
+function drawChoosing() {
+    render(
+        el('main', { class: 'stage stage-choosing' },
+            el('h1', {}, 'Quiz'),
+            el('p', { class: 'stage-note' }, t('choosing')),
+        ),
+        offlineBanner(),
+    );
+}
+
 function draw(state) {
+    if (state.stage === 'choosing') {
+        drawChoosing();
+        return;
+    }
     let content;
     if (state.stage === 'lobby') {
         content = lobby(state);

@@ -109,8 +109,13 @@ function confirmed(action) {
 }
 
 async function openChoice() {
+    const { stage } = state;
     try {
         const { quizzes, current } = await postJson('/api/moderator', { pin, action: 'quizzes' });
+        // Another moderator page can choose the first quiz meanwhile.
+        if (stage === 'choosing' && state.stage !== 'choosing') {
+            return;
+        }
         notice = null;
         choice = { quizzes, selected: current, message: null, error: null };
     }
@@ -185,6 +190,26 @@ function newGame() {
     if (!choice) {
         return el('button', { class: 'danger', type: 'button', disabled: busy, onclick: openChoice }, t('reset.button'));
     }
+    return choiceCard(
+        el('button', { class: confirming === 'reset' ? 'danger confirm start-game' : 'danger start-game', type: 'button', disabled: busy, onclick: startNewGame },
+            confirming === 'reset' ? t('reset.confirm') : t('choice.start')),
+        el('button', { class: 'small', type: 'button', onclick: closeChoice }, t('choice.cancel')),
+    );
+}
+
+// The first quiz of a server that started without one: no game can be lost, so one tap is enough.
+function firstQuiz() {
+    return choice && choiceCard(
+        el('button', {
+            class: 'primary start-game',
+            type: 'button',
+            disabled: busy || !choice.selected,
+            onclick: () => act('choose', { quiz: choice.selected }),
+        }, t('choice.play')),
+    );
+}
+
+function choiceCard(...buttons) {
     return el('section', { class: 'card quiz-choice' },
         el('fieldset', {},
             el('legend', { class: 'lead' }, t('choice.title')),
@@ -196,9 +221,7 @@ function newGame() {
         ),
         choice.message && el('p', { role: 'status' }, choice.message),
         choice.error && el('p', { class: 'form-error', role: 'alert' }, choice.error),
-        el('button', { class: confirming === 'reset' ? 'danger confirm start-game' : 'danger start-game', type: 'button', disabled: busy, onclick: startNewGame },
-            confirming === 'reset' ? t('reset.confirm') : t('choice.start')),
-        el('button', { class: 'small', type: 'button', onclick: closeChoice }, t('choice.cancel')),
+        buttons,
     );
 }
 
@@ -232,7 +255,22 @@ function playerList() {
     }));
 }
 
+function drawChoosing() {
+    render(
+        el('main', { class: 'page' },
+            el('h1', {}, t('moderator.title')),
+            notice && el('p', { class: 'form-error', role: 'alert' }, notice),
+            firstQuiz(),
+        ),
+        offlineBanner(),
+    );
+}
+
 function draw() {
+    if (state.stage === 'choosing') {
+        drawChoosing();
+        return;
+    }
     const [title, detail] = statusLines();
     const action = state.nextAction;
     const waitingForPlayers = action === 'start' && state.players.length === 0;
@@ -277,8 +315,14 @@ function onState(next) {
     if (confirming === 'back' && state?.previousQuestion?.number !== next.previousQuestion?.number) {
         stopConfirming();
     }
+    if (state?.stage === 'choosing' && next.stage !== 'choosing') {
+        choice = null;
+    }
     state = next;
     draw();
+    if (state.stage === 'choosing' && !choice) {
+        openChoice();
+    }
 }
 
 function connect() {

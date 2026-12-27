@@ -63,6 +63,7 @@ quiz serve {{quiz}}
 
 - The server prints the presenter address, the player address with the join code, and the moderator address with its PIN.
 - Windows asks once to allow Node.js through the firewall; allow it for private networks.
+- Without a quiz name, the moderator chooses the first quiz on the moderator page; until then nobody can join.
 - The server saves each game under `work/games/`, and a restart resumes it.
 - Pass `--new-game` to start again, or use the new game button on the moderator page.
 - Pass `--language {{code}}` to show the screens in `en`, `nl`, `fr`, or `it`.

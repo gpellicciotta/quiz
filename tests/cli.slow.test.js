@@ -109,7 +109,7 @@ describe('quiz CLI', () => {
         const invalid = [
             ['--bogus'],
             ['dance'],
-            ['serve'],
+            ['export'],
             ['serve', fixturePath, 'extra'],
             ['serve', fixturePath, '--port', 'abc'],
             ['serve', fixturePath, '--log-level', 'LOUD'],
@@ -125,10 +125,35 @@ describe('quiz CLI', () => {
         }
     });
 
-    it('names the available quizzes when serve gets no quiz', async () => {
-        const result = await runCli(['serve']);
+    it('names the available quizzes when export gets no quiz', async () => {
+        const result = await runCli(['export']);
         expect(result.code).toBe(2);
         expect(result.stderr).toContain('kerstquiz-2026');
+    });
+
+    it('serves without a quiz until the moderator chooses one', async () => {
+        const quizzes = path.join(directory, 'quizzes');
+        await mkdir(quizzes);
+        await copyFile(fixturePath, path.join(quizzes, 'first.md'));
+        const cli = startCli(['serve', '--port', '0', '--state-file', path.join(directory, 'state.json'), '--moderator-pin', '1357', '--language', 'fr', '--time-limit', '60'],
+            { QUIZ_QUIZZES_DIRECTORY: quizzes });
+        const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
+        const base = new URL('/', presenterUrl);
+        const post = (pathname, body) => fetch(new URL(pathname, base), { method: 'POST', body: JSON.stringify({ pin: '1357', ...body }) });
+        expect(await firstPresenterView(base)).toMatchObject({ stage: 'choosing', language: 'fr' });
+        expect((await post('/api/moderator', { action: 'choose', quiz: 'first' })).status).toBe(200);
+        const lobby = await firstPresenterView(base);
+        expect(lobby).toMatchObject({ stage: 'lobby', quiz: 'first', language: 'fr' });
+        expect((await post('/api/join', { code: lobby.code, name: 'Anna' })).status).toBe(200);
+        for (const expected of ['start', 'next', 'next', 'open']) {
+            expect((await post('/api/moderator', { action: 'next', expected })).status, expected).toBe(200);
+        }
+        expect((await firstPresenterView(base)).remainingMs).toBeGreaterThan(50_000);
+
+        cli.child.stdin.write('q\n');
+        const result = await cli.exited;
+        expect(result.code).toBe(0);
+        expect(result.stdout).toContain('- Quiz: none yet; the moderator chooses one');
     });
 
     it('exits with code 1 when the quiz does not exist', async () => {

@@ -32,6 +32,7 @@ registration open       per slide:                            final ranking
                         info slide ----------------> next
                         question: show -> open -> closed -> next
 ```
+- Before the lobby, a server that started without a quiz waits until the moderator chooses one (`FUN-1`).
 - Lobby: players register; the moderator starts the quiz, which closes registration (`FUN-3`).
 - Info slide: a title, rules, or section slide, shown in full on the big screen only (`FUN-7`).
 - Question, shown: everybody reads the question; answering is not possible yet.
@@ -108,6 +109,7 @@ registration open       per slide:                            final ranking
 - The sidebar ends with the progress, such as "Vraag 1 van 25".
 
 ### Presenter Stages
+- Choosing: "De quizmaster kiest een quiz…", without a sidebar.
 - Lobby (`FUN-2`):
   - The quiz title.
   - A QR code that opens the player page with the join code filled in.
@@ -146,6 +148,7 @@ registration open       per slide:                            final ranking
 ### Player Stages
 - Join form: the fields "Code van het grote scherm" and "Je naam", and the button "Doe mee".
 - The QR code fills in the code, so the player only types a name.
+- Choosing: a remembered player sees "De quizmaster kiest een quiz…"; a new player gets that reason when joining.
 - Lobby: a welcome with the player's name and the names of everybody who registered.
 - Info slide: the slide title and "Kijk naar het grote scherm."
 - Question, shown: the question and disabled answers, with "Lees de vraag. Antwoorden kan zo meteen."
@@ -184,6 +187,8 @@ registration open       per slide:                            final ranking
 
 ### Moderator Elements
 - PIN form: the field "Pincode uit het servervenster" and the button "Verder"; the page remembers the PIN.
+- Choosing: only the list of quizzes and the upload field of the quiz choice, with nothing selected.
+  - "Speel deze quiz" starts the selected quiz at one tap, because no running game can be lost.
 - Join card: the join code and the address, to read aloud to players.
 - Status card: the progress, the slide title, and the phase with the answered count.
 - Action button: one large button whose label is the next step (`FUN-4`):
@@ -216,8 +221,9 @@ registration open       per slide:                            final ranking
 ## Key Flows
 
 ### Starting an Evening
-- The operator starts the server with the name of a quiz (`FUN-1`) and opens the presenter page on the big screen.
+- The operator starts the server, with or without the name of a quiz (`FUN-1`), and opens the presenter page on the big screen.
 - The moderator opens the moderator page on a phone and enters the PIN from the server window.
+- Without a quiz name, the moderator chooses the quiz; the join code then appears on the big screen.
 - Players scan the QR code, enter a name, and appear on the big screen.
 - The moderator presses "Start de quiz"; the first slide appears on every screen.
 
@@ -237,6 +243,7 @@ registration open       per slide:                            final ranking
 - A phone that slept reconnects when its page is visible again and shows the current question.
 - A restarted server resumes the saved game; the pages reconnect without anybody registering again.
 - After the moderator chose another quiz, this needs a restart with that quiz; the server log names it.
+- After a restart without a quiz name, the moderator chooses the same quiz, which resumes its unfinished game.
 - A player who joined with a wrong name can be removed before the start and can register again.
 
 ---

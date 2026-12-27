@@ -12,7 +12,7 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 - Bootstrap: `python scripts/bootstrap-dev-environment.py`.
 - Run fast tests: `python scripts/devops.py test`.
 - Run slow tests: `python scripts/devops.py test --slow`.
-- Start the server: `python scripts/devops.py serve {{quiz}}`, with a name from `node src/cli.js list`.
+- Start the server: `python scripts/devops.py serve {{quiz}}`, with a name from `node src/cli.js list`, or without one.
 - Draw a quiz from a bank: `python scripts/devops.py generate {{bank}} --name {{quiz}} --seed {{number}}`.
 - Run all checks before completing a task:
   ```bash

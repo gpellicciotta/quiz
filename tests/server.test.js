@@ -696,3 +696,90 @@ describe('choosing another quiz', () => {
         expect((await moderate('quizzes')).body.quizzes.map((entry) => entry.name)).toEqual(['other', 'sample']);
     });
 });
+
+describe('starting without a quiz', () => {
+    let quizzes;
+    let unchosen;
+
+    beforeEach(async () => {
+        quizzes = path.join(directory, 'quizzes');
+        await mkdir(quizzes);
+        await writeFile(path.join(quizzes, 'sample.md'), sample);
+        await writeFile(path.join(quizzes, 'broken.md'), '# Broken');
+        const setup = (loaded) => ({ ...loaded, language: 'nl', timeLimit: null, statePath: path.join(directory, `${loaded.name}.json`) });
+        unchosen = { quiz: null, statePath: null, library: createLibrary(quizzes), setup };
+        await quizServer.stop();
+        await startServer(unchosen);
+    });
+
+    it('tells every screen that no quiz is chosen yet and lets nobody join', async () => {
+        const firstView = async (query) => (await openEvents(query)).next();
+        expect(await firstView('role=presenter')).toEqual({ role: 'presenter', stage: 'choosing', language: 'en' });
+        expect(await firstView('role=player&token=old')).toEqual({ role: 'player', stage: 'choosing', language: 'en' });
+        expect(await firstView(`role=moderator&pin=${PIN}`)).toEqual({ role: 'moderator', stage: 'choosing', language: 'en' });
+        expect((await firstView('role=moderator&pin=0')).stage).toBe('unauthorized');
+
+        expect((await fetch(`${baseUrl}/presenter`)).status).toBe(200);
+        expect((await fetch(`${baseUrl}/qr.svg`)).status).toBe(404);
+        const refused = { status: 409, body: { error: 'no-quiz' } };
+        expect(await post('/api/join', { code: 'ABCD', name: 'Ann' })).toEqual(refused);
+        expect(await post('/api/answer', { token: 'old', answer: 'A' })).toEqual(refused);
+        for (const action of ['next', 'back', 'remove', 'reset']) {
+            expect(await moderate(action), action).toEqual(refused);
+        }
+        expect((await moderate('dance')).body.error).toBe('unknown-action');
+        expect((await moderate('check')).status).toBe(200);
+    });
+
+    it('opens registration for the quiz that the moderator chooses, once', async () => {
+        const presenter = await openEvents('role=presenter');
+        await presenter.next();
+        expect((await moderate('quizzes')).body).toEqual({ ok: true, current: null, quizzes: [{ name: 'sample', title: 'Test Quiz' }] });
+        expect((await post('/api/moderator', { pin: '0', action: 'choose', quiz: 'sample' })).body.error).toBe('wrong-pin');
+        expect((await moderate('choose')).body.error).toBe('unknown-quiz');
+        expect((await moderate('choose', { quiz: 'nope' })).body.error).toBe('unknown-quiz');
+        expect((await moderate('choose', { quiz: 'broken' })).body.error).toBe('invalid-quiz');
+        expect(quizServer.game).toBeNull();
+
+        expect(await moderate('choose', { quiz: 'sample' })).toEqual({ status: 200, body: { ok: true } });
+        expect(await presenter.next()).toMatchObject({ stage: 'lobby', quiz: 'sample', quizTitle: 'Test Quiz', language: 'nl', players: [] });
+        await join('Ann');
+        expect((await moderate('choose', { quiz: 'sample' })).body.error).toBe('out-of-sync');
+        expect(quizServer.game.players).toHaveLength(1);
+        expect((await moderate('next', { expected: 'start' })).status).toBe(200);
+    });
+
+    it('plays an uploaded quiz when the folder holds no other', async () => {
+        await rm(path.join(quizzes, 'sample.md'));
+        expect((await moderate('quizzes')).body.quizzes).toEqual([]);
+        expect((await post('/api/quizzes', { pin: PIN, file: 'new-quiz.md', markdown: sample })).status).toBe(200);
+        expect((await moderate('choose', { quiz: 'new-quiz' })).status).toBe(200);
+        expect(quizServer.game.stage).toBe('lobby');
+    });
+
+    it('resumes an unfinished game of the chosen quiz, but not a finished one or with newGame', async () => {
+        const restart = async (options = {}) => {
+            await quizServer.stop();
+            await startServer({ ...unchosen, ...options });
+            expect((await moderate('choose', { quiz: 'sample' })).status).toBe(200);
+        };
+        await moderate('choose', { quiz: 'sample' });
+        const { token } = await join('Ann');
+        await moderate('next', { expected: 'start' });
+        const { code } = quizServer.game;
+
+        await restart();
+        expect(quizServer.game).toMatchObject({ code, stage: 'running', players: [{ name: 'Ann' }] });
+        expect((await (await openEvents(`role=player&token=${token}`)).next()).me.name).toBe('Ann');
+
+        while (quizServer.game.stage !== 'finished') {
+            expect((await moderate('next')).status).toBe(200);
+        }
+        await restart();
+        expect(quizServer.game).toMatchObject({ stage: 'lobby', players: [] });
+
+        await join('Bob');
+        await restart({ newGame: true });
+        expect(quizServer.game.players).toEqual([]);
+    });
+});

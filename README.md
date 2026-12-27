@@ -51,6 +51,8 @@ quiz list
 quiz serve sport-2026
 ```
 
+Run `quiz serve` without a name to let the moderator choose the first quiz on the moderator page.
+
 1. Open the presenter address that the server prints, on the big screen.
 2. Open the moderator address on a phone and enter the PIN that the server prints.
 3. Let the players scan the QR code on the big screen and enter their name.
@@ -66,6 +68,7 @@ quiz serve sport-2026
 - "New game" on the moderator page lets the moderator choose another quiz or upload a new `.md` file.
 - The server saves each game, and a restart resumes it; pass `--new-game` to start again.
 - After choosing another quiz, restart the server with that quiz's name to resume its game.
+- After a restart without a name, choose the same quiz again to resume its unfinished game.
 - Type `q` and press Enter to stop the server.
 - Windows asks once to allow Node.js through the firewall; allow it for private networks.
 

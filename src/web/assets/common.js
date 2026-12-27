@@ -9,7 +9,7 @@ const ERROR_CODES = [
     'wrong-code', 'invalid-name', 'name-taken', 'registration-closed', 'game-full', 'answers-closed',
     'unknown-player', 'wrong-pin', 'no-players', 'out-of-sync', 'finished',
     'no-previous-question', 'already-reopened',
-    'unknown-quiz', 'invalid-quiz', 'invalid-quiz-name', 'quiz-exists', 'quiz-local-images', 'quiz-too-large',
+    'unknown-quiz', 'invalid-quiz', 'invalid-quiz-name', 'quiz-exists', 'quiz-local-images', 'quiz-too-large', 'no-quiz',
 ];
 
 // The server puts the language of the game in the lang attribute of every page.

@@ -61,7 +61,7 @@ const HELP = `${VERSION_LINE}
 ${packageInfo.description}
 
 Usage:
-  quiz serve <quiz> [options]
+  quiz serve [<quiz>] [options]
   quiz export <quiz> [--output <folder>] [--language <code>] [--browser <path>] [--dry-run] [--format text|json]
   quiz list [--format text|json]
   quiz banks list [--format text|json] [--verbose]
@@ -70,7 +70,8 @@ Usage:
   quiz version
 
 Subcommands:
-  serve <quiz>    Start the server for one quiz: a name from "quiz list", or a path to a markdown file.
+  serve [<quiz>]  Start the server for one quiz: a name from "quiz list", or a path to a markdown file.
+                  Without a quiz, the moderator chooses one on the moderator page before players can join.
   export <quiz>   Write two PDF files: the questions, one per page, and a condensed answer list.
   list            List the quizzes in the quizzes directory.
   banks list      List the question banks in the data directory; add --verbose for their templates and tags.
@@ -106,6 +107,7 @@ Exit codes:
 const VERBOSE_HELP = `
 Playing:
   1. Run "quiz serve <quiz>" on the computer that is connected to the big screen.
+     Run "quiz serve" to let the moderator choose the quiz in step 3.
   2. Open the presenter screen address in a browser on that computer.
   3. Open the moderator address on a phone and enter the PIN the server printed.
   4. Players scan the QR code on the presenter screen, or type the address and the code.
@@ -129,6 +131,7 @@ Question banks:
 
 Saved games:
   The server saves the game of each quiz after every change, so a restart continues where it stopped.
+  Without a quiz name, the game continues when the moderator chooses the same quiz, unless it was finished.
   Start with --new-game, or use the new game button on the moderator page, to begin again.
   That button also lets the moderator choose another quiz, or upload a new quiz file.
   After a switch, restart the server with the chosen quiz to resume its game; the game that was left is gone.
@@ -193,9 +196,9 @@ function parseCommandLine(argv) {
     if (command !== 'banks' && positionals.length - 1 > expectedArguments) {
         throw new UsageError(`Unexpected argument "${positionals[expectedArguments + 1]}".`);
     }
-    if (takesQuiz && positionals.length < 2 && !wantsHelp) {
+    if (command === 'export' && positionals.length < 2 && !wantsHelp) {
         const names = listQuizzes(QUIZZES_DIRECTORY).map((quiz) => quiz.name);
-        throw new UsageError(`Name the quiz: quiz ${command} <quiz>.\nAvailable quizzes: ${names.join(', ') || 'none'}.`);
+        throw new UsageError(`Name the quiz: quiz export <quiz>.\nAvailable quizzes: ${names.join(', ') || 'none'}.`);
     }
     const { bankAction, bankName } = command === 'banks' ? parseBanksArguments(positionals, wantsHelp) : {};
     const format = values.format ?? 'text';
@@ -267,10 +270,35 @@ function describeTimeLimit(timeLimit, source) {
     return timeLimit === null ? `none (from ${source})` : `${timeLimit} seconds per question (from ${source})`;
 }
 
+// The lines of the startup message about the quiz and what it decides.
+function describeQuiz({ path: quizPath, quiz }, { statePath, language, timeLimit, mediaDirectory }, options, resumed) {
+    const languageSource = options.language ? '--language' : (quiz.language ? 'the quiz' : 'the default');
+    const timeLimitSource = options.overridesTimeLimit ? '--time-limit' : (quiz.timeLimit === null ? 'the default' : 'the quiz');
+    const questionCount = quiz.slides.filter((slide) => slide.kind === 'question').length;
+    return [
+        `- Quiz: ${quiz.title} (${relativeToCwd(quizPath)}, ${questionCount} questions, ${quiz.slides.length} slides)`,
+        `- Media folder: ${describeMedia(mediaDirectory)}`,
+        `- Language: ${language} (from ${languageSource})`,
+        `- Time limit: ${describeTimeLimit(timeLimit, timeLimitSource)}`,
+        `- State file: ${relativeToCwd(statePath)} (${resumed ? 'resumed the saved game' : 'new game'})`,
+    ];
+}
+
+// The same lines for a server that starts without a quiz.
+function describeNoQuiz({ language }, options) {
+    const stateFile = options.statePath ?? path.join(STATE_DIRECTORY, '<quiz>.json');
+    return [
+        '- Quiz: none yet; the moderator chooses one',
+        `- Language: ${language} (from ${options.language ? '--language' : 'the default, until the quiz names one'})`,
+        `- Time limit: ${options.overridesTimeLimit ? describeTimeLimit(options.timeLimit, '--time-limit') : 'from the chosen quiz'}`,
+        `- State file: ${relativeToCwd(stateFile)}`,
+    ];
+}
+
 async function serve(options, logger) {
     const startedAt = Date.now();
-    const loaded = loadQuiz(QUIZZES_DIRECTORY, options.quizReference);
-    const { quiz } = loaded;
+    // Without a quiz on the command line, the moderator chooses the first one.
+    const loaded = options.quizReference === null ? null : loadQuiz(QUIZZES_DIRECTORY, options.quizReference);
     mkdirSync(options.statePath ? path.dirname(options.statePath) : STATE_DIRECTORY, { recursive: true });
     // What the options and the quiz itself decide; the moderator can switch to another quiz later.
     const setup = ({ name, quiz: chosen, mediaDirectory: media }) => ({
@@ -281,11 +309,7 @@ async function serve(options, logger) {
         language: options.language ?? chosen.language ?? DEFAULT_LANGUAGE,
         timeLimit: options.overridesTimeLimit ? options.timeLimit : chosen.timeLimit,
     });
-    const settings = setup(loaded);
-    const { statePath, language, timeLimit, mediaDirectory } = settings;
-    const languageSource = options.language ? '--language' : (quiz.language ? 'the quiz' : 'the default');
-    const timeLimitSource = options.overridesTimeLimit ? '--time-limit' : (quiz.timeLimit === null ? 'the default' : 'the quiz');
-    const questionCount = quiz.slides.filter((slide) => slide.kind === 'question').length;
+    const settings = loaded ? setup(loaded) : { quiz: null, statePath: null, language: options.language ?? DEFAULT_LANGUAGE };
     const quizServer = createQuizServer({
         ...settings,
         setup,
@@ -304,11 +328,7 @@ async function serve(options, logger) {
     logger.info([
         `Starting ${packageInfo.name} v${packageInfo.version} with configuration:`,
         '- Command: serve',
-        `- Quiz: ${quiz.title} (${relativeToCwd(loaded.path)}, ${questionCount} questions, ${quiz.slides.length} slides)`,
-        `- Media folder: ${describeMedia(mediaDirectory)}`,
-        `- Language: ${language} (from ${languageSource})`,
-        `- Time limit: ${describeTimeLimit(timeLimit, timeLimitSource)}`,
-        `- State file: ${relativeToCwd(statePath)} (${quizServer.resumed ? 'resumed the saved game' : 'new game'})`,
+        ...(loaded ? describeQuiz(loaded, settings, options, quizServer.resumed) : describeNoQuiz(settings, options)),
         `- Port: ${port}`,
         `- Player address: ${quizServer.publicUrl}`,
         `- Log level: ${options.logLevel}`,
@@ -319,7 +339,7 @@ async function serve(options, logger) {
     process.stdout.write([
         '',
         `Presenter screen:  http://localhost:${port}/presenter`,
-        `Players join at:   ${quizServer.publicUrl}  (code ${quizServer.game.code})`,
+        `Players join at:   ${quizServer.publicUrl}  (${quizServer.game ? `code ${quizServer.game.code}` : 'after the moderator chose a quiz'})`,
         `Moderator page:    ${quizServer.publicUrl}/moderator  (PIN ${quizServer.moderatorPin})`,
         '',
         'Type q and press Enter to stop.',

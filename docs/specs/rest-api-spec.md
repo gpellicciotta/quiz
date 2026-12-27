@@ -56,6 +56,7 @@ A failed request returns a JSON object with one machine-readable code:
   - `finished`: the quiz is over and cannot advance.
   - `no-previous-question`: no question comes before the current slide.
   - `already-reopened`: a reopened question is still on the screen.
+  - `no-quiz`: the server started without a quiz, and the moderator has not chosen one yet.
   - `quiz-exists`: a quiz with the uploaded name exists already; an upload never replaces one.
 - `413 Content Too Large`:
   - `quiz-too-large`: the uploaded quiz is larger than 1,000,000 bytes.
@@ -105,6 +106,7 @@ GET /media/{{file}}
 GET /qr.svg
 ```
 - Response: `200 OK` with `image/svg+xml`, encoding the player address with the current join code.
+- Response: `404 Not Found` with `not-found` while no quiz is chosen.
 - The presenter adds a `code` query parameter only to refresh the image after a new game.
 
 ---
@@ -130,7 +132,9 @@ Response: `200 OK` with `text/event-stream`.
 
 ### Shared View Fields
 - `role`: the role the view is for.
-- `stage`: `lobby`, `running`, or `finished`.
+- `stage`: `choosing`, `lobby`, `running`, or `finished`.
+  - `choosing` means that the server started without a quiz; the view then has only `role`, `stage`, and `language`.
+  - A player with any token gets that view, because the chosen quiz can resume the game of the token.
 - `quiz` and `quizTitle`: the name and the title of the quiz; a page loads again when `quiz` changes.
 - `language`: the interface language of the game: `en`, `nl`, `fr`, or `it`; present in every view.
 - `progress`: `{ "question": 3, "questions": 25 }`, the number of questions reached and the total.
@@ -256,7 +260,7 @@ Response: `200 OK`.
 ```json
 { "playerId": "{{player-id}}", "token": "{{player-token}}", "name": "Anna" }
 ```
-Errors: `wrong-code`, `invalid-name`, `name-taken`, `game-full`, `registration-closed`.
+Errors: `no-quiz`, `wrong-code`, `invalid-name`, `name-taken`, `game-full`, `registration-closed`.
 
 ### Submit an Answer
 ```http
@@ -270,7 +274,7 @@ Content-Type: application/json
 
 Response: `200 OK` with `{ "ok": true }`.
 
-Errors: `unknown-player`, `answers-closed`, `invalid-answer`.
+Errors: `no-quiz`, `unknown-player`, `answers-closed`, `invalid-answer`.
 
 ### Moderator Action
 ```http
@@ -281,10 +285,10 @@ Content-Type: application/json
 ```
 Body fields:
 - `pin`: the moderator PIN, required for every action.
-- `action`: `check`, `next`, `back`, `remove`, `quizzes`, or `reset`.
+- `action`: `check`, `next`, `back`, `remove`, `quizzes`, `choose`, or `reset`.
 - `expected`: for `next`, the step the moderator saw; for `back`, the question number the moderator saw; optional.
 - `playerId`: for `remove`, the player to remove.
-- `quiz`: for `reset`, the name of the quiz to play; optional.
+- `quiz`: the name of the quiz to play; required for `choose`, optional for `reset`.
 
 Actions:
 - `check` only verifies the PIN and changes nothing.
@@ -297,12 +301,17 @@ Actions:
   - It works from any slide after the first question, and from the `finished` stage.
 - `remove` removes a player and works only in the `lobby` stage.
 - `quizzes` returns the valid quizzes and the current one: `{ "ok": true, "current", "quizzes": [{ "name", "title" }] }`.
+  - `current` is `null` while no quiz is chosen.
+- `choose` starts the first quiz of a server that started without one.
+  - It resumes the saved game of that quiz, unless that game was finished or the server runs with `--new-game`.
+  - It fails with `out-of-sync` when a quiz is chosen already.
+- While no quiz is chosen, `next`, `back`, `remove`, and `reset` fail with `no-quiz`.
 - `reset` with a `quiz` switches to that quiz; an unknown or invalid quiz leaves the running game as it is.
 - `reset` discards the game and starts a new one with a new join code; all players must join again.
 
 Response: `200 OK` with `{ "ok": true }`.
 
-Errors: `wrong-pin`, `unknown-action`, `no-players`, `out-of-sync`, `finished`, `no-previous-question`, `already-reopened`, `registration-closed`, `unknown-player`, `unknown-quiz`, `invalid-quiz`.
+Errors: `wrong-pin`, `unknown-action`, `no-quiz`, `no-players`, `out-of-sync`, `finished`, `no-previous-question`, `already-reopened`, `registration-closed`, `unknown-player`, `unknown-quiz`, `invalid-quiz`.
 
 ### Upload a Quiz
 ```http

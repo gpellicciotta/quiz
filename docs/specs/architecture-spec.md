@@ -59,6 +59,7 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 ### Command Line
 - [cli.js](../../src/cli.js) parses the arguments and offers the `serve`, `export`, `list`, `banks`, `help`, and `version` subcommands.
 - `quiz serve {{quiz}}` loads one quiz, starts the server, and prints the three addresses, the join code, and the PIN.
+  - Without a quiz, the server has no game and no state file until the moderator chooses one.
 - [network.js](../../src/network.js) picks the home network address that phones can reach, preferring `192.168.*` over virtual adapters.
 - [logger.js](../../src/logger.js) writes log entries to the console and, with `--log-file`, to a file.
 - Typing `q` and Enter stops the server gracefully, as do `SIGINT` and `SIGTERM`.
@@ -238,6 +239,7 @@ Moderator            Server                      Presenter and players
 - At start, the server resumes the saved game when the version and the fingerprint match.
 - The fingerprint is a SHA-256 hash of the slides, so an edited quiz starts a new game.
 - A resumed game keeps the deadline of an open question, and closes the question when it passed meanwhile.
+- The first quiz that the moderator chooses resumes in the same way, unless its saved game was finished.
 - `--new-game` ignores the saved game, and `--state-file` names another file.
 - Choosing another quiz saves the new game and then removes the state file of the quiz that was left.
 - The server resumes the quiz on its command line, so after a switch it logs which quiz to serve.

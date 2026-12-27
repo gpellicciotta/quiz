@@ -477,6 +477,10 @@ html.presenter {
     text-align: center;
 }
 
+.stage-choosing {
+    min-height: 100vh;
+}
+
 .stage h1 {
     font-size: 4rem;
     line-height: 1.1;

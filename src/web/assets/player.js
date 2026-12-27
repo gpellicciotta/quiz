@@ -157,6 +157,16 @@ function onState(next) {
         showJoinForm(t('join.again'));
         return;
     }
+    if (next.stage === 'choosing') {
+        render(
+            el('main', { class: 'page' },
+                el('h1', {}, 'Quiz'),
+                el('div', { class: 'card' }, el('p', { class: 'lead' }, t('choosing'))),
+            ),
+            offlineBanner(),
+        );
+        return;
+    }
     state = next;
     pendingAnswer = null;
     draw();
