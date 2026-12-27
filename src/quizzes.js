@@ -1,15 +1,31 @@
 // The quiz catalog: every markdown file in the quizzes directory is one quiz, named after its file.
 
-import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { MEDIA_URL_PREFIX, parseQuiz, QuizFormatError } from './questions.js';
 
 const QUIZ_EXTENSION = '.md';
+const MAX_UPLOAD_BYTES = 1_000_000;
+const MAX_NAME_LENGTH = 64;
+// The name of an uploaded file: kebab-case, so it can never name another folder.
+const UPLOAD_NAME_RE = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
+// Windows opens a device instead of a file for these names.
+const RESERVED_NAME_RE = /^(?:con|prn|aux|nul|com\d|lpt\d)$/;
 
 export class QuizNotFoundError extends Error {
     constructor(message) {
         super(message);
         this.name = 'QuizNotFoundError';
+    }
+}
+
+/** An uploaded quiz that the library refuses, with a code and sometimes an explanation. */
+export class UploadError extends Error {
+    constructor(code, detail = null) {
+        super(detail ?? code);
+        this.name = 'UploadError';
+        this.code = code;
+        this.detail = detail;
     }
 }
 
@@ -126,4 +142,74 @@ export function loadQuiz(directory, reference) {
     }
     const { quiz, mediaDirectory } = read;
     return { name: name ?? path.basename(quizPath, path.extname(quizPath)), path: quizPath, mediaDirectory, quiz };
+}
+
+function parseUpload(markdown) {
+    let quiz;
+    try {
+        quiz = parseQuiz(markdown);
+    }
+    catch (error) {
+        throw error instanceof QuizFormatError ? new UploadError('invalid-quiz', error.message) : error;
+    }
+    if (imagesOf(quiz).some(({ image }) => image.url.startsWith(MEDIA_URL_PREFIX))) {
+        throw new UploadError('quiz-local-images');
+    }
+    return quiz;
+}
+
+/**
+ * The quizzes that a moderator can choose from, and add to while the server runs.
+ * @param {string} directory the quizzes directory
+ * @param {{ name: string, path: string } | null} [served] the quiz from the command line, which can lie in another folder
+ */
+export function createLibrary(directory, served = null) {
+    function list() {
+        const quizzes = listQuizzes(directory)
+            .filter((quiz) => quiz.error === null && quiz.name !== served?.name)
+            .map(({ name, title }) => ({ name, title }));
+        if (served) {
+            quizzes.push({ name: served.name, title: served.quiz.title });
+        }
+        return quizzes.sort((a, b) => (a.name < b.name ? -1 : 1));
+    }
+
+    /** Loads a quiz by its exact name; a path is no name. */
+    function load(name) {
+        if (served && name === served.name) {
+            return loadQuiz(directory, served.path);
+        }
+        if (!quizNames(directory).includes(name)) {
+            throw new QuizNotFoundError(`Quiz "${name}" not found.`);
+        }
+        return loadQuiz(directory, name);
+    }
+
+    /** Checks an uploaded quiz and stores it as a new file; it never replaces a quiz. */
+    function add(file, markdown) {
+        const name = typeof file === 'string' ? file.match(UPLOAD_NAME_RE)?.[1] : null;
+        if (!name || name.length > MAX_NAME_LENGTH || RESERVED_NAME_RE.test(name)) {
+            throw new UploadError('invalid-quiz-name');
+        }
+        if (typeof markdown !== 'string') {
+            throw new UploadError('invalid-quiz');
+        }
+        if (Buffer.byteLength(markdown) > MAX_UPLOAD_BYTES) {
+            throw new UploadError('quiz-too-large');
+        }
+        if ([...quizNames(directory), served?.name].some((other) => other?.toLowerCase() === name)) {
+            throw new UploadError('quiz-exists');
+        }
+        const quiz = parseUpload(markdown);
+        mkdirSync(directory, { recursive: true });
+        try {
+            writeFileSync(path.join(directory, name + QUIZ_EXTENSION), markdown, { flag: 'wx' });
+        }
+        catch (error) {
+            throw error.code === 'EEXIST' ? new UploadError('quiz-exists') : error;
+        }
+        return { name, title: quiz.title };
+    }
+
+    return { list, load, add };
 }

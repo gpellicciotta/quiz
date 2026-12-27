@@ -7,13 +7,13 @@ The [architecture-spec.md](architecture-spec.md) explains how the screens use it
 ## Scope
 - The interface serves the three quiz pages only; it is not a public or versioned API.
 - It is a small action interface, not a resource-oriented REST API: it has no resource URLs, no paging, and no revisions.
-- Reads happen through one event stream, and writes through three `POST` routes.
+- Reads happen through one event stream, and writes through four `POST` routes.
 
 ---
 
 ## Conventions
 - Base URL: `http://{{host}}:{{port}}`, with port `2512` by default.
-- Request bodies: one JSON object of at most 10,000 bytes.
+- Request bodies: one JSON object of at most 10,000 bytes, or 2,100,000 bytes for a quiz upload.
 - Response bodies: `application/json; charset=utf-8`, except pages, assets, media files, the QR code, and the event stream.
 - Caching: every response carries `Cache-Control: no-store`.
 - Authentication: a player token or the moderator PIN, sent in the body or the query, as each route describes.
@@ -29,17 +29,23 @@ A failed request returns a JSON object with one machine-readable code:
 { "error": "wrong-code" }
 ```
 
+- A refused quiz can add `detail`, an English explanation from the quiz parser, which never tells the correct answer.
+
 - `400 Bad Request`:
   - `invalid-request`: the body is not a JSON object, is too large, or the event stream role is unknown.
   - `invalid-name`: the name is empty or longer than 20 characters.
   - `invalid-answer`: the answer is not the letter of an answer of the current question.
   - `unknown-action`: the moderator action is not known.
+  - `invalid-quiz`: the chosen or uploaded quiz does not parse, or lacks an image.
+  - `invalid-quiz-name`: the uploaded file name is not kebab-case with the extension `.md`.
+  - `quiz-local-images`: the uploaded quiz names image files, which an upload cannot contain.
 - `403 Forbidden`:
   - `wrong-code`: the join code does not match.
   - `wrong-pin`: the moderator PIN does not match.
   - `unknown-player`: no player has this token or this identifier.
 - `404 Not Found`:
   - `not-found`: the path or the method is not served.
+  - `unknown-quiz`: no quiz has the chosen name.
 - `409 Conflict`:
   - `registration-closed`: the quiz has started, so nobody can join or be removed.
   - `name-taken`: another player has this name, ignoring case.
@@ -48,6 +54,9 @@ A failed request returns a JSON object with one machine-readable code:
   - `no-players`: the moderator tried to start without players.
   - `out-of-sync`: the `expected` step is not the game's next step.
   - `finished`: the quiz is over and cannot advance.
+  - `quiz-exists`: a quiz with the uploaded name exists already; an upload never replaces one.
+- `413 Content Too Large`:
+  - `quiz-too-large`: the uploaded quiz is larger than 1,000,000 bytes.
 - `500 Internal Server Error`:
   - `internal-error`: an unexpected failure, which the server logs.
 
@@ -120,7 +129,7 @@ Response: `200 OK` with `text/event-stream`.
 ### Shared View Fields
 - `role`: the role the view is for.
 - `stage`: `lobby`, `running`, or `finished`.
-- `quizTitle`: the title of the quiz.
+- `quiz` and `quizTitle`: the name and the title of the quiz; a page loads again when `quiz` changes.
 - `language`: the interface language of the game: `en`, `nl`, `fr`, or `it`; present in every view.
 - `progress`: `{ "question": 3, "questions": 25 }`, the number of questions reached and the total.
 - `slide`: the current slide, or `null` outside the `running` stage.
@@ -268,9 +277,10 @@ Content-Type: application/json
 ```
 Body fields:
 - `pin`: the moderator PIN, required for every action.
-- `action`: `check`, `next`, `remove`, or `reset`.
+- `action`: `check`, `next`, `remove`, `quizzes`, or `reset`.
 - `expected`: for `next`, the step the moderator saw; optional.
 - `playerId`: for `remove`, the player to remove.
+- `quiz`: for `reset`, the name of the quiz to play; optional.
 
 Actions:
 - `check` only verifies the PIN and changes nothing.
@@ -278,8 +288,24 @@ Actions:
 - `next` with an `expected` step that is no longer the next step fails with `out-of-sync`, which stops a double tap.
   - A `close` that arrives just after the time limit closed the question fails in the same way.
 - `remove` removes a player and works only in the `lobby` stage.
+- `quizzes` returns the valid quizzes and the current one: `{ "ok": true, "current", "quizzes": [{ "name", "title" }] }`.
+- `reset` with a `quiz` switches to that quiz; an unknown or invalid quiz leaves the running game as it is.
 - `reset` discards the game and starts a new one with a new join code; all players must join again.
 
 Response: `200 OK` with `{ "ok": true }`.
 
-Errors: `wrong-pin`, `unknown-action`, `no-players`, `out-of-sync`, `finished`, `registration-closed`, `unknown-player`.
+Errors: `wrong-pin`, `unknown-action`, `no-players`, `out-of-sync`, `finished`, `registration-closed`, `unknown-player`, `unknown-quiz`, `invalid-quiz`.
+
+### Upload a Quiz
+```http
+POST /api/quizzes
+Content-Type: application/json
+
+{ "pin": "{{pin}}", "file": "my-quiz.md", "markdown": "{{quiz-file}}" }
+```
+- The server checks the quiz first, then writes it to the quizzes folder as a new file.
+- The running game goes on; a `reset` with the returned `name` plays the quiz.
+
+Response: `200 OK` with `{ "ok": true, "name": "my-quiz", "title": "{{title}}" }`.
+
+Errors: `wrong-pin`, `invalid-quiz-name`, `invalid-quiz`, `quiz-local-images`, `quiz-exists`, `quiz-too-large`.

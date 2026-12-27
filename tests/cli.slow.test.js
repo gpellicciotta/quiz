@@ -237,6 +237,51 @@ describe('quiz CLI', () => {
         expect(result.stdout).toContain('- Time limit: 5 seconds per question (from --time-limit)');
     });
 
+    it('uploads a quiz to a running server, starts it, and plays a question', async () => {
+        const quizzes = path.join(directory, 'quizzes');
+        await mkdir(quizzes);
+        await copyFile(fixturePath, path.join(quizzes, 'first.md'));
+        const cli = startCli(['serve', 'first', '--port', '0', '--state-file', path.join(directory, 'state.json'), '--moderator-pin', '1357', '--time-limit', '60'],
+            { QUIZ_QUIZZES_DIRECTORY: quizzes });
+        const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
+        const base = new URL('/', presenterUrl);
+        const post = (pathname, body) => fetch(new URL(pathname, base), { method: 'POST', body: JSON.stringify({ pin: '1357', ...body }) });
+        const markdown = '---\nlanguage: it\n---\n\n# Second\n\n# Question 1\n\nWhich?\n\nA. One\nB. Two (Correct)\n';
+        expect((await post('/api/quizzes', { file: 'second.md', markdown })).status).toBe(200);
+        expect(await readFile(path.join(quizzes, 'second.md'), 'utf8')).toBe(markdown);
+        expect((await post('/api/moderator', { action: 'reset', quiz: 'second' })).status).toBe(200);
+
+        const lobby = await firstPresenterView(base);
+        expect(lobby).toMatchObject({ quizTitle: 'Second', language: 'it', stage: 'lobby' });
+        const { token } = await (await post('/api/join', { code: lobby.code, name: 'Anna' })).json();
+        for (const expected of ['start', 'next', 'open']) {
+            expect((await post('/api/moderator', { action: 'next', expected })).status, expected).toBe(200);
+        }
+        expect((await firstPresenterView(base)).remainingMs).toBeGreaterThan(50_000);
+        expect((await post('/api/answer', { token, answer: 'B' })).status).toBe(200);
+        expect((await post('/api/moderator', { action: 'next', expected: 'close' })).status).toBe(200);
+        expect((await firstPresenterView(base)).players[0]).toMatchObject({ name: 'Anna', score: 1 });
+
+        cli.child.stdin.write('q\n');
+        expect((await cli.exited).code).toBe(0);
+    });
+
+    it('keeps the language of --language when the moderator chooses another quiz', async () => {
+        const quizzes = path.join(directory, 'quizzes');
+        await mkdir(quizzes);
+        await copyFile(fixturePath, path.join(quizzes, 'first.md'));
+        await writeFile(path.join(quizzes, 'second.md'), '---\nlanguage: it\n---\n\n# Second\n\n# Question 1\n\nWhich?\n\nA. One\nB. Two (Correct)\n');
+        const cli = startCli(['serve', 'first', '--port', '0', '--state-file', path.join(directory, 'state.json'), '--moderator-pin', '1357', '--language', 'fr'],
+            { QUIZ_QUIZZES_DIRECTORY: quizzes });
+        const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
+        const base = new URL('/', presenterUrl);
+        const body = JSON.stringify({ pin: '1357', action: 'reset', quiz: 'second' });
+        expect((await fetch(new URL('/api/moderator', base), { method: 'POST', body })).status).toBe(200);
+        expect(await firstPresenterView(base)).toMatchObject({ quizTitle: 'Second', language: 'fr' });
+        cli.child.stdin.write('q\n');
+        expect((await cli.exited).code).toBe(0);
+    });
+
     it('serves a quiz that mixes two, four and six answers per question', async () => {
         const answers = (count, correct) => 'ABCDEF'.slice(0, count).split('')
             .map((letter) => `${letter}. Answer ${letter}${letter === correct ? ' (Correct)' : ''}`).join('\n');

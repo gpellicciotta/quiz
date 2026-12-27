@@ -8,6 +8,7 @@ const RECONNECT_DELAY_MS = 2000;
 const ERROR_CODES = [
     'wrong-code', 'invalid-name', 'name-taken', 'registration-closed', 'game-full', 'answers-closed',
     'unknown-player', 'wrong-pin', 'no-players', 'out-of-sync', 'finished',
+    'unknown-quiz', 'invalid-quiz', 'invalid-quiz-name', 'quiz-exists', 'quiz-local-images', 'quiz-too-large',
 ];
 
 // The server puts the language of the game in the lang attribute of every page.
@@ -66,10 +67,14 @@ export async function postJson(url, body) {
     if (!response.ok) {
         const error = new Error(data.error ?? 'request-failed');
         error.code = data.error;
+        error.detail = data.detail ?? null;
         throw error;
     }
     return data;
 }
+
+// The quiz of the first view; the pictures of another quiz can have the same addresses.
+let shownQuiz = null;
 
 /**
  * Listens to the game state the server pushes.
@@ -97,6 +102,12 @@ export function connectEvents(url, onState) {
                 location.reload();
                 return;
             }
+            // The moderator chose another quiz: load the page again, so no picture of the old quiz stays.
+            if (view.quiz && shownQuiz && view.quiz !== shownQuiz) {
+                location.reload();
+                return;
+            }
+            shownQuiz = view.quiz ?? shownQuiz;
             onState(view);
         };
         source.onerror = () => {

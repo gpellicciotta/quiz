@@ -62,7 +62,9 @@ quiz serve sport-2026
 - A closed question shows the correct answer and updates the ranking on the big screen.
 - The moderator page never shows a correct answer, so the moderator can play in a second browser tab.
 - The screens use the language the quiz names, or English; `--language fr` picks another one.
+- "New game" on the moderator page lets the moderator choose another quiz or upload a new `.md` file.
 - The server saves each game, and a restart resumes it; pass `--new-game` to start again.
+- After choosing another quiz, restart the server with that quiz's name to resume its game.
 - Type `q` and press Enter to stop the server.
 - Windows asks once to allow Node.js through the firewall; allow it for private networks.
 

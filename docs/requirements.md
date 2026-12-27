@@ -24,6 +24,7 @@ Scope and requirements of the quiz project.
 - `FUN-10`: The three screens use one language per game: English, Dutch, French, or Italian, with English as the default.
 - `FUN-11`: The operator can export a quiz as a PDF with one question per page and a PDF with a condensed answer list.
 - `FUN-12`: With a time limit, the presenter screen counts down and the server closes the question when the time is up.
+- `FUN-13`: The moderator chooses the quiz when starting a new game, and can upload a new quiz file for it.
 
 ---
 

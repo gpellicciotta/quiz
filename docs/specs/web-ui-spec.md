@@ -192,11 +192,17 @@ registration open       per slide:                            final ranking
   - "Volgende": moves to the next slide.
   - "Toon de eindstand": ends the quiz after the last slide.
 - Player list: in the lobby, each name has a "Verwijder" button; afterwards it is the ranking (`FUN-9`).
-- Reset button: "Nieuw spel" asks for a second tap within 4 seconds, then starts a new game.
+- Reset button: "Nieuw spel" opens the quiz choice (`FUN-13`):
+  - A list of the valid quizzes by title and name, with the current quiz selected.
+  - A file field that uploads one `.md` file of at most 1 MB, adds it to the list, and selects it.
+  - A message after an upload: the title of the added quiz, or the reason of the refusal.
+  - "Start een nieuw spel" asks for a second tap within 4 seconds, then starts the selected quiz.
+  - "Annuleer" closes the choice; the running game goes on until the second tap.
 
 ### Moderator Behavior
 - The page never shows the question text, the answers, or a correct answer (`FUN-8`).
 - The action button is disabled while a step is in progress.
+- Every page loads again when the moderator chose another quiz, so no picture of the old quiz stays.
 - A double tap cannot skip a step: the server rejects a step that the page no longer shows.
 - A new game gets a new join code, and all players must register again.
 
@@ -220,6 +226,7 @@ registration open       per slide:                            final ranking
 ### Recovering From Trouble
 - A phone that slept reconnects when its page is visible again and shows the current question.
 - A restarted server resumes the saved game; the pages reconnect without anybody registering again.
+- After the moderator chose another quiz, this needs a restart with that quiz; the server log names it.
 - A player who joined with a wrong name can be removed before the start and can register again.
 
 ---

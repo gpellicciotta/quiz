@@ -5,7 +5,7 @@ import { connectEvents, el, errorMessage, offlineBanner, plural, postJson, ranki
 
 const PIN_KEY = 'quiz-moderator-pin';
 const RESET_CONFIRM_MS = 4000;
-
+const MAX_UPLOAD_BYTES = 1_000_000;
 
 let pin = localStorage.getItem(PIN_KEY);
 let events = null;
@@ -14,6 +14,8 @@ let busy = false;
 let notice = null;
 let confirmingReset = false;
 let resetTimer = null;
+// The open quiz choice: { quizzes, selected, message, error }, or null.
+let choice = null;
 
 function showPinForm(message = null) {
     const error = el('p', { class: 'form-error', role: 'alert' }, message);
@@ -85,23 +87,109 @@ function statusLines() {
     return [slide.title, phases[slide.phase]];
 }
 
-function resetButton() {
-    function onClick() {
-        if (!confirmingReset) {
-            confirmingReset = true;
-            resetTimer = setTimeout(() => {
-                confirmingReset = false;
-                draw();
-            }, RESET_CONFIRM_MS);
-            draw();
-            return;
-        }
-        clearTimeout(resetTimer);
-        confirmingReset = false;
-        act('reset');
+function stopConfirming() {
+    clearTimeout(resetTimer);
+    confirmingReset = false;
+}
+
+async function openChoice() {
+    try {
+        const { quizzes, current } = await postJson('/api/moderator', { pin, action: 'quizzes' });
+        notice = null;
+        choice = { quizzes, selected: current, message: null, error: null };
     }
-    return el('button', { class: confirmingReset ? 'danger confirm' : 'danger', type: 'button', onclick: onClick },
-        confirmingReset ? t('reset.confirm') : t('reset.button'));
+    catch (failure) {
+        notice = errorMessage(failure);
+    }
+    draw();
+    document.querySelector('.quiz-choice')?.scrollIntoView({ block: 'nearest' });
+}
+
+function closeChoice() {
+    stopConfirming();
+    choice = null;
+    draw();
+}
+
+async function uploadQuiz(file) {
+    stopConfirming();
+    let message = null;
+    let error = null;
+    let added = null;
+    try {
+        if (file.size > MAX_UPLOAD_BYTES) {
+            throw Object.assign(new Error('quiz-too-large'), { code: 'quiz-too-large' });
+        }
+        added = await postJson('/api/quizzes', { pin, file: file.name, markdown: await file.text() });
+        message = t('choice.uploaded', { title: added.title });
+    }
+    catch (failure) {
+        error = [errorMessage(failure), failure.detail].filter(Boolean).join(' ');
+    }
+    if (!choice) {
+        return;
+    }
+    if (added) {
+        const others = choice.quizzes.filter((quiz) => quiz.name !== added.name);
+        choice.quizzes = [{ name: added.name, title: added.title }, ...others];
+        choice.selected = added.name;
+    }
+    Object.assign(choice, { message, error });
+    draw();
+}
+
+async function startNewGame() {
+    if (!confirmingReset) {
+        confirmingReset = true;
+        resetTimer = setTimeout(() => {
+            confirmingReset = false;
+            draw();
+        }, RESET_CONFIRM_MS);
+        draw();
+        return;
+    }
+    const { selected } = choice;
+    closeChoice();
+    await act('reset', { quiz: selected });
+}
+
+function quizOption({ name, title }) {
+    return el('label', { class: 'quiz-option' },
+        el('input', {
+            type: 'radio',
+            name: 'quiz',
+            value: name,
+            checked: name === choice.selected,
+            onchange: () => {
+                stopConfirming();
+                choice.selected = name;
+                draw();
+            },
+        }),
+        el('span', {}, title, el('span', { class: 'muted quiz-name' }, name)),
+    );
+}
+
+// The start of a new game: choose a quiz or upload one, then confirm.
+function newGame() {
+    if (!choice) {
+        return el('button', { class: 'danger', type: 'button', disabled: busy, onclick: openChoice }, t('reset.button'));
+    }
+    return el('section', { class: 'card quiz-choice' },
+        el('fieldset', {},
+            el('legend', { class: 'lead' }, t('choice.title')),
+            choice.quizzes.map(quizOption),
+        ),
+        el('label', { class: 'upload' },
+            t('choice.upload'),
+            el('input', { type: 'file', accept: '.md', onchange: (event) => event.target.files[0] && uploadQuiz(event.target.files[0]) }),
+        ),
+        choice.message && el('p', { role: 'status' }, choice.message),
+        choice.error && el('p', { class: 'form-error', role: 'alert' }, choice.error),
+        el('button', { class: confirmingReset ? 'danger confirm start-game' : 'danger start-game', type: 'button', disabled: busy, onclick: startNewGame },
+            confirmingReset ? t('reset.confirm') : t('choice.start')),
+        el('button', { class: 'small', type: 'button', onclick: closeChoice }, t('choice.cancel')),
+    );
 }
 
 function playerList() {
@@ -145,7 +233,7 @@ function draw() {
             notice && el('p', { class: 'form-error', role: 'alert' }, notice),
             el('h2', {}, state.stage === 'lobby' ? t('heading.players') : t('heading.ranking')),
             playerList(),
-            resetButton(),
+            newGame(),
         ),
         offlineBanner(),
     );

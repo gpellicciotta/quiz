@@ -1,10 +1,10 @@
-import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { QuizFormatError } from '../src/questions.js';
-import { listQuizzes, loadQuiz, QuizNotFoundError } from '../src/quizzes.js';
+import { createLibrary, listQuizzes, loadQuiz, QuizNotFoundError, UploadError } from '../src/quizzes.js';
 
 const fixturePath = fileURLToPath(new URL('./fixtures/sample-quiz.md', import.meta.url));
 const realQuizzes = fileURLToPath(new URL('../quizzes/', import.meta.url));
@@ -123,5 +123,72 @@ describe('local answer images', () => {
         await writeFile(path.join(directory, 'flags', 'flag-de.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
         const answers = loadQuiz(directory, 'flags').quiz.slides[1].answers;
         expect(answers.map((answer) => answer.image.url)).toEqual(['/media/flag-be.svg', '/media/flag-de.svg']);
+    });
+});
+
+describe('createLibrary', () => {
+    const VALID = '# New\n\n# Vraag 1\n\nWhich?\n\nA. One (Correct)\nB. Two\n';
+
+    function uploadCode(library, file, markdown) {
+        try {
+            library.add(file, markdown);
+        }
+        catch (error) {
+            expect(error).toBeInstanceOf(UploadError);
+            return error.code;
+        }
+        return null;
+    }
+
+    it('lists the valid quizzes by name, title, and nothing that reveals an answer', () => {
+        expect(createLibrary(directory).list()).toEqual([
+            { name: 'another-one', title: 'Test Quiz' },
+            { name: 'sample', title: 'Test Quiz' },
+        ]);
+    });
+
+    it('keeps a quiz that was loaded from another folder', async () => {
+        const elsewhere = path.join(directory, 'elsewhere');
+        await mkdir(elsewhere);
+        await writeFile(path.join(elsewhere, 'mine.md'), VALID);
+        const library = createLibrary(directory, loadQuiz(directory, path.join(elsewhere, 'mine.md')));
+        expect(library.list().map((quiz) => quiz.name)).toEqual(['another-one', 'mine', 'sample']);
+        expect(library.load('mine').quiz.title).toBe('New');
+    });
+
+    it('loads by exact name only, never by path', () => {
+        const library = createLibrary(directory);
+        expect(library.load('sample').quiz.title).toBe('Test Quiz');
+        for (const name of ['nope', path.join(directory, 'sample.md'), '../sample', '', null, 5]) {
+            expect(() => library.load(name), String(name)).toThrow(QuizNotFoundError);
+        }
+        expect(() => library.load('broken')).toThrow(QuizFormatError);
+    });
+
+    it('stores a valid upload under its file name', async () => {
+        const library = createLibrary(directory);
+        expect(library.add('my-quiz-2.md', VALID)).toEqual({ name: 'my-quiz-2', title: 'New' });
+        expect(await readFile(path.join(directory, 'my-quiz-2.md'), 'utf8')).toBe(VALID);
+        expect(library.list().map((quiz) => quiz.name)).toContain('my-quiz-2');
+    });
+
+    it('refuses a bad name, an existing name, a broken quiz, local images, and a large file, and writes nothing', async () => {
+        const library = createLibrary(directory);
+        const before = await readdir(directory);
+        for (const file of ['../evil.md', 'a/b.md', 'a\\b.md', 'C:x.md', 'My Quiz.md', '.md', 'quiz.txt', 'con.md', '-a.md', `${'a'.repeat(80)}.md`, null]) {
+            expect(uploadCode(library, file, VALID), String(file)).toBe('invalid-quiz-name');
+        }
+        expect(uploadCode(library, 'sample.md', VALID)).toBe('quiz-exists');
+        expect(uploadCode(library, 'new.md', '# New\n\nNo questions.\n')).toBe('invalid-quiz');
+        expect(uploadCode(library, 'new.md', null)).toBe('invalid-quiz');
+        expect(uploadCode(library, 'new.md', VALID.replace('B. Two', 'B. ![x](two.png)'))).toBe('quiz-local-images');
+        expect(uploadCode(library, 'new.md', VALID + 'é'.repeat(500_000))).toBe('quiz-too-large');
+        expect(await readdir(directory)).toEqual(before);
+        expect(await readFile(path.join(directory, 'sample.md'), 'utf8')).toBe(await readFile(fixturePath, 'utf8'));
+    });
+
+    it('explains what is wrong with a broken quiz', () => {
+        expect(() => createLibrary(directory).add('new.md', '# New\n\n# Vraag 1 - Sum\n\nWhich?\n\nA. One\nB. Two\n'))
+            .toThrow(expect.objectContaining({ code: 'invalid-quiz', detail: expect.stringContaining('"Vraag 1 - Sum" needs exactly one answer marked') }));
     });
 });

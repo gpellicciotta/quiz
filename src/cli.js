@@ -13,7 +13,7 @@ import { createLogger, LOG_LEVELS } from './logger.js';
 import { pickLanAddress } from './network.js';
 import { BrowserError, findBrowser, ImageError, loadImages, OutputError, plannedFiles, writePdfs } from './pdf.js';
 import { MAX_TIME_LIMIT, MIN_TIME_LIMIT, parseTimeLimit, QuizFormatError } from './questions.js';
-import { listQuizzes, loadQuiz, QuizNotFoundError } from './quizzes.js';
+import { createLibrary, listQuizzes, loadQuiz, QuizNotFoundError } from './quizzes.js';
 import { createQuizServer, listMediaFiles } from './server.js';
 
 const EXIT_OK = 0;
@@ -22,7 +22,8 @@ const EXIT_USAGE = 2;
 
 const PROJECT_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const DEFAULT_PORT = 2512;
-const QUIZZES_DIRECTORY = path.join(PROJECT_ROOT, 'quizzes');
+// The tests use quizzes of their own through this undocumented variable.
+const QUIZZES_DIRECTORY = process.env.QUIZ_QUIZZES_DIRECTORY ? path.resolve(process.env.QUIZ_QUIZZES_DIRECTORY) : path.join(PROJECT_ROOT, 'quizzes');
 const STATE_DIRECTORY = path.join(PROJECT_ROOT, 'work', 'games');
 const PDF_DIRECTORY = path.join(PROJECT_ROOT, 'work', 'pdf');
 // The tests point the bank commands at fixture banks through this undocumented variable.
@@ -129,6 +130,8 @@ Question banks:
 Saved games:
   The server saves the game of each quiz after every change, so a restart continues where it stopped.
   Start with --new-game, or use the new game button on the moderator page, to begin again.
+  That button also lets the moderator choose another quiz, or upload a new quiz file.
+  After a switch, restart the server with the chosen quiz to resume its game; the game that was left is gone.
 
 Languages:
   The screens use one language per game: ${LANGUAGES.join(', ')}.
@@ -268,22 +271,27 @@ async function serve(options, logger) {
     const startedAt = Date.now();
     const loaded = loadQuiz(QUIZZES_DIRECTORY, options.quizReference);
     const { quiz } = loaded;
-    const statePath = options.statePath ?? path.join(STATE_DIRECTORY, `${loaded.name}.json`);
-    mkdirSync(path.dirname(statePath), { recursive: true });
-    const language = options.language ?? quiz.language ?? DEFAULT_LANGUAGE;
+    mkdirSync(options.statePath ? path.dirname(options.statePath) : STATE_DIRECTORY, { recursive: true });
+    // What the options and the quiz itself decide; the moderator can switch to another quiz later.
+    const setup = ({ name, quiz: chosen, mediaDirectory: media }) => ({
+        name,
+        quiz: chosen,
+        mediaDirectory: media,
+        statePath: options.statePath ?? path.join(STATE_DIRECTORY, `${name}.json`),
+        language: options.language ?? chosen.language ?? DEFAULT_LANGUAGE,
+        timeLimit: options.overridesTimeLimit ? options.timeLimit : chosen.timeLimit,
+    });
+    const settings = setup(loaded);
+    const { statePath, language, timeLimit, mediaDirectory } = settings;
     const languageSource = options.language ? '--language' : (quiz.language ? 'the quiz' : 'the default');
-    const timeLimit = options.overridesTimeLimit ? options.timeLimit : quiz.timeLimit;
     const timeLimitSource = options.overridesTimeLimit ? '--time-limit' : (quiz.timeLimit === null ? 'the default' : 'the quiz');
     const questionCount = quiz.slides.filter((slide) => slide.kind === 'question').length;
-    const { mediaDirectory } = loaded;
     const quizServer = createQuizServer({
-        quiz,
-        statePath,
+        ...settings,
+        setup,
+        library: createLibrary(QUIZZES_DIRECTORY, loaded),
         moderatorPin: options.moderatorPin,
         newGame: options.newGame,
-        language,
-        mediaDirectory,
-        timeLimit,
         logger,
     });
 

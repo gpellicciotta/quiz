@@ -4,7 +4,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createLogger } from '../src/logger.js';
 import { parseQuiz } from '../src/questions.js';
-import { loadQuiz } from '../src/quizzes.js';
+import { createLibrary, loadQuiz } from '../src/quizzes.js';
 import { createQuizServer } from '../src/server.js';
 
 const sample = await readFile(new URL('./fixtures/sample-quiz.md', import.meta.url), 'utf8');
@@ -534,5 +534,122 @@ describe('the time limit', () => {
         await openFirstQuestion();
         await restart({});
         expect(quizServer.game).toMatchObject({ questionPhase: 'open', closesAt: null });
+    });
+});
+
+describe('choosing another quiz', () => {
+    const OTHER = '---\nlanguage: fr\n---\n\n# Other quiz\n\n# Question 1\n\nWhich?\n\n![x](q01.svg)\n\nA. One (Correct)\nB. Two\n';
+    const UPLOAD = '# Uploaded\n\n# Question 1\n\nWhich?\n\nA. Secret one (Correct)\nB. Two\n';
+    let quizzes;
+    let library;
+    const setup = (loaded) => ({
+        ...loaded,
+        language: loaded.quiz.language ?? 'en',
+        timeLimit: null,
+        statePath: path.join(directory, `${loaded.name}.json`),
+    });
+
+    beforeEach(async () => {
+        quizzes = path.join(directory, 'quizzes');
+        await mkdir(path.join(quizzes, 'other'), { recursive: true });
+        await writeFile(path.join(quizzes, 'sample.md'), sample);
+        await writeFile(path.join(quizzes, 'other.md'), OTHER);
+        await writeFile(path.join(quizzes, 'other', 'q01.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+        await writeFile(path.join(quizzes, 'broken.md'), '# Broken');
+        library = createLibrary(quizzes);
+        await quizServer.stop();
+        await startServer({ ...setup(library.load('sample')), library, setup });
+    });
+
+    it('offers the valid quizzes and names the current one, for the moderator only', async () => {
+        expect(await moderate('quizzes')).toEqual({ status: 200, body: {
+            ok: true,
+            current: 'sample',
+            quizzes: [{ name: 'other', title: 'Other quiz' }, { name: 'sample', title: 'Test Quiz' }],
+        } });
+        expect((await post('/api/moderator', { pin: '0', action: 'quizzes' })).body).toEqual({ error: 'wrong-pin' });
+    });
+
+    it('starts the chosen quiz with its slides, media, language, and state file under a new code', async () => {
+        const { token } = await join('Ann');
+        const presenter = await openEvents('role=presenter');
+        const oldCode = (await presenter.next()).code;
+        expect((await fetch(`${baseUrl}/media/q01.svg`)).status).toBe(404);
+
+        expect(await moderate('reset', { quiz: 'other' })).toEqual({ status: 200, body: { ok: true } });
+        const view = await presenter.next();
+        expect(view).toMatchObject({ stage: 'lobby', quiz: 'other', quizTitle: 'Other quiz', language: 'fr', players: [] });
+        expect(view.code).not.toBe(oldCode);
+        expect((await fetch(`${baseUrl}/media/q01.svg`)).status).toBe(200);
+        expect(await (await fetch(`${baseUrl}/`)).text()).toContain('<html lang="fr"');
+        expect((await post('/api/answer', { token, answer: 'A' })).body.error).toBe('unknown-player');
+
+        await join('Bob');
+        expect(JSON.parse(await readFile(path.join(directory, 'other.json'), 'utf8')).game.players[0].name).toBe('Bob');
+
+        expect((await moderate('reset')).status).toBe(200);
+        expect((await moderate('quizzes')).body.current).toBe('other');
+    });
+
+    it('resumes the game of the chosen quiz after a restart, and never the game that the moderator left', async () => {
+        await join('Ann');
+        const oldCode = quizServer.game.code;
+        expect((await moderate('reset', { quiz: 'other' })).status).toBe(200);
+        await join('Bob');
+        const { code } = quizServer.game;
+
+        await quizServer.stop();
+        await startServer({ ...setup(library.load('sample')), library, setup });
+        expect(quizServer.resumed).toBe(false);
+        expect(quizServer.game.code).not.toBe(oldCode);
+        expect(quizServer.game.players).toEqual([]);
+
+        await quizServer.stop();
+        await startServer({ ...setup(library.load('other')), library, setup });
+        expect(quizServer.resumed).toBe(true);
+        expect(quizServer.game).toMatchObject({ code, players: [{ name: 'Bob' }] });
+    });
+
+    it('keeps the game when every quiz shares one state file', async () => {
+        const statePath = path.join(directory, 'shared.json');
+        const shared = (loaded) => ({ ...setup(loaded), statePath });
+        await quizServer.stop();
+        await startServer({ ...shared(library.load('sample')), library, setup: shared });
+        expect((await moderate('reset', { quiz: 'other' })).status).toBe(200);
+        expect(JSON.parse(await readFile(statePath, 'utf8')).game.code).toBe(quizServer.game.code);
+    });
+
+    it('keeps the running game when the chosen quiz is unknown or invalid', async () => {
+        await join('Ann');
+        const { code } = quizServer.game;
+        expect(await moderate('reset', { quiz: 'nope' })).toEqual({ status: 404, body: { error: 'unknown-quiz' } });
+        expect(await moderate('reset', { quiz: '../other' })).toEqual({ status: 404, body: { error: 'unknown-quiz' } });
+        expect(await moderate('reset', { quiz: 'broken' })).toMatchObject({ status: 400, body: { error: 'invalid-quiz' } });
+        expect(quizServer.game).toMatchObject({ code, players: [{ name: 'Ann' }] });
+    });
+
+    it('stores an upload, offers it, and leaves the running game alone', async () => {
+        const { code } = quizServer.game;
+        // Larger than a normal request body may be.
+        const markdown = `${UPLOAD}\n# Notes\n\n${'Long text. '.repeat(3000)}\n`;
+        expect(await post('/api/quizzes', { pin: PIN, file: 'new-quiz.md', markdown }))
+            .toEqual({ status: 200, body: { ok: true, name: 'new-quiz', title: 'Uploaded' } });
+        expect(quizServer.game.code).toBe(code);
+        expect((await moderate('quizzes')).body.quizzes.map((entry) => entry.name)).toEqual(['new-quiz', 'other', 'sample']);
+        expect((await moderate('reset', { quiz: 'new-quiz' })).status).toBe(200);
+    });
+
+    it('refuses an upload without the PIN or with a problem, without revealing an answer', async () => {
+        const upload = (body) => post('/api/quizzes', { pin: PIN, file: 'new-quiz.md', markdown: UPLOAD, ...body });
+        expect(await upload({ pin: '0000' })).toEqual({ status: 403, body: { error: 'wrong-pin' } });
+        expect(await upload({ file: '../new-quiz.md' })).toEqual({ status: 400, body: { error: 'invalid-quiz-name' } });
+        expect(await upload({ file: 'other.md' })).toEqual({ status: 409, body: { error: 'quiz-exists' } });
+        expect(await upload({ markdown: UPLOAD + 'x'.repeat(1_000_000) })).toEqual({ status: 413, body: { error: 'quiz-too-large' } });
+        // JSON writes each of these characters as six, so the request itself is too large.
+        expect(await upload({ markdown: UPLOAD + '\u0001'.repeat(400_000) })).toEqual({ status: 413, body: { error: 'quiz-too-large' } });
+        const invalid = await upload({ markdown: UPLOAD.replace('B. Two', 'B. Two (Correct)') });
+        expect(invalid).toMatchObject({ status: 400, body: { error: 'invalid-quiz', detail: expect.stringContaining('Question 1') } });
+        expect(JSON.stringify(invalid)).not.toContain('Secret');
+        expect((await moderate('quizzes')).body.quizzes.map((entry) => entry.name)).toEqual(['other', 'sample']);
     });
 });

@@ -70,7 +70,9 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - The parser turns a local image reference into `/media/{{file}}` and reads no files.
 - Loading or listing a quiz fails when its media folder lacks a local image that a question or answer names.
 - The game rules handle two to six answers per question; the quiz format yields four.
-- The server parses the quiz once at start and keeps the slides in memory.
+- The server parses the quiz at start, and again when the moderator chooses one, and keeps the slides in memory.
+- `createLibrary` offers the valid quizzes to the moderator, loads them by exact name, and stores uploads.
+  - An upload must parse, have a kebab-case name, name no local images, and not exist yet.
 
 ### PDF Export
 - [pdf-document.js](../../src/pdf-document.js) renders the questions or the answers as one self-contained HTML page, as a pure function.
@@ -123,6 +125,7 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - It keeps one open event stream per connected screen and pushes views over it.
 - It keeps one timer for the open question; every change of the game replaces or clears that timer.
 - The time limit comes from `--time-limit`, else from the front matter of the quiz, else there is none.
+- Choosing another quiz replaces the slides, media folder, language, time limit, and state file together.
 - The `qrcode-generator` package draws the QR code and is the only runtime dependency.
 
 ### Web Pages
@@ -199,7 +202,7 @@ Moderator            Server                      Presenter and players
 ---
 
 ## Data Storage
-- Quiz content: markdown files in [quizzes/](../../quizzes/), read-only for the server and under version control.
+- Quiz content: markdown files in [quizzes/](../../quizzes/), under version control; the server only adds uploaded files.
 - Quiz media: the image files in `quizzes/{{quiz}}/`, beside the quiz file; a quiz without that folder has no media.
   - The folder is flat; the server serves only lowercase file names with an image extension.
   - [quizzes.js](../../src/quizzes.js) derives the folder from the quiz file path; [cli.js](../../src/cli.js) names it at startup.
@@ -231,6 +234,8 @@ Moderator            Server                      Presenter and players
 - The fingerprint is a SHA-256 hash of the slides, so an edited quiz starts a new game.
 - A resumed game keeps the deadline of an open question, and closes the question when it passed meanwhile.
 - `--new-game` ignores the saved game, and `--state-file` names another file.
+- Choosing another quiz saves the new game and then removes the state file of the quiz that was left.
+- The server resumes the quiz on its command line, so after a switch it logs which quiz to serve.
 - Scores are not stored; the server computes them from the answers and the slides.
 
 ---
@@ -248,5 +253,6 @@ Moderator            Server                      Presenter and players
 ## Limits
 - One server runs one game of one quiz at a time.
 - A game takes at most 12 players, with names of at most 20 characters.
-- A request body is limited to 10,000 bytes.
+- A request body is limited to 10,000 bytes, and an uploaded quiz to 1,000,000 bytes.
+- The server reads a request before it checks the PIN, so anybody on the network can send 2,100,000 bytes.
 - The views are small enough to send whole; the design does not target large audiences.

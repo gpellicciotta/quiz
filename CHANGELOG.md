@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v2.1.0-pre
+- FrontEnd: The moderator can choose the quiz for a new game, and upload a new quiz file from the moderator page.
 - Content: Added a quiz about the Belgian traffic rules and four country quizzes: flags, capitals, maps, and a mix.
 - FrontEnd: With a time limit, the presenter screen counts down and each question closes by itself when the time is up.
 - CLI: Added `--time-limit {{seconds}}` to `quiz serve`, and `time-limit` to the front matter of a quiz.

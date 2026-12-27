@@ -1,7 +1,7 @@
 // HTTP server: serves the three screens, accepts actions and pushes the game state with server-sent events.
 
 import { createHash, randomBytes, randomInt } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { lstat, readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
@@ -21,7 +21,8 @@ import {
     submitAnswer,
 } from './game.js';
 import { DEFAULT_LANGUAGE } from './languages.js';
-import { MEDIA_NAME_RE, MEDIA_URL_PREFIX } from './questions.js';
+import { MEDIA_NAME_RE, MEDIA_URL_PREFIX, QuizFormatError } from './questions.js';
+import { QuizNotFoundError, UploadError } from './quizzes.js';
 
 const WEB_ROOT = fileURLToPath(new URL('./web/', import.meta.url));
 
@@ -53,6 +54,8 @@ const CODE_ALPHABET = 'ABCDEFGHJKLMNPRSTUVWXYZ';
 const CODE_LENGTH = 4;
 const STATE_VERSION = 1;
 const MAX_BODY_BYTES = 10_000;
+// JSON can double the size of a quiz of 1 MB; the library checks the size of the quiz itself.
+const MAX_UPLOAD_BODY_BYTES = 2_100_000;
 const HEARTBEAT_MS = 20_000;
 
 const STATUS_BY_ERROR = {
@@ -60,17 +63,23 @@ const STATUS_BY_ERROR = {
     'invalid-name': 400,
     'invalid-answer': 400,
     'unknown-action': 400,
+    'invalid-quiz': 400,
+    'invalid-quiz-name': 400,
+    'quiz-local-images': 400,
     'wrong-code': 403,
     'wrong-pin': 403,
     'unknown-player': 403,
     'not-found': 404,
+    'unknown-quiz': 404,
+    'quiz-too-large': 413,
 };
 const DEFAULT_ERROR_STATUS = 409;
 
 class RequestError extends Error {
-    constructor(code) {
+    constructor(code, detail = null) {
         super(code);
         this.code = code;
+        this.detail = detail;
     }
 }
 
@@ -134,15 +143,18 @@ export function listMediaFiles(directory) {
         .sort();
 }
 
-async function readJsonBody(request) {
+async function readJsonBody(request, maxBytes = MAX_BODY_BYTES, tooLargeCode = 'invalid-request') {
     const chunks = [];
     let size = 0;
     for await (const chunk of request) {
         size += chunk.length;
-        if (size > MAX_BODY_BYTES) {
-            throw new RequestError('invalid-request');
+        if (size <= maxBytes) {
+            chunks.push(chunk);
         }
-        chunks.push(chunk);
+    }
+    // Reads the rest without keeping it: leaving the loop early closes the connection before the answer is sent.
+    if (size > maxBytes) {
+        throw new RequestError(tooLargeCode);
     }
     try {
         const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
@@ -159,26 +171,32 @@ async function readJsonBody(request) {
 /**
  * @param {object} options
  * @param {{ title: string, slides: object[] }} options.quiz parsed quiz
+ * @param {string} [options.name] name of the quiz
  * @param {string} options.statePath file the game state is saved to
  * @param {string | null} [options.moderatorPin] defaults to the saved PIN, or else a random one
  * @param {boolean} [options.newGame] ignore a saved game
  * @param {string} [options.language] interface language of the three screens
  * @param {string | null} [options.mediaDirectory] folder whose image files are served at /media/
  * @param {number | null} [options.timeLimit] seconds until an open question closes by itself; null for no limit
+ * @param {object | null} [options.library] the quizzes to choose from, as createLibrary returns them
+ * @param {(loaded: object) => object} [options.setup] turns a loaded quiz into the options above that belong to it
  * @param {object} options.logger
  */
 export function createQuizServer({
     quiz,
+    name = null,
     statePath,
     moderatorPin = null,
     newGame = false,
     language = DEFAULT_LANGUAGE,
     mediaDirectory = null,
     timeLimit = null,
+    library = null,
+    setup = (loaded) => loaded,
     logger,
 }) {
-    const { slides } = quiz;
-    const questionsFingerprint = fingerprint(slides);
+    let { slides } = quiz;
+    let questionsFingerprint = fingerprint(slides);
     const clients = new Set();
     let publicUrl = '';
     let heartbeat = null;
@@ -217,7 +235,7 @@ export function createQuizServer({
     }
 
     function viewFor(client) {
-        const shared = { quizTitle: quiz.title, language };
+        const shared = { quiz: name, quizTitle: quiz.title, language };
         if (client.role === 'presenter') {
             return { ...presenterView(game, slides), ...shared, joinUrl: joinUrl(), joinHost: publicUrl.replace(/^http:\/\//, '') };
         }
@@ -328,6 +346,7 @@ export function createQuizServer({
         if (body.pin !== moderatorPin) {
             throw new RequestError('wrong-pin');
         }
+        const previousStatePath = statePath;
         switch (body.action) {
             case 'check':
                 return { ok: true };
@@ -338,15 +357,69 @@ export function createQuizServer({
             case 'remove':
                 removePlayer(game, body.playerId);
                 break;
+            case 'quizzes':
+                return { ok: true, current: name, quizzes: library ? library.list() : [{ name, title: quiz.title }] };
             case 'reset':
+                if (body.quiz !== undefined) {
+                    switchQuiz(body.quiz);
+                }
                 game = createGame(newCode());
-                logger.info(`The moderator started a new game with code ${game.code}.`, 'game');
+                logger.info(`The moderator started a new game of "${quiz.title}" with code ${game.code}.`, 'game');
                 break;
             default:
                 throw new RequestError('unknown-action');
         }
         gameChanged();
+        if (statePath !== previousStatePath) {
+            discardSavedGame(previousStatePath);
+            logger.info(`To resume this game after a restart, serve the quiz "${name}".`, 'server');
+        }
         return { ok: true };
+    }
+
+    // Removes the game the moderator left for another quiz, so a restart cannot bring it back.
+    function discardSavedGame(leftStatePath) {
+        try {
+            rmSync(leftStatePath, { force: true });
+        }
+        catch (error) {
+            logger.warn(`Could not remove the saved game of the previous quiz: ${error.message}`, 'server');
+        }
+    }
+
+    // Loads the quiz first, so a quiz that cannot be played leaves the running game as it is.
+    function switchQuiz(reference) {
+        let next;
+        try {
+            if (!library) {
+                throw new QuizNotFoundError('This server has no other quizzes.');
+            }
+            next = setup(library.load(reference));
+        }
+        catch (error) {
+            if (error instanceof QuizNotFoundError) {
+                throw new RequestError('unknown-quiz');
+            }
+            if (error instanceof QuizFormatError) {
+                throw new RequestError('invalid-quiz', error.message);
+            }
+            throw error;
+        }
+        ({ quiz, name, statePath, mediaDirectory, language, timeLimit } = next);
+        ({ slides } = quiz);
+        questionsFingerprint = fingerprint(slides);
+    }
+
+    function handleUpload(body) {
+        if (body.pin !== moderatorPin) {
+            throw new RequestError('wrong-pin');
+        }
+        if (!library) {
+            throw new RequestError('not-found');
+        }
+        const added = library.add(body.file, body.markdown);
+        logger.info(`The moderator uploaded the quiz "${added.title}" as ${added.name}.`, 'server');
+        return { ok: true, ...added };
     }
 
     function describeGame() {
@@ -411,6 +484,8 @@ export function createQuizServer({
                     return sendJson(response, 200, handleAnswer(await readJsonBody(request)));
                 case '/api/moderator':
                     return sendJson(response, 200, handleModerator(await readJsonBody(request)));
+                case '/api/quizzes':
+                    return sendJson(response, 200, handleUpload(await readJsonBody(request, MAX_UPLOAD_BODY_BYTES, 'quiz-too-large')));
             }
         }
         throw new RequestError('not-found');
@@ -418,8 +493,8 @@ export function createQuizServer({
 
     const httpServer = createServer((request, response) => {
         route(request, response).catch((error) => {
-            if (error instanceof GameError || error instanceof RequestError) {
-                sendJson(response, STATUS_BY_ERROR[error.code] ?? DEFAULT_ERROR_STATUS, { error: error.code });
+            if (error instanceof GameError || error instanceof RequestError || error instanceof UploadError) {
+                sendJson(response, STATUS_BY_ERROR[error.code] ?? DEFAULT_ERROR_STATUS, { error: error.code, detail: error.detail ?? undefined });
             }
             else {
                 logger.error(`${request.method} ${new URL(request.url, 'http://localhost').pathname} failed: ${error.stack}`, 'server');
