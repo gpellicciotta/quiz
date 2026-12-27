@@ -52,8 +52,10 @@ A failed request returns a JSON object with one machine-readable code:
   - `game-full`: the game already has 12 players.
   - `answers-closed`: the current slide is not a question that is open for answers, or its time is up.
   - `no-players`: the moderator tried to start without players.
-  - `out-of-sync`: the `expected` step is not the game's next step.
+  - `out-of-sync`: the `expected` step or question number is not that of the game.
   - `finished`: the quiz is over and cannot advance.
+  - `no-previous-question`: no question comes before the current slide.
+  - `already-reopened`: a reopened question is still on the screen.
   - `quiz-exists`: a quiz with the uploaded name exists already; an upload never replaces one.
 - `413 Content Too Large`:
   - `quiz-too-large`: the uploaded quiz is larger than 1,000,000 bytes.
@@ -227,10 +229,12 @@ Response: `200 OK` with `text/event-stream`.
   "progress": { "question": 1, "questions": 25 },
   "slide": { "kind": "question", "title": "Vraag 1 - Darts", "phase": "open" },
   "answeredCount": 3,
-  "nextAction": "close"
+  "nextAction": "close",
+  "previousQuestion": null
 }
 ```
-- `nextAction` is `start`, `next`, `open`, `close`, `finish`, or `null` when the quiz is over.
+- `nextAction` is `start`, `next`, `open`, `close`, `return`, `finish`, or `null` when the quiz is over.
+- `previousQuestion` is the `{ "number", "title" }` of the question that `back` reopens, or `null` when `back` is not possible.
 - The slide never holds the question text, the answers, or the correct letter.
 - A wrong PIN gives a view with only `role`, the stage `unauthorized`, and `language`.
 
@@ -277,16 +281,20 @@ Content-Type: application/json
 ```
 Body fields:
 - `pin`: the moderator PIN, required for every action.
-- `action`: `check`, `next`, `remove`, `quizzes`, or `reset`.
-- `expected`: for `next`, the step the moderator saw; optional.
+- `action`: `check`, `next`, `back`, `remove`, `quizzes`, or `reset`.
+- `expected`: for `next`, the step the moderator saw; for `back`, the question number the moderator saw; optional.
 - `playerId`: for `remove`, the player to remove.
 - `quiz`: for `reset`, the name of the quiz to play; optional.
 
 Actions:
 - `check` only verifies the PIN and changes nothing.
-- `next` moves the game one step: start, open the question, close the question, next slide, or finish.
+- `next` moves the game one step: start, open the question, close the question, return, next slide, or finish.
 - `next` with an `expected` step that is no longer the next step fails with `out-of-sync`, which stops a double tap.
   - A `close` that arrives just after the time limit closed the question fails in the same way.
+- `back` reopens the previous question and discards the answers to it; no other question loses points.
+  - The question goes straight to the `open` phase, with a full new time limit.
+  - After it closes, the next step is `return`, which leads back to where the game was.
+  - It works from any slide after the first question, and from the `finished` stage.
 - `remove` removes a player and works only in the `lobby` stage.
 - `quizzes` returns the valid quizzes and the current one: `{ "ok": true, "current", "quizzes": [{ "name", "title" }] }`.
 - `reset` with a `quiz` switches to that quiz; an unknown or invalid quiz leaves the running game as it is.
@@ -294,7 +302,7 @@ Actions:
 
 Response: `200 OK` with `{ "ok": true }`.
 
-Errors: `wrong-pin`, `unknown-action`, `no-players`, `out-of-sync`, `finished`, `registration-closed`, `unknown-player`, `unknown-quiz`, `invalid-quiz`.
+Errors: `wrong-pin`, `unknown-action`, `no-players`, `out-of-sync`, `finished`, `no-previous-question`, `already-reopened`, `registration-closed`, `unknown-player`, `unknown-quiz`, `invalid-quiz`.
 
 ### Upload a Quiz
 ```http

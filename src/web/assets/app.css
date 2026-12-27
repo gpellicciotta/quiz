@@ -178,6 +178,14 @@ button.danger {
     margin-top: 2rem;
 }
 
+button.danger.go-back {
+    margin-top: 0;
+}
+
+button.action-return {
+    background: #1d4ed8;
+}
+
 button.danger.confirm {
     border-color: var(--wrong);
     color: var(--wrong);

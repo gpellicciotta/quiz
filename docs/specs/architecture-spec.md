@@ -114,6 +114,10 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - `advance` moves the game one step: start, open the question, close the question, next slide, or finish.
 - With a time limit, opening a question sets `closesAt`; `closeExpired` closes it once that moment has passed.
 - An answer after `closesAt` is refused, even when the timer of the server still has to fire.
+- `reopenPrevious` opens the question before the current slide again and deletes the answers to it.
+  - `returnTo` keeps where the game was; after the question closes, `advance` returns there.
+  - A question that was open at that moment is shown again, without its answers.
+  - Only one question can be reopened at a time.
 - A question counts for the score once it is closed; tied players share a rank.
 - `presenterView`, `playerView`, and `moderatorView` build what each role may see.
 
@@ -215,7 +219,7 @@ Moderator            Server                      Presenter and players
 ### Game State File
 ```json
 {
-  "version": 1,
+  "version": 2,
   "questionsFingerprint": "{{sha-256-of-the-slides}}",
   "moderatorPin": "{{pin}}",
   "game": {
@@ -225,7 +229,8 @@ Moderator            Server                      Presenter and players
     "slideIndex": 4,
     "questionPhase": "open",
     "closesAt": null,
-    "answers": { "4": { "{{player-id}}": "C" } }
+    "answers": { "4": { "{{player-id}}": "C" } },
+    "returnTo": null
   }
 }
 ```
@@ -236,6 +241,7 @@ Moderator            Server                      Presenter and players
 - `--new-game` ignores the saved game, and `--state-file` names another file.
 - Choosing another quiz saves the new game and then removes the state file of the quiz that was left.
 - The server resumes the quiz on its command line, so after a switch it logs which quiz to serve.
+- `returnTo` holds the `stage`, `slideIndex`, and `questionPhase` to return to while a question is reopened.
 - Scores are not stored; the server computes them from the answers and the slides.
 
 ---
@@ -254,5 +260,6 @@ Moderator            Server                      Presenter and players
 - One server runs one game of one quiz at a time.
 - A game takes at most 12 players, with names of at most 20 characters.
 - A request body is limited to 10,000 bytes, and an uploaded quiz to 1,000,000 bytes.
-- The server reads a request before it checks the PIN, so anybody on the network can send 2,100,000 bytes.
+- The server reads a request before it checks the PIN, so anybody on the network can send a large one.
+  It keeps at most the limit in memory and discards the rest.
 - The views are small enough to send whole; the design does not target large audiences.

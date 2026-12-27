@@ -11,6 +11,7 @@ import {
     presenterView,
     ranking,
     removePlayer,
+    reopenPrevious,
     submitAnswer,
 } from '../src/game.js';
 import { parseQuiz } from '../src/questions.js';
@@ -421,5 +422,138 @@ describe('the time limit', () => {
         expect(game.closesAt).toBeNull();
         expect(closeExpired(game, slides, Number.MAX_SAFE_INTEGER)).toBe(false);
         expect(presenterView(game, slides).slide).not.toHaveProperty('closesAt');
+    });
+});
+
+describe('going back to the previous question', () => {
+    const FIRST = 2;
+    const SECOND = 3;
+
+    // Ann answers the first question right and Bob the second; stops with the second question closed.
+    function playBoth() {
+        advanceTimes(game, 4);
+        submitAnswer(game, slides, ann.token, 'C');
+        submitAnswer(game, slides, bob.token, 'A');
+        advanceTimes(game, 3);
+        submitAnswer(game, slides, ann.token, 'A');
+        submitAnswer(game, slides, bob.token, 'D');
+        advance(game, slides, 'close');
+    }
+
+    const scores = () => Object.fromEntries(ranking(game, slides).map(({ name, score }) => [name, score]));
+
+    it('discards the answers and points of that question only, and opens it at once', () => {
+        playBoth();
+        expect(scores()).toEqual({ Ann: 1, Bob: 5 });
+        reopenPrevious(game, slides);
+        expect(game).toMatchObject({ stage: 'running', slideIndex: FIRST, questionPhase: 'open' });
+        expect(game.answers[FIRST]).toBeUndefined();
+        expect(scores()).toEqual({ Ann: 0, Bob: 5 });
+        expect(presenterView(game, slides).players.some((player) => player.answered)).toBe(false);
+    });
+
+    it('grades the new answers and then returns to the question that was left', () => {
+        playBoth();
+        reopenPrevious(game, slides);
+        submitAnswer(game, slides, bob.token, 'C');
+        expect(scores()).toEqual({ Ann: 0, Bob: 5 });
+        advance(game, slides, 'close');
+        expect(scores()).toEqual({ Ann: 0, Bob: 6 });
+        expect(moderatorView(game, slides).nextAction).toBe('return');
+        expect(errorCode(() => advance(game, slides, 'next'))).toBe('out-of-sync');
+        advance(game, slides, 'return');
+        expect(game).toMatchObject({ slideIndex: SECOND, questionPhase: 'closed' });
+        expect(scores()).toEqual({ Ann: 0, Bob: 6 });
+        expect(moderatorView(game, slides).nextAction).toBe('finish');
+    });
+
+    it('shows a question again that was open, without the answers it had', () => {
+        advanceTimes(game, 7);
+        submitAnswer(game, slides, ann.token, 'D');
+        reopenPrevious(game, slides);
+        advanceTimes(game, 2);
+        expect(game).toMatchObject({ slideIndex: SECOND, questionPhase: 'show', closesAt: null });
+        advanceTimes(game, 2);
+        expect(scores()).toEqual({ Ann: 0, Bob: 0 });
+    });
+
+    it('returns to a question that was only shown', () => {
+        advanceTimes(game, 6);
+        reopenPrevious(game, slides);
+        advanceTimes(game, 2);
+        expect(game).toMatchObject({ slideIndex: SECOND, questionPhase: 'show' });
+    });
+
+    it('reopens the last question of a finished quiz, which then finishes again', () => {
+        playBoth();
+        advance(game, slides, 'finish');
+        reopenPrevious(game, slides);
+        expect(game).toMatchObject({ stage: 'running', slideIndex: SECOND, questionPhase: 'open' });
+        expect(scores()).toEqual({ Ann: 1, Bob: 0 });
+        expect(playerView(game, slides, ann.id).ranking).toBeUndefined();
+        submitAnswer(game, slides, ann.token, 'D');
+        advance(game, slides, 'close');
+        advance(game, slides, 'return');
+        expect(game.stage).toBe('finished');
+        expect(scores()).toEqual({ Ann: 6, Bob: 0 });
+        expect(moderatorView(game, slides).nextAction).toBeNull();
+    });
+
+    it('reaches the last question before an info slide', () => {
+        const withInfo = [...slides.slice(0, SECOND), slides[1], slides[SECOND]];
+        for (let i = 0; i < 6; i++) {
+            advance(game, withInfo);
+        }
+        expect(game).toMatchObject({ slideIndex: 3, questionPhase: null });
+        reopenPrevious(game, withInfo);
+        expect(game.slideIndex).toBe(FIRST);
+        advance(game, withInfo);
+        advance(game, withInfo);
+        expect(game).toMatchObject({ slideIndex: 3, questionPhase: null });
+    });
+
+    it('is refused without a previous question and while a question is reopened', () => {
+        const refused = () => errorCode(() => reopenPrevious(game, slides));
+        const previous = () => moderatorView(game, slides).previousQuestion;
+        expect(refused()).toBe('no-previous-question');
+        for (let i = 0; i < 5; i++) {
+            advance(game, slides);
+            expect([refused(), previous()]).toEqual(['no-previous-question', null]);
+        }
+        advance(game, slides);
+        expect(previous()).toEqual({ number: 1, title: slides[FIRST].title });
+        reopenPrevious(game, slides);
+        expect([refused(), previous()]).toEqual(['already-reopened', null]);
+        advance(game, slides);
+        expect([refused(), previous()]).toEqual(['already-reopened', null]);
+        advance(game, slides);
+        expect(previous()).toEqual({ number: 1, title: slides[FIRST].title });
+    });
+
+    it('is refused when the moderator saw another previous question, and changes nothing', () => {
+        playBoth();
+        advance(game, slides, 'finish');
+        const before = structuredClone(game);
+        expect(errorCode(() => reopenPrevious(game, slides, 1))).toBe('out-of-sync');
+        expect(game).toEqual(before);
+        reopenPrevious(game, slides, 2);
+        expect(game.slideIndex).toBe(SECOND);
+    });
+
+    it('reveals no answer in any view while the question is open again', () => {
+        playBoth();
+        reopenPrevious(game, slides);
+        submitAnswer(game, slides, bob.token, 'C');
+        const views = [presenterView(game, slides), playerView(game, slides, ann.id), moderatorView(game, slides)];
+        expect(JSON.stringify(views)).not.toMatch(/"(correct|extra|picks|gained)"/);
+        expect(views[1].slide.myAnswer).toBeNull();
+    });
+
+    it('gives the question a full new countdown', () => {
+        playBoth();
+        reopenPrevious(game, slides, null, { timeLimit: 30, now: 1_000_000 });
+        expect(game.closesAt).toBe(1_030_000);
+        expect(closeExpired(game, slides, 1_030_000)).toBe(true);
+        expect(moderatorView(game, slides).nextAction).toBe('return');
     });
 });

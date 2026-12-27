@@ -4,7 +4,7 @@
 import { connectEvents, el, errorMessage, offlineBanner, plural, postJson, rankingList, render, t } from './common.js';
 
 const PIN_KEY = 'quiz-moderator-pin';
-const RESET_CONFIRM_MS = 4000;
+const CONFIRM_MS = 4000;
 const MAX_UPLOAD_BYTES = 1_000_000;
 
 let pin = localStorage.getItem(PIN_KEY);
@@ -12,8 +12,9 @@ let events = null;
 let state = null;
 let busy = false;
 let notice = null;
-let confirmingReset = false;
-let resetTimer = null;
+// The action that waits for a second tap: 'back', 'reset', or null.
+let confirming = null;
+let confirmTimer = null;
 // The open quiz choice: { quizzes, selected, message, error }, or null.
 let choice = null;
 
@@ -88,8 +89,23 @@ function statusLines() {
 }
 
 function stopConfirming() {
-    clearTimeout(resetTimer);
-    confirmingReset = false;
+    clearTimeout(confirmTimer);
+    confirming = null;
+}
+
+// Returns true on the second tap; the first one only asks for it.
+function confirmed(action) {
+    const isSecondTap = confirming === action;
+    stopConfirming();
+    if (!isSecondTap) {
+        confirming = action;
+        confirmTimer = setTimeout(() => {
+            confirming = null;
+            draw();
+        }, CONFIRM_MS);
+        draw();
+    }
+    return isSecondTap;
 }
 
 async function openChoice() {
@@ -139,13 +155,7 @@ async function uploadQuiz(file) {
 }
 
 async function startNewGame() {
-    if (!confirmingReset) {
-        confirmingReset = true;
-        resetTimer = setTimeout(() => {
-            confirmingReset = false;
-            draw();
-        }, RESET_CONFIRM_MS);
-        draw();
+    if (!confirmed('reset')) {
         return;
     }
     const { selected } = choice;
@@ -186,10 +196,25 @@ function newGame() {
         ),
         choice.message && el('p', { role: 'status' }, choice.message),
         choice.error && el('p', { class: 'form-error', role: 'alert' }, choice.error),
-        el('button', { class: confirmingReset ? 'danger confirm start-game' : 'danger start-game', type: 'button', disabled: busy, onclick: startNewGame },
-            confirmingReset ? t('reset.confirm') : t('choice.start')),
+        el('button', { class: confirming === 'reset' ? 'danger confirm start-game' : 'danger start-game', type: 'button', disabled: busy, onclick: startNewGame },
+            confirming === 'reset' ? t('reset.confirm') : t('choice.start')),
         el('button', { class: 'small', type: 'button', onclick: closeChoice }, t('choice.cancel')),
     );
+}
+
+// Reopens the previous question; its answers and points are lost, so it takes a second tap.
+function goBack() {
+    const { previousQuestion } = state;
+    if (!previousQuestion) {
+        return null;
+    }
+    const isConfirming = confirming === 'back';
+    return el('button', {
+        class: isConfirming ? 'danger confirm go-back' : 'danger go-back',
+        type: 'button',
+        disabled: busy,
+        onclick: () => confirmed('back') && act('back', { expected: previousQuestion.number }),
+    }, isConfirming ? t('back.confirm') : t('back.button', { title: previousQuestion.title }));
 }
 
 function playerList() {
@@ -230,6 +255,7 @@ function draw() {
                 disabled: busy || waitingForPlayers,
                 onclick: () => act('next', { expected: action }),
             }, t(`action.${action}`)),
+            goBack(),
             notice && el('p', { class: 'form-error', role: 'alert' }, notice),
             el('h2', {}, state.stage === 'lobby' ? t('heading.players') : t('heading.ranking')),
             playerList(),
@@ -247,6 +273,9 @@ function onState(next) {
         localStorage.removeItem(PIN_KEY);
         showPinForm(t('pin.again'));
         return;
+    }
+    if (confirming === 'back' && state?.previousQuestion?.number !== next.previousQuestion?.number) {
+        stopConfirming();
     }
     state = next;
     draw();

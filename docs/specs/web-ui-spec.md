@@ -172,6 +172,7 @@ registration open       per slide:                            final ranking
 | 3 van 4 geantwoord         |
 +----------------------------+
 | [     Sluit de vraag     ] |  action button
+| [ Terug naar "Vraag 1" ]   |  back button
 +----------------------------+
 | Stand                      |
 | 1. Anna            *  0    |  player list
@@ -190,7 +191,11 @@ registration open       per slide:                            final ranking
   - "Open voor antwoorden": opens the shown question.
   - "Sluit de vraag": closes the question and reveals the answer.
   - "Volgende": moves to the next slide.
+  - "Terug naar het spel": leaves a reopened question that is closed, back to where the game was.
   - "Toon de eindstand": ends the quiz after the last slide.
+- Back button: "Terug naar" with the title of the previous question (`FUN-14`):
+  - It asks for a second tap within 4 seconds, because the answers and points of that question are lost.
+  - It is absent until a slide after the first question, and while a reopened question is on the screen.
 - Player list: in the lobby, each name has a "Verwijder" button; afterwards it is the ranking (`FUN-9`).
 - Reset button: "Nieuw spel" opens the quiz choice (`FUN-13`):
   - A list of the valid quizzes by title and name, with the current quiz selected.
@@ -222,6 +227,11 @@ registration open       per slide:                            final ranking
 - The big screen and the moderator page count the answers that came in.
 - With a time limit, the big screen counts down, and the question closes by itself when the time is up.
 - The moderator presses "Sluit de vraag", or the time runs out; every screen shows the correct answer and the new scores.
+
+### Reopening the Previous Question
+- The moderator taps "Terug naar" twice; the question opens at once on every screen, without its old answers.
+- The ranking drops the points of that question and keeps all others.
+- After closing it, the moderator presses "Terug naar het spel" and goes on where the game was.
 
 ### Recovering From Trouble
 - A phone that slept reconnects when its page is visible again and shows the current question.

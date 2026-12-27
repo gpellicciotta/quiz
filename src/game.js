@@ -21,6 +21,8 @@ export function createGame(code) {
         questionPhase: null, // 'show' -> 'open' -> 'closed' on question slides, null elsewhere
         closesAt: null, // when the open question closes by itself, in milliseconds since the epoch
         answers: {}, // slide index -> player id -> answer letter
+        // Where the game goes on after a reopened question: { stage, slideIndex, questionPhase }, or null.
+        returnTo: null,
     };
 }
 
@@ -69,7 +71,7 @@ function isLastSlide(game, slides) {
     return game.slideIndex >= slides.length - 1;
 }
 
-// The moderator's next step: 'start', 'next', 'open', 'close', 'finish', or null when the quiz is over.
+// The moderator's next step: 'start', 'next', 'open', 'close', 'return', 'finish', or null when the quiz is over.
 function nextAction(game, slides) {
     if (game.stage === 'lobby') {
         return 'start';
@@ -82,6 +84,9 @@ function nextAction(game, slides) {
     }
     if (game.questionPhase === 'open') {
         return 'close';
+    }
+    if (game.returnTo) {
+        return 'return';
     }
     return isLastSlide(game, slides) ? 'finish' : 'next';
 }
@@ -120,15 +125,69 @@ export function advance(game, slides, expectedAction = null, { timeLimit = null,
             enterSlide(game, slides, 0);
             break;
         case 'open':
-            game.questionPhase = 'open';
-            game.closesAt = timeLimit === null ? null : now + timeLimit * 1000;
+            openQuestionForAnswers(game, timeLimit, now);
             break;
         case 'close':
             game.questionPhase = 'closed';
             break;
+        case 'return':
+            Object.assign(game, game.returnTo, { returnTo: null });
+            break;
         default:
             enterSlide(game, slides, game.slideIndex + 1);
     }
+}
+
+// A finished game has a slide index past the last slide, so this finds its last question.
+function previousQuestionIndex(game, slides) {
+    return slides.findLastIndex((slide, index) => slide.kind === 'question' && index < game.slideIndex);
+}
+
+function questionNumber(slides, index) {
+    return slides.slice(0, index + 1).filter((slide) => slide.kind === 'question').length;
+}
+
+// The question the moderator can go back to, or null.
+function previousQuestion(game, slides) {
+    const index = previousQuestionIndex(game, slides);
+    if (game.returnTo || index < 0) {
+        return null;
+    }
+    return { number: questionNumber(slides, index), title: slides[index].title };
+}
+
+/**
+ * Goes back to the previous question and opens it again, without the answers and points it had.
+ * After it closes, the next step returns to where the game was.
+ * Passing the question number the moderator saw guards against discarding the answers to another question.
+ */
+export function reopenPrevious(game, slides, expectedNumber = null, { timeLimit = null, now = Date.now() } = {}) {
+    if (game.returnTo) {
+        throw new GameError('already-reopened');
+    }
+    const previous = previousQuestion(game, slides);
+    if (previous === null) {
+        throw new GameError('no-previous-question');
+    }
+    if (expectedNumber !== null && expectedNumber !== previous.number) {
+        throw new GameError('out-of-sync');
+    }
+    const { stage, slideIndex } = game;
+    let { questionPhase } = game;
+    if (questionPhase === 'open') {
+        delete game.answers[slideIndex];
+        questionPhase = 'show';
+    }
+    game.returnTo = { stage, slideIndex, questionPhase };
+    game.stage = 'running';
+    game.slideIndex = previousQuestionIndex(game, slides);
+    delete game.answers[game.slideIndex];
+    openQuestionForAnswers(game, timeLimit, now);
+}
+
+function openQuestionForAnswers(game, timeLimit, now) {
+    game.questionPhase = 'open';
+    game.closesAt = timeLimit === null ? null : now + timeLimit * 1000;
 }
 
 // A game that an older version saved has no deadline field.
@@ -163,7 +222,12 @@ export function submitAnswer(game, slides, token, answer, now = Date.now()) {
 }
 
 function isGraded(game, index) {
-    return index < game.slideIndex || (index === game.slideIndex && game.questionPhase === 'closed');
+    if (index === game.slideIndex) {
+        return game.questionPhase === 'closed';
+    }
+    // While a question is reopened, the questions up to where the game was keep their points.
+    const reached = game.returnTo ?? game;
+    return index < reached.slideIndex || (index === reached.slideIndex && reached.questionPhase === 'closed');
 }
 
 function pointsGained(game, slides, index, playerId) {
@@ -196,9 +260,8 @@ export function ranking(game, slides) {
 }
 
 function progress(game, slides) {
-    const reached = slides.slice(0, game.slideIndex + 1);
     return {
-        question: reached.filter((slide) => slide.kind === 'question').length,
+        question: questionNumber(slides, game.slideIndex),
         questions: slides.filter((slide) => slide.kind === 'question').length,
     };
 }
@@ -309,5 +372,6 @@ export function moderatorView(game, slides) {
         slide: slide ? { kind: slide.kind, title: slide.title, phase: game.questionPhase } : null,
         answeredCount: players.filter((player) => player.answered).length,
         nextAction: nextAction(game, slides),
+        previousQuestion: previousQuestion(game, slides),
     };
 }

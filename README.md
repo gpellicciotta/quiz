@@ -60,6 +60,7 @@ quiz serve sport-2026
 - Players can change their answer until the moderator closes the question.
 - With `--time-limit 30`, the big screen counts down 30 seconds, and the question then closes by itself.
 - A closed question shows the correct answer and updates the ranking on the big screen.
+- The moderator can go back to the previous question and open it again; its answers and points are then discarded.
 - The moderator page never shows a correct answer, so the moderator can play in a second browser tab.
 - The screens use the language the quiz names, or English; `--language fr` picks another one.
 - "New game" on the moderator page lets the moderator choose another quiz or upload a new `.md` file.

@@ -537,6 +537,49 @@ describe('the time limit', () => {
     });
 });
 
+describe('going back to the previous question', () => {
+    it('reopens it for every screen, resumes after a restart, and corrects the ranking', async () => {
+        const ann = await join('Ann');
+        const bob = await join('Bob');
+        const answer = (player, letter) => post('/api/answer', { token: player.token, answer: letter });
+        const steps = async (...actions) => {
+            for (const expected of actions) {
+                expect((await moderate('next', { expected })).status, expected).toBe(200);
+            }
+        };
+        const firstView = async (query) => (await openEvents(query)).next();
+        const scores = (view) => Object.fromEntries(view.players.map(({ name, score }) => [name, score]));
+
+        expect(await moderate('back')).toEqual({ status: 409, body: { error: 'no-previous-question' } });
+        await steps('start', 'next', 'next', 'open');
+        await answer(ann, 'C');
+        await steps('close', 'next', 'open');
+        await answer(bob, 'D');
+        await steps('close');
+        expect(scores(await firstView('role=presenter'))).toEqual({ Ann: 1, Bob: 5 });
+        const moderator = await firstView(`role=moderator&pin=${PIN}`);
+        expect(moderator.previousQuestion.number).toBe(1);
+
+        expect((await post('/api/moderator', { pin: '0', action: 'back' })).body.error).toBe('wrong-pin');
+        expect((await moderate('back', { expected: 2 })).body.error).toBe('out-of-sync');
+        expect(await moderate('back', { expected: 1 })).toEqual({ status: 200, body: { ok: true } });
+        expect((await moderate('back')).body.error).toBe('already-reopened');
+        const reopened = await firstView('role=presenter');
+        expect(reopened.slide.phase).toBe('open');
+        expect(scores(reopened)).toEqual({ Ann: 0, Bob: 5 });
+
+        await answer(bob, 'C');
+        await quizServer.stop();
+        await startServer();
+        expect(quizServer.resumed).toBe(true);
+        await steps('close', 'return');
+        const back = await firstView('role=presenter');
+        expect(back.slide.phase).toBe('closed');
+        expect(back.progress.question).toBe(2);
+        expect(scores(back)).toEqual({ Ann: 0, Bob: 6 });
+    });
+});
+
 describe('choosing another quiz', () => {
     const OTHER = '---\nlanguage: fr\n---\n\n# Other quiz\n\n# Question 1\n\nWhich?\n\n![x](q01.svg)\n\nA. One (Correct)\nB. Two\n';
     const UPLOAD = '# Uploaded\n\n# Question 1\n\nWhich?\n\nA. Secret one (Correct)\nB. Two\n';

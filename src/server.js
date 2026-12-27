@@ -18,6 +18,7 @@ import {
     playerView,
     presenterView,
     removePlayer,
+    reopenPrevious,
     submitAnswer,
 } from './game.js';
 import { DEFAULT_LANGUAGE } from './languages.js';
@@ -52,7 +53,7 @@ const SVG_CONTENT_SECURITY_POLICY = "default-src 'none'; img-src data:; style-sr
 // Letters that are easy to read aloud and hard to confuse on a screen.
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPRSTUVWXYZ';
 const CODE_LENGTH = 4;
-const STATE_VERSION = 1;
+const STATE_VERSION = 2;
 const MAX_BODY_BYTES = 10_000;
 // JSON can double the size of a quiz of 1 MB; the library checks the size of the quiz itself.
 const MAX_UPLOAD_BODY_BYTES = 2_100_000;
@@ -353,6 +354,10 @@ export function createQuizServer({
             case 'next':
                 advance(game, slides, body.expected ?? null, { timeLimit });
                 logger.detail(describeGame(), 'game');
+                break;
+            case 'back':
+                reopenPrevious(game, slides, body.expected ?? null, { timeLimit });
+                logger.detail(`The moderator went back and discarded the answers. ${describeGame()}`, 'game');
                 break;
             case 'remove':
                 removePlayer(game, body.playerId);
