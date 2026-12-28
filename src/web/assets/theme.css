@@ -48,6 +48,15 @@
     border-radius: 8px;
 }
 
+/* Long words break with a hyphen where the browser knows the language, and anywhere when they still do not fit. */
+.question-text,
+.answer-text,
+.answer-extra {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    hyphenate-limit-chars: 14 4 4;
+}
+
 /* Answer grid and option styling */
 .answer-grid {
     grid-area: answers;

@@ -68,6 +68,7 @@ registration open       per slide:                            final ranking
 - Without a picture, the presenter shows five or six boxes in three columns.
 - Next to a picture, the presenter shows five or six boxes in two columns of lower rows.
 - On the presenter, a box grows for a long answer instead of cutting it off.
+- Long words in questions and answers break, with a hyphen where the browser can hyphenate the language.
 - If the question still does not fit the screen, the presenter zooms it out, down to 60%.
 - On the player page, the boxes are buttons, disabled unless the question is open.
 - The player's own pick gets a highlighted border.

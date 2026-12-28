@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 ---
 
 ## v2.1.0-pre
+- FrontEnd: Long words in questions and answers break instead of running out of their box.
 - FrontEnd: The correct answer turns green for every letter, and pictures have a white frame that sets them off from the background.
 - FrontEnd: The presenter no longer distorts question pictures, and tall ones no longer push the question off the screen.
 - CLI: `quiz serve` works without a quiz name; the moderator then chooses the first quiz before players can join.
