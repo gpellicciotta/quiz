@@ -1,11 +1,8 @@
-/* Styles of the quiz app; loaded after theme.css, which supplies the answer boxes and the snow. */
+/* Styles of the quiz app; loaded after theme.css, which supplies the palettes, the answer boxes, and the effects. */
 
+/* The colors that no theme changes; theme.css holds the palette of each theme. */
 :root {
     color-scheme: dark;
-    --text: #f4f1e8;
-    --muted: #a9b8c8;
-    --gold: #ffd682;
-    --heading: #fff8e7;
     --panel: rgba(255, 255, 255, 0.07);
     --line: rgba(255, 255, 255, 0.18);
     --right: #4ade80;
@@ -25,10 +22,11 @@ html {
 body {
     margin: 0;
     min-height: 100dvh;
+    background: var(--sky) fixed;
     color: var(--text);
 }
 
-/* Positioned, so the content paints above the snow layer. */
+/* Positioned, so the content paints above the effect layer. */
 #app {
     position: relative;
 }
@@ -37,7 +35,7 @@ h1,
 h2 {
     margin: 0;
     color: var(--heading);
-    text-shadow: 0 0 24px rgba(255, 214, 130, 0.35);
+    text-shadow: 0 0 24px rgba(var(--accent-rgb), 0.35);
     text-wrap: balance;
 }
 
@@ -84,12 +82,12 @@ p {
     gap: 1rem;
     padding: 0.6rem 1.25rem;
     border-bottom: 1px solid var(--line);
-    background: rgba(10, 20, 36, 0.9);
+    background: rgba(var(--surface-rgb), 0.9);
     font-weight: 600;
 }
 
 .topbar-score {
-    color: var(--gold);
+    color: var(--accent);
 }
 
 .card {
@@ -119,7 +117,7 @@ input {
 
 input:focus-visible,
 button:focus-visible {
-    outline: 3px solid var(--gold);
+    outline: 3px solid var(--accent);
     outline-offset: 2px;
 }
 
@@ -207,7 +205,7 @@ button.danger.confirm {
 }
 
 .code {
-    color: var(--gold);
+    color: var(--accent);
     font-size: 1.4rem;
     letter-spacing: 0.15em;
 }
@@ -278,7 +276,7 @@ body.offline .offline-banner {
 }
 
 .quiz-option:has(:checked) {
-    border-color: var(--gold);
+    border-color: var(--accent);
 }
 
 .quiz-option input {
@@ -286,7 +284,7 @@ body.offline .offline-banner {
     width: 1.2rem;
     height: 1.2rem;
     margin: 0;
-    accent-color: var(--gold);
+    accent-color: var(--accent);
 }
 
 .quiz-name {
@@ -315,7 +313,7 @@ body.offline .offline-banner {
 /* ---------- Questions and answers ---------- */
 
 .question-title {
-    color: var(--gold);
+    color: var(--accent);
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -378,7 +376,7 @@ body.offline .offline-banner {
 /* The player's own pick; the selector must outweigh the per-letter rules in theme.css. */
 .answer-grid .answer-box.selected {
     border-width: 4px;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4), 0 0 20px rgba(255, 214, 130, 0.5);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4), 0 0 20px rgba(var(--accent-rgb), 0.5);
 }
 
 .answer-grid .answer-box.selected:not(.revealed) {
@@ -407,7 +405,7 @@ body.offline .offline-banner {
 }
 
 .ranking-row.me {
-    border-color: var(--gold);
+    border-color: var(--accent);
 }
 
 .ranking-rank {
@@ -426,7 +424,7 @@ body.offline .offline-banner {
 }
 
 .ranking-score {
-    color: var(--gold);
+    color: var(--accent);
     font-size: 1.2em;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -437,7 +435,7 @@ body.offline .offline-banner {
 }
 
 .badge.answered {
-    color: var(--gold);
+    color: var(--accent);
 }
 
 .badge.right {
@@ -489,14 +487,14 @@ html.presenter {
 
 .stage h1::before,
 .stage h1::after {
-    content: "\2744\FE0E";
+    content: var(--ornament);
     display: inline-block;
     margin: 0 0.4em;
     font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
     font-size: 0.6em;
     font-weight: normal;
     vertical-align: 0.15em;
-    color: #cfe8ff;
+    color: var(--ornament-color);
     opacity: 0.85;
 }
 
@@ -507,7 +505,7 @@ html.presenter {
 }
 
 .stage-note.phase-open {
-    color: var(--gold);
+    color: var(--accent);
 }
 
 .stage-note.phase-closed {
@@ -551,10 +549,10 @@ html.presenter {
     min-width: 9.5rem;
     margin-block: -1.4rem;
     padding: 0.1rem 1.2rem;
-    border: 0.2rem solid var(--gold);
+    border: 0.2rem solid var(--accent);
     border-radius: 1rem;
-    background: rgba(10, 20, 36, 0.85);
-    color: var(--gold);
+    background: rgba(var(--surface-rgb), 0.85);
+    color: var(--accent);
     font-size: 3.6rem;
     font-weight: 800;
     line-height: 1.2;
@@ -677,7 +675,7 @@ html.presenter {
 }
 
 .join-code {
-    color: var(--gold);
+    color: var(--accent);
     font-size: 5.5rem;
     font-weight: 800;
     line-height: 1.1;
@@ -690,11 +688,11 @@ html.presenter {
 }
 
 .winner-name {
-    color: var(--gold);
+    color: var(--accent);
     font-size: 6rem;
     font-weight: 800;
     line-height: 1.1;
-    text-shadow: 0 0 40px rgba(255, 214, 130, 0.5);
+    text-shadow: 0 0 40px rgba(var(--accent-rgb), 0.5);
 }
 
 .sidebar {

@@ -26,6 +26,7 @@ Scope and requirements of the quiz project.
 - `FUN-12`: With a time limit, the presenter screen counts down and the server closes the question when the time is up.
 - `FUN-13`: The moderator chooses the quiz when starting a new game, and can upload a new quiz file for it.
 - `FUN-14`: The moderator can reopen the previous question, which discards its answers and points and no others.
+- `FUN-15`: The three screens use one visual theme per game, out of six, with a plain theme as the default.
 
 ---
 

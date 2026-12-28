@@ -43,13 +43,19 @@ registration open       per slide:                            final ranking
 ---
 
 ## Visual Style
-- Background: a dark night sky with a green glow, with slowly falling snowflakes on the presenter and player pages.
-- Snow stops for users who ask for reduced motion.
-- Text: light on dark, in the system sans-serif font, with gold for titles, codes, and scores.
+- Every game has one theme: `plain`, `christmas`, `autumn`, `spring`, `valentine`, or `underwater` (`FUN-15`).
+- A theme sets the background, the accent color for titles, codes, and scores, and the ornament beside the presenter title.
+- Background: a dark gradient with a glow, in the colors of the theme; `plain` is a navy night sky.
+- Effect: every theme but `plain` has sparse particles that drift behind the content of the presenter and player pages.
+  - `christmas` has falling snow, `autumn` falling leaves, and `spring` falling blossom.
+  - `valentine` has rising hearts, and `underwater` rising bubbles.
+- The effect stops for users who ask for reduced motion, and it is not printed.
+- Text: light on dark, in the system sans-serif font; every text color has a contrast of at least 4.5 on its background.
 - Panels: translucent cards with a thin light border.
 - Answers: each letter has a fixed color: `A` blue, `B` green, `C` orange, `D` red, `E` purple, `F` cyan.
 - Results: green marks a correct answer and red a wrong one.
 - Pictures: a thin white frame keeps each question or answer picture apart from the background.
+- A theme never changes the colors of the answers, the results, or the buttons.
 - The pages use their own stylesheets, [theme.css](../../src/web/assets/theme.css) and [app.css](../../src/web/assets/app.css), not a shared design system.
 
 ---
@@ -262,4 +268,4 @@ registration open       per slide:                            final ranking
 - The pages declare the language of the game.
 - Answer buttons report their pressed state, and error messages are announced as alerts.
 - The answer colors always come with a letter, and results with a symbol or text, so color is never the only signal.
-- The pages have no light theme and no keyboard shortcuts.
+- The pages have no light theme and no keyboard shortcuts; every theme is dark.

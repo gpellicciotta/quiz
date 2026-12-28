@@ -112,7 +112,8 @@ describe('static content', () => {
             '/assets/presenter.js': /javascript/,
             '/assets/moderator.js': /javascript/,
             '/assets/theme.css': /^text\/css/,
-            '/assets/snow.js': /javascript/,
+            '/assets/themes.js': /javascript/,
+            '/assets/effects.js': /javascript/,
             '/assets/i18n.js': /javascript/,
             '/assets/lang-en.js': /javascript/,
             '/assets/lang-nl.js': /javascript/,
@@ -133,7 +134,7 @@ describe('static content', () => {
         const presenter = await openEvents('role=presenter');
         expect((await presenter.next()).language).toBe('en');
         const stranger = await openEvents('role=player&token=nope');
-        expect(await stranger.next()).toEqual({ role: 'player', stage: 'unknown', language: 'en' });
+        expect(await stranger.next()).toEqual({ role: 'player', stage: 'unknown', language: 'en', theme: 'plain' });
     });
 
     it('serves the pages and the views in the language of the game', async () => {
@@ -145,13 +146,50 @@ describe('static content', () => {
         const moderator = await openEvents(`role=moderator&pin=${PIN}`);
         expect((await moderator.next()).language).toBe('fr');
         const intruder = await openEvents('role=moderator&pin=0000');
-        expect(await intruder.next()).toEqual({ role: 'moderator', stage: 'unauthorized', language: 'fr' });
+        expect(await intruder.next()).toEqual({ role: 'moderator', stage: 'unauthorized', language: 'fr', theme: 'plain' });
     });
 
-    it('serves the snow script as plain JavaScript', async () => {
-        const script = await (await fetch(`${baseUrl}/assets/snow.js`)).text();
-        expect(script).toContain('snow-layer');
-        expect(script).not.toMatch(/<\/?script>/);
+    it('serves the pages and the views in the plain theme by default', async () => {
+        for (const pathname of ['/', '/presenter', '/moderator']) {
+            const page = await (await fetch(baseUrl + pathname)).text();
+            expect(page, pathname).toContain('<html lang="en" data-theme="plain"');
+            expect(page, pathname).not.toMatch(/snow|night-sky|\{\{/);
+        }
+        expect(quizServer.theme).toBe('plain');
+        expect((await (await openEvents('role=presenter')).next()).theme).toBe('plain');
+        expect((await (await openEvents(`role=moderator&pin=${PIN}`)).next()).theme).toBe('plain');
+        const { token } = await join('Ann');
+        expect((await (await openEvents(`role=player&token=${token}`)).next()).theme).toBe('plain');
+    });
+
+    it('serves the pages and the views in the theme of the game', async () => {
+        await quizServer.stop();
+        await startServer({ theme: 'autumn' });
+        for (const pathname of ['/', '/presenter', '/moderator']) {
+            expect(await (await fetch(baseUrl + pathname)).text(), pathname).toContain('<html lang="en" data-theme="autumn"');
+        }
+        expect(quizServer.theme).toBe('autumn');
+        expect((await (await openEvents('role=presenter')).next()).theme).toBe('autumn');
+        expect((await (await openEvents(`role=moderator&pin=${PIN}`)).next()).theme).toBe('autumn');
+        expect(await (await openEvents('role=player&token=nope')).next()).toEqual({ role: 'player', stage: 'unknown', language: 'en', theme: 'autumn' });
+        expect(await (await openEvents('role=moderator&pin=0000')).next()).toEqual({ role: 'moderator', stage: 'unauthorized', language: 'en', theme: 'autumn' });
+    });
+
+    it('shows the effect of a theme on the presenter and player pages only', async () => {
+        expect(await (await fetch(`${baseUrl}/presenter`)).text()).toContain('<body data-effects>');
+        expect(await (await fetch(`${baseUrl}/`)).text()).toContain('<body data-effects>');
+        expect(await (await fetch(`${baseUrl}/moderator`)).text()).toContain('<body>');
+    });
+
+    it('serves the theme modules as plain JavaScript, and the snow script no longer', async () => {
+        const themes = await (await fetch(`${baseUrl}/assets/themes.js`)).text();
+        expect(themes).toContain('christmas');
+        expect(themes).not.toMatch(/document\.|window\./);
+        const effects = await (await fetch(`${baseUrl}/assets/effects.js`)).text();
+        expect(effects).toContain('effect-layer');
+        expect(effects).toContain('prefers-reduced-motion');
+        expect(effects).not.toMatch(/<\/?script>/);
+        expect((await fetch(`${baseUrl}/assets/snow.js`)).status).toBe(404);
     });
 
     it('serves a QR code for the join address', async () => {
@@ -198,7 +236,7 @@ describe('registration', () => {
 
     it('tells a player with an unknown token to register again', async () => {
         const player = await openEvents('role=player&token=unknown');
-        expect(await player.next()).toEqual({ role: 'player', stage: 'unknown', language: 'en' });
+        expect(await player.next()).toEqual({ role: 'player', stage: 'unknown', language: 'en', theme: 'plain' });
     });
 });
 
@@ -276,7 +314,7 @@ describe('moderator', () => {
         expect((await moderate('check')).status).toBe(200);
 
         const intruder = await openEvents('role=moderator&pin=0000');
-        expect(await intruder.next()).toEqual({ role: 'moderator', stage: 'unauthorized', language: 'en' });
+        expect(await intruder.next()).toEqual({ role: 'moderator', stage: 'unauthorized', language: 'en', theme: 'plain' });
     });
 
     it('cannot start without players or skip a phase by tapping twice', async () => {
@@ -588,6 +626,7 @@ describe('choosing another quiz', () => {
     const setup = (loaded) => ({
         ...loaded,
         language: loaded.quiz.language ?? 'en',
+        theme: loaded.name === 'other' ? 'spring' : 'valentine',
         timeLimit: null,
         statePath: path.join(directory, `${loaded.name}.json`),
     });
@@ -616,15 +655,17 @@ describe('choosing another quiz', () => {
     it('starts the chosen quiz with its slides, media, language, and state file under a new code', async () => {
         const { token } = await join('Ann');
         const presenter = await openEvents('role=presenter');
-        const oldCode = (await presenter.next()).code;
+        const before = await presenter.next();
+        const oldCode = before.code;
+        expect(before.theme).toBe('valentine');
         expect((await fetch(`${baseUrl}/media/q01.svg`)).status).toBe(404);
 
         expect(await moderate('reset', { quiz: 'other' })).toEqual({ status: 200, body: { ok: true } });
         const view = await presenter.next();
-        expect(view).toMatchObject({ stage: 'lobby', quiz: 'other', quizTitle: 'Other quiz', language: 'fr', players: [] });
+        expect(view).toMatchObject({ stage: 'lobby', quiz: 'other', quizTitle: 'Other quiz', language: 'fr', theme: 'spring', players: [] });
         expect(view.code).not.toBe(oldCode);
         expect((await fetch(`${baseUrl}/media/q01.svg`)).status).toBe(200);
-        expect(await (await fetch(`${baseUrl}/`)).text()).toContain('<html lang="fr"');
+        expect(await (await fetch(`${baseUrl}/`)).text()).toContain('<html lang="fr" data-theme="spring"');
         expect((await post('/api/answer', { token, answer: 'A' })).body.error).toBe('unknown-player');
 
         await join('Bob');
@@ -714,9 +755,9 @@ describe('starting without a quiz', () => {
 
     it('tells every screen that no quiz is chosen yet and lets nobody join', async () => {
         const firstView = async (query) => (await openEvents(query)).next();
-        expect(await firstView('role=presenter')).toEqual({ role: 'presenter', stage: 'choosing', language: 'en' });
-        expect(await firstView('role=player&token=old')).toEqual({ role: 'player', stage: 'choosing', language: 'en' });
-        expect(await firstView(`role=moderator&pin=${PIN}`)).toEqual({ role: 'moderator', stage: 'choosing', language: 'en' });
+        expect(await firstView('role=presenter')).toEqual({ role: 'presenter', stage: 'choosing', language: 'en', theme: 'plain' });
+        expect(await firstView('role=player&token=old')).toEqual({ role: 'player', stage: 'choosing', language: 'en', theme: 'plain' });
+        expect(await firstView(`role=moderator&pin=${PIN}`)).toEqual({ role: 'moderator', stage: 'choosing', language: 'en', theme: 'plain' });
         expect((await firstView('role=moderator&pin=0')).stage).toBe('unauthorized');
 
         expect((await fetch(`${baseUrl}/presenter`)).status).toBe(200);
@@ -742,7 +783,8 @@ describe('starting without a quiz', () => {
         expect(quizServer.game).toBeNull();
 
         expect(await moderate('choose', { quiz: 'sample' })).toEqual({ status: 200, body: { ok: true } });
-        expect(await presenter.next()).toMatchObject({ stage: 'lobby', quiz: 'sample', quizTitle: 'Test Quiz', language: 'nl', players: [] });
+        // This setup names no theme, so the first quiz keeps the theme the server started with.
+        expect(await presenter.next()).toMatchObject({ stage: 'lobby', quiz: 'sample', quizTitle: 'Test Quiz', language: 'nl', theme: 'plain', players: [] });
         await join('Ann');
         expect((await moderate('choose', { quiz: 'sample' })).body.error).toBe('out-of-sync');
         expect(quizServer.game.players).toHaveLength(1);

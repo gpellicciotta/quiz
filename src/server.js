@@ -24,6 +24,7 @@ import {
 import { DEFAULT_LANGUAGE } from './languages.js';
 import { MEDIA_NAME_RE, MEDIA_URL_PREFIX, QuizFormatError } from './questions.js';
 import { QuizNotFoundError, UploadError } from './quizzes.js';
+import { DEFAULT_THEME } from './web/assets/themes.js';
 
 const WEB_ROOT = fileURLToPath(new URL('./web/', import.meta.url));
 
@@ -177,6 +178,7 @@ async function readJsonBody(request, maxBytes = MAX_BODY_BYTES, tooLargeCode = '
  * @param {string | null} [options.moderatorPin] defaults to the saved PIN, or else a random one
  * @param {boolean} [options.newGame] ignore a saved game
  * @param {string} [options.language] interface language of the three screens
+ * @param {string} [options.theme] visual theme of the three screens, a name from themes.js
  * @param {string | null} [options.mediaDirectory] folder whose image files are served at /media/
  * @param {number | null} [options.timeLimit] seconds until an open question closes by itself; null for no limit
  * @param {object | null} [options.library] the quizzes to choose from, as createLibrary returns them
@@ -190,6 +192,7 @@ export function createQuizServer({
     moderatorPin = null,
     newGame = false,
     language = DEFAULT_LANGUAGE,
+    theme = DEFAULT_THEME,
     mediaDirectory = null,
     timeLimit = null,
     library = null,
@@ -240,26 +243,26 @@ export function createQuizServer({
     // A player keeps a token, because the chosen quiz can resume the game it belongs to.
     function choosingView(client) {
         const isStranger = client.role === 'moderator' && client.pin !== moderatorPin;
-        return { role: client.role, stage: isStranger ? 'unauthorized' : 'choosing', language };
+        return { role: client.role, stage: isStranger ? 'unauthorized' : 'choosing', language, theme };
     }
 
     function viewFor(client) {
         if (!game) {
             return choosingView(client);
         }
-        const shared = { quiz: name, quizTitle: quiz.title, language };
+        const shared = { quiz: name, quizTitle: quiz.title, language, theme };
         if (client.role === 'presenter') {
             return { ...presenterView(game, slides), ...shared, joinUrl: joinUrl(), joinHost: publicUrl.replace(/^http:\/\//, '') };
         }
         if (client.role === 'moderator') {
             if (client.pin !== moderatorPin) {
-                return { role: 'moderator', stage: 'unauthorized', language };
+                return { role: 'moderator', stage: 'unauthorized', language, theme };
             }
             return { ...moderatorView(game, slides), ...shared, joinHost: publicUrl.replace(/^http:\/\//, '') };
         }
         const player = findPlayerByToken(game, client.token);
         if (!player) {
-            return { role: 'player', stage: 'unknown', language };
+            return { role: 'player', stage: 'unknown', language, theme };
         }
         return { ...playerView(game, slides, player.id), ...shared };
     }
@@ -461,6 +464,8 @@ export function createQuizServer({
             throw error;
         }
         ({ quiz, name, statePath, mediaDirectory, language, timeLimit } = next);
+        // A setup that names no theme keeps the theme of the server.
+        theme = next.theme ?? theme;
         ({ slides } = quiz);
         questionsFingerprint = fingerprint(slides);
     }
@@ -514,7 +519,7 @@ export function createQuizServer({
         if (request.method === 'GET') {
             if (PAGES[pathname]) {
                 const page = await readFile(path.join(WEB_ROOT, PAGES[pathname]), 'utf8');
-                return sendText(response, CONTENT_TYPES['.html'], page.replace('{{language}}', language));
+                return sendText(response, CONTENT_TYPES['.html'], page.replace('{{language}}', language).replace('{{theme}}', theme));
             }
             const asset = pathname.match(ASSET_RE);
             if (asset && existsSync(path.join(WEB_ROOT, 'assets', asset[1]))) {
@@ -623,6 +628,9 @@ export function createQuizServer({
         },
         get language() {
             return language;
+        },
+        get theme() {
+            return theme;
         },
         get moderatorPin() {
             return moderatorPin;

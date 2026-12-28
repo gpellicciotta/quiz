@@ -1,5 +1,6 @@
 // Helpers shared by the player, presenter and moderator screens.
 
+import { applyTheme } from './effects.js';
 import { createTranslator } from './i18n.js';
 import english from './lang-en.js';
 
@@ -109,6 +110,8 @@ export function connectEvents(url, onState) {
                 return;
             }
             shownQuiz = view.quiz ?? shownQuiz;
+            // The theme can change during a game; the page follows without loading again.
+            applyTheme(view.theme);
             onState(view);
         };
         source.onerror = () => {

@@ -36,6 +36,7 @@ See [README.md](README.md), [requirements.md](docs/requirements.md), and [devops
 - [docs/specs/](docs/specs/): the [architecture](docs/specs/architecture-spec.md), [web UI](docs/specs/web-ui-spec.md), and [REST API](docs/specs/rest-api-spec.md) specifications.
 - [src/web/](src/web/): the presenter, moderator, and player pages, served without a build step.
 - [languages.js](src/languages.js): the interface languages; each has a language file in [assets/](src/web/assets/).
+- [themes.js](src/web/assets/themes.js): the visual themes and their effects; each has a palette in [theme.css](src/web/assets/theme.css).
 - [docs/img/](docs/img/): the screenshots that the README shows.
 - [tests/](tests/): Vitest tests; files named `*.slow.test.js` form the slow suite.
 - [draw-map.js](scripts/draw-map.js): draws the country maps from [world-map.json](scripts/world-map.json), which the `build-world-map` action writes.

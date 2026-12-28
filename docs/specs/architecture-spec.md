@@ -130,7 +130,7 @@ The [web-ui-spec.md](web-ui-spec.md) describes the screens, and the [rest-api-sp
 - It keeps one open event stream per connected screen and pushes views over it.
 - It keeps one timer for the open question; every change of the game replaces or clears that timer.
 - The time limit comes from `--time-limit`, else from the front matter of the quiz, else there is none.
-- Choosing another quiz replaces the slides, media folder, language, time limit, and state file together.
+- Choosing another quiz replaces the slides, media folder, language, theme, time limit, and state file together.
 - The `qrcode-generator` package draws the QR code and is the only runtime dependency.
 
 ### Web Pages
@@ -182,6 +182,21 @@ Moderator            Server                      Presenter and players
 - A page reloads itself when a view names another language, which happens after a restart with another language.
 - Quiz content is not translated: questions and answers appear as the quiz file has them.
 - To add a language, add its code to [languages.js](../../src/languages.js) and add its language file.
+
+---
+
+## Visual Themes
+- A game has one theme for all three screens; `plain` is the default (`FUN-15`).
+- The theme comes from `--theme`, else it is `plain`.
+- [themes.js](../../src/web/assets/themes.js) lists the themes; the server, the command line, and the pages all load it.
+- A theme has a palette in [theme.css](../../src/web/assets/theme.css) and an optional effect in [themes.js](../../src/web/assets/themes.js).
+- A palette sets the same color tokens in every theme; `plain` sets them on `:root`, the others under `html[data-theme]`.
+- An effect is data: a particle count, a direction, and weighted shapes with ranges for size, speed, sway, and opacity.
+- The server writes the theme into the `data-theme` attribute of each page and into every view.
+- [effects.js](../../src/web/assets/effects.js) sets that attribute from each view and draws the effect, without loading the page again.
+- Only a page whose body has the `data-effects` attribute draws the effect: the presenter and player pages.
+- A test keeps the tokens of all palettes identical and checks the contrast of every text color.
+- To add a theme, add its effect to [themes.js](../../src/web/assets/themes.js) and its palette to [theme.css](../../src/web/assets/theme.css).
 
 ---
 

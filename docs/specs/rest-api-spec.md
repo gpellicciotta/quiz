@@ -74,7 +74,7 @@ GET /presenter
 GET /moderator
 ```
 - `/` is the player page; `/?code={{code}}` fills in the join code.
-- Each page carries the language of the game in its `lang` attribute.
+- Each page carries the language of the game in its `lang` attribute, and the theme in its `data-theme` attribute.
 - Response: `200 OK` with `text/html`.
 
 ### Assets
@@ -133,10 +133,13 @@ Response: `200 OK` with `text/event-stream`.
 ### Shared View Fields
 - `role`: the role the view is for.
 - `stage`: `choosing`, `lobby`, `running`, or `finished`.
-  - `choosing` means that the server started without a quiz; the view then has only `role`, `stage`, and `language`.
+  - `choosing` means that the server started without a quiz; the view then has only `role`, `stage`, `language`, and `theme`.
   - A player with any token gets that view, because the chosen quiz can resume the game of the token.
 - `quiz` and `quizTitle`: the name and the title of the quiz; a page loads again when `quiz` changes.
 - `language`: the interface language of the game: `en`, `nl`, `fr`, or `it`; present in every view.
+- `theme`: the visual theme of the game; present in every view.
+  - The themes are `plain`, `christmas`, `autumn`, `spring`, `valentine`, and `underwater`.
+  - A page shows the theme of each view at once, without loading again.
 - `progress`: `{ "question": 3, "questions": 25 }`, the number of questions reached and the total.
 - `slide`: the current slide, or `null` outside the `running` stage.
 
@@ -158,6 +161,7 @@ Response: `200 OK` with `text/event-stream`.
   "stage": "running",
   "quizTitle": "Sport in 2026",
   "language": "nl",
+  "theme": "christmas",
   "code": "NBCF",
   "joinUrl": "http://192.168.129.2:2512/?code=NBCF",
   "joinHost": "192.168.129.2:2512",
@@ -195,6 +199,7 @@ Response: `200 OK` with `text/event-stream`.
   "stage": "running",
   "quizTitle": "Sport in 2026",
   "language": "nl",
+  "theme": "christmas",
   "me": { "id": "{{player-id}}", "name": "Anna", "score": 1, "rank": 1 },
   "players": ["Anna", "Tom", "Lisa", "Noor"],
   "progress": { "question": 1, "questions": 25 },
@@ -216,7 +221,7 @@ Response: `200 OK` with `text/event-stream`.
 - `correct` and `gained`, the points earned, appear only in the `closed` phase.
 - An info slide has only `kind` and `title`.
 - `ranking`, the full ranking, appears only in the `finished` stage.
-- An unknown token gives a view with only `role`, the stage `unknown`, and `language`.
+- An unknown token gives a view with only `role`, the stage `unknown`, `language`, and `theme`.
 
 ### Moderator View
 ```json
@@ -225,6 +230,7 @@ Response: `200 OK` with `text/event-stream`.
   "stage": "running",
   "quizTitle": "Sport in 2026",
   "language": "nl",
+  "theme": "christmas",
   "code": "NBCF",
   "joinHost": "192.168.129.2:2512",
   "players": [
@@ -240,7 +246,7 @@ Response: `200 OK` with `text/event-stream`.
 - `nextAction` is `start`, `next`, `open`, `close`, `return`, `finish`, or `null` when the quiz is over.
 - `previousQuestion` is the `{ "number", "title" }` of the question that `back` reopens, or `null` when `back` is not possible.
 - The slide never holds the question text, the answers, or the correct letter.
-- A wrong PIN gives a view with only `role`, the stage `unauthorized`, and `language`.
+- A wrong PIN gives a view with only `role`, the stage `unauthorized`, `language`, and `theme`.
 
 ---
 

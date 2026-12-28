@@ -1,4 +1,105 @@
-/* Theme shared by all screens: the question layout, the answer boxes, the night sky, and the snow. */
+/* Theme shared by all screens: the palettes of the themes, the question layout, the answer boxes, and the effects. */
+
+/*
+ * The palette of the plain theme; every other theme sets exactly the same tokens.
+ * themes.js lists the themes and holds the effect of each one.
+ * A text color needs a contrast of at least 4.5 against every stop of the sky.
+ */
+:root {
+    --sky: radial-gradient(ellipse at 50% 115%, #1c3350 0%, #10233a 45%, #0a1424 100%);
+    --text: #f4f1e8;
+    --muted: #a9b8c8;
+    --accent: #ffd682;
+    --accent-rgb: 255, 214, 130;
+    --heading: #fff8e7;
+    --surface-rgb: 10, 20, 36;
+    --ornament: none;
+    --ornament-color: #cfe8ff;
+    --particle-rgb: 255, 255, 255;
+    --particle-glyph: #eaf6ff;
+    --particle-glow: rgba(200, 230, 255, 0.6);
+}
+
+/* A night sky with a green glow, snow, and a snowflake beside the title. */
+html[data-theme="christmas"] {
+    --sky: radial-gradient(ellipse at 50% 115%, #1d4a3a 0%, #10283a 45%, #0a1424 100%);
+    --text: #f4f1e8;
+    --muted: #a9b8c8;
+    --accent: #ffd682;
+    --accent-rgb: 255, 214, 130;
+    --heading: #fff8e7;
+    --surface-rgb: 10, 20, 36;
+    --ornament: "\2744\FE0E";
+    --ornament-color: #cfe8ff;
+    --particle-rgb: 255, 255, 255;
+    --particle-glyph: #eaf6ff;
+    --particle-glow: rgba(200, 230, 255, 0.6);
+}
+
+/* A dusk in burnt orange and brown, with falling leaves. */
+html[data-theme="autumn"] {
+    --sky: radial-gradient(ellipse at 50% 115%, #5c2f14 0%, #2e1b12 45%, #150d0a 100%);
+    --text: #f6efe4;
+    --muted: #cdb9a6;
+    --accent: #ffb454;
+    --accent-rgb: 255, 180, 84;
+    --heading: #fff3e0;
+    --surface-rgb: 21, 13, 10;
+    --ornament: "\1F342";
+    --ornament-color: #ffb454;
+    --particle-rgb: 255, 180, 84;
+    --particle-glyph: #ffb454;
+    --particle-glow: rgba(255, 150, 50, 0.5);
+}
+
+/* A deep green garden with pink blossom. */
+html[data-theme="spring"] {
+    --sky: radial-gradient(ellipse at 50% 115%, #1f5236 0%, #15362c 45%, #0c1f1c 100%);
+    --text: #f3f6ec;
+    --muted: #b6cbb9;
+    --accent: #ffc2dd;
+    --accent-rgb: 255, 194, 221;
+    --heading: #f7fff0;
+    --surface-rgb: 12, 31, 28;
+    --ornament: "\1F338";
+    --ornament-color: #ffc2dd;
+    --particle-rgb: 255, 194, 221;
+    --particle-glyph: #ffc2dd;
+    --particle-glow: rgba(255, 170, 205, 0.5);
+}
+
+/* A wine red evening with rising hearts. */
+html[data-theme="valentine"] {
+    --sky: radial-gradient(ellipse at 50% 115%, #6a1530 0%, #3a0f24 45%, #1a0a14 100%);
+    --text: #f8eef0;
+    --muted: #d6b8c1;
+    --accent: #ff9fb8;
+    --accent-rgb: 255, 159, 184;
+    --heading: #fff0f3;
+    --surface-rgb: 26, 10, 20;
+    --ornament: "\2665\FE0E";
+    --ornament-color: #ff9fb8;
+    --particle-rgb: 255, 122, 156;
+    --particle-glyph: #ff7a9c;
+    --particle-glow: rgba(255, 90, 130, 0.55);
+}
+
+/* Deep water with light from above and rising bubbles. */
+html[data-theme="underwater"] {
+    --sky: radial-gradient(ellipse at 50% -15%, #145266 0%, #0c3852 45%, #061a2e 100%);
+    --text: #eef7f8;
+    --muted: #a9c8d2;
+    --accent: #7fe8d8;
+    --accent-rgb: 127, 232, 216;
+    --heading: #eafcff;
+    --surface-rgb: 6, 26, 46;
+    --ornament: none;
+    --ornament-color: #7fe8d8;
+    --particle-rgb: 190, 240, 255;
+    --particle-glyph: #bef0ff;
+    --particle-glow: rgba(120, 220, 255, 0.5);
+}
+
 .question-container {
     display: grid;
     gap: 20px;
@@ -188,59 +289,82 @@
     filter: grayscale(0.7);
 }
 
-/* Christmas atmosphere: night sky and falling snow */
-.night-sky {
-    background: radial-gradient(ellipse at 50% 115%, #1d4a3a 0%, #10283a 45%, #0a1424 100%) fixed;
-}
-
-.snow-layer {
+/* The effect of a theme: particles that drift down or up behind the content; effects.js creates them. */
+.effect-layer {
     position: fixed;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
 }
 
-.snowflake {
+.particle {
     position: absolute;
     top: 0;
-    animation-name: snow-fall;
+    animation-name: particle-fall;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
     will-change: transform;
 }
 
-.snowflake-shape {
+.effect-up .particle {
+    animation-name: particle-rise;
+}
+
+.particle-shape {
     display: block;
-    animation: snow-sway var(--flake-sway-duration, 5s) ease-in-out infinite alternate;
+    animation: particle-sway var(--particle-sway-duration, 5s) ease-in-out infinite alternate;
 }
 
-.snowflake-dot .snowflake-shape {
-    width: var(--flake-size, 8px);
-    height: var(--flake-size, 8px);
+.particle-dot .particle-shape,
+.particle-ring .particle-shape {
+    width: var(--particle-size, 8px);
+    height: var(--particle-size, 8px);
     border-radius: 50%;
-    background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0.6) 45%, rgba(255, 255, 255, 0) 72%);
 }
 
-.snowflake-crystal .snowflake-shape {
-    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
-    font-size: var(--flake-size, 20px);
+.particle-dot .particle-shape {
+    background: radial-gradient(circle, rgb(var(--particle-rgb)) 0%, rgba(var(--particle-rgb), 0.6) 45%, rgba(var(--particle-rgb), 0) 72%);
+}
+
+/* A bubble: a thin rim with a highlight at the top left. */
+.particle-ring .particle-shape {
+    border: 1px solid rgba(var(--particle-rgb), 0.75);
+    background: radial-gradient(circle at 30% 30%, rgba(var(--particle-rgb), 0.45) 0%, rgba(var(--particle-rgb), 0.06) 55%);
+}
+
+.particle-glyph .particle-shape,
+.particle-emoji .particle-shape {
+    font-size: var(--particle-size, 20px);
     line-height: 1;
-    color: #eaf6ff;
-    text-shadow: 0 0 6px rgba(200, 230, 255, 0.6);
 }
 
-@keyframes snow-fall {
+.particle-glyph .particle-shape {
+    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif;
+    color: var(--particle-glyph);
+    text-shadow: 0 0 6px var(--particle-glow);
+}
+
+.particle-emoji .particle-shape {
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+}
+
+@keyframes particle-fall {
     from { transform: translateY(-10vh); }
     to { transform: translateY(110vh); }
 }
 
-@keyframes snow-sway {
-    from { transform: translateX(calc(var(--flake-sway, 30px) * -1)) rotate(-25deg); }
-    to { transform: translateX(var(--flake-sway, 30px)) rotate(25deg); }
+@keyframes particle-rise {
+    from { transform: translateY(110vh); }
+    to { transform: translateY(-10vh); }
+}
+
+@keyframes particle-sway {
+    from { transform: translateX(calc(var(--particle-sway, 30px) * -1)) rotate(calc(var(--particle-tilt, 25deg) * -1)); }
+    to { transform: translateX(var(--particle-sway, 30px)) rotate(var(--particle-tilt, 25deg)); }
 }
 
 @media print, (prefers-reduced-motion: reduce) {
-    .snow-layer {
+    .effect-layer {
         display: none;
     }
 }

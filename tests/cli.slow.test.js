@@ -117,6 +117,7 @@ describe('quiz CLI', () => {
             ['serve', fixturePath, '--language', 'de'],
             ['serve', fixturePath, '--time-limit', '4'],
             ['serve', fixturePath, '--time-limit', 'soon'],
+            ['serve', fixturePath, '--theme', 'disco'],
         ];
         for (const args of invalid) {
             const result = await runCli(args);
@@ -140,7 +141,7 @@ describe('quiz CLI', () => {
         const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
         const base = new URL('/', presenterUrl);
         const post = (pathname, body) => fetch(new URL(pathname, base), { method: 'POST', body: JSON.stringify({ pin: '1357', ...body }) });
-        expect(await firstPresenterView(base)).toMatchObject({ stage: 'choosing', language: 'fr' });
+        expect(await firstPresenterView(base)).toMatchObject({ stage: 'choosing', language: 'fr', theme: 'plain' });
         expect((await post('/api/moderator', { action: 'choose', quiz: 'first' })).status).toBe(200);
         const lobby = await firstPresenterView(base);
         expect(lobby).toMatchObject({ stage: 'lobby', quiz: 'first', language: 'fr' });
@@ -154,6 +155,7 @@ describe('quiz CLI', () => {
         const result = await cli.exited;
         expect(result.code).toBe(0);
         expect(result.stdout).toContain('- Quiz: none yet; the moderator chooses one');
+        expect(result.stdout).toContain('- Theme: plain (from the default)');
     });
 
     it('exits with code 1 when the quiz does not exist', async () => {
@@ -184,6 +186,28 @@ describe('quiz CLI', () => {
             const result = await cli.exited;
             expect(result.stdout, language).toContain(`- Language: ${language}`);
         }
+    });
+
+    it('serves in the plain theme by default and in the theme that --theme names', async () => {
+        for (const [extra, theme, source] of [[[], 'plain', 'the default'], [['--theme', 'Autumn'], 'autumn', '--theme']]) {
+            const cli = startCli(['serve', fixturePath, '--port', '0', '--state-file', path.join(directory, `${theme}.json`), ...extra]);
+            const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
+            expect(await (await fetch(presenterUrl)).text(), theme).toContain(`data-theme="${theme}"`);
+            expect((await firstPresenterView(new URL('/', presenterUrl))).theme, theme).toBe(theme);
+            cli.child.stdin.write('q\n');
+            const result = await cli.exited;
+            expect(result.code, theme).toBe(0);
+            expect(result.stdout, theme).toContain(`- Theme: ${theme} (from ${source})`);
+        }
+    });
+
+    it('names the themes in the help and when --theme is unknown', async () => {
+        const help = await runCli(['help']);
+        expect(help.stdout).toContain('--theme <name>');
+        expect(help.stdout).toContain('plain, christmas, autumn, spring, valentine, underwater');
+        const result = await runCli(['serve', fixturePath, '--theme', 'disco']);
+        expect(result.code).toBe(2);
+        expect(result.stderr).toContain('Invalid theme "disco"; expected one of plain, christmas, autumn, spring, valentine, underwater.');
     });
 
     it('serves the quiz, writes a log file and stops cleanly on "q"', async () => {
