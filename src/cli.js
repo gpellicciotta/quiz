@@ -148,6 +148,7 @@ Themes:
   The screens use one theme per game: ${THEME_NAMES.join(', ')}.
   A theme sets the colors, and all but ${DEFAULT_THEME} add an effect, such as falling snow, on the presenter and player pages.
   A quiz names its theme in its front matter, as "theme: <name>"; --theme overrides it.
+  The moderator can pick another theme on the moderator page at any moment; a restart forgets that pick.
   The effect stops for players who ask their device for reduced motion.
 
 Stopping:

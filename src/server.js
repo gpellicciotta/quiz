@@ -24,7 +24,7 @@ import {
 import { DEFAULT_LANGUAGE } from './languages.js';
 import { MEDIA_NAME_RE, MEDIA_URL_PREFIX, QuizFormatError } from './questions.js';
 import { QuizNotFoundError, UploadError } from './quizzes.js';
-import { DEFAULT_THEME } from './web/assets/themes.js';
+import { DEFAULT_THEME, isTheme } from './web/assets/themes.js';
 
 const WEB_ROOT = fileURLToPath(new URL('./web/', import.meta.url));
 
@@ -68,6 +68,7 @@ const STATUS_BY_ERROR = {
     'invalid-quiz': 400,
     'invalid-quiz-name': 400,
     'quiz-local-images': 400,
+    'unknown-theme': 400,
     'wrong-code': 403,
     'wrong-pin': 403,
     'unknown-player': 403,
@@ -206,6 +207,8 @@ export function createQuizServer({
     let heartbeat = null;
     let closeTimer = null;
     let resumed = false;
+    // Whether the moderator picked the theme; such a pick outlives a new game of the same quiz.
+    let themePicked = false;
     // Without a quiz there is no game yet, so nobody can join.
     let game = quiz ? loadGame() : null;
     moderatorPin ??= newModeratorPin();
@@ -392,6 +395,9 @@ export function createQuizServer({
             case 'choose':
                 chooseFirstQuiz(body.quiz);
                 return { ok: true };
+            case 'theme':
+                pickTheme(body.theme);
+                return { ok: true };
             case 'reset':
                 requireGame();
                 if (body.quiz !== undefined) {
@@ -409,6 +415,17 @@ export function createQuizServer({
             logger.info(`To resume this game after a restart, serve the quiz "${name}".`, 'server');
         }
         return { ok: true };
+    }
+
+    // Changes the look of every screen; the game stays as it is, so nothing is saved.
+    function pickTheme(picked) {
+        if (!isTheme(picked)) {
+            throw new RequestError('unknown-theme');
+        }
+        theme = picked;
+        themePicked = true;
+        logger.detail(`The moderator picked the ${theme} theme.`, 'game');
+        pushAll();
     }
 
     // Starts the first quiz of a server that started without one; like a restart, it resumes an unfinished game.
@@ -463,9 +480,14 @@ export function createQuizServer({
             }
             throw error;
         }
+        // A theme that the moderator picked holds for the first quiz and for new games of the same quiz.
+        const keepsPick = themePicked && (quiz === null || next.name === name);
         ({ quiz, name, statePath, mediaDirectory, language, timeLimit } = next);
-        // A setup that names no theme keeps the theme of the server.
-        theme = next.theme ?? theme;
+        if (!keepsPick) {
+            // A setup that names no theme keeps the theme of the server.
+            theme = next.theme ?? theme;
+            themePicked = false;
+        }
         ({ slides } = quiz);
         questionsFingerprint = fingerprint(slides);
     }

@@ -738,6 +738,170 @@ describe('choosing another quiz', () => {
     });
 });
 
+describe('picking a theme', () => {
+    const OTHER = '# Other quiz\n\n# Question 1\n\nWhich?\n\nA. One (Correct)\nB. Two\n';
+    let quizzes;
+    let library;
+    const setup = (loaded) => ({
+        ...loaded,
+        language: 'en',
+        theme: loaded.name === 'other' ? 'spring' : 'valentine',
+        timeLimit: null,
+        statePath: path.join(directory, `${loaded.name}.json`),
+    });
+
+    beforeEach(async () => {
+        quizzes = path.join(directory, 'quizzes');
+        await mkdir(quizzes);
+        await writeFile(path.join(quizzes, 'sample.md'), sample);
+        await writeFile(path.join(quizzes, 'other.md'), OTHER);
+        library = createLibrary(quizzes);
+    });
+
+    it('changes the theme of every screen at once and nothing else', async () => {
+        const { token } = await join('Ann');
+        const screens = [await openEvents('role=presenter'), await openEvents(`role=player&token=${token}`), await openEvents(`role=moderator&pin=${PIN}`)];
+        const before = await Promise.all(screens.map((screen) => screen.next()));
+        const saved = JSON.parse(await readFile(statePath, 'utf8'));
+        expect(before.map((view) => view.theme)).toEqual(['plain', 'plain', 'plain']);
+
+        expect(await moderate('theme', { theme: 'autumn' })).toEqual({ status: 200, body: { ok: true } });
+        const after = await Promise.all(screens.map((screen) => screen.next()));
+        expect(after).toEqual(before.map((view) => ({ ...view, theme: 'autumn' })));
+        expect(quizServer.theme).toBe('autumn');
+        expect(JSON.parse(await readFile(statePath, 'utf8'))).toEqual(saved);
+        for (const pathname of ['/', '/presenter', '/moderator']) {
+            expect(await (await fetch(baseUrl + pathname)).text(), pathname).toContain('data-theme="autumn"');
+        }
+
+        // A screen that connects later gets the picked theme too, also without a valid token or PIN.
+        expect((await (await openEvents('role=player&token=nope')).next()).theme).toBe('autumn');
+        expect((await (await openEvents('role=moderator&pin=0000')).next()).theme).toBe('autumn');
+    });
+
+    it('works at any moment of a game without touching the question', async () => {
+        const { token } = await join('Ann');
+        for (const expected of ['start', 'next', 'next', 'open']) {
+            expect((await moderate('next', { expected })).status, expected).toBe(200);
+        }
+        expect((await post('/api/answer', { token, answer: 'B' })).status).toBe(200);
+        const player = await openEvents(`role=player&token=${token}`);
+        const before = await player.next();
+        expect(before.slide.phase).toBe('open');
+
+        expect((await moderate('theme', { theme: 'underwater' })).status).toBe(200);
+        const after = await player.next();
+        expect(after).toEqual({ ...before, theme: 'underwater' });
+        expect(JSON.stringify(after)).not.toMatch(/"correct"/);
+        expect((await moderate('next', { expected: 'close' })).status).toBe(200);
+        expect((await player.next())).toMatchObject({ theme: 'underwater', slide: { phase: 'closed' } });
+    });
+
+    it('refuses an unknown theme, a missing theme, and a wrong PIN, and changes nothing', async () => {
+        const presenter = await openEvents('role=presenter');
+        await presenter.next();
+        for (const theme of ['disco', 'Autumn', '', 'toString', null, 3, ['autumn'], undefined]) {
+            expect(await moderate('theme', { theme }), String(theme)).toEqual({ status: 400, body: { error: 'unknown-theme' } });
+        }
+        expect(await post('/api/moderator', { pin: '0', action: 'theme', theme: 'autumn' })).toEqual({ status: 403, body: { error: 'wrong-pin' } });
+        expect(quizServer.theme).toBe('plain');
+
+        // The next message on the stream is the first accepted pick, so no refusal reached a screen.
+        expect((await moderate('theme', { theme: 'spring' })).status).toBe(200);
+        expect((await presenter.next()).theme).toBe('spring');
+    });
+
+    it('sends nothing when the moderator picks the current theme again', async () => {
+        const presenter = await openEvents('role=presenter');
+        await presenter.next();
+        expect((await moderate('theme', { theme: 'plain' })).status).toBe(200);
+        expect((await moderate('theme', { theme: 'christmas' })).status).toBe(200);
+        expect((await presenter.next()).theme).toBe('christmas');
+    });
+
+    it('keeps the pick for a new game of the same quiz and drops it for another quiz', async () => {
+        await quizServer.stop();
+        await startServer({ ...setup(library.load('sample')), library, setup });
+        const presenter = await openEvents('role=presenter');
+        expect((await presenter.next()).theme).toBe('valentine');
+
+        expect((await moderate('theme', { theme: 'autumn' })).status).toBe(200);
+        expect((await presenter.next()).theme).toBe('autumn');
+        expect((await moderate('reset', { quiz: 'sample' })).status).toBe(200);
+        expect(await presenter.next()).toMatchObject({ quiz: 'sample', stage: 'lobby', theme: 'autumn' });
+        expect((await moderate('reset')).status).toBe(200);
+        expect(await presenter.next()).toMatchObject({ quiz: 'sample', theme: 'autumn' });
+
+        expect((await moderate('reset', { quiz: 'other' })).status).toBe(200);
+        expect(await presenter.next()).toMatchObject({ quiz: 'other', theme: 'spring' });
+        // The pick is gone for good: going back gives the theme of the first quiz, not the pick.
+        expect((await moderate('reset', { quiz: 'sample' })).status).toBe(200);
+        expect(await presenter.next()).toMatchObject({ quiz: 'sample', theme: 'valentine' });
+    });
+
+    it('keeps the pick when the chosen quiz is unknown or invalid', async () => {
+        await writeFile(path.join(quizzes, 'broken.md'), '# Broken');
+        await quizServer.stop();
+        await startServer({ ...setup(library.load('sample')), library, setup });
+        expect((await moderate('theme', { theme: 'autumn' })).status).toBe(200);
+        expect((await moderate('reset', { quiz: 'nope' })).body.error).toBe('unknown-quiz');
+        expect((await moderate('reset', { quiz: 'broken' })).body.error).toBe('invalid-quiz');
+        expect(quizServer.theme).toBe('autumn');
+    });
+
+    it('works before a quiz is chosen, and that pick holds for the first quiz', async () => {
+        await quizServer.stop();
+        await startServer({ quiz: null, statePath: null, library, setup });
+        const presenter = await openEvents('role=presenter');
+        expect(await presenter.next()).toEqual({ role: 'presenter', stage: 'choosing', language: 'en', theme: 'plain' });
+
+        expect(await moderate('theme', { theme: 'underwater' })).toEqual({ status: 200, body: { ok: true } });
+        expect(await presenter.next()).toEqual({ role: 'presenter', stage: 'choosing', language: 'en', theme: 'underwater' });
+        expect(quizServer.game).toBeNull();
+
+        expect((await moderate('choose', { quiz: 'sample' })).status).toBe(200);
+        expect(await presenter.next()).toMatchObject({ quiz: 'sample', stage: 'lobby', theme: 'underwater' });
+        expect((await moderate('reset', { quiz: 'other' })).status).toBe(200);
+        expect(await presenter.next()).toMatchObject({ quiz: 'other', theme: 'spring' });
+    });
+
+    it('takes the theme of the first quiz when the moderator picked none', async () => {
+        await quizServer.stop();
+        await startServer({ quiz: null, statePath: null, library, setup });
+        expect((await moderate('choose', { quiz: 'other' })).status).toBe(200);
+        expect(quizServer.theme).toBe('spring');
+    });
+
+    it('holds a pick of the current theme against the theme of the first quiz', async () => {
+        await quizServer.stop();
+        await startServer({ quiz: null, statePath: null, library, setup });
+        expect((await moderate('theme', { theme: 'plain' })).status).toBe(200);
+        expect((await moderate('choose', { quiz: 'other' })).status).toBe(200);
+        expect(quizServer.theme).toBe('plain');
+    });
+
+    it('drops the pick for another quiz when the first quiz has no name', async () => {
+        await quizServer.stop();
+        const { name, ...unnamed } = setup(library.load('sample'));
+        expect(name).toBe('sample');
+        await startServer({ ...unnamed, library, setup });
+        expect((await moderate('theme', { theme: 'autumn' })).status).toBe(200);
+        expect((await moderate('reset', { quiz: 'other' })).status).toBe(200);
+        expect(quizServer.theme).toBe('spring');
+    });
+
+    it('forgets the pick at a restart, while the saved game resumes', async () => {
+        await join('Ann');
+        expect((await moderate('theme', { theme: 'autumn' })).status).toBe(200);
+        expect(await readFile(statePath, 'utf8')).not.toMatch(/autumn/);
+        await quizServer.stop();
+        await startServer();
+        expect(quizServer.resumed).toBe(true);
+        expect(quizServer.game.players).toHaveLength(1);
+        expect(quizServer.theme).toBe('plain');
+    });
+});
+
 describe('starting without a quiz', () => {
     let quizzes;
     let unchosen;

@@ -2,6 +2,7 @@
 // It never shows a correct answer, so the moderator can play along.
 
 import { connectEvents, el, errorMessage, offlineBanner, plural, postJson, rankingList, render, t } from './common.js';
+import { THEME_NAMES } from './themes.js';
 
 const PIN_KEY = 'quiz-moderator-pin';
 const CONFIRM_MS = 4000;
@@ -225,6 +226,23 @@ function choiceCard(...buttons) {
     );
 }
 
+// The look of all screens: one button per theme. A pick applies at once and costs nothing, so one tap is enough.
+// A tap on the current theme counts as a pick too, so it holds for the first quiz.
+function themeChoice() {
+    return el('section', { class: 'card theme-choice' },
+        el('p', { class: 'lead', id: 'theme-title' }, t('theme.title')),
+        el('div', { 'class': 'theme-options', 'role': 'group', 'aria-labelledby': 'theme-title' },
+            THEME_NAMES.map((name) => el('button', {
+                'class': 'small',
+                'type': 'button',
+                'aria-pressed': String(name === state.theme),
+                'disabled': busy,
+                'onclick': () => act('theme', { theme: name }),
+            }, t(`theme.${name}`))),
+        ),
+    );
+}
+
 // Reopens the previous question; its answers and points are lost, so it takes a second tap.
 function goBack() {
     const { previousQuestion } = state;
@@ -261,6 +279,7 @@ function drawChoosing() {
             el('h1', {}, t('moderator.title')),
             notice && el('p', { class: 'form-error', role: 'alert' }, notice),
             firstQuiz(),
+            themeChoice(),
         ),
         offlineBanner(),
     );
@@ -297,6 +316,7 @@ function draw() {
             notice && el('p', { class: 'form-error', role: 'alert' }, notice),
             el('h2', {}, state.stage === 'lobby' ? t('heading.players') : t('heading.ranking')),
             playerList(),
+            themeChoice(),
             newGame(),
         ),
         offlineBanner(),

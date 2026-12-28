@@ -61,7 +61,8 @@ describe('the interface languages', () => {
             expect(english, key).toHaveProperty([`${key}.other`]);
         }
         const known = new Set([...used, ...[...plurals].flatMap((key) => [`${key}.one`, `${key}.other`])]);
-        const dynamic = (key) => key.startsWith('error.') || key.startsWith('action.');
+        // The pages build these keys from an error code, an action, or a theme name; themes.test.js checks the theme names.
+        const dynamic = (key) => ['error.', 'action.', 'theme.'].some((prefix) => key.startsWith(prefix));
         expect(Object.keys(english).filter((key) => !known.has(key) && !dynamic(key))).toEqual([]);
     });
 

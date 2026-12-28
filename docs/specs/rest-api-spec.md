@@ -39,6 +39,7 @@ A failed request returns a JSON object with one machine-readable code:
   - `invalid-quiz`: the chosen or uploaded quiz does not parse, or lacks an image.
   - `invalid-quiz-name`: the uploaded file name is not kebab-case with the extension `.md`.
   - `quiz-local-images`: the uploaded quiz names image files, which an upload cannot contain.
+  - `unknown-theme`: the picked theme is missing or is not the name of a theme.
 - `403 Forbidden`:
   - `wrong-code`: the join code does not match.
   - `wrong-pin`: the moderator PIN does not match.
@@ -291,10 +292,11 @@ Content-Type: application/json
 ```
 Body fields:
 - `pin`: the moderator PIN, required for every action.
-- `action`: `check`, `next`, `back`, `remove`, `quizzes`, `choose`, or `reset`.
+- `action`: `check`, `next`, `back`, `remove`, `quizzes`, `choose`, `reset`, or `theme`.
 - `expected`: for `next`, the step the moderator saw; for `back`, the question number the moderator saw; optional.
 - `playerId`: for `remove`, the player to remove.
 - `quiz`: the name of the quiz to play; required for `choose`, optional for `reset`.
+- `theme`: for `theme`, the name of the theme to show, in lowercase.
 
 Actions:
 - `check` only verifies the PIN and changes nothing.
@@ -314,10 +316,14 @@ Actions:
 - While no quiz is chosen, `next`, `back`, `remove`, and `reset` fail with `no-quiz`.
 - `reset` with a `quiz` switches to that quiz; an unknown or invalid quiz leaves the running game as it is.
 - `reset` discards the game and starts a new one with a new join code; all players must join again.
+- `theme` changes the theme of every screen at once, and changes nothing in the game.
+  - It also works while no quiz is chosen; that pick then holds for the first quiz.
+  - The pick holds for new games of the same quiz; a `reset` to another quiz brings the theme of that quiz.
+  - The pick is not saved, so a restart brings the theme of `--theme` or of the quiz again.
 
 Response: `200 OK` with `{ "ok": true }`.
 
-Errors: `wrong-pin`, `unknown-action`, `no-quiz`, `no-players`, `out-of-sync`, `finished`, `no-previous-question`, `already-reopened`, `registration-closed`, `unknown-player`, `unknown-quiz`, `invalid-quiz`.
+Errors: `wrong-pin`, `unknown-action`, `no-quiz`, `no-players`, `out-of-sync`, `finished`, `no-previous-question`, `already-reopened`, `registration-closed`, `unknown-player`, `unknown-quiz`, `invalid-quiz`, `unknown-theme`.
 
 ### Upload a Quiz
 ```http

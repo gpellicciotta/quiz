@@ -68,6 +68,7 @@ Run `quiz serve` without a name to let the moderator choose the first quiz on th
 - The screens use the language the quiz names, or English; `--language fr` picks another one.
 - The screens use the theme the quiz names, or the plain one; `--theme autumn` picks another one.
 - The themes are `plain`, `christmas`, `autumn`, `spring`, `valentine`, and `underwater`.
+- The moderator page has a theme picker that changes the look of all screens at once, also during a game.
 - "New game" on the moderator page lets the moderator choose another quiz or upload a new `.md` file.
 - The server saves each game, and a restart resumes it; pass `--new-game` to start again.
 - After choosing another quiz, restart the server with that quiz's name to resume its game.

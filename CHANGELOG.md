@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 
 ## v2.1.0-pre
 - FrontEnd: The screens have six themes, each with its own colors and effect; the default is plain, without snow.
+- FrontEnd: The moderator can pick the theme on the moderator page; all screens follow at once, also during a game.
 - CLI: Added `--theme {{name}}` to `quiz serve`, and `theme` to the front matter of a quiz.
 - Content: The Christmas quiz names the christmas theme, so it keeps its snow.
 - FrontEnd: Long words in questions and answers break instead of running out of their box.

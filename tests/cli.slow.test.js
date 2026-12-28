@@ -216,6 +216,38 @@ describe('quiz CLI', () => {
         }
     });
 
+    it('lets the moderator pick a theme on a running server, and drops the pick for another quiz', async () => {
+        const quizzes = path.join(directory, 'quizzes');
+        await mkdir(quizzes);
+        const themed = `---\ntheme: spring\n---\n\n${await readFile(fixturePath, 'utf8')}`;
+        await writeFile(path.join(quizzes, 'themed.md'), themed);
+        await copyFile(fixturePath, path.join(quizzes, 'bare.md'));
+        const cli = startCli(['serve', 'themed', '--port', '0', '--state-file', path.join(directory, 'state.json'), '--moderator-pin', '1357'],
+            { QUIZ_QUIZZES_DIRECTORY: quizzes });
+        const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
+        const base = new URL('/', presenterUrl);
+        const moderate = (body) => fetch(new URL('/api/moderator', base), { method: 'POST', body: JSON.stringify({ pin: '1357', ...body }) });
+        const lobby = await firstPresenterView(base);
+        expect(lobby.theme).toBe('spring');
+
+        expect((await moderate({ action: 'theme', theme: 'valentine' })).status).toBe(200);
+        expect(await firstPresenterView(base)).toMatchObject({ theme: 'valentine', code: lobby.code });
+        expect(await (await fetch(presenterUrl)).text()).toContain('data-theme="valentine"');
+        const refused = await moderate({ action: 'theme', theme: 'disco' });
+        expect(refused.status).toBe(400);
+        expect(await refused.json()).toEqual({ error: 'unknown-theme' });
+        expect((await moderate({ pin: '0000', action: 'theme', theme: 'autumn' })).status).toBe(403);
+
+        // A quiz without a theme is plain, so the pick and the theme of the first quiz are both gone.
+        expect((await moderate({ action: 'reset', quiz: 'bare' })).status).toBe(200);
+        expect(await firstPresenterView(base)).toMatchObject({ quiz: 'bare', theme: 'plain' });
+        expect((await moderate({ action: 'reset', quiz: 'themed' })).status).toBe(200);
+        expect(await firstPresenterView(base)).toMatchObject({ quiz: 'themed', theme: 'spring' });
+
+        cli.child.stdin.write('q\n');
+        expect((await cli.exited).code).toBe(0);
+    });
+
     it('rejects a quiz whose front matter names an unknown theme', async () => {
         const quizPath = path.join(directory, 'disco.md');
         await writeFile(quizPath, `---\ntheme: disco\n---\n\n${await readFile(fixturePath, 'utf8')}`);

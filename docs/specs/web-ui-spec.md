@@ -44,6 +44,7 @@ registration open       per slide:                            final ranking
 
 ## Visual Style
 - Every game has one theme: `plain`, `christmas`, `autumn`, `spring`, `valentine`, or `underwater` (`FUN-15`).
+- The theme comes from the quiz or from `--theme`, and the moderator can pick another one at any moment.
 - A theme sets the background, the accent color for titles, codes, and scores, and the ornament beside the presenter title.
 - Background: a dark gradient with a glow, in the colors of the theme; `plain` is a navy night sky.
 - Effect: every theme but `plain` has sparse particles that drift behind the content of the presenter and player pages.
@@ -196,7 +197,7 @@ registration open       per slide:                            final ranking
 
 ### Moderator Elements
 - PIN form: the field "Pincode uit het servervenster" and the button "Verder"; the page remembers the PIN.
-- Choosing: only the list of quizzes and the upload field of the quiz choice, with nothing selected.
+- Choosing: the list of quizzes and the upload field of the quiz choice, with nothing selected, and the theme picker.
   - "Speel deze quiz" starts the selected quiz at one tap, because no running game can be lost.
 - Join card: the join code and the address, to read aloud to players.
 - Status card: the progress, the slide title, and the phase with the answered count.
@@ -211,6 +212,11 @@ registration open       per slide:                            final ranking
   - It asks for a second tap within 4 seconds, because the answers and points of that question are lost.
   - It is absent until a slide after the first question, and while a reopened question is on the screen.
 - Player list: in the lobby, each name has a "Verwijder" button; afterwards it is the ranking (`FUN-9`).
+- Theme picker: the card "Thema" with one button per theme, two in a row (`FUN-15`):
+  - The buttons are "Eenvoudig", "Kerst", "Herfst", "Lente", "Valentijn", and "Onder water".
+  - A thick accent border and bold text mark the current theme, and `aria-pressed` tells a screen reader.
+  - One tap changes the theme of all screens at once; the game goes on untouched.
+  - The pick holds until the moderator chooses another quiz or the server restarts.
 - Reset button: "Nieuw spel" opens the quiz choice (`FUN-13`):
   - A list of the valid quizzes by title and name, with the current quiz selected.
   - A file field that uploads one `.md` file of at most 1 MB, adds it to the list, and selects it.
@@ -222,6 +228,7 @@ registration open       per slide:                            final ranking
 - The page never shows the question text, the answers, or a correct answer (`FUN-8`).
 - The action button is disabled while a step is in progress.
 - Every page loads again when the moderator chose another quiz, so no picture of the old quiz stays.
+- No page loads again when the theme changes; the colors and the effect change in place.
 - A double tap cannot skip a step: the server rejects a step that the page no longer shows.
 - A new game gets a new join code, and all players must register again.
 

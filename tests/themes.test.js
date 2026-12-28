@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { LANGUAGES } from '../src/languages.js';
 import { createParticles, DEFAULT_THEME, isTheme, THEME_NAMES, THEMES } from '../src/web/assets/themes.js';
 
 const css = readFileSync(fileURLToPath(new URL('../src/web/assets/theme.css', import.meta.url)), 'utf8');
@@ -93,6 +94,28 @@ describe('the themes', () => {
         expect(THEMES.valentine.effect.direction).toBe('up');
         expect(THEMES.underwater.effect.direction).toBe('up');
         expect(THEMES.underwater.effect.shapes.map((shape) => shape.kind)).toEqual(['ring']);
+    });
+});
+
+describe('the theme picker of the moderator', () => {
+    it('has a name for every theme, a title, and its error in every language', async () => {
+        for (const language of LANGUAGES) {
+            const messages = (await import(`../src/web/assets/lang-${language}.js`)).default;
+            const names = THEME_NAMES.map((name) => messages[`theme.${name}`]);
+            for (const [index, name] of names.entries()) {
+                expect(name, `${language} ${THEME_NAMES[index]}`).toMatch(/\S/);
+            }
+            expect(new Set(names).size, language).toBe(THEME_NAMES.length);
+            expect(messages['theme.title'], language).toMatch(/\S/);
+            expect(messages['error.unknown-theme'], language).toMatch(/\S/);
+            const themed = Object.keys(messages).filter((key) => key.startsWith('theme.') && key !== 'theme.title');
+            expect(themed.sort(), language).toEqual(THEME_NAMES.map((name) => `theme.${name}`).sort());
+        }
+    });
+
+    it('shows the error of an unknown theme as a message', () => {
+        const common = readFileSync(fileURLToPath(new URL('../src/web/assets/common.js', import.meta.url)), 'utf8');
+        expect(common).toMatch(/ERROR_CODES = \[[^\]]*'unknown-theme'/);
     });
 });
 
