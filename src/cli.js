@@ -91,7 +91,7 @@ Options:
   --browser <path>         Chromium-based browser that prints the PDF files. Default: the installed Chrome or Edge.
   --dry-run                Report the PDF files that "export" would write, and write nothing.
   --language <code>        Language of the screens and the PDF files: ${LANGUAGES.join(', ')}. Default: the quiz's language, else ${DEFAULT_LANGUAGE}.
-  --theme <name>           Look of the screens: ${THEME_NAMES.join(', ')}. Default: ${DEFAULT_THEME}.
+  --theme <name>           Look of the screens: ${THEME_NAMES.join(', ')}. Default: the quiz's theme, else ${DEFAULT_THEME}.
   --time-limit <seconds>   Seconds to answer each question, from ${MIN_TIME_LIMIT} to ${MAX_TIME_LIMIT}; 0 for no limit. Default: the quiz's limit, else none.
   --moderator-pin <pin>    PIN for the moderator page. Default: a random 4-digit PIN.
   --log-file <file>        Also append log entries to this file.
@@ -147,7 +147,8 @@ Languages:
 Themes:
   The screens use one theme per game: ${THEME_NAMES.join(', ')}.
   A theme sets the colors, and all but ${DEFAULT_THEME} add an effect, such as falling snow, on the presenter and player pages.
-  --theme chooses the theme; the effect stops for players who ask their device for reduced motion.
+  A quiz names its theme in its front matter, as "theme: <name>"; --theme overrides it.
+  The effect stops for players who ask their device for reduced motion.
 
 Stopping:
   Type q and press Enter in the terminal, or press Ctrl+C.
@@ -286,13 +287,14 @@ function describeTimeLimit(timeLimit, source) {
 // The lines of the startup message about the quiz and what it decides.
 function describeQuiz({ path: quizPath, quiz }, { statePath, language, theme, timeLimit, mediaDirectory }, options, resumed) {
     const languageSource = options.language ? '--language' : (quiz.language ? 'the quiz' : 'the default');
+    const themeSource = options.theme ? '--theme' : (quiz.theme ? 'the quiz' : 'the default');
     const timeLimitSource = options.overridesTimeLimit ? '--time-limit' : (quiz.timeLimit === null ? 'the default' : 'the quiz');
     const questionCount = quiz.slides.filter((slide) => slide.kind === 'question').length;
     return [
         `- Quiz: ${quiz.title} (${relativeToCwd(quizPath)}, ${questionCount} questions, ${quiz.slides.length} slides)`,
         `- Media folder: ${describeMedia(mediaDirectory)}`,
         `- Language: ${language} (from ${languageSource})`,
-        `- Theme: ${theme} (from ${options.theme ? '--theme' : 'the default'})`,
+        `- Theme: ${theme} (from ${themeSource})`,
         `- Time limit: ${describeTimeLimit(timeLimit, timeLimitSource)}`,
         `- State file: ${relativeToCwd(statePath)} (${resumed ? 'resumed the saved game' : 'new game'})`,
     ];
@@ -304,7 +306,7 @@ function describeNoQuiz({ language, theme }, options) {
     return [
         '- Quiz: none yet; the moderator chooses one',
         `- Language: ${language} (from ${options.language ? '--language' : 'the default, until the quiz names one'})`,
-        `- Theme: ${theme} (from ${options.theme ? '--theme' : 'the default'})`,
+        `- Theme: ${theme} (from ${options.theme ? '--theme' : 'the default, until the quiz names one'})`,
         `- Time limit: ${options.overridesTimeLimit ? describeTimeLimit(options.timeLimit, '--time-limit') : 'from the chosen quiz'}`,
         `- State file: ${relativeToCwd(stateFile)}`,
     ];
@@ -322,7 +324,7 @@ async function serve(options, logger) {
         mediaDirectory: media,
         statePath: options.statePath ?? path.join(STATE_DIRECTORY, `${name}.json`),
         language: options.language ?? chosen.language ?? DEFAULT_LANGUAGE,
-        theme: options.theme ?? DEFAULT_THEME,
+        theme: options.theme ?? chosen.theme ?? DEFAULT_THEME,
         timeLimit: options.overridesTimeLimit ? options.timeLimit : chosen.timeLimit,
     });
     const settings = loaded

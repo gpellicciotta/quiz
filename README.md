@@ -66,7 +66,8 @@ Run `quiz serve` without a name to let the moderator choose the first quiz on th
 - The moderator can go back to the previous question and open it again; its answers and points are then discarded.
 - The moderator page never shows a correct answer, so the moderator can play in a second browser tab.
 - The screens use the language the quiz names, or English; `--language fr` picks another one.
-- `--theme autumn` gives the screens another look: `plain`, `christmas`, `autumn`, `spring`, `valentine`, or `underwater`.
+- The screens use the theme the quiz names, or the plain one; `--theme autumn` picks another one.
+- The themes are `plain`, `christmas`, `autumn`, `spring`, `valentine`, and `underwater`.
 - "New game" on the moderator page lets the moderator choose another quiz or upload a new `.md` file.
 - The server saves each game, and a restart resumes it; pass `--new-game` to start again.
 - After choosing another quiz, restart the server with that quiz's name to resume its game.

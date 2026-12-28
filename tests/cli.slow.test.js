@@ -155,7 +155,7 @@ describe('quiz CLI', () => {
         const result = await cli.exited;
         expect(result.code).toBe(0);
         expect(result.stdout).toContain('- Quiz: none yet; the moderator chooses one');
-        expect(result.stdout).toContain('- Theme: plain (from the default)');
+        expect(result.stdout).toContain('- Theme: plain (from the default, until the quiz names one)');
     });
 
     it('exits with code 1 when the quiz does not exist', async () => {
@@ -199,6 +199,29 @@ describe('quiz CLI', () => {
             expect(result.code, theme).toBe(0);
             expect(result.stdout, theme).toContain(`- Theme: ${theme} (from ${source})`);
         }
+    });
+
+    it('serves a quiz in the theme of its front matter, unless --theme names another', async () => {
+        const quizPath = path.join(directory, 'themed.md');
+        await writeFile(quizPath, `---\ntheme: spring\n---\n\n${await readFile(fixturePath, 'utf8')}`);
+        for (const [extra, theme, source] of [[[], 'spring', 'the quiz'], [['--theme', 'valentine'], 'valentine', '--theme']]) {
+            const cli = startCli(['serve', quizPath, '--port', '0', '--state-file', path.join(directory, `${theme}.json`), ...extra]);
+            const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
+            expect(await (await fetch(presenterUrl)).text(), theme).toContain(`data-theme="${theme}"`);
+            expect((await firstPresenterView(new URL('/', presenterUrl))).theme, theme).toBe(theme);
+            cli.child.stdin.write('q\n');
+            const result = await cli.exited;
+            expect(result.code, theme).toBe(0);
+            expect(result.stdout, theme).toContain(`- Theme: ${theme} (from ${source})`);
+        }
+    });
+
+    it('rejects a quiz whose front matter names an unknown theme', async () => {
+        const quizPath = path.join(directory, 'disco.md');
+        await writeFile(quizPath, `---\ntheme: disco\n---\n\n${await readFile(fixturePath, 'utf8')}`);
+        const result = await runCli(['serve', quizPath, '--port', '0']);
+        expect(result.code).toBe(1);
+        expect(result.stderr).toContain('Unknown theme "disco"');
     });
 
     it('names the themes in the help and when --theme is unknown', async () => {
@@ -295,13 +318,14 @@ describe('quiz CLI', () => {
         const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
         const base = new URL('/', presenterUrl);
         const post = (pathname, body) => fetch(new URL(pathname, base), { method: 'POST', body: JSON.stringify({ pin: '1357', ...body }) });
-        const markdown = '---\nlanguage: it\n---\n\n# Second\n\n# Question 1\n\nWhich?\n\nA. One\nB. Two (Correct)\n';
+        expect(await firstPresenterView(base)).toMatchObject({ quiz: 'first', theme: 'plain' });
+        const markdown = '---\nlanguage: it\ntheme: underwater\n---\n\n# Second\n\n# Question 1\n\nWhich?\n\nA. One\nB. Two (Correct)\n';
         expect((await post('/api/quizzes', { file: 'second.md', markdown })).status).toBe(200);
         expect(await readFile(path.join(quizzes, 'second.md'), 'utf8')).toBe(markdown);
         expect((await post('/api/moderator', { action: 'reset', quiz: 'second' })).status).toBe(200);
 
         const lobby = await firstPresenterView(base);
-        expect(lobby).toMatchObject({ quizTitle: 'Second', language: 'it', stage: 'lobby' });
+        expect(lobby).toMatchObject({ quizTitle: 'Second', language: 'it', theme: 'underwater', stage: 'lobby' });
         const { token } = await (await post('/api/join', { code: lobby.code, name: 'Anna' })).json();
         for (const expected of ['start', 'next', 'open']) {
             expect((await post('/api/moderator', { action: 'next', expected })).status, expected).toBe(200);
@@ -315,18 +339,18 @@ describe('quiz CLI', () => {
         expect((await cli.exited).code).toBe(0);
     });
 
-    it('keeps the language of --language when the moderator chooses another quiz', async () => {
+    it('keeps the language of --language and the theme of --theme when the moderator chooses another quiz', async () => {
         const quizzes = path.join(directory, 'quizzes');
         await mkdir(quizzes);
         await copyFile(fixturePath, path.join(quizzes, 'first.md'));
-        await writeFile(path.join(quizzes, 'second.md'), '---\nlanguage: it\n---\n\n# Second\n\n# Question 1\n\nWhich?\n\nA. One\nB. Two (Correct)\n');
-        const cli = startCli(['serve', 'first', '--port', '0', '--state-file', path.join(directory, 'state.json'), '--moderator-pin', '1357', '--language', 'fr'],
+        await writeFile(path.join(quizzes, 'second.md'), '---\nlanguage: it\ntheme: spring\n---\n\n# Second\n\n# Question 1\n\nWhich?\n\nA. One\nB. Two (Correct)\n');
+        const cli = startCli(['serve', 'first', '--port', '0', '--state-file', path.join(directory, 'state.json'), '--moderator-pin', '1357', '--language', 'fr', '--theme', 'autumn'],
             { QUIZ_QUIZZES_DIRECTORY: quizzes });
         const [, presenterUrl] = await cli.waitForOutput(/Presenter screen:\s+(http:\/\/localhost:\d+\/presenter)/);
         const base = new URL('/', presenterUrl);
         const body = JSON.stringify({ pin: '1357', action: 'reset', quiz: 'second' });
         expect((await fetch(new URL('/api/moderator', base), { method: 'POST', body })).status).toBe(200);
-        expect(await firstPresenterView(base)).toMatchObject({ quizTitle: 'Second', language: 'fr' });
+        expect(await firstPresenterView(base)).toMatchObject({ quizTitle: 'Second', language: 'fr', theme: 'autumn' });
         cli.child.stdin.write('q\n');
         expect((await cli.exited).code).toBe(0);
     });

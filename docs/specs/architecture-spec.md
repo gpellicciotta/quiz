@@ -187,7 +187,8 @@ Moderator            Server                      Presenter and players
 
 ## Visual Themes
 - A game has one theme for all three screens; `plain` is the default (`FUN-15`).
-- The theme comes from `--theme`, else it is `plain`.
+- The theme comes from `--theme`, else from the front matter of the quiz, else it is `plain`.
+- Choosing another quiz switches to the theme of that quiz, unless `--theme` sets the theme.
 - [themes.js](../../src/web/assets/themes.js) lists the themes; the server, the command line, and the pages all load it.
 - A theme has a palette in [theme.css](../../src/web/assets/theme.css) and an optional effect in [themes.js](../../src/web/assets/themes.js).
 - A palette sets the same color tokens in every theme; `plain` sets them on `:root`, the others under `html[data-theme]`.

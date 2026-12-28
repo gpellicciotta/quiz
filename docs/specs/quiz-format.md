@@ -17,6 +17,7 @@ A quiz file can start with YAML front matter that holds its metadata:
 ```markdown
 ---
 language: nl
+theme: christmas
 ---
 
 # 2026 Kerstquiz
@@ -27,6 +28,8 @@ language: nl
 - `language` names the language of the screens: `en`, `nl`, `fr`, or `it`.
 - Without `language`, the screens are English; `quiz serve --language {{code}}` overrides the quiz.
 - `language` sets the interface only; write the questions and answers in any language.
+- `theme` names the look of the screens: `plain`, `christmas`, `autumn`, `spring`, `valentine`, or `underwater`.
+- Without `theme`, the screens are plain; `quiz serve --theme {{name}}` overrides the quiz.
 - `points` sets the points for each correct answer: a whole number from 1 to 100, by default 1.
 - `time-limit` sets the seconds to answer each question: a whole number from 5 to 600, by default no limit.
 - `quiz serve --time-limit {{seconds}}` overrides the quiz; `0` turns the limit off.

@@ -1,5 +1,6 @@
 ---
 language: nl
+theme: christmas
 ---
 
 # 2026 Kerstquiz

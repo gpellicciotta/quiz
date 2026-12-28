@@ -134,6 +134,12 @@ describe('the real quiz file', () => {
         expect(questions.at(-1).points).toBe(5);
     });
 
+    it('names the christmas theme, and the sport quiz names none', async () => {
+        const read = (name) => readFile(new URL(`../quizzes/${name}.md`, import.meta.url), 'utf8');
+        expect(parseQuiz(await read('kerstquiz-2026')).theme).toBe('christmas');
+        expect(parseQuiz(await read('sport-2026')).theme).toBeNull();
+    });
+
     it('keeps four answers per question in both quizzes', async () => {
         for (const name of ['kerstquiz-2026', 'sport-2026']) {
             const markdown = await readFile(new URL(`../quizzes/${name}.md`, import.meta.url), 'utf8');
@@ -175,6 +181,31 @@ describe('the front matter of a quiz', () => {
     it('rejects a language the interface does not have', () => {
         expect(() => parseQuiz(`---\nlanguage: de\n---\n${body}`)).toThrow(QuizFormatError);
         expect(() => parseQuiz(`---\nlanguage: de\n---\n${body}`)).toThrow(/en, nl, fr, it/);
+    });
+
+    it('reads the theme from the front matter, in any case, and keeps it off the slides', () => {
+        const quiz = parseQuiz(`---\nlanguage: nl\ntheme: autumn\n---\n\n${body}`);
+        expect(quiz.theme).toBe('autumn');
+        expect(quiz.language).toBe('nl');
+        expect(quiz.slides.map((slide) => slide.title)).toEqual(['Title', 'Vraag 1']);
+        expect(JSON.stringify(quiz.slides)).not.toMatch(/autumn/);
+        expect(parseQuiz(`---\nTheme: "SPRING"\n---\n${body}`).theme).toBe('spring');
+        for (const theme of ['plain', 'christmas', 'autumn', 'spring', 'valentine', 'underwater']) {
+            expect(parseQuiz(`---\ntheme: ${theme}\n---\n${body}`).theme).toBe(theme);
+        }
+    });
+
+    it('leaves the theme null without front matter or without a theme', () => {
+        expect(parseQuiz(sample).theme).toBeNull();
+        expect(parseQuiz(`---\nlanguage: nl\n---\n${body}`).theme).toBeNull();
+    });
+
+    it('rejects a theme that does not exist, and lists the themes', () => {
+        for (const theme of ['disco', 'toString', 'snow']) {
+            expect(() => parseQuiz(`---\ntheme: ${theme}\n---\n${body}`), theme).toThrow(QuizFormatError);
+        }
+        expect(() => parseQuiz(`---\ntheme: disco\n---\n${body}`))
+            .toThrow('Unknown theme "disco"; expected one of plain, christmas, autumn, spring, valentine, underwater.');
     });
 
     it('rejects unknown keys, malformed lines and front matter that never closes', () => {
