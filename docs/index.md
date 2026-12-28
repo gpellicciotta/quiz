@@ -6,6 +6,7 @@ The documentation index of the quiz project.
 ## Guides
 - [requirements.md](requirements.md): scope and functional and technical requirements.
 - [devops.md](devops.md): development environment, checks, running a quiz evening, and releases.
+- [github-pages-options.md](github-pages-options.md): explored options for starting a quiz from a page on GitHub Pages.
 
 ---
 
